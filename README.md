@@ -20,7 +20,7 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 3. Um revisor independente confere e o orquestrador (a sessão do `saas-standards`) dá o **Merge**, com a CI verde.
 4. Em 1 ou 2 minutos o site está atualizado.
 
-Para desfazer: no pull request, botão **Revert**, e depois Merge do pull request de reversão.
+Para desfazer: no pull request, botão **Revert**, e o orquestrador dá o Merge do pull request de reversão.
 
 ## Segurança
 
