@@ -110,10 +110,11 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const ix = fs.existsSync('index.html') ? visivel(fs.readFileSync('index.html', 'utf8')).replace(/\s+/g, ' ') : '';
   for (const c of ['instalação sem obras, em média 7 dias úteis', '5 anos de garantia com check-ups anuais inclusos', 'processamento 100% local — a casa funciona com ou sem internet'])
     if (!ix.includes(c)) erro(`index.html: falta o claim com a redação fechada "${c}"`);
-  // O "2.500+ dispositivos compatíveis" saiu do site (decisão do Jean, 01/12/2026) e não volta em nenhuma página.
+  // O "2.500+ dispositivos compatíveis" saiu do site (decisão do Jean, 01/12/2026): nenhuma página o traz de volta,
+  // nem no texto nem nos atributos (description, og:description).
   for (const f of htmls) {
-    const t = visivel(fs.readFileSync(f, 'utf8')).replace(/\s+/g, ' ');
-    if (/2\.500\s*\+?\s*dispositivos|mais de 2\.500/i.test(t)) erro(`${f}: ainda promete "2.500+ dispositivos compatíveis", que saiu do site`);
+    const t = fs.readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/\s+/g, ' ');
+    if (/\+?\s*2\.?500\s*\+?\s*dispositivos|mais de 2\.?500/i.test(t)) erro(`${f}: ainda promete "2.500+ dispositivos compatíveis", que saiu do site`);
   }
   for (const velho of ['Cobertura total de hardware', '% privado', 'Servidor privado', 'sem quebrar paredes', 'Cor-assinatura']) if (ix.includes(velho)) erro(`index.html: ainda tem o texto antigo "${velho}"`);
 }
