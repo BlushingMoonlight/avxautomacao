@@ -1,7 +1,24 @@
 # Instruções para o Claude neste repositório
 
+<!-- bloco-saas-standards v6 — início (copiado do saas-standards; não editar à mão). ADICIONADO no topo do CLAUDE.md do repo; o conteúdo local continua abaixo. -->
+Este repositório segue os padrões de `saas-standards` (fonte única da verdade).
+**Em conflito entre este bloco e o conteúdo local abaixo, o bloco vence** (ex.: fluxo, PR, revisão, merge).
+
+- **Fluxograma primeiro:** toda feature nova **ou mudança de comportamento** passa pelo fluxograma antes do design. Depois: pesquisa → Figma → código. O fluxograma é fluxo/dados/conexões/toques, não visual.
+- **Git é a única via de escrita em produção;** MCP é leitura/rascunho.
+- **Tudo por PR em português, com revisor independente; nunca push na `main`.** Quem dá o merge é o **orquestrador** (sessão do `saas-standards`), com a CI verde; PR que apaga dado em produção precisa do ok do Jean antes. Esta sessão abre o PR e para; não mergeia.
+- **Alinhamento perfeito:** o PR escreve a doc no estado de **depois do merge** ("saiu", "concluída", nunca "aberto" sobre si mesmo); o último PR de um trabalho fecha tudo; Issues e índice são atualizados logo depois do merge.
+- **Transversal é ADR; local é DEC; ADR vence DEC.**
+- **Banco:** o **destino** é Supabase (ADR 0002). **Até a migração deste repo acontecer por plano aprovado, o banco atual segue valendo** — não migre nem adapte por conta própria.
+- **Recurso compartilhado: pare e pergunte.** Qualquer coisa que não seja só deste site (servidor, automações, banco, formulários que chamam o sistema) é transversal; confira no repositório privado do sistema antes de mexer.
+<!-- bloco-saas-standards v6 — fim -->
+
+## Específico deste site (AVX)
+
+O que vem abaixo vale só para este repositório e segue o bloco acima.
+
 - Site público da AVX (GitHub Pages, domínio em `CNAME`). Tudo aqui é público, inclusive este arquivo e o `README.md`: nunca coloque token, senha, dado de cliente nem detalhe interno da empresa.
-- O dono (Jean) trabalha só pelo iPad. Toda entrega é um **pull request** em português, com resumo do que muda e o que conferir. Nunca faça merge nem push direto na `main`.
+- O dono (Jean) trabalha só pelo iPad. Toda entrega é um **pull request** em português, com resumo do que muda e o que conferir, e passa por um revisor independente antes do Merge. Nunca faça push direto na `main`. Esta sessão abre o PR e para: quem dá o Merge é o **orquestrador** (a sessão do `saas-standards`), com a CI verde e o revisor sem bloqueio; PR que apaga dado em produção precisa antes do ok do Jean.
 - Nunca abra Issue aqui (tudo é público). Pendências vão listadas no fim da descrição do PR.
 - O padrão de marca abaixo é a fonte única. Se uma página divergir, corrija a página (ou peça para mudar o padrão); os dois nunca convivem.
   - Marca: **AVX** (logo "AVX." com o ponto em Vermelho AVX). Tagline: "A casa que age." Descriptor: "Automação Residencial Bespoke". Copyright: "© 2026 AVX". Assinatura de documentos: "AVX. / A casa que age. / Engenharia Bespoke / avxautomacao.com.br".
