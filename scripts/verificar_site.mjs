@@ -2,7 +2,7 @@
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
 // o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e a demonstração do App AVX.
 import fs from 'node:fs'; import path from 'node:path';
-const N8N = 'https://rxsync-n8n-e38038-187-127-49-110.sslip.io';   // o mesmo do site da RXSync
+const N8N = 'https://avx-n8nwithpostgres-dbf537-187-127-49-110.sslip.io';   // o n8n da própria AVX (Dokploy, endereço automático; DEC-054 do avxautomacao-sistema)
 const FORMULARIO = N8N + '/webhook/formulario-avx', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };
