@@ -2,10 +2,13 @@
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
 // o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e a demonstração do App AVX.
 import fs from 'node:fs'; import path from 'node:path';
-const N8N = 'https://rxsync-n8n-e38038-187-127-49-110.sslip.io';   // o mesmo do site da RXSync
+const N8N = 'https://ENDERECO-DO-N8N-DA-AVX.sslip.io';   // o n8n da própria AVX (Dokploy, endereço automático; DEC-054 do avxautomacao-sistema)
+const FALTA_ENDERECO = /ENDERECO-DO-N8N-DA-AVX/.test(N8N);
 const FORMULARIO = N8N + '/webhook/formulario-avx', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };
+// Enquanto o endereço do n8n da AVX não for escrito acima, o site não pode entrar: o formulário não chegaria a lugar nenhum.
+if (FALTA_ENDERECO) erro('scripts/verificar_site.mjs: falta o endereço do n8n da AVX (o N8N_URL que o Jean passa), aqui e no action do formulário do index.html');
 const aviso = m => { avisos++; console.log('::warning::' + m); };
 const andar = (d, pular) => fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); if (pular(f)) return []; return fs.statSync(p).isDirectory() ? andar(p, pular) : [p]; });
 const todos = andar('.', f => f.startsWith('.') || f === 'node_modules' || f === 'scripts');
