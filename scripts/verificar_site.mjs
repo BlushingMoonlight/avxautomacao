@@ -130,7 +130,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!locs.includes(url) && !locs.includes(url.replace(/index\.html$/, ''))) erro(`${f}: página pública fora do sitemap.xml`);
   }
 }
-// Formulário de contato: vai ao n8n (workflow 41) com o cabeçalho do site; o serviço antigo não volta.
+// Formulário de contato: vai ao n8n da AVX (workflow 10) com o cabeçalho do site; o serviço antigo não volta.
 {
   const ix = fs.existsSync('index.html') ? fs.readFileSync('index.html', 'utf8') : '';
   if (!ix.includes(`id="contact-form"`) || !ix.includes(`action="${FORMULARIO}"`)) erro(`index.html: o formulário de contato precisa apontar para ${FORMULARIO}`);
@@ -140,6 +140,13 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   for (const f of andar('.', f => f === '.git' || f === 'node_modules')) {
     if (/\.(png|jpe?g|gif|webp|ico|pdf|woff2?)$/i.test(f)) continue;
     if (antigo.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: cita o serviço de formulário antigo; o formulário vai ao n8n`);
+  }
+}
+// O design é em HTML (ADR 0004): nenhum arquivo cita a ferramenta de design de terceiros, nem nos metadados das imagens.
+{
+  const ferramenta = new RegExp('fig' + 'ma', 'i');   // montado em pedaços para este arquivo não se acusar
+  for (const f of andar('.', f => f === '.git' || f === 'node_modules')) {
+    if (ferramenta.test(fs.readFileSync(f, 'latin1'))) erro(`${f}: cita a ferramenta de design de terceiros; o design é em HTML (ADR 0004)`);
   }
 }
 // Demonstração do App AVX (app.html): tudo simulado na página. Nenhum pedido a servidor, nada guardado no navegador,
