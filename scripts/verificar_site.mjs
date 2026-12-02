@@ -136,6 +136,10 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   if (!ix.includes(`id="contact-form"`) || !ix.includes(`action="${FORMULARIO}"`)) erro(`index.html: o formulário de contato precisa apontar para ${FORMULARIO}`);
   if (!ix.includes(`'x-avx-origem':'${ORIGEM}'`)) erro(`index.html: o envio do formulário precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
   if (!/name="website"/.test(ix)) erro('index.html: falta o campo escondido "website" do formulário');
+  // O produto é só residencial (DEC-005 e DEC-102 do sistema): o tipo de projeto não oferece comercial nem industrial.
+  for (const v of ['loja', 'escritorio', 'hospitalidade', 'industria', 'galpao-cd', 'silo-almoxarifado']) {
+    if (ix.includes(`<option value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
+  }
   const antigo = new RegExp('form' + 'spree', 'i');   // montado em pedaços para este arquivo não se acusar
   for (const f of andar('.', f => f === '.git' || f === 'node_modules')) {
     if (/\.(png|jpe?g|gif|webp|ico|pdf|woff2?)$/i.test(f)) continue;
