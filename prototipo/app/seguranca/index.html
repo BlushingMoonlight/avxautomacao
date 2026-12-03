@@ -45,7 +45,6 @@
     <ul class="lista">
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: a lista</span><span class="lista__detalhe">Cada porta e o alarme numa linha, com o estado embaixo do nome e a ação à direita, como a lista de Cenas.</span></div></li>
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: os blocos</span><span class="lista__detalhe">Cada porta e o alarme num bloco, com o estado em cima e a ação na largura toda.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A confirmar</span><span class="lista__detalhe">As palavras da porta e do alarme (trancada ou destrancada; armado ou desarmado) e o que é desligar a sirene ainda são questões abertas. As telas mostram a sugestão.</span></div></li>
     </ul>
   </header>
 
@@ -64,7 +63,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s-normal">Casa</a><a class="barra__item" href="#s-normal">Cenas</a><a class="barra__item" href="#s-normal" aria-current="page">Segurança</a><a class="barra__item" href="#s-normal">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Cada porta e o alarme com o estado em palavra e a ação ali mesmo, sempre com confirmação. O nome abre a porta ou o alarme. As palavras da porta e do alarme estão "A confirmar".</p>
+        <p class="tela__nota">Cada porta e o alarme com o estado em palavra e a ação ali mesmo, sempre com confirmação. O nome abre a porta ou o alarme.</p>
       </figure>
       <figure class="tela" id="s-confirmar">
         <figcaption><span class="tela__codigo">S · Confirmar a porta</span><p class="tela__origem">Fluxograma: árvore, tela S; toques: 3 (Segurança › destrancar › confirmar)</p></figcaption>
@@ -209,7 +208,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s1-normal">Casa</a><a class="barra__item" href="#s1-normal">Cenas</a><a class="barra__item" href="#s1-normal" aria-current="page">Segurança</a><a class="barra__item" href="#s1-normal">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">A biometria fica na fechadura: o App AVX só sabe se abriu ou não abriu, sem quem. As palavras da porta estão "A confirmar".</p>
+        <p class="tela__nota">A biometria fica na fechadura: o App AVX só sabe se abriu ou não abriu, sem quem.</p>
       </figure>
       <figure class="tela" id="s1-confirmar">
         <figcaption><span class="tela__codigo">S1 · Confirmar</span><p class="tela__origem">Fluxograma: árvore, tela S1; regra 3</p></figcaption>
@@ -323,7 +322,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s3-foto">Casa</a><a class="barra__item" href="#s3-foto">Cenas</a><a class="barra__item" href="#s3-foto" aria-current="page">Segurança</a><a class="barra__item" href="#s3-foto">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">A foto e o que o mordomo viu nela. Abrir a porta para alguém continua na Segurança, com confirmação. A foto da prancheta é um espaço vazio: nunca uma casa de verdade.</p>
+        <p class="tela__nota">A foto e o que o mordomo viu nela. Destrancar a porta para alguém continua na Segurança, com confirmação. A foto da prancheta é um espaço vazio: nunca uma casa de verdade.</p>
       </figure>
       <figure class="tela" id="s3-sem-internet">
         <figcaption><span class="tela__codigo">S3 · Sem internet</span><p class="tela__origem">Fluxograma: árvore, "Sem internet e fora de casa"</p></figcaption>
@@ -378,7 +377,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s4-normal">Casa</a><a class="barra__item" href="#s4-normal">Cenas</a><a class="barra__item" href="#s4-normal" aria-current="page">Segurança</a><a class="barra__item" href="#s4-normal">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">O "desligar a sirene" fica no fim e separado, só para a titular, e está "A confirmar": o fluxograma não diz se é calar a que toca agora ou deixá-la desligada.</p>
+        <p class="tela__nota">O "desligar a sirene" fica no fim e separado, só para a titular. Desligada, ela fica assim até a titular ligar de novo.</p>
       </figure>
       <figure class="tela" id="s4-disparou">
         <figcaption><span class="tela__codigo">S4 · Disparou</span><p class="tela__origem">Fluxograma: árvore, tela S4; jornada 13; toques: ver o que disparou 1, pelo aviso do início</p></figcaption>
@@ -395,7 +394,7 @@
         <p class="tela__nota">O aviso aos adultos não se desliga. O mordomo não desliga a sirene: ele diz o caminho.</p>
       </figure>
       <figure class="tela" id="s4-desligar">
-        <figcaption><span class="tela__codigo">S4 · Desligar a sirene, confirmar</span><p class="tela__origem">Fluxograma: árvore, tela S4 e regra 7; a confirmar (questão aberta)</p></figcaption>
+        <figcaption><span class="tela__codigo">S4 · Desligar a sirene, confirmar</span><p class="tela__origem">Fluxograma: árvore, tela S4 e regra 7; toques: desligar a sirene 4</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Sensores de segurança</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo"><a class="link link--alvo" href="#s4-normal">Sensores de segurança</a>
@@ -406,7 +405,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s4-desligar">Casa</a><a class="barra__item" href="#s4-desligar">Cenas</a><a class="barra__item" href="#s4-desligar" aria-current="page">Segurança</a><a class="barra__item" href="#s4-desligar">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">O risco vem escrito antes do sim.</p>
+        <p class="tela__nota">O risco vem escrito antes do sim. A sirene que estiver tocando para na hora.</p>
       </figure>
       <figure class="tela" id="s4-morador">
         <figcaption><span class="tela__codigo">S4 · Morador adulto</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
