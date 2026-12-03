@@ -1,0 +1,152 @@
+/* Os tokens de design da AVX: a única fonte de cor, tamanho de letra, espaço, raio, sombra e tempo das três
+   superfícies (o site novo, o App AVX e o painel técnico). Os outros arquivos só usam var(--...).
+
+   Vêm do padrão de marca (CLAUDE.md deste repositório) e da pesquisa de design do avxautomacao-sistema
+   (docs/design/pesquisa.md, DEC-142 a DEC-144). Quem confere: scripts/verificar_design.mjs (contraste par por par,
+   tamanhos e valores fora dos tokens) e scripts/verificar_site.mjs (paleta e letter-spacing).
+
+   A superfície vem do <html>:
+     data-superficie="site"    só o escuro da marca (DEC-143);
+     data-superficie="app"     o claro ou o escuro do celular (DEC-143);
+     data-superficie="painel"  começa no claro; data-tema="escuro" troca (DEC-143).
+   data-tema="claro" ou "escuro" força um modo (a página de componentes usa isso para mostrar os dois). */
+
+:root {
+  /* A paleta da marca (fixa; nunca muda com o modo) */
+  --ink: #0B0B0C;
+  --ink-soft: #141416;
+  --panel: #111113;
+  --paper: #F0EDE7;
+  --bone: #ECE8E1;
+  --bone-dim: #B6B2AA;
+  --ash: #8D8980;
+  --avx: #DA291C;          /* Vermelho AVX, o acento único; nunca como texto pequeno (cerca de 4:1) */
+  --avx-hover: #C1241A;
+
+  /* As cores de estado são de interface, não de marca (o alerta separado do acento; pesquisa, seções 5 e 9).
+     Vão sempre como fundo de um selo, com o texto em --ink e a palavra do estado escrita. */
+  --estado-alerta: #F0A89F;
+  --estado-ok: #9FE0B4;
+  --estado-neutro: #B6B2AA;
+
+  /* O modo escuro (o da marca), que vale quando nada diz outra coisa */
+  --fundo: var(--ink);
+  --superficie: var(--panel);
+  --superficie-2: var(--ink-soft);
+  --texto: var(--bone);
+  --texto-2: var(--bone-dim);
+  --texto-3: var(--ash);
+  --linha: rgba(236, 232, 225, .12);
+  --linha-suave: rgba(236, 232, 225, .07);
+  --borda-controle: rgba(236, 232, 225, .5);   /* a borda de um controle precisa de 3:1 (WCAG 1.4.11) */
+  --acento: var(--avx);
+  --acento-hover: var(--avx-hover);
+  --texto-sobre-acento: #FFFFFF;
+  --texto-sobre-estado: var(--ink);
+  --foco: var(--bone);
+  color-scheme: dark;
+
+  /* A letra: a Inter do próprio site (assets/fontes), com os números de largura igual onde o número muda */
+  --fonte: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --numeros-iguais: 'tnum' 1;
+  --peso-leve: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 600;
+  /* A escala (o menor é 12 px, o piso da conferência) */
+  --letra-rotulo: .75rem;    /* 12 px: rótulos e eyebrows, sempre com letter-spacing largo */
+  --letra-pequena: .875rem;  /* 14 px */
+  --letra-corpo: 1rem;       /* 16 px: o texto corrido; nos campos, evita o zoom do iPhone */
+  --letra-destaque: 1.25rem; /* 20 px */
+  --letra-titulo: clamp(1.5rem, 4vw, 2rem);
+  --letra-display: clamp(2.4rem, 7vw, 4.6rem);
+  --altura-linha: 1.5;
+  --altura-linha-titulo: 1.1;
+  /* O letter-spacing só na escala fechada da marca */
+  --ls-display: -.025em;
+  --ls-texto: .02em;
+  --ls-botao: .1em;
+  --ls-rotulo: .2em;
+  --ls-eyebrow: .26em;
+
+  /* O espaço, em passos de 4 px */
+  --espaco-1: .25rem;
+  --espaco-2: .5rem;
+  --espaco-3: .75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+  --espaco-8: 4rem;
+
+  /* O tamanho dos alvos: 44 px no mínimo (pesquisa, seção 5) */
+  --alvo: 44px;
+  --alvo-confortavel: 52px;
+
+  /* Raio, linha e sombra: a marca é reta e sem sombra; o raio só arredonda o que se toca */
+  --raio-0: 0;
+  --raio-1: 2px;
+  --raio-2: 6px;
+  --raio-total: 999px;
+  --espessura-linha: 1px;
+  --espessura-foco: 2px;
+  --sombra: none;
+  --regua-largura: 58px;
+  --regua-altura: 2px;
+
+  /* O movimento: curto, com o easing da marca; zera quando o celular pede menos movimento (DEC-144) */
+  --easing: cubic-bezier(.4, 0, 0, 1);
+  --tempo-curto: 160ms;
+  --tempo-medio: 280ms;
+
+  /* O layout */
+  --max: 1320px;
+  --navh: 64px;
+  --shell: clamp(1.25rem, 5vw, 6.5rem);
+  --borda-segura-topo: env(safe-area-inset-top, 0px);
+  --borda-segura-baixo: env(safe-area-inset-bottom, 0px);
+  --borda-segura-esquerda: env(safe-area-inset-left, 0px);
+  --borda-segura-direita: env(safe-area-inset-right, 0px);
+}
+
+/* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). Nunca no site, que é só escuro.
+   Os cinzas do texto são o --ink com transparência, conferidos sobre o papel.
+   O acento (Vermelho AVX), nos dois modos, só como texto grande, controle ou régua (3:1): como texto pequeno ele dá
+   cerca de 4:1 sobre o --ink e sobre o --paper, abaixo dos 4,5:1. */
+:root[data-tema="claro"]:not([data-superficie="site"]),
+:root[data-superficie="painel"]:not([data-tema="escuro"]) {
+  --fundo: var(--paper);
+  --superficie: var(--bone);
+  --superficie-2: var(--paper);
+  --texto: var(--ink);
+  --texto-2: rgba(11, 11, 12, .74);
+  --texto-3: rgba(11, 11, 12, .64);
+  --linha: rgba(11, 11, 12, .14);
+  --linha-suave: rgba(11, 11, 12, .08);
+  --borda-controle: rgba(11, 11, 12, .5);
+  --foco: var(--ink);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-superficie="app"]:not([data-tema="escuro"]) {
+    --fundo: var(--paper);
+    --superficie: var(--bone);
+    --superficie-2: var(--paper);
+    --texto: var(--ink);
+    --texto-2: rgba(11, 11, 12, .74);
+    --texto-3: rgba(11, 11, 12, .64);
+    --linha: rgba(11, 11, 12, .14);
+    --linha-suave: rgba(11, 11, 12, .08);
+    --borda-controle: rgba(11, 11, 12, .5);
+    --foco: var(--ink);
+    color-scheme: light;
+  }
+}
+
+/* Menos movimento: saem as animações, não o conteúdo (o gêmeo continua em 3D, DEC-144) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tempo-curto: 0ms;
+    --tempo-medio: 0ms;
+  }
+}

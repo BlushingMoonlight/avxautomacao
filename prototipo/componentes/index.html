@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Componentes · Protótipo · AVX</title>
+<!-- Protótipo de design (ADR 0004): os componentes da AVX em todos os estados, com dados inventados (a cobertura
+     simulada da demonstração). Fora do sitemap e com noindex. Os valores vêm só de assets/design/tokens.css.
+     É uma galeria: por isso tem várias ações principais; uma tela de verdade tem uma só. -->
+<link rel="stylesheet" href="../../assets/fontes/fontes.css">
+<link rel="stylesheet" href="../../assets/design/tokens.css">
+<link rel="stylesheet" href="../../assets/design/componentes.css">
+<style>
+  .pagina { max-width: var(--max); margin: 0 auto; padding: var(--espaco-6) var(--shell) var(--espaco-8); display: grid; gap: var(--espaco-7); }
+  .secao { display: grid; gap: var(--espaco-4); }
+  .fileira { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; }
+  .grade { display: grid; gap: var(--espaco-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .modos { position: sticky; top: 0; z-index: 1; background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha); padding: var(--espaco-2) var(--shell); }
+</style>
+</head>
+<body>
+<nav class="modos fileira" aria-label="Superfície e modo">
+  <span class="rotulo">Ver como</span>
+  <button class="botao" type="button" data-superficie="site" data-tema="" aria-pressed="false">Site (escuro)</button>
+  <button class="botao" type="button" data-superficie="app" data-tema="escuro" aria-pressed="false">App · escuro</button>
+  <button class="botao" type="button" data-superficie="app" data-tema="claro" aria-pressed="false">App · claro</button>
+  <button class="botao" type="button" data-superficie="painel" data-tema="" aria-pressed="false">Painel (claro)</button>
+</nav>
+
+<main class="pagina">
+  <header class="secao">
+    <p class="eyebrow">Sistema de design · Protótipo</p>
+    <h1 class="display">Componentes</h1>
+    <hr class="regua">
+    <p class="texto-2">Cada peça em todos os estados, só com os tokens. Dados inventados: a cobertura simulada da demonstração.</p>
+  </header>
+
+  <section class="secao" aria-labelledby="s-texto">
+    <h2 class="titulo" id="s-texto">Texto</h2>
+    <p class="eyebrow">Eyebrow · rótulo de seção</p>
+    <p class="display">A casa que age.</p>
+    <p class="titulo">Título de tela</p>
+    <p>Texto corrido, a 16 px, com a Inter do próprio site.</p>
+    <p class="texto-2">Texto de apoio, para o que vem depois do principal.</p>
+    <p class="texto-3">Texto miúdo, para a hora e a origem.</p>
+    <p>Números que mudam: <span class="numero">21:47 · 23,5 °C · 1.204 kWh</span></p>
+    <p><a class="link" href="#s-botoes">Um link no meio do texto</a></p>
+  </section>
+
+  <section class="secao" aria-labelledby="s-botoes">
+    <h2 class="titulo" id="s-botoes">Botões</h2>
+    <div class="fileira">
+      <button class="botao botao--principal" type="button">Ligar a cena</button>
+      <button class="botao" type="button">Outra ação</button>
+      <button class="botao" type="button" disabled>Indisponível</button>
+      <button class="botao botao--principal" type="button" aria-busy="true">Ligando</button>
+    </div>
+    <div class="fileira">
+      <button class="botao botao--perigo" type="button">Entregar a casa</button>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-campos">
+    <h2 class="titulo" id="s-campos">Campos</h2>
+    <div class="grade">
+      <label class="campo">
+        <span class="rotulo">Nome da cena</span>
+        <input class="campo__entrada" type="text" placeholder="Por exemplo, Cinema" aria-describedby="ajuda-nome">
+        <span class="campo__ajuda" id="ajuda-nome">Até 30 letras.</span>
+      </label>
+      <label class="campo campo--erro">
+        <span class="rotulo">Nome da cena</span>
+        <input class="campo__entrada" type="text" value="" aria-invalid="true" aria-describedby="ajuda-erro">
+        <span class="campo__ajuda" id="ajuda-erro">Escreva um nome.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-interruptor">
+    <h2 class="titulo" id="s-interruptor">Interruptor</h2>
+    <div class="fileira">
+      <button class="interruptor" type="button" role="switch" aria-checked="true">
+        <span class="interruptor__nome">Luz da sala</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Acesa</span>
+      </button>
+      <button class="interruptor" type="button" role="switch" aria-checked="false">
+        <span class="interruptor__nome">Luz da varanda</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Apagada</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-selos">
+    <h2 class="titulo" id="s-selos">Selos de estado</h2>
+    <div class="fileira">
+      <span class="selo selo--ok">Ligada</span>
+      <span class="selo selo--alerta">Sem sinal</span>
+      <span class="selo">Atualizando</span>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-lista">
+    <h2 class="titulo" id="s-lista">Lista</h2>
+    <ul class="lista">
+      <li class="lista__linha">
+        <div class="lista__texto"><span class="lista__nome">Sala de estar</span><span class="lista__detalhe">3 luzes acesas · <span class="numero">23,5 °C</span></span></div>
+        <button class="botao" type="button">Abrir</button>
+      </li>
+      <li class="lista__linha">
+        <div class="lista__texto"><span class="lista__nome">Porta da frente</span><span class="lista__detalhe">Trancada às <span class="numero">22:10</span></span></div>
+        <span class="selo selo--ok">Trancada</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="secao" aria-labelledby="s-avisos">
+    <h2 class="titulo" id="s-avisos">Aviso que pede ação</h2>
+    <div class="aviso aviso--alerta">
+      <span class="selo selo--alerta">Atenção</span>
+      <p class="aviso__texto">A janela do quarto ficou aberta e vai chover às <span class="numero">18:00</span>.</p>
+      <div class="fileira"><button class="botao botao--principal" type="button">Fechar a janela</button></div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-bloco">
+    <h2 class="titulo" id="s-bloco">Bloco</h2>
+    <div class="bloco">
+      <p class="eyebrow">Agora</p>
+      <p class="titulo">Boa noite</p>
+      <p class="texto-2">A casa está trancada e o alarme, armado.</p>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-estados">
+    <h2 class="titulo" id="s-estados">Estados de uma tela</h2>
+    <div class="grade">
+      <div class="estado"><p class="estado__titulo">Nenhuma cena ainda</p><p class="estado__texto">Crie a primeira com o que você faz toda noite.</p><button class="botao botao--principal" type="button">Criar cena</button></div>
+      <div class="estado"><p class="estado__titulo">Não deu certo</p><p class="estado__texto">A Central não respondeu. Tente de novo em instantes.</p><button class="botao" type="button">Tentar de novo</button></div>
+      <div class="estado"><p class="estado__titulo">Sem internet</p><p class="estado__texto">A casa segue funcionando. O mordomo volta quando a internet voltar.</p></div>
+      <div class="estado"><p class="estado__titulo">Fora de casa</p><p class="estado__texto">Você está vendo a casa de longe, pela AVX.</p></div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-barra">
+    <h2 class="titulo" id="s-barra">Barra de baixo do App AVX</h2>
+    <nav class="barra" aria-label="Seções do App AVX">
+      <a class="barra__item" href="#s-barra" aria-current="page">Início</a>
+      <a class="barra__item" href="#s-barra">Casa</a>
+      <a class="barra__item" href="#s-barra">Cenas</a>
+      <a class="barra__item" href="#s-barra">Mordomo</a>
+      <a class="barra__item" href="#s-barra">Ajustes</a>
+    </nav>
+  </section>
+</main>
+
+<script>
+  // Troca a superfície e o modo da página inteira, para mostrar os tokens em cada um.
+  document.querySelectorAll('.modos [data-superficie]').forEach(b => b.addEventListener('click', () => {
+    const h = document.documentElement;
+    h.dataset.superficie = b.dataset.superficie;
+    if (b.dataset.tema) h.dataset.tema = b.dataset.tema; else delete h.dataset.tema;
+    document.querySelectorAll('.modos [data-superficie]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  // O interruptor muda o estado e a palavra.
+  document.querySelectorAll('.interruptor').forEach(i => i.addEventListener('click', () => {
+    const ligado = i.getAttribute('aria-checked') !== 'true';
+    i.setAttribute('aria-checked', String(ligado));
+    i.querySelector('.interruptor__estado').textContent = ligado ? 'Acesa' : 'Apagada';
+  }));
+</script>
+</body>
+</html>

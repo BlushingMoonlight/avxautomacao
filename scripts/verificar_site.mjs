@@ -55,7 +55,7 @@ for (const f of htmls) {
   for (const m of s.matchAll(/(?:title|alt|content|aria-label)="[^"]*\bbespoke\b/g)) erro(`${f}: "bespoke" com minúscula num atributo`);
   // Tipografia (15.5): a Inter vem do próprio site (assets/fontes), nunca do Google Fonts
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) erro(`${f}: carrega a fonte do Google; use assets/fontes/fontes.css`);
-  if (!/<link rel="stylesheet" href="assets\/fontes\/fontes\.css">/.test(s)) erro(`${f}: falta a fonte do próprio site (assets/fontes/fontes.css)`);
+  if (!/<link rel="stylesheet" href="(?:\.\.\/)*assets\/fontes\/fontes\.css">/.test(s)) erro(`${f}: falta a fonte do próprio site (assets/fontes/fontes.css)`);
   // Paleta e escala tipográfica no CSS da página
   const css = [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';');
   for (const m of css.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) if (!CORES.has(m[1].toUpperCase())) erro(`${f}: cor fora da paleta (#${m[1]})`);
@@ -101,7 +101,7 @@ for (const f of ['index.html', 'catalogo.html']) {
 for (const c of todos.filter(f => f.endsWith('.css') && !f.includes('fontes'))) {
   const css = fs.readFileSync(c, 'utf8');
   for (const m of css.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) if (!CORES.has(m[1].toUpperCase())) erro(`${c}: cor fora da paleta (#${m[1]})`);
-  for (const m of css.matchAll(/letter-spacing:\s*([^;}"]+)/g)) { const v = m[1].trim(); if (!ESCALA.has(v) && v !== 'inherit') erro(`${c}: letter-spacing fora da escala (${v})`); }
+  for (const m of css.matchAll(/letter-spacing:\s*([^;}"]+)/g)) { const v = m[1].trim(); if (!ESCALA.has(v) && v !== 'inherit' && !/^var\(--ls-/.test(v)) erro(`${c}: letter-spacing fora da escala (${v})`); }
 }
 // Fonte do próprio site: o arquivo e a licença
 for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2', 'assets/fontes/OFL-inter.txt']) if (!fs.existsSync(a)) erro(`${a}: não existe`);
