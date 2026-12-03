@@ -1,0 +1,237 @@
+/* Os componentes de design da AVX: as peças com que as pranchetas do App AVX, do painel técnico e do site novo são
+   montadas. Só usam os tokens (assets/design/tokens.css), nunca um valor solto. Cada componente, em todos os estados,
+   aparece na página prototipo/componentes/. Quem confere: scripts/verificar_design.mjs. */
+
+/* A base */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: var(--letra-corpo);
+  font-weight: var(--peso-normal);
+  line-height: var(--altura-linha);
+  letter-spacing: var(--ls-texto);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: var(--espessura-foco); }
+.numero { font-feature-settings: var(--numeros-iguais); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* O texto */
+.eyebrow {
+  margin: 0;
+  font-size: var(--letra-rotulo);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.regua { width: var(--regua-largura); height: var(--regua-altura); background: var(--acento); border: 0; margin: var(--espaco-4) 0; }
+.titulo {
+  margin: 0;
+  font-size: var(--letra-titulo);
+  font-weight: var(--peso-medio);
+  line-height: var(--altura-linha-titulo);
+  letter-spacing: var(--ls-display);
+}
+.display {
+  margin: 0;
+  font-size: var(--letra-display);
+  font-weight: var(--peso-leve);
+  line-height: var(--altura-linha-titulo);
+  letter-spacing: var(--ls-display);
+}
+.texto-2 { color: var(--texto-2); }
+.texto-3 { color: var(--texto-3); font-size: var(--letra-pequena); }
+.rotulo {
+  font-size: var(--letra-rotulo);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.link { color: var(--texto); text-decoration: underline; text-underline-offset: .2em; }
+.link:hover { color: var(--texto-2); }
+
+/* O botão: uma ação principal por tela (.botao--principal); o perigoso no fim e separado (.botao--perigo) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo);
+  min-width: var(--alvo);
+  padding: 0 var(--espaco-5);
+  border: var(--espessura-linha) solid var(--borda-controle);
+  border-radius: var(--raio-1);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: var(--letra-rotulo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--ls-botao);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--tempo-curto) var(--easing), border-color var(--tempo-curto) var(--easing);
+}
+.botao:hover { border-color: var(--texto); }
+.botao--principal { background: var(--acento); border-color: var(--acento); color: var(--texto-sobre-acento); }
+.botao--principal:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
+.botao--perigo { border-color: var(--acento); color: var(--texto); }
+.botao--largo { width: 100%; }
+.botao[disabled], .botao[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.botao[aria-busy="true"] { cursor: progress; }
+.botao[aria-busy="true"]::after {
+  content: "";
+  width: var(--espaco-3);
+  height: var(--espaco-3);
+  border: var(--espessura-foco) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--raio-total);
+  animation: girar calc(var(--tempo-medio) * 3) linear infinite;
+}
+@keyframes girar { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .botao[aria-busy="true"]::after { animation: none; } }
+
+/* O campo */
+.campo { display: grid; gap: var(--espaco-2); }
+.campo__entrada {
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-4);
+  border: var(--espessura-linha) solid var(--borda-controle);
+  border-radius: var(--raio-1);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: var(--letra-corpo);
+}
+.campo__entrada::placeholder { color: var(--texto-3); }
+.campo__ajuda { font-size: var(--letra-pequena); color: var(--texto-2); margin: 0; }
+.campo--erro .campo__entrada { border-color: var(--acento); }
+.campo--erro .campo__ajuda { color: var(--texto); }
+.campo--erro .campo__ajuda::before { content: "Erro: "; font-weight: var(--peso-forte); }
+
+/* O interruptor (ligar e desligar um aparelho): o estado também em palavra */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--alvo);
+  padding: 0 var(--espaco-2);
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+.interruptor__trilho {
+  width: calc(var(--alvo) + var(--espaco-2));
+  height: calc(var(--alvo) / 2 + var(--espaco-1));
+  border: var(--espessura-linha) solid var(--borda-controle);
+  border-radius: var(--raio-total);
+  position: relative;
+  transition: background-color var(--tempo-curto) var(--easing);
+}
+.interruptor__trilho::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--espaco-1);
+  width: calc(var(--alvo) / 2 - var(--espaco-1));
+  height: calc(var(--alvo) / 2 - var(--espaco-1));
+  border-radius: var(--raio-total);
+  background: var(--texto-2);
+  transform: translateY(-50%);
+  transition: transform var(--tempo-curto) var(--easing);
+}
+.interruptor[aria-checked="true"] .interruptor__trilho { background: var(--acento); border-color: var(--acento); }
+.interruptor[aria-checked="true"] .interruptor__trilho::after { background: var(--texto-sobre-acento); transform: translate(calc(var(--alvo) / 2), -50%); }
+.interruptor__estado { font-size: var(--letra-pequena); color: var(--texto-2); min-width: 6ch; text-align: left; }
+
+/* O selo de estado: o fundo é a cor de interface, o texto é sempre --ink, e a palavra diz o estado */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--alvo) / 2);
+  padding: 0 var(--espaco-3);
+  border-radius: var(--raio-total);
+  background: var(--estado-neutro);
+  color: var(--texto-sobre-estado);
+  font-size: var(--letra-rotulo);
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+}
+.selo--alerta { background: var(--estado-alerta); }
+.selo--ok { background: var(--estado-ok); }
+
+/* A linha de uma lista: o nome, o estado de agora e uma ação à direita */
+.lista { list-style: none; margin: 0; padding: 0; border-top: var(--espessura-linha) solid var(--linha); }
+.lista__linha {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  min-height: var(--alvo-confortavel);
+  padding: var(--espaco-2) 0;
+  border-bottom: var(--espessura-linha) solid var(--linha);
+}
+.lista__texto { flex: 1; min-width: 0; display: grid; gap: var(--espaco-1); }
+.lista__nome { font-weight: var(--peso-medio); overflow-wrap: anywhere; }
+.lista__detalhe { font-size: var(--letra-pequena); color: var(--texto-2); }
+
+/* O bloco: um grupo de conteúdo sobre a superfície */
+.bloco {
+  background: var(--superficie);
+  border: var(--espessura-linha) solid var(--linha-suave);
+  border-radius: var(--raio-2);
+  padding: var(--espaco-5);
+  box-shadow: var(--sombra);
+}
+
+/* O aviso que pede ação, um por vez: a palavra do estado vem primeiro */
+.aviso {
+  justify-items: start;
+  display: grid;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4) var(--espaco-5);
+  border-left: var(--regua-altura) solid var(--estado-neutro);
+  background: var(--superficie);
+}
+.aviso--alerta { border-left-color: var(--estado-alerta); }
+.aviso__texto { margin: 0; }
+
+/* O estado vazio, o de erro, o sem internet e o fora de casa: nunca uma tela em branco */
+.estado {
+  display: grid;
+  justify-items: start;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6) var(--espaco-5);
+  border: var(--espessura-linha) dashed var(--linha);
+  border-radius: var(--raio-2);
+}
+.estado__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
+.estado__texto { margin: 0; color: var(--texto-2); }
+
+/* A barra de baixo do App AVX: respeita as bordas seguras do celular */
+.barra {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 var(--borda-segura-direita) var(--borda-segura-baixo) var(--borda-segura-esquerda);
+  border-top: var(--espessura-linha) solid var(--linha);
+  background: var(--superficie-2);
+}
+.barra__item {
+  display: grid;
+  place-items: center;
+  min-width: var(--alvo);
+  min-height: var(--alvo-confortavel);
+  padding: 0 var(--espaco-2);
+  color: var(--texto-2);
+  font-size: var(--letra-rotulo);
+  letter-spacing: var(--ls-texto);
+  text-decoration: none;
+}
+.barra__item[aria-current="page"] { color: var(--texto); font-weight: var(--peso-forte); }
