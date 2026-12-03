@@ -3,7 +3,8 @@
 //   3:1 para bordas de controle, foco e o acento como texto grande;
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
-// - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap.
+// - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
+// - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens.
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
 import fs from 'node:fs'; import path from 'node:path';
 let erros = 0;
@@ -71,7 +72,8 @@ if (!movimento || !['--tempo-curto', '--tempo-medio'].every(k => tempos.some(t =
 // Os componentes e os protótipos: só tokens.
 const andar = d => fs.existsSync(d) ? fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); return fs.statSync(p).isDirectory() ? andar(p) : [p]; }) : [];
 const prototipos = andar('prototipo').filter(f => f.endsWith('.html'));
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...prototipos.map(f => {
+const folhasDeProtótipo = andar('prototipo').filter(f => f.endsWith('.css'));
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...prototipos.map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];
@@ -85,9 +87,9 @@ for (const [f, css0] of folhas) {
 }
 // Os alvos de toque: cada peça que se toca tem a altura mínima de --alvo.
 const comp = fs.readFileSync(COMPONENTES, 'utf8');
-for (const sel of ['.botao', '.campo__entrada', '.interruptor', '.barra__item']) {
+for (const sel of ['.botao', '.campo__entrada', '.interruptor', '.barra__item', '.link--alvo', '.cena']) {
   const r = comp.match(new RegExp('\\n' + sel.replace('.', '\\.') + '\\s*\\{([^}]*)\\}'));
-  if (!r || !/min-height:\s*var\(--alvo(?:-confortavel)?\)/.test(r[1])) erro(`${COMPONENTES}: ${sel} precisa de min-height: var(--alvo) (44 px)`);
+  if (!r || !/min-height:\s*(?:var\(--alvo(?:-confortavel)?\)|calc\(var\(--alvo(?:-confortavel)?\)\s*\*\s*[1-9][\d.]*\))/.test(r[1])) erro(`${COMPONENTES}: ${sel} precisa de min-height: var(--alvo) (44 px)`);
 }
 // Os protótipos: noindex, fora do sitemap, com os tokens e os componentes.
 const sitemap = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';

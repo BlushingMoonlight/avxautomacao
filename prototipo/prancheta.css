@@ -1,0 +1,24 @@
+/* A moldura das pranchetas do App AVX (não é o App AVX): a página, a legenda de cada tela e o celular desenhado.
+   As telas dentro do celular só usam assets/design/componentes.css. Só tokens; conferido pelo verificar_design.mjs. */
+.pagina { max-width: var(--max); margin: 0 auto; padding: var(--espaco-6) var(--shell) var(--espaco-8); display: grid; gap: var(--espaco-7); }
+.secao { display: grid; gap: var(--espaco-5); }
+.secao > p { margin: 0; }
+.fileira { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; }
+.modos { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha); padding: var(--espaco-2) var(--shell); }
+.telas { display: grid; gap: var(--espaco-6) var(--espaco-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.tela { margin: 0; display: grid; gap: var(--espaco-3); }
+.tela figcaption { display: grid; gap: var(--espaco-1); }
+.tela__codigo { font-weight: var(--peso-forte); }
+.tela__origem { font-size: var(--letra-pequena); color: var(--texto-3); margin: 0; }
+.tela__nota { font-size: var(--letra-pequena); color: var(--texto-2); margin: 0; }
+.celular {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 24rem;
+  min-height: 40rem;
+  border: var(--espessura-linha) solid var(--linha);
+  border-radius: var(--raio-2);
+  background: var(--fundo);
+  overflow: hidden;
+}
+.celular .barra { margin-top: auto; }
