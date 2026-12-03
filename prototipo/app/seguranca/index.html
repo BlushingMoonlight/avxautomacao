@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Segurança · Prancheta do App AVX · AVX</title>
 <!-- Prancheta do App AVX (ADR 0004), seção Segurança: a Segurança (S), a porta (S1), o alarme (S2), as câmeras (S3) e
-     os sensores de segurança (S4), cada tela em todos os estados, lado a lado, para o Jean aprovar a seção inteira. Só
+     os sensores de segurança (S4), cada tela em todos os estados, lado a lado, para a aprovação da seção inteira. Só
      os tokens, os componentes (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados inventados
      (a cobertura simulada da demonstração). Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma de onde
      veio. -->
@@ -110,7 +110,7 @@
       <figure class="tela" id="s-disparado">
         <figcaption><span class="tela__codigo">S · O alarme disparou</span><p class="tela__origem">Fluxograma: árvore, telas S e S2; casa, seção 2</p></figcaption>
         <div class="celular">
-          <div class="topo"><div class="topo__casa"><span class="topo__nome">Segurança</span><span class="texto-3">Boa noite, Marina</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Segurança</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
             <div class="grupo"><p class="rotulo">Portas</p><div class="so-a"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s1-normal">Porta da frente</a><span class="lista__detalhe"><span class="selo selo--ok">Trancada</span></span></div><button class="botao" type="button">Destrancar</button></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s1-normal">Porta da cozinha</a><span class="lista__detalhe"><span class="selo selo--alerta">Destrancada</span></span></div><button class="botao" type="button">Trancar</button></li></ul></div><div class="so-b"><div class="seg-blocos"><div class="bloco seg-bloco"><a class="lista__nome link link--alvo" href="#s1-normal">Porta da frente</a><p><span class="selo selo--ok">Trancada</span></p><button class="botao botao--largo" type="button">Destrancar</button></div><div class="bloco seg-bloco"><a class="lista__nome link link--alvo" href="#s1-normal">Porta da cozinha</a><p><span class="selo selo--alerta">Destrancada</span></p><button class="botao botao--largo" type="button">Trancar</button></div></div></div></div>
             <div class="grupo"><p class="rotulo">Alarme</p><div class="so-a"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s2-normal">Alarme</a><span class="lista__detalhe"><span class="selo selo--alerta">Disparado</span> Disparou às <span class="numero">02:14</span>, pela porta da cozinha</span></div><button class="botao" type="button">Desarmar</button></li></ul></div><div class="so-b"><div class="seg-blocos"><div class="bloco seg-bloco"><a class="lista__nome link link--alvo" href="#s2-normal">Alarme</a><p><span class="selo selo--alerta">Disparado</span> <span class="texto-3">Disparou às <span class="numero">02:14</span>, pela porta da cozinha</span></p><button class="botao botao--largo" type="button">Desarmar</button></div></div></div></div>
@@ -118,7 +118,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s-disparado">Casa</a><a class="barra__item" href="#s-disparado">Cenas</a><a class="barra__item" href="#s-disparado" aria-current="page">Segurança</a><a class="barra__item" href="#s-disparado">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">O estado vem em palavra, além do fundo do selo. A sirene tocou na hora, sem depender da internet, e o aviso foi para os adultos da casa.</p>
+        <p class="tela__nota">O estado vem em palavra, além do fundo do selo. A sirene tocou na hora, sem depender da internet, e o aviso foi para os adultos da casa. A causa do disparo é um dado de exemplo.</p>
       </figure>
       <figure class="tela" id="s-sem-internet">
         <figcaption><span class="tela__codigo">S · Sem internet</span><p class="tela__origem">Fluxograma: árvore, "Sem internet e fora de casa"</p></figcaption>
@@ -152,7 +152,7 @@
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Segurança</span><span class="texto-3">Vendo de longe</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
-            <div class="estado"><p class="estado__titulo">O acesso de fora precisa da mensalidade</p><p class="estado__texto">Dentro de casa, a Segurança funciona inteira, com ou sem ela.</p><button class="botao botao--principal" type="button">Ver a mensalidade</button></div>
+            <div class="estado"><p class="estado__titulo">O acesso de fora precisa da mensalidade</p><p class="estado__texto">Dentro de casa, as portas, o alarme e os sensores funcionam com ou sem ela; a foto das câmeras precisa dela.</p><button class="botao botao--principal" type="button">Ver a mensalidade</button></div>
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s-fora-sem">Casa</a><a class="barra__item" href="#s-fora-sem">Cenas</a><a class="barra__item" href="#s-fora-sem" aria-current="page">Segurança</a><a class="barra__item" href="#s-fora-sem">Ajustes</a></nav>
         </div>
@@ -185,8 +185,8 @@
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Segurança</span><span class="texto-3">Em instalação</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
-            <div class="grupo"><p class="rotulo">Portas</p><div class="so-a"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Porta da frente</span><span class="lista__detalhe">Testada às <span class="numero">14:10</span>: trancou e destrancou</span></div><span class="selo selo--ok">Respondeu</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Porta da cozinha</span></div><button class="botao" type="button">Testar</button></li></ul></div></div>
-            <div class="grupo"><p class="rotulo">Alarme</p><div class="so-a"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Alarme</span></div><button class="botao" type="button">Testar</button></li></ul></div></div>
+            <div class="grupo"><p class="rotulo">Portas</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Porta da frente</span><span class="lista__detalhe">Testada às <span class="numero">14:10</span>: trancou e destrancou</span></div><span class="selo selo--ok">Respondeu</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Porta da cozinha</span></div><button class="botao" type="button">Testar</button></li></ul></div>
+            <div class="grupo"><p class="rotulo">Alarme</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Alarme</span></div><button class="botao" type="button">Testar</button></li></ul></div>
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s-instalador">Casa</a><a class="barra__item" href="#s-instalador">Cenas</a><a class="barra__item" href="#s-instalador" aria-current="page">Segurança</a><a class="barra__item" href="#s-instalador">Ajustes</a></nav>
         </div>
@@ -337,6 +337,18 @@
         </div>
         
       </figure>
+      <figure class="tela" id="s3-sem-mensalidade">
+        <figcaption><span class="tela__codigo">S3 · Sem a mensalidade</span><p class="tela__origem">Fluxograma: árvore, tela S3; jornada 16</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Câmeras</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#s-normal">Segurança</a>
+            <div class="aviso"><span class="selo">Sem a mensalidade</span><p class="aviso__texto">A foto é vista pelo mordomo, que precisa da mensalidade. As portas, o alarme e os sensores seguem funcionando.</p></div>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Entrada</span><span class="lista__detalhe">Porta da frente</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Varanda</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Garagem</span></div></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#s3-sem-mensalidade">Casa</a><a class="barra__item" href="#s3-sem-mensalidade">Cenas</a><a class="barra__item" href="#s3-sem-mensalidade" aria-current="page">Segurança</a><a class="barra__item" href="#s3-sem-mensalidade">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">A titular vê também o caminho para a mensalidade, em Ajustes; o morador adulto vê só a frase.</p>
+      </figure>
       <figure class="tela" id="s3-erro">
         <figcaption><span class="tela__codigo">S3 · A câmera não respondeu</span><p class="tela__origem">Fluxograma: árvore, tela S3</p></figcaption>
         <div class="celular">
@@ -371,7 +383,7 @@
       <figure class="tela" id="s4-disparou">
         <figcaption><span class="tela__codigo">S4 · Disparou</span><p class="tela__origem">Fluxograma: árvore, tela S4; jornada 13; toques: ver o que disparou 1, pelo aviso do início</p></figcaption>
         <div class="celular">
-          <div class="topo"><div class="topo__casa"><span class="topo__nome">Sensores de segurança</span><span class="texto-3">Boa noite, Marina</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Sensores de segurança</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo"><a class="link link--alvo" href="#s-normal">Segurança</a>
             <div class="aviso aviso--alerta"><span class="selo selo--alerta">Disparado</span><p class="aviso__texto">O sensor de fumaça da cozinha disparou às <span class="numero">03:02</span>. A sirene está tocando, e os adultos da casa foram avisados.</p></div>
             <div class="grupo"><p class="rotulo">Sensores</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Fumaça</span><span class="lista__detalhe">Cozinha</span></div><span class="selo selo--alerta">Disparado</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Gás</span><span class="lista__detalhe">Cozinha</span></div><span class="selo selo--ok">Normal</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Inundação</span><span class="lista__detalhe">Lavanderia</span></div><span class="selo selo--ok">Normal</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Abertura</span><span class="lista__detalhe">Porta da cozinha</span></div><span class="selo selo--ok">Fechada</span></li></ul></div>
