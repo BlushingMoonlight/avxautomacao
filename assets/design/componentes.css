@@ -238,3 +238,66 @@ body {
   text-decoration: none;
 }
 .barra__item[aria-current="page"] { color: var(--texto); font-weight: var(--peso-forte); }
+
+/* ===== As peças das telas do App AVX (a seção Casa, aprovada pelo Jean em 03/12/2026, a variante A) ===== */
+
+/* O topo de toda tela: o nome da casa ou da tela, uma linha de apoio e o mordomo a 1 toque (que não é uma seção) */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
+  padding-top: calc(var(--espaco-3) + var(--borda-segura-topo));
+  border-bottom: var(--espessura-linha) solid var(--linha-suave);
+}
+.topo__casa { flex: 1; min-width: 0; display: grid; }
+.topo__nome { font-weight: var(--peso-medio); }
+/* O miolo da tela e um grupo com rótulo (Favoritas, Ambientes, Aparelhos) */
+.conteudo { display: grid; align-content: start; gap: var(--espaco-5); padding: var(--espaco-4); }
+.grupo { display: grid; gap: var(--espaco-3); }
+.grupo > p { margin: 0; }
+
+/* O link solto (o voltar, "A casa agiu", "Renomear") é um alvo de toque: 44 px no mínimo */
+.link--alvo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--alvo);
+  min-width: var(--alvo);
+}
+
+/* A cena que se liga com 1 toque (as favoritas do início, até 4): a ligada mostra "Ligada", além da borda */
+.favoritas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+.cena {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: var(--espaco-2);
+  min-height: calc(var(--alvo-confortavel) * 1.5);
+  padding: var(--espaco-3);
+  border: var(--espessura-linha) solid var(--borda-controle);
+  border-radius: var(--raio-2);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--tempo-curto) var(--easing);
+}
+.cena__nome { font-weight: var(--peso-medio); }
+.cena__detalhe { font-size: var(--letra-pequena); color: var(--texto-2); }
+.cena[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 var(--espessura-linha) var(--acento); }
+.cena__estado { display: none; }
+.cena[aria-pressed="true"] .cena__estado { display: inline-flex; }
+
+/* O passo (o clima, o brilho): descer, o número e subir, cada toque um passo */
+.passo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+.passo__valor {
+  font-size: var(--letra-titulo);
+  font-weight: var(--peso-leve);
+  letter-spacing: var(--ls-display);
+  min-width: 5ch;
+  text-align: center;
+  white-space: nowrap;
+  font-feature-settings: var(--numeros-iguais);
+}
