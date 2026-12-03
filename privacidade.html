@@ -27,7 +27,7 @@
     <p class="eyebrow">Legal<span class="dot">.</span></p>
     <div class="regua" aria-hidden="true"></div>
     <h1>Política de Privacidade</h1>
-    <p class="versao">Versão 2026-12-v4 · Vigente a partir de 2 de dezembro de 2026</p>
+    <p class="versao">Versão 2026-12-v5 · Vigente a partir de 3 de dezembro de 2026</p>
   </div>
 
   <div class="doc-grade">
@@ -68,7 +68,7 @@
           <table>
             <thead><tr><th>Situação</th><th>Dados</th><th>Finalidade</th><th>Base legal</th></tr></thead>
             <tbody>
-              <tr><td>Formulário de contato</td><td>Nome, e-mail, telefone (opcional), assunto, estado e cidade, a mensagem e, se você enviou pelo catálogo, o resumo do projeto</td><td>Responder ao seu contato, conversar sobre o projeto e preparar uma proposta</td><td>Procedimentos preliminares a pedido do titular (art. 7º, V)</td></tr>
+              <tr><td>Formulário de contato</td><td>Nome, e-mail, telefone (opcional), assunto, estado e cidade, a mensagem e, se você enviou pelo catálogo, o resumo do projeto</td><td>Responder ao seu contato, conversar sobre o projeto e preparar uma proposta</td><td>Procedimentos preliminares a pedido do titular e, se você contratar, execução do contrato (art. 7º, V); depois do contrato, a guarda pelo prazo dos tributos, por obrigação legal (art. 7º, II)</td></tr>
               <tr><td>Catálogo de projeto</td><td>Os ambientes e os dispositivos que você escolheu, guardados só no seu aparelho</td><td>Montar o resumo do projeto, gerar o PDF e, se você quiser, levar o resumo ao formulário</td><td>Necessário para o recurso que você pediu funcionar; nada é enviado à AVX até você mandar o formulário</td></tr>
               <tr><td>Medição de audiência (Google Analytics)</td><td>Páginas visitadas, cliques em botões (como enviar o formulário ou abrir a demonstração do App), tipo de aparelho e navegador, origem do acesso, localização aproximada e identificador de cookie</td><td>Entender como o site é usado e melhorar o conteúdo</td><td>Consentimento (art. 7º, I), dado no aviso de cookies; você pode retirar a qualquer momento (seção 8)</td></tr>
               <tr><td>Acesso às páginas</td><td>Endereço IP e dados técnicos da conexão, registrados pelos serviços que entregam as páginas, as fotos e a lista de cidades</td><td>Entregar o site, manter a segurança e evitar abusos</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
@@ -81,8 +81,8 @@
 
       <section id="formulario" aria-labelledby="t3">
         <h2 id="t3">3. O formulário de contato</h2>
-        <p>Quando você toca em enviar, o formulário vai para uma automação (n8n) da própria AVX, num servidor da Hostinger, no Brasil. A automação confere os campos e manda os seus dados <strong>por e-mail ao sac@avxautomacao.com.br</strong>, pelo Resend (seção 5), com o seu e-mail como endereço de resposta. O encarregado da AVX (seção 1) lê esse e-mail no painel do Resend e responde a você. A automação <strong>não guarda o seu contato</strong>: os envios não ficam no histórico do n8n, nem os que dão certo nem os que dão erro. Para barrar abusos, ela conta só os horários dos últimos envios, sem nenhum dado seu.</p>
-        <p>Se o e-mail não sair, você vê um aviso de erro no site e pode enviar de novo; o seu contato não fica guardado em lugar nenhum. A AVX recebe um aviso da falha só com o nome da etapa e o tipo do erro, sem os seus dados.</p>
+        <p>Quando você toca em enviar, o formulário vai para uma automação (n8n) da própria AVX, num servidor da Hostinger, no Brasil. A automação confere os campos e manda os seus dados <strong>por e-mail ao sac@avxautomacao.com.br</strong>, pelo Resend (seção 5), com o seu e-mail como endereço de resposta. O encarregado da AVX (seção 1) lê esse e-mail no painel do Resend e responde a você. Depois que o e-mail sai, a automação <strong>guarda o seu contato no cadastro de clientes da AVX</strong>, num banco de dados da própria AVX, no mesmo servidor da Hostinger, no Brasil: o nome, o e-mail, o telefone, o estado e a cidade, o assunto e a mensagem (com o resumo do catálogo, se houver). Se você já tinha escrito antes com o mesmo e-mail, o contato novo entra no mesmo cadastro. Esse banco não tem acesso pela internet: só a automação da AVX entra nele. Por quanto tempo o contato fica está na seção 7. Os envios não ficam no histórico do n8n, nem os que dão certo nem os que dão erro. Para barrar abusos, a automação conta só os horários dos últimos envios, sem nenhum dado seu.</p>
+        <p>Se o e-mail não sair, você vê um aviso de erro no site e pode enviar de novo; nesse caso, o seu contato não é guardado. A AVX recebe um aviso da falha só com o nome da etapa e o tipo do erro, sem os seus dados.</p>
         <p>Os contatos enviados antes da versão 2026-12-v3 passavam por uma automação operada pela <strong>RXSync</strong>, que guardava um aviso com os dados (o telefone só com os 4 últimos dígitos) na área de administração do sistema dela, usada só pelo encarregado da AVX. Esses avisos <strong>já foram apagados</strong>, em 1 de dezembro de 2026, e nenhum contato passa mais pela RXSync.</p>
         <p>A lista de cidades do formulário é buscada, no seu navegador, no serviço público de localidades do IBGE. Vai só a sigla do estado escolhido; nenhum dado seu é enviado ao IBGE.</p>
         <p>O formulário tem um campo escondido para barrar robôs. Se ele vier preenchido, o envio é descartado sem aviso.</p>
@@ -104,7 +104,7 @@
             <thead><tr><th>Quem</th><th>Para quê</th><th>Dados</th><th>Onde</th></tr></thead>
             <tbody>
               <tr><td>GitHub, Inc. (GitHub Pages)</td><td>Hospedagem das páginas do site</td><td>Endereço IP e dados técnicos do acesso</td><td>Exterior</td></tr>
-              <tr><td>Hostinger</td><td>Servidor onde roda a automação (n8n) da AVX que recebe o formulário e o manda por e-mail ao sac@ (seção 3); nada do formulário fica guardado nele</td><td>Os dados do formulário, só durante o envio</td><td>Brasil</td></tr>
+              <tr><td>Hostinger</td><td>Servidor onde rodam a automação (n8n) da AVX, que recebe o formulário e o manda por e-mail ao sac@, e o banco de dados do cadastro de clientes da AVX (seção 3). A Hostinger só hospeda: quem usa os dados é a AVX</td><td>Os dados do formulário, guardados no cadastro pelos prazos da seção 7</td><td>Brasil</td></tr>
               <tr><td>RXSync</td><td>Só os contatos enviados antes da versão 2026-12-v3, que passavam pela automação dela (seção 3). Os avisos com os dados já foram apagados, em 1 de dezembro de 2026; resta só o registro técnico dos envios com erro, até ser apagado (seção 7)</td><td>Os dados dos envios com erro desses formulários</td><td>Brasil (servidor contratado pela RXSync junto à Hostinger)</td></tr>
               <tr><td>Google LLC (Google Analytics)</td><td>Medição de audiência, só se você aceitar os cookies</td><td>Dados de navegação (seção 2)</td><td>Exterior</td></tr>
               <tr><td>Unsplash</td><td>Fotos ilustrativas da página inicial</td><td>Endereço IP e dados técnicos do acesso às fotos</td><td>Exterior</td></tr>
@@ -128,7 +128,7 @@
           <table>
             <thead><tr><th>Dado</th><th>Prazo</th></tr></thead>
             <tbody>
-              <tr><td>Formulário de contato</td><td>Não fica guardado na automação (n8n): nem o envio que dá certo, nem o que dá erro. O que fica é o e-mail ao sac@, pelo prazo dos e-mails, logo abaixo.</td></tr>
+              <tr><td>Formulário de contato, no cadastro de clientes da AVX</td><td>Se você não contratar: até 2 anos depois do seu último contato ou da última proposta que mandamos a você. Se contratar um projeto: até 10 anos depois da entrega da casa (a garantia de 5 anos, contada da entrega, mais 5 anos, o prazo dos tributos). Um apagamento automático diário tira o que passou do prazo. Você pode pedir para apagar antes, pelo canal da seção 1. As cópias de segurança do servidor guardam o que foi apagado só até serem substituídas pelas cópias seguintes. O e-mail ao sac@ segue o prazo dos e-mails, logo abaixo; o histórico do n8n não guarda os envios.</td></tr>
               <tr><td>Avisos de contatos enviados antes da versão 2026-12-v3, na área de administração da RXSync</td><td>Já apagados, em 1 de dezembro de 2026.</td></tr>
               <tr><td>Registro técnico de envios com erro antes da versão 2026-12-v3, na automação (n8n) da RXSync</td><td>Até 14 dias do envio, só para corrigir a falha. Depois, é apagado automaticamente pela limpeza padrão do n8n.</td></tr>
               <tr><td>E-mails trocados com os endereços @avxautomacao.com.br (enviados e recebidos, como os do sac@ e do privacidade@)</td><td>Até 30 dias no Resend, que os apaga automaticamente depois disso: é o prazo de guarda dos e-mails e dos registros no plano do Resend, conferido na página de preços do Resend em 1 de dezembro de 2026. Nesse prazo, quem os lê é o encarregado da AVX, no painel do Resend. Se você contratar um projeto, o que for necessário para ele passa a seguir o contrato.</td></tr>
@@ -177,7 +177,7 @@
           <li>a revogação do consentimento (para o Google Analytics, basta mudar a escolha na seção 8);</li>
           <li>a oposição a um tratamento feito com base no legítimo interesse.</li>
         </ul>
-        <p>Escreva para <a href="mailto:privacidade@avxautomacao.com.br">privacidade@avxautomacao.com.br</a>. Podemos pedir uma confirmação de que o pedido é seu. Respondemos em até 15 dias. Você também pode reclamar à ANPD (<a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>).</p>
+        <p>Escreva para <a href="mailto:privacidade@avxautomacao.com.br">privacidade@avxautomacao.com.br</a>. Podemos pedir uma confirmação de que o pedido é seu, e a resposta com os seus dados vai sempre ao e-mail que está no nosso cadastro. Quem contratou um projeto pode ter os dados corrigidos, mas não apagados antes dos prazos da seção 7. Respondemos em até 15 dias. Você também pode reclamar à ANPD (<a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>).</p>
       </section>
 
       <section id="criancas" aria-labelledby="t11">
