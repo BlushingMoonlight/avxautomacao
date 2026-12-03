@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-superficie="app" data-variante="a">
+<html lang="pt-BR" data-superficie="app" data-variante="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>O mordomo · Prancheta do App AVX · AVX</title>
-<!-- Prancheta do App AVX (ADR 0004), a conversa com o mordomo (M): cada estado, lado a lado, para a aprovação. Só os
+<!-- Prancheta do App AVX (ADR 0004), a conversa com o mordomo (M): cada estado, lado a lado, aprovada pelo Jean em 03/12/2026 (a variante B, os balões). Só os
      tokens, os componentes (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados inventados (a
      cobertura simulada da demonstração). Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma de onde
      veio. -->
@@ -34,8 +34,8 @@
   <button class="botao" type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
   <button class="botao" type="button" data-tema="claro" aria-pressed="false">Claro</button>
   <span class="rotulo">Conversa</span>
-  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
-  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
+  <button class="botao" type="button" data-variante="a" aria-pressed="false">Variante A</button>
+  <button class="botao" type="button" data-variante="b" aria-pressed="true">Variante B</button>
 </nav>
 
 <main class="pagina">
@@ -47,8 +47,7 @@
     <p class="texto-2">Dados inventados: a cobertura simulada da demonstração, com a Marina (titular), o Rafael (morador adulto) e o Theo, de 9 anos (morador com limites). Os moradores deram ao mordomo o nome Íris. A prancheta mostra a conversa no App AVX; por mensagem, o jeito de falar é o mesmo.</p>
     <ul class="lista">
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: a lista</span><span class="lista__detalhe">Cada fala numa linha, com quem fala e a hora em cima, como as outras listas do App AVX.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A confirmar</span><span class="lista__detalhe">Apagar a própria conversa ainda é uma questão aberta. As telas mostram a sugestão.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: os balões</span><span class="lista__detalhe">As falas em balões: a pessoa à direita, a Íris à esquerda.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: os balões (aprovada)</span><span class="lista__detalhe">As falas em balões: a pessoa à direita, a Íris à esquerda.</span></div></li>
     </ul>
   </header>
 
@@ -421,14 +420,14 @@
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Íris</span><span class="texto-3">Oi, Rafael</span></div></div>
           <div class="conteudo"><a class="link link--alvo" href="#m-normal">Voltar ao início</a>
             <p class="titulo">Para a Íris entender você</p>
-            <p>A sua voz, os seus pedidos e o que a casa sabe, com os nomes e o histórico, vão à OpenAI, nos Estados Unidos, só na hora. As fotos das câmeras, só quando você pede. A voz não fica guardada.</p>
+            <p>A sua voz, os seus pedidos e o que a casa sabe, com os nomes e o histórico de quem autorizou, vão à OpenAI, nos Estados Unidos, só na hora. As fotos das câmeras, só quando você pede. A voz não fica guardada.</p>
             <p class="texto-3">Você retira quando quiser, em Ajustes › Consentimentos. Sem isso, a casa funciona inteira; só a Íris fica parada para você.</p>
             <div class="mo-acoes"><button class="botao botao--principal" type="button">Autorizar</button><button class="botao" type="button">Agora não</button></div>
 
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#m-consentimento">Casa</a><a class="barra__item" href="#m-consentimento">Cenas</a><a class="barra__item" href="#m-consentimento">Segurança</a><a class="barra__item" href="#m-consentimento">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Cada pessoa autoriza por si, no primeiro uso. Sem o consentimento, a Íris fica parada só para quem não autorizou. O texto final depende da revisão jurídica (o prazo de guarda da OpenAI) e da Q-179 (o que vai no contexto).</p>
+        <p class="tela__nota">Cada pessoa autoriza por si, no primeiro uso. Sem o consentimento, a Íris fica parada só para quem não autorizou. Quem não autorizou, as crianças e os hóspedes ficam fora do que vai à OpenAI: sem nome nem histórico, no máximo "um morador" (DEC-166). O texto final depende da revisão jurídica (o prazo de guarda da OpenAI).</p>
       </figure>
       <figure class="tela" id="m-consentimento-limites">
         <figcaption><span class="tela__codigo">M · Sem o consentimento (morador com limites)</span><p class="tela__origem">Fluxograma: pessoas e árvore, J1a (DEC-072)</p></figcaption>
@@ -440,7 +439,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#m-consentimento-limites">Casa</a><a class="barra__item" href="#m-consentimento-limites">Cenas</a><a class="barra__item" href="#m-consentimento-limites">Segurança</a><a class="barra__item" href="#m-consentimento-limites">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">O Theo não autoriza sozinho: a titular, como responsável, dá e retira em Pessoas › Theo (DEC-072). Quem é o responsável depende da Q-180.</p>
+        <p class="tela__nota">O Theo não autoriza sozinho: a titular, como responsável, dá e retira em Pessoas › Theo (DEC-072). A titular declara ser a responsável; se não for, quem autoriza é o pai ou a mãe que mora na casa (DEC-167).</p>
       </figure>
     </div>
   </section>
@@ -466,10 +465,10 @@
   </section>
   <section class="secao" aria-labelledby="s-apagar">
     <h2 class="titulo" id="s-apagar">Apagar a conversa</h2>
-    <p class="texto-2">A confirmar: depende de resposta (Q-182).</p>
+    <p class="texto-2">Cada pessoa apaga a própria conversa, no fim, com confirmação: 3 toques (DEC-169).</p>
     <div class="telas">
       <figure class="tela" id="m-apagar">
-        <figcaption><span class="tela__codigo">M · Apagar a conversa</span><p class="tela__origem">Fluxograma: questão aberta (Q-182); árvore, regra 7</p></figcaption>
+        <figcaption><span class="tela__codigo">M · Apagar a conversa</span><p class="tela__origem">Fluxograma: árvore, tela M (DEC-169)</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Íris</span><span class="texto-3">Aberta no início</span></div></div>
           <div class="conteudo"><a class="link link--alvo" href="#m-normal">Voltar ao início</a>
@@ -482,10 +481,10 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#m-apagar">Casa</a><a class="barra__item" href="#m-apagar">Cenas</a><a class="barra__item" href="#m-apagar">Segurança</a><a class="barra__item" href="#m-apagar">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">A confirmar: no fim da conversa, separado, "apagar a conversa", com confirmação; M › apagar › confirmar, 3 toques. Apaga a conversa desta pessoa na Central; o que ela contou de si fica em O que o mordomo lembra.</p>
+        <p class="tela__nota">No fim da conversa, separado, "apagar a conversa", com confirmação; M › apagar › confirmar, 3 toques. Apaga a conversa desta pessoa na Central; o que ela contou de si fica em O que o mordomo lembra.</p>
       </figure>
       <figure class="tela" id="m-apagar-confirmar">
-        <figcaption><span class="tela__codigo">M · Apagar a conversa, confirmar</span><p class="tela__origem">Fluxograma: questão aberta (Q-182); árvore, regra 7</p></figcaption>
+        <figcaption><span class="tela__codigo">M · Apagar a conversa, confirmar</span><p class="tela__origem">Fluxograma: árvore, tela M (DEC-169)</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Íris</span><span class="texto-3">Aberta no início</span></div></div>
           <div class="conteudo"><a class="link link--alvo" href="#m-normal">Voltar ao início</a>
@@ -497,7 +496,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#m-apagar-confirmar">Casa</a><a class="barra__item" href="#m-apagar-confirmar">Cenas</a><a class="barra__item" href="#m-apagar-confirmar">Segurança</a><a class="barra__item" href="#m-apagar-confirmar">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">A confirmar (Q-182). Só a própria pessoa apaga a dela; ninguém apaga a conversa de outro.</p>
+        <p class="tela__nota">Só a própria pessoa apaga a dela; ninguém apaga a conversa de outro.</p>
       </figure>
     </div>
   </section>
