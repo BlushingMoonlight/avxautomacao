@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="site" data-variante="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Site novo · Prancheta · AVX</title>
+<!-- Prancheta do site novo da AVX (ADR 0004): o Início (H), o simulador (C) e o formulário de contato (F), cada tela em
+     todos os estados, lado a lado, para a aprovação do Jean. O site é só escuro (DEC-143 do sistema): sem a troca de
+     modo. Só os tokens, os componentes (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados
+     inventados. Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma (venda.md do sistema) de onde veio.
+     Não é o site: nada aqui envia formulário, grava no navegador nem carrega o Google Analytics. -->
+<link rel="stylesheet" href="../../assets/fontes/fontes.css">
+<link rel="stylesheet" href="../../assets/design/tokens.css">
+<link rel="stylesheet" href="../../assets/design/componentes.css">
+<link rel="stylesheet" href="../prancheta.css">
+<style>
+  /* As duas variantes da porta de entrada (H): A, o simulador como ação principal; B, o pedido de proposta */
+  .so-b { display: none; }
+  [data-variante="b"] .so-a { display: none; }
+  [data-variante="b"] .so-b { display: flex; }
+
+  /* O site é largo: uma tela por linha, numa janela de navegador desenhada (não é o site) */
+  .telas--site { grid-template-columns: 1fr; }
+  .janela {
+    container-type: inline-size;
+    max-width: 64rem;
+    border: var(--espessura-linha) solid var(--linha);
+    border-radius: var(--raio-2);
+    background: var(--fundo);
+    overflow: hidden;
+  }
+
+  /* O topo do site: o logo, o menu e uma ação que nunca é a principal da tela */
+  .site-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); min-height: var(--navh); padding: 0 var(--espaco-5); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
+  .site-logo { display: inline-flex; align-items: center; min-height: var(--alvo); font-size: var(--letra-destaque); font-weight: var(--peso-forte); letter-spacing: var(--ls-display); color: var(--texto); text-decoration: none; }
+  .site-logo__ponto { color: var(--acento); }
+  .site-menu { display: none; gap: var(--espaco-5); }
+  .site-menu a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo); min-width: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
+  .site-menu a[aria-current="page"] { color: var(--texto); }
+  @container (min-width: 44rem) { .site-menu { display: flex; } .site-abrir { display: none; } }
+
+  /* O corpo de cada tela do site */
+  .site-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); padding: var(--espaco-7) var(--espaco-5); }
+  .site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+  .site-bloco > p, .site-bloco > h2, .site-bloco > h3 { margin: 0; }
+  .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
+  .site-acoes.so-b { display: none; }
+  [data-variante="b"] .site-acoes.so-b { display: flex; }
+
+  /* O lugar da foto: um espaço vazio com a legenda, nunca uma foto de casa */
+  .site-imagem { display: grid; align-content: end; min-height: calc(var(--alvo) * 6); padding: var(--espaco-3); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
+  .site-imagem__legenda { font-size: var(--letra-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); }
+
+  /* As três frases da marca, em fila no largo e uma embaixo da outra no estreito */
+  .site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
+  .site-frase { display: grid; gap: var(--espaco-2); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
+  .site-frase__numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
+  @container (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, 1fr); } }
+
+  /* As categorias da linha AVX */
+  .site-categorias { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  @container (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, 1fr); column-gap: var(--espaco-6); } }
+
+  /* Como funciona: os passos do caminho da venda, em ordem */
+  .site-passos { display: grid; gap: var(--espaco-4); margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+  .site-passo { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-1) var(--espaco-4); counter-increment: passo; }
+  .site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
+  .site-passo > span { color: var(--texto-2); }
+
+  /* O rodapé */
+  .site-rodape { display: grid; gap: var(--espaco-6); padding: var(--espaco-7) var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
+  .site-rodape__colunas { display: grid; gap: var(--espaco-5); }
+  @container (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(3, 1fr); } }
+  .site-rodape ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .site-rodape p { margin: 0; }
+
+  /* O menu aberto no celular */
+  .site-folha { display: grid; gap: 0; padding: var(--espaco-4) var(--espaco-5) var(--espaco-7); }
+  .site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); color: var(--texto); text-decoration: none; font-size: var(--letra-destaque); }
+
+  /* O aviso de cookies, embaixo da página, com as duas respostas do mesmo peso */
+  .site-cookies { display: grid; gap: var(--espaco-4); padding: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); background: var(--superficie); }
+  .site-cookies p { margin: 0; }
+  .site-cookies .site-acoes .botao { flex: 1; }
+
+  /* O simulador */
+  .sim-ambientes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); }
+  .sim-quantidade .numero { min-width: 2ch; text-align: center; font-weight: var(--peso-medio); }
+  .sim-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); background: var(--superficie); }
+  .sim-fim p { margin: 0; }
+
+  /* O formulário: uma coluna no estreito e duas no largo, a mensagem na largura toda */
+  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); }
+  .form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  select.campo__entrada { width: 100%; max-width: 100%; }
+  @container (min-width: 44rem) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form__toda { grid-column: 1 / -1; } }
+  textarea.campo__entrada { min-height: calc(var(--alvo) * 3); padding: var(--espaco-3) var(--espaco-4); resize: vertical; }
+  .form__opcional { color: var(--texto-3); }
+</style>
+</head>
+<body>
+<nav class="modos fileira" aria-label="Variante">
+  <span class="rotulo">Site só no escuro</span>
+  <span class="rotulo">A porta de entrada</span>
+  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
+  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
+</nav>
+
+<main class="pagina">
+  <header class="secao">
+    <p class="eyebrow">Site novo · Prancheta</p>
+    <h1 class="display">O caminho da venda</h1>
+    <hr class="regua">
+    <p class="texto-2">O Início, o simulador e o formulário de contato, cada tela em todos os estados, na ordem do fluxograma da venda: o visitante monta o projeto no simulador, vê o resumo e pede a proposta, ou vai direto ao formulário. Montado com as peças já aprovadas do sistema de design; o que é só do site está no estilo desta prancheta.</p>
+    <p class="texto-2">Só no escuro, o único modo do site. As frases da marca entram literalmente; o lugar de cada foto é um espaço vazio com a legenda "Imagem ilustrativa". Dados inventados: o projeto de exemplo tem uma sala e uma suíte, e o visitante é a Helena Prado.</p>
+    <ul class="lista">
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: o simulador na frente</span><span class="lista__detalhe">A ação principal do Início é montar o projeto; pedir a proposta direto fica ao lado, como link.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: a proposta na frente</span><span class="lista__detalhe">A ação principal do Início é pedir a proposta; o simulador fica ao lado, como link. O resto da página é igual.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Fica de fora</span><span class="lista__detalhe">O portfólio, a faixa de marcas compatíveis, o número do imóvel automatizado e a demonstração do App AVX: nenhum está no caminho da venda do fluxograma. Estão na descrição do PR, para o Jean decidir.</span></div></li>
+    </ul>
+  </header>
+
+  <!-- ===================== H · INÍCIO ===================== -->
+  <section class="secao" id="inicio" aria-labelledby="s-h">
+    <h2 class="titulo" id="s-h">H · O Início</h2>
+    <p class="texto-2">A promessa, as três frases da marca, a linha AVX por categoria, como funciona e a chamada final. Uma ação principal só, no alto.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="h-normal">
+        <figcaption><span class="tela__codigo">H · Normal</span><p class="tela__origem">Fluxograma: venda.md, o caminho inteiro (o visitante vai ao simulador ou direto ao formulário); toques: 1 até o simulador ou até o formulário</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-normal" aria-current="page">Início</a><a href="#c-vazio">Simulador</a><a href="#f-normal">Contato</a></nav>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Automação Residencial Bespoke</p>
+              <h2 class="display">A casa que age.</h2>
+              <hr class="regua">
+              <p class="texto-2">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
+              <div class="site-acoes so-a"><a class="botao botao--principal" href="#c-vazio">Montar meu projeto</a><a class="link link--alvo" href="#f-normal">Pedir proposta direto</a></div>
+              <div class="site-acoes so-b"><a class="botao botao--principal" href="#f-normal">Pedir proposta</a><a class="link link--alvo" href="#c-vazio">Montar no simulador antes</a></div>
+              <div class="site-imagem"><span class="site-imagem__legenda">Imagem ilustrativa</span></div>
+            </div>
+
+            <ul class="site-frases" aria-label="O que a AVX entrega">
+              <li class="site-frase"><span class="rotulo">Entrega</span><span class="site-frase__numero numero">7 dias úteis</span><span class="texto-2">instalação sem obras, em média 7 dias úteis</span></li>
+              <li class="site-frase"><span class="rotulo">Processamento</span><span class="site-frase__numero numero">100% local</span><span class="texto-2">processamento 100% local — a casa funciona com ou sem internet</span></li>
+              <li class="site-frase"><span class="rotulo">Garantia</span><span class="site-frase__numero numero">5 anos</span><span class="texto-2">5 anos de garantia com check-ups anuais inclusos</span></li>
+            </ul>
+
+            <div class="site-bloco">
+              <p class="eyebrow">A linha AVX</p>
+              <h2 class="titulo">Sete categorias, um sistema.</h2>
+              <ul class="lista site-categorias">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Central de Controle</span><span class="lista__detalhe">AVX-Pro-Server</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Iluminação</span><span class="lista__detalhe">AVX-Touchpad, AVX-Dimmer</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Elétrica &amp; Acabamentos</span><span class="lista__detalhe">AVX-Socket</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Climatização</span><span class="lista__detalhe">AVX-H&amp;T</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Cortinas &amp; Persianas</span><span class="lista__detalhe">AVX-Curtain</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Multimídia</span><span class="lista__detalhe">AVX-IP</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AI Security</span><span class="lista__detalhe">AVX-MMWave</span></div></li>
+              </ul>
+              <div class="site-imagem"><span class="site-imagem__legenda">Imagem ilustrativa</span></div>
+            </div>
+
+            <div class="site-bloco">
+              <p class="eyebrow">Como funciona</p>
+              <h2 class="titulo">Do projeto à casa pronta.</h2>
+              <ol class="site-passos">
+                <li class="site-passo"><b>Monte o projeto</b><span>No simulador, ambiente por ambiente, e baixe o resumo, se quiser.</span></li>
+                <li class="site-passo"><b>Peça a proposta</b><span>O resumo vai junto no formulário. A AVX responde pelo e-mail.</span></li>
+                <li class="site-passo"><b>Visita ou planta</b><span>Na casa pronta, uma visita; na casa em obra, a partir da planta.</span></li>
+                <li class="site-passo"><b>A proposta</b><span>Com o projeto da sua casa, para você aprovar.</span></li>
+              </ol>
+            </div>
+
+            <div class="site-bloco">
+              <p class="eyebrow">Sem compromisso</p>
+              <h2 class="titulo">Inicie seu projeto.</h2>
+              <div class="site-acoes"><a class="botao" href="#f-normal">Ir ao formulário</a></div>
+            </div>
+          </div>
+          <footer class="site-rodape">
+            <div><a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p></div>
+            <div class="site-rodape__colunas">
+              <div><p class="rotulo">Contato</p><ul><li><a class="link link--alvo" href="#f-normal">Formulário</a></li><li><span class="texto-2">sac@avxautomacao.com.br</span></li><li><span class="texto-2">privacidade@avxautomacao.com.br</span></li></ul></div>
+              <div><p class="rotulo">Legal</p><ul><li><a class="link link--alvo" href="#h-normal">Política de Privacidade</a></li><li><a class="link link--alvo" href="#h-normal">Termos de Uso</a></li><li><a class="link link--alvo" href="#h-cookies">Cookies</a></li></ul></div>
+              <div id="certificacoes"><p class="rotulo">Certificações</p><ul><li><span class="texto-2"><b>ISO 9001</b> Gestão da qualidade</span></li><li><span class="texto-2"><b>ISO 27001</b> Segurança da informação</span></li></ul></div>
+            </div>
+            <div><p class="rotulo">Normas e métodos que seguimos</p><p class="texto-3">Padrão AVX (selo de qualidade próprio) · NR-10 · NR-12 · NBR 5410 · LGPD · PMI · projetos compatíveis com LEED</p></div>
+            <p class="texto-3">© 2026 AVX</p>
+          </footer>
+        </div>
+        <p class="tela__nota">Uma ação principal no alto, que muda com a variante. A chamada final leva ao formulário sem competir com ela. As três frases da marca copiadas como estão no padrão. O topo nunca tem ação principal.</p>
+      </figure>
+
+      <figure class="tela" id="h-menu">
+        <figcaption><span class="tela__codigo">H · Menu aberto, no celular</span><p class="tela__origem">Fluxograma: venda.md, o caminho inteiro; toques: 2 até o simulador ou o contato (menu, destino)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao" href="#h-normal">Fechar</a>
+          </header>
+          <nav class="site-folha" aria-label="Site"><a href="#h-normal" aria-current="page">Início</a><a href="#c-vazio">Simulador</a><a href="#f-normal">Contato</a></nav>
+        </div>
+        <p class="tela__nota">Três destinos, os mesmos do topo largo. "Menu" e "Fechar" em palavra.</p>
+      </figure>
+
+      <figure class="tela" id="h-cookies">
+        <figcaption><span class="tela__codigo">H · Primeira visita: o aviso de cookies</span><p class="tela__origem">Padrão do site: nada do Google Analytics antes do aceite; toques: 1 (aceitar ou recusar)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Automação Residencial Bespoke</p>
+              <h2 class="display">A casa que age.</h2>
+            </div>
+          </div>
+          <div class="site-cookies" role="dialog" aria-label="Aviso de cookies">
+            <p>Usamos o Google Analytics para medir as visitas, só se você aceitar. Antes disso, nada é carregado. <a class="link" href="#h-cookies">Saiba mais</a>.</p>
+            <div class="site-acoes"><button class="botao" type="button">Recusar</button><button class="botao" type="button">Aceitar</button></div>
+          </div>
+        </div>
+        <p class="tela__nota">O texto de hoje, sem mudança. Recusar e aceitar com o mesmo peso e a mesma largura: nenhum dos dois é a ação principal, para a escolha ser livre. A página segue usável com o aviso aberto.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== C · SIMULADOR ===================== -->
+  <section class="secao" id="simulador" aria-labelledby="s-c">
+    <h2 class="titulo" id="s-c">C · O simulador</h2>
+    <p class="texto-2">Criar um ambiente, somar os aparelhos categoria por categoria, ver o resumo, baixar o PDF ou pedir a proposta. O projeto fica só no navegador do visitante; nada vai à AVX até ele enviar o formulário.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="c-vazio">
+        <figcaption><span class="tela__codigo">C · Vazio: o primeiro ambiente</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (criar um ambiente); toques: 2 (digitar o nome, criar)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-normal">Início</a><a href="#c-vazio" aria-current="page">Simulador</a><a href="#f-normal">Contato</a></nav>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Simulador</p>
+              <h2 class="titulo">Configure seu projeto.</h2>
+              <p class="texto-2">Ambiente por ambiente, com os aparelhos de cada um. Sem preço: a proposta vem depois, feita para a sua casa.</p>
+            </div>
+            <div class="estado">
+              <p class="estado__titulo">Nenhum ambiente ainda</p>
+              <p class="estado__texto">Comece pelo cômodo que você mais usa.</p>
+              <label class="campo">
+                <span class="rotulo">Nome do ambiente</span>
+                <input class="campo__entrada" type="text" placeholder="Por exemplo, Sala" aria-describedby="ajuda-amb">
+                <span class="campo__ajuda" id="ajuda-amb">Até 30 letras.</span>
+              </label>
+              <button class="botao botao--principal" type="button">Criar ambiente</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O vazio diz o que fazer e já traz o campo: não há tela em branco nem passo antes.</p>
+      </figure>
+
+      <figure class="tela" id="c-montando">
+        <figcaption><span class="tela__codigo">C · Montando: os aparelhos da sala</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (escolher os aparelhos: as categorias vêm uma depois da outra, sem escolher); toques: 1 por unidade</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-normal">Início</a><a href="#c-vazio" aria-current="page">Simulador</a><a href="#f-normal">Contato</a></nav>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="rotulo">Ambientes</p>
+              <div class="sim-ambientes"><button class="botao" type="button" aria-pressed="true">Sala</button><button class="botao" type="button" aria-pressed="false">Suíte</button><button class="botao" type="button">Novo ambiente</button></div>
+            </div>
+            <div class="grupo">
+              <p class="rotulo">Sala · Iluminação · 2 de 7</p>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Touchpad 2</span><span class="lista__detalhe">Interruptor 2 Teclas</span></div><div class="sim-quantidade"><button class="botao" type="button" aria-label="Tirar um AVX-Touchpad 2">−</button><span class="numero" aria-label="2 unidades">2</span><button class="botao" type="button" aria-label="Somar um AVX-Touchpad 2">+</button></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Dimmer</span><span class="lista__detalhe">Dimerizador de Luz</span></div><div class="sim-quantidade"><button class="botao" type="button" aria-label="Tirar um AVX-Dimmer">−</button><span class="numero" aria-label="1 unidade">1</span><button class="botao" type="button" aria-label="Somar um AVX-Dimmer">+</button></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-RGBW</span><span class="lista__detalhe">Controlador LED</span></div><div class="sim-quantidade"><button class="botao" type="button" aria-label="Tirar um AVX-RGBW" disabled>−</button><span class="numero" aria-label="nenhuma unidade">0</span><button class="botao" type="button" aria-label="Somar um AVX-RGBW">+</button></div></li>
+              </ul>
+            </div>
+            <div class="grupo">
+              <p class="rotulo">A seguir</p>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Elétrica &amp; Acabamentos</span><span class="lista__detalhe">Logo abaixo, sem escolher</span></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sim-fim"><p class="texto-2"><span class="numero">3</span> aparelhos na Sala</p><button class="botao botao--principal" type="button">Ver resumo</button></div>
+        </div>
+        <p class="tela__nota">As categorias seguem a ordem da linha AVX, uma embaixo da outra; o visitante só soma. A quantidade em número, ao lado do nome, com os botões de tirar e somar do mesmo tamanho. A descrição curta de cada aparelho é do catálogo de hoje.</p>
+      </figure>
+
+      <figure class="tela" id="c-erro">
+        <figcaption><span class="tela__codigo">C · Erro: o nome repetido</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (criar um ambiente)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <label class="campo campo--erro">
+                <span class="rotulo">Nome do ambiente</span>
+                <input class="campo__entrada" type="text" value="Sala" aria-invalid="true" aria-describedby="ajuda-amb-erro">
+                <span class="campo__ajuda" id="ajuda-amb-erro">Já existe um ambiente "Sala". Use outro nome, como "Sala de jantar".</span>
+              </label>
+              <div class="site-acoes"><button class="botao botao--principal" type="button">Criar ambiente</button><button class="botao" type="button">Cancelar</button></div>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O erro diz o que houve e como sair, embaixo do próprio campo, com a palavra "Erro" além da cor.</p>
+      </figure>
+
+      <figure class="tela" id="c-resumo">
+        <figcaption><span class="tela__codigo">C · O resumo</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (ver o resumo, baixar o resumo, solicitar a proposta); toques: 1 até o resumo, mais 1 para baixar ou para pedir</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-normal">Início</a><a href="#c-vazio" aria-current="page">Simulador</a><a href="#f-normal">Contato</a></nav>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Resumo do projeto</p>
+              <h2 class="titulo">2 ambientes, 7 aparelhos.</h2>
+            </div>
+            <div class="grupo">
+              <p class="rotulo">Sala</p>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Touchpad 2</span><span class="lista__detalhe">Iluminação</span></div><span class="numero">2</span></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Dimmer</span><span class="lista__detalhe">Iluminação</span></div><span class="numero">1</span></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Curtain</span><span class="lista__detalhe">Cortinas &amp; Persianas</span></div><span class="numero">1</span></li>
+              </ul>
+            </div>
+            <div class="grupo">
+              <p class="rotulo">Suíte</p>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Touchpad 1</span><span class="lista__detalhe">Iluminação</span></div><span class="numero">1</span></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-H&amp;T</span><span class="lista__detalhe">Climatização</span></div><span class="numero">1</span></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-MMWave</span><span class="lista__detalhe">AI Security</span></div><span class="numero">1</span></li>
+              </ul>
+            </div>
+            <p class="texto-3">O projeto fica só neste navegador, até você apagar ou recomeçar. Nada vai à AVX até você enviar o formulário.</p>
+            <div class="site-acoes"><button class="botao botao--perigo" type="button">Recomeçar o projeto</button></div>
+          </div>
+          <div class="sim-fim"><button class="botao" type="button">Baixar o resumo em PDF</button><button class="botao botao--principal" type="button">Solicitar proposta</button></div>
+        </div>
+        <p class="tela__nota">O pedido é a ação principal; o PDF, do lado, é gerado no próprio aparelho. "Recomeçar o projeto", o perigoso, fica separado das ações de pedir, depois da lista, e pede confirmação. Voltar a montar é pelo topo ("Simulador"). A frase do navegador repete o que a Política diz.</p>
+      </figure>
+
+      <figure class="tela" id="c-grande">
+        <figcaption><span class="tela__codigo">C · O resumo grande demais para a mensagem</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (a mensagem aceita até 3.000 letras: um projeto muito grande pode não caber inteiro)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Não cabe inteiro</span><p class="aviso__texto">O resumo passa de 3.000 letras. A mensagem leva os ambientes e as quantidades; mande também o PDF quando a AVX responder.</p></div>
+            <div class="site-bloco">
+              <p class="eyebrow">Resumo do projeto</p>
+              <h2 class="titulo">14 ambientes, 96 aparelhos.</h2>
+            </div>
+          </div>
+          <div class="sim-fim"><button class="botao" type="button">Baixar o resumo em PDF</button><button class="botao botao--principal" type="button">Solicitar proposta</button></div>
+        </div>
+        <p class="tela__nota">Avisa antes de pedir, sem cortar o projeto em silêncio. O texto do aviso é uma sugestão, na descrição do PR. Com o cadastro no banco, o projeto vai como dado e o aviso sai.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== F · FORMULÁRIO ===================== -->
+  <section class="secao" id="formulario" aria-labelledby="s-f">
+    <h2 class="titulo" id="s-f">F · O formulário de contato</h2>
+    <p class="texto-2">A única porta de entrada digital do site. Os campos são os de hoje; o tipo de projeto é só residencial. Enviar é a ação principal de cada estado.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="f-normal">
+        <figcaption><span class="tela__codigo">F · Normal: direto, sem simulador</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (o pedido de proposta); toques: os campos mais 1 (enviar)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-normal">Início</a><a href="#c-vazio">Simulador</a><a href="#f-normal" aria-current="page">Contato</a></nav>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Sem compromisso</p>
+              <h2 class="titulo">Inicie seu projeto.</h2>
+              <p class="texto-2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
+            </div>
+            <form class="form" action="#f-normal" onsubmit="return false">
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Tipo de projeto</span><select class="campo__entrada"><option>Projeto Residencial</option><option>Estudo de Viabilidade (a partir da planta)</option><option>Incorporadora / Multiunidades</option><option>Parceria Arquiteto / Designer</option><option>Outro</option></select></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Selecione o estado</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada" disabled><option>Selecione o estado primeiro</option></select></label>
+              <label class="campo form__toda"><span class="rotulo">Mensagem</span><textarea class="campo__entrada" placeholder="Descreva seu projeto, número de ambientes, prazo..." aria-describedby="ajuda-msg"></textarea><span class="campo__ajuda" id="ajuda-msg">Até 3.000 letras.</span></label>
+              <div class="form__toda site-bloco">
+                <button class="botao botao--principal" type="button">Enviar mensagem</button>
+                <p class="texto-3">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto. <a class="link" href="#f-normal">Política de Privacidade</a>.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p class="tela__nota">Uma coluna no celular, duas no largo, a mensagem na largura toda. A cidade só abre depois do estado. O campo escondido contra robôs continua, fora da vista.</p>
+      </figure>
+
+      <figure class="tela" id="f-simulador">
+        <figcaption><span class="tela__codigo">F · Vindo do simulador</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (do simulador ao envio: o formulário mais 1 toque, com a mensagem já preenchida e o tipo "Projeto Residencial")</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="aviso"><span class="selo selo--ok">Resumo incluído</span><p class="aviso__texto">O resumo do seu projeto já está na mensagem. Você pode completar.</p></div>
+            <form class="form" action="#f-simulador" onsubmit="return false">
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Tipo de projeto</span><select class="campo__entrada"><option selected>Projeto Residencial</option><option>Estudo de Viabilidade (a partir da planta)</option><option>Incorporadora / Multiunidades</option><option>Parceria Arquiteto / Designer</option><option>Outro</option></select></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Selecione o estado</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada" disabled><option>Selecione o estado primeiro</option></select></label>
+              <label class="campo form__toda"><span class="rotulo">Mensagem</span><textarea class="campo__entrada" aria-describedby="ajuda-msg2">Projeto do simulador: 2 ambientes, 7 aparelhos.
+Sala: AVX-Touchpad 2 (2), AVX-Dimmer (1), AVX-Curtain (1).
+Suíte: AVX-Touchpad 1 (1), AVX-H&amp;T (1), AVX-MMWave (1).</textarea><span class="campo__ajuda" id="ajuda-msg2"><span class="numero">162</span> de <span class="numero">3.000</span> letras.</span></label>
+              <div class="form__toda"><button class="botao botao--principal" type="button">Enviar mensagem</button></div>
+            </form>
+          </div>
+        </div>
+        <p class="tela__nota">Os mesmos campos do formulário direto, com o tipo já em "Projeto Residencial" e a mensagem já escrita: falta só o que o simulador não sabe (o nome, o e-mail, o telefone, se quiser, o estado e a cidade). A conta das letras aparece quando a mensagem já vem escrita.</p>
+      </figure>
+
+      <figure class="tela" id="f-erro">
+        <figcaption><span class="tela__codigo">F · Erro: o que falta</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (o workflow 10 confere os campos)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Confira o e-mail</span><p class="aviso__texto">O e-mail está incompleto, e é por ele que a AVX responde.</p></div>
+            <form class="form" action="#f-erro" onsubmit="return false">
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" value="Helena Prado" autocomplete="off"></label>
+              <label class="campo campo--erro"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" value="helena@exemplo" aria-invalid="true" aria-describedby="ajuda-mail" autocomplete="off"><span class="campo__ajuda" id="ajuda-mail">Falta o fim do e-mail, como "helena@exemplo.com".</span></label>
+              <div class="form__toda"><button class="botao botao--principal" type="button">Enviar mensagem</button></div>
+            </form>
+          </div>
+        </div>
+        <p class="tela__nota">Um aviso por vez, no alto, e o erro no próprio campo. Nada do que foi escrito se perde.</p>
+      </figure>
+
+      <figure class="tela" id="f-enviando">
+        <figcaption><span class="tela__codigo">F · Enviando</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (o formulário manda o envio ao workflow 10)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <h2 class="titulo">Inicie seu projeto.</h2>
+              <button class="botao botao--principal" type="button" aria-busy="true" disabled>Enviando…</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O botão diz o que está acontecendo e não aceita um segundo toque.</p>
+      </figure>
+
+      <figure class="tela" id="f-enviado">
+        <figcaption><span class="tela__codigo">F · Enviado</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (o agradecimento)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="estado">
+              <p class="estado__titulo"><span class="selo selo--ok">Enviada</span> Mensagem enviada.</p>
+              <p class="estado__texto">Entraremos em contato em breve, pelo e-mail helena@exemplo.com.</p>
+              <a class="link link--alvo" href="#h-normal">Voltar ao início</a>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O agradecimento repete o e-mail, para a pessoa conferir onde vai a resposta. Sem ação principal: o caminho acabou.</p>
+      </figure>
+
+      <figure class="tela" id="f-fora">
+        <figcaption><span class="tela__codigo">F · Fora do ar</span><p class="tela__origem">Fluxograma: venda.md, seção 2 (o workflow 10 não respondeu, ou passou do limite de 30 por hora)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="estado">
+              <p class="estado__titulo">Não foi possível enviar agora.</p>
+              <p class="estado__texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p>
+              <button class="botao botao--principal" type="button">Tentar de novo</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O texto de hoje, com a saída pelo e-mail público. Nunca outro canal.</p>
+      </figure>
+
+      <figure class="tela" id="f-sem-internet">
+        <figcaption><span class="tela__codigo">F · Sem internet</span><p class="tela__origem">Fluxograma: venda.md, seção 2</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="estado">
+              <p class="estado__titulo">Sem internet</p>
+              <p class="estado__texto">O que você escreveu continua aqui. Envie quando a conexão voltar.</p>
+              <button class="botao botao--principal" type="button">Tentar de novo</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">Diferente do "fora do ar": aqui o problema está do lado do visitante, e a tela diz isso.</p>
+      </figure>
+    </div>
+  </section>
+</main>
+<script>
+  const h = document.documentElement;
+  const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
+</script>
+</body>
+</html>
