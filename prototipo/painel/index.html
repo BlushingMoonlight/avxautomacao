@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-superficie="painel" data-variante="a">
+<html lang="pt-BR" data-superficie="painel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -38,15 +38,13 @@
   .pn-nav__item { display: flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-3); border-radius: var(--raio-1); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); }
   .pn-nav__item[aria-current="page"] { color: var(--texto); background: var(--superficie); font-weight: var(--peso-medio); }
 
-  /* Variante A: as seções numa coluna à esquerda; B: numa fileira no alto */
+  /* As seções numa coluna à esquerda, no largo (a variante escolhida pelo Jean) */
   @container (min-width: 44rem) {
     .pn-abrir { display: none; }
     .pn-nav { display: flex; gap: var(--espaco-1); padding: var(--espaco-3); }
-    [data-variante="a"] .pn-corpo { grid-template-columns: 12rem minmax(0, 1fr); }
-    [data-variante="a"] .pn-nav { flex-direction: column; border-right: var(--espessura-linha) solid var(--linha); }
-    [data-variante="a"] .pn-nav__fim { margin-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); border-radius: 0; }
-    [data-variante="b"] .pn-nav { flex-wrap: wrap; border-bottom: var(--espessura-linha) solid var(--linha); }
-    [data-variante="b"] .pn-nav__fim { margin-left: auto; border-left: var(--espessura-linha) solid var(--linha); border-radius: 0; }
+    .pn-corpo { grid-template-columns: 12rem minmax(0, 1fr); }
+    .pn-nav { flex-direction: column; border-right: var(--espessura-linha) solid var(--linha); }
+    .pn-nav__fim { margin-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); border-radius: 0; }
   }
 
   /* As ações: a principal primeiro; o perigoso no fim, separado por uma linha */
@@ -63,13 +61,10 @@
 </style>
 </head>
 <body>
-<nav class="modos fileira" aria-label="Modo e variante">
+<nav class="modos fileira" aria-label="Modo">
   <span class="rotulo">Ver</span>
   <button class="botao" type="button" data-tema="claro" aria-pressed="true">Claro</button>
   <button class="botao" type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
-  <span class="rotulo">As seções</span>
-  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
-  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
 </nav>
 
 <main class="pagina">
@@ -77,12 +72,11 @@
     <p class="eyebrow">Painel técnico · Prancheta</p>
     <h1 class="display">O painel da AVX</h1>
     <hr class="regua">
-    <p class="texto-2">Cada tela da árvore do painel, em todos os estados, na ordem do fluxograma da frota. Começa no claro, o modo do painel; "Escuro" mostra o outro. Montado com as peças já aprovadas do sistema de design; o que é só do painel está no estilo desta prancheta.</p>
+    <p class="texto-2">Cada tela da árvore do painel, em todos os estados, na ordem do fluxograma da frota. Aprovada pelo Jean em 03/12/2026. Começa no claro, o modo do painel; "Escuro" mostra o outro. Montado com as peças já aprovadas do sistema de design; o que é só do painel está no estilo desta prancheta.</p>
     <p class="texto-2">Dados inventados: 12 Centrais pelo código (AVX-0007, AVX-0142…), as casas vendidas pelo número, clientes e instaladores com nomes de exemplo. O painel nunca mostra a vida da casa: só os sinais técnicos, a versão e o projeto da casa.</p>
     <ul class="lista">
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: as seções numa coluna</span><span class="lista__detalhe">No largo, as seções ficam à esquerda, uma embaixo da outra, e "Entregar a casa" separado no fim.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: as seções numa fileira</span><span class="lista__detalhe">No largo, as seções ficam no alto, lado a lado, e "Entregar a casa" no fim da fileira. No celular, as duas variantes são iguais: as seções ficam atrás de "Seções".</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A confirmar</span><span class="lista__detalhe">Os nomes das seções, o formato do código da Central e o nível de confirmação do reset são sugestões, na descrição do PR.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Aprovada pelo Jean</span><span class="lista__detalhe">As seções numa coluna à esquerda, no largo, e "Entregar a casa" separado no fim; no celular, atrás de "Seções".</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Também aprovados</span><span class="lista__detalhe">Os nomes das seções, o código da Central ("AVX-" e 4 algarismos), a busca pelo código, o reset escrevendo o código, os papéis da venda e do suporte e os sinais técnicos sem o tempo ligada.</span></div></li>
     </ul>
   </header>
 
@@ -149,7 +143,7 @@
             <div class="pn-conteudo"><div class="pn-cab"><p class="eyebrow">Centrais</p><h3 class="titulo">As Centrais</h3></div><label class="campo"><span class="rotulo">Achar pelo código</span><input class="campo__entrada" type="text" placeholder="Por exemplo, AVX-0142"></label><div class="grupo"><p class="rotulo">12 Centrais</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#p1a-sem-sinal">AVX-0142</a><span class="lista__detalhe">Versão 2026.11</span></div><span class="selo selo--alerta">Sem sinal</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#p1a-normal">AVX-0007</a><span class="lista__detalhe">Versão 2026.12</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#p1a-normal">AVX-0019</a><span class="lista__detalhe">Versão 2026.12</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#p1a-normal">AVX-0023</a><span class="lista__detalhe">Versão 2026.11</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#p1a-normal">AVX-0031</a><span class="lista__detalhe">Versão 2026.12</span></div><span class="selo selo--ok">Ligada</span></li></ul></div></div>
           </div>
         </div>
-        <p class="tela__nota">A que pede ação primeiro. O suporte acha a Central pelo código que o titular manda ao sac@; o campo de achar é a sugestão para isso.</p>
+        <p class="tela__nota">A que pede ação primeiro. O suporte acha a Central pelo código que o titular manda ao sac@, no campo de achar.</p>
       </figure>
       <figure class="tela" id="p1a-normal">
         <figcaption><span class="tela__codigo">P1a · Uma Central</span><p class="tela__origem">Fluxograma: frota.md, tela P1a; toques: 3 até entrar para consertar</p></figcaption>
@@ -382,7 +376,7 @@
             <div class="pn-conteudo"><a class="link link--alvo" href="#p5-normal">‹ Instaladores</a><div class="pn-cab"><p class="eyebrow">Instaladores</p><h3 class="titulo">Credenciar um instalador</h3></div><div class="pn-form"><label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Nome completo"></label><label class="campo campo--erro"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" value="paula@exemplo" aria-invalid="true" aria-describedby="aj-cred"><span class="campo__ajuda" id="aj-cred">Falta o fim do e-mail, como "paula@exemplo.com".</span></label></div><div class="pn-acoes"><button class="botao botao--principal" type="button">Salvar</button><button class="botao" type="button">Cancelar</button></div></div>
           </div>
         </div>
-        <p class="tela__nota">O formulário mostrado já com um erro, embaixo do campo. Quais dados o credenciamento pede está em "Para registrar depois".</p>
+        <p class="tela__nota">O formulário mostrado já com um erro, embaixo do campo. Os outros dados do credenciamento o Jean ainda define.</p>
       </figure>
       <figure class="tela" id="p7-normal">
         <figcaption><span class="tela__codigo">P7 · Equipe</span><p class="tela__origem">Fluxograma: frota.md, tela P7 (dar ou tirar o papel de venda, suporte ou administrador)</p></figcaption>
@@ -421,7 +415,7 @@
             <div class="pn-conteudo"><a class="link link--alvo" href="#p6-normal">‹ Pedidos</a><div class="pn-cab"><p class="eyebrow">Entregar a casa</p><h3 class="titulo">Casa vendida 0031</h3></div><label class="campo"><span class="rotulo">Para confirmar, escreva o código da Central</span><input class="campo__entrada" type="text" placeholder="AVX-0031"></label><p class="titulo">Apagar tudo da Central AVX-0031?</p><p class="texto-2">Não tem volta. O titular já não pode desistir depois disso.</p><div class="pn-acoes pn-acoes--pilha"><button class="botao botao--perigo botao--largo" type="button">Fazer o reset</button><button class="botao botao--largo" type="button">Agora não</button></div></div>
           </div>
         </div>
-        <p class="tela__nota">O nível mais alto de confirmação: escrever o código. Sugestão; a regra de confirmação está em "Para registrar depois".</p>
+        <p class="tela__nota">O nível mais alto de confirmação: escrever o código da Central.</p>
       </figure>
       <figure class="tela" id="p6-vazio">
         <figcaption><span class="tela__codigo">P6 · Sem pedidos</span><p class="tela__origem">Fluxograma: frota.md, tela P6</p></figcaption>
@@ -441,7 +435,6 @@
   const h = document.documentElement;
   const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   document.querySelectorAll('.modos [data-tema]').forEach(b => b.addEventListener('click', () => { h.dataset.tema = b.dataset.tema; marcar('.modos [data-tema]', b); }));
-  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
 </script>
 </body>
 </html>
