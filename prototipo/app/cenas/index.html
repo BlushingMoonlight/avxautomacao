@@ -42,7 +42,6 @@
     <ul class="lista">
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: a lista</span><span class="lista__detalhe">Cada cena numa linha, com "Ligar" à direita; o nome abre a cena. Como a lista dos ambientes do início.</span></div></li>
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: os blocos</span><span class="lista__detalhe">Cada cena num bloco que liga com 1 toque, como as favoritas do início, e um "Ver" embaixo.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A confirmar</span><span class="lista__detalhe">Onde a pessoa escolhe as favoritas e onde muda ou apaga uma cena ainda são questões abertas. A cena (C1) mostra a sugestão, marcada "A confirmar".</span></div></li>
     </ul>
   </header>
 
@@ -132,14 +131,14 @@
     
     <div class="telas">
       <figure class="tela" id="c1-normal">
-        <figcaption><span class="tela__codigo">C1 · Cena</span><p class="tela__origem">Fluxograma: árvore, tela C1</p></figcaption>
+        <figcaption><span class="tela__codigo">C1 · Cena</span><p class="tela__origem">Fluxograma: árvore, tela C1; toques: favorita 3, mudar 4 mais 1 por estado</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Cinema</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo"><a class="link link--alvo" href="#c-normal">Cenas</a>
             <p class="texto-2">Da entrega · Living</p>
             <button class="botao botao--principal botao--largo" type="button">Ligar</button>
             <div class="grupo"><p class="rotulo">O que ela liga</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Luz do teto</span><span class="lista__detalhe">Apagada</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Pendentes</span><span class="lista__detalhe">Acesas a <span class="numero">20%</span></span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Cortina</span><span class="lista__detalhe">Fechada</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">TV e som</span><span class="lista__detalhe">Ligados</span></div></li></ul></div>
-            <div class="grupo"><p class="rotulo">A confirmar</p>
+            <div class="grupo">
               <button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Nas suas favoritas</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button>
               <button class="botao" type="button">Mudar a cena</button>
             </div>
@@ -147,7 +146,7 @@
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#c1-normal">Casa</a><a class="barra__item" href="#c1-normal" aria-current="page">Cenas</a><a class="barra__item" href="#c1-normal">Segurança</a><a class="barra__item" href="#c1-normal">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Onde a pessoa escolhe as favoritas e onde muda ou apaga uma cena ainda são questões abertas: o desenho mostra a sugestão.</p>
+        <p class="tela__nota">Cada pessoa escolhe as suas favoritas aqui, até 4; com 4, o app pede para tirar uma antes. A titular muda e apaga qualquer cena; o morador adulto, só as das pessoas.</p>
       </figure>
       <figure class="tela" id="c1-mordomo">
         <figcaption><span class="tela__codigo">C1 · Cena do mordomo, com o sim</span><p class="tela__origem">Fluxograma: árvore, tela C1; jornada 10</p></figcaption>
@@ -178,7 +177,7 @@
         <p class="tela__nota">A parte da porta ou do alarme pede o sim antes: 1 toque a mais. Só nas cenas da titular e do morador adulto; a de entrega não tranca. Pelo keypad, essa parte vira um aviso no início.</p>
       </figure>
       <figure class="tela" id="c1-apagar">
-        <figcaption><span class="tela__codigo">C1 · Apagar, confirmar</span><p class="tela__origem">Fluxograma: árvore, regra 7; a confirmar (questão aberta)</p></figcaption>
+        <figcaption><span class="tela__codigo">C1 · Apagar, confirmar</span><p class="tela__origem">Fluxograma: árvore, regra 7; toques: apagar 4</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Café da manhã</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo"><a class="link link--alvo" href="#c-normal">Cenas</a>
@@ -199,10 +198,11 @@
             <p class="texto-2">Quarto do Theo</p>
             <button class="botao botao--principal botao--largo" type="button">Ligar</button>
             <div class="grupo"><p class="rotulo">O que ela liga</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Luz da escrivaninha</span><span class="lista__detalhe">Acesa</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Luz do teto</span><span class="lista__detalhe">Apagada</span></div></li></ul></div>
+            <div class="grupo"><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Nas suas favoritas</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></div>
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#c1-limites">Casa</a><a class="barra__item" href="#c1-limites" aria-current="page">Cenas</a><a class="barra__item" href="#c1-limites">Segurança</a><a class="barra__item" href="#c1-limites">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Só ligar e ver o que ela liga.</p>
+        <p class="tela__nota">Ligar, ver o que ela liga e escolher as próprias favoritas. Sem mudar nem apagar.</p>
       </figure>
     </div>
   </section>
