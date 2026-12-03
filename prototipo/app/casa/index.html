@@ -39,6 +39,8 @@
   .conteudo { display: grid; align-content: start; gap: var(--espaco-5); padding: var(--espaco-4); }
   .grupo { display: grid; gap: var(--espaco-3); }
   .voltar { justify-self: start; }
+  /* Os links soltos do app também são alvos de toque: 44 px no mínimo */
+  .celular a.link { display: inline-flex; align-items: center; min-height: var(--alvo); min-width: var(--alvo); }
 
   /* As cenas favoritas: a ação principal do início, até 4, ligadas com 1 toque */
   .favoritas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
@@ -63,8 +65,8 @@
   [data-variante="b"] .ambientes .botao { align-self: stretch; }
 
   /* O clima do ambiente: descer, o número, subir */
-  .clima { display: flex; align-items: center; gap: var(--espaco-3); }
-  .clima__valor { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); min-width: 5ch; text-align: center; }
+  .clima { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
+  .clima__valor { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); min-width: 5ch; text-align: center; white-space: nowrap; }
   .barra { margin-top: auto; }
   .barra__item--mordomo { color: var(--texto); }
 </style>
@@ -88,7 +90,7 @@
     <p class="texto-2">Dados inventados: a cobertura simulada da demonstração, com a Marina (titular) e o Theo, de 9 anos (morador com limites).</p>
     <ul class="lista">
       <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: a lista</span><span class="lista__detalhe">Os ambientes em lista, com o estado de agora em palavras; o mais perto do fluxograma.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: o resumo</span><span class="lista__detalhe">Um resumo da casa no alto (luzes, portas, alarme, clima) e os ambientes em blocos de dois.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: o resumo</span><span class="lista__detalhe">Um resumo da casa no alto (portas, luzes, alarme) e os ambientes em blocos de dois. O resumo é conteúdo novo no início: escolhida a B, ele entra antes no fluxograma, com uma decisão.</span></div></li>
     </ul>
   </header>
 
@@ -302,9 +304,9 @@
             </div>
             <button class="botao" type="button">Ver a casa em 3D</button>
           </div>
-          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#i-limites" aria-current="page">Casa</a><a class="barra__item" href="#i-limites">Cenas</a><a class="barra__item" href="#i-limites">Ajustes</a></nav>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#i-limites" aria-current="page">Casa</a><a class="barra__item" href="#i-limites">Cenas</a><a class="barra__item" href="#i-limites">Segurança</a><a class="barra__item" href="#i-limites">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Só os ambientes que a titular liberou, sem "A casa agiu", sem Segurança na barra e sem avisos no celular.</p>
+        <p class="tela__nota">Só os ambientes que a titular liberou, sem "A casa agiu" e sem avisos no celular. Na Segurança, ele encontra só as câmeras dos ambientes liberados e o alerta que está acontecendo.</p>
       </figure>
 
       <figure class="tela" id="i-limites-alerta">
@@ -326,9 +328,9 @@
               </ul>
             </div>
           </div>
-          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#i-limites-alerta" aria-current="page">Casa</a><a class="barra__item" href="#i-limites-alerta">Cenas</a><a class="barra__item" href="#i-limites-alerta">Ajustes</a></nav>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#i-limites-alerta" aria-current="page">Casa</a><a class="barra__item" href="#i-limites-alerta">Cenas</a><a class="barra__item" href="#i-limites-alerta">Segurança</a><a class="barra__item" href="#i-limites-alerta">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Vê na tela o alerta que está acontecendo, sem ação e sem mexer na sirene.</p>
+        <p class="tela__nota">Vê na tela o alerta que está acontecendo, sem ação e sem mexer na sirene. O texto do alerta é um exemplo, a escrever com o mordomo.</p>
       </figure>
     </div>
   </section>
@@ -491,7 +493,7 @@
       <figure class="tela" id="a1-normal">
         <figcaption><span class="tela__codigo">A1 · Ambiente, normal</span><p class="tela__origem">Fluxograma: árvore, tela A1; toques: luz 2, clima 2, cortina 2</p></figcaption>
         <div class="celular">
-          <div class="topo"><div class="topo__casa"><span class="topo__nome">Living</span><span class="texto-3">Alguém no ambiente</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Living</span><span class="texto-3">Ambiente</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
             <a class="link voltar" href="#i-normal">Casa</a>
             <div class="grupo">
@@ -503,6 +505,7 @@
                 <span class="selo selo--ok">Ligado</span>
               </div>
             </div>
+            <p class="texto-2">Alguém no ambiente</p>
             <div class="grupo">
               <p class="rotulo">Aparelhos</p>
               <button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Luz do teto</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Acesa</span></button>
@@ -526,7 +529,7 @@
       <figure class="tela" id="a1-vazio">
         <figcaption><span class="tela__codigo">A1 · Ambiente, vazio</span><p class="tela__origem">Fluxograma: árvore, telas A1 e J9</p></figcaption>
         <div class="celular">
-          <div class="topo"><div class="topo__casa"><span class="topo__nome">Lavabo</span><span class="texto-3">Ninguém no ambiente</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Lavabo</span><span class="texto-3">Ambiente</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
             <a class="link voltar" href="#i-normal">Casa</a>
             <div class="estado">
@@ -566,11 +569,11 @@
       <figure class="tela" id="a2-erro">
         <figcaption><span class="tela__codigo">A2 · Aparelho sem resposta</span><p class="tela__origem">Fluxograma: árvore, tela A2</p></figcaption>
         <div class="celular">
-          <div class="topo"><div class="topo__casa"><span class="topo__nome">Cortina</span><span class="texto-3">Suíte</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Cortina</span><span class="texto-3">Living</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo">
-            <a class="link voltar" href="#a1-normal">Suíte</a>
+            <a class="link voltar" href="#a1-normal">Living</a>
             <span class="selo selo--alerta">Sem resposta</span>
-            <p class="texto-2">A cortina não respondeu desde as <span class="numero">16:20</span>. Pode estar sem energia. Se continuar assim, a AVX vê pelo painel.</p>
+            <p class="texto-2">A cortina não respondeu desde as <span class="numero">16:20</span>. Pode estar sem energia. Se continuar, fale com a AVX.</p>
             <button class="botao botao--principal botao--largo" type="button">Tentar de novo</button>
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#a" aria-current="page">Casa</a><a class="barra__item" href="#a">Cenas</a><a class="barra__item" href="#a">Segurança</a><a class="barra__item" href="#a">Ajustes</a></nav>
@@ -584,6 +587,8 @@
   // A página da prancheta: troca o modo e a variante; liga as favoritas e os interruptores, como na tela de verdade.
   const h = document.documentElement;
   const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const temaAgora = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+  marcar('.modos [data-tema]', document.querySelector(`.modos [data-tema="${temaAgora}"]`));
   document.querySelectorAll('.modos [data-tema]').forEach(b => b.addEventListener('click', () => { h.dataset.tema = b.dataset.tema; marcar('.modos [data-tema]', b); }));
   document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
   document.querySelectorAll('.favoritas').forEach(g => g.querySelectorAll('.cena').forEach(c => c.addEventListener('click', () => {
