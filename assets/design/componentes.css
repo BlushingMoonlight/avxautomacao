@@ -301,3 +301,21 @@ body {
   white-space: nowrap;
   font-feature-settings: var(--numeros-iguais);
 }
+
+/* A conversa com o mordomo (a tela M, aprovada pelo Jean em 03/12/2026, a variante B): as falas em balões, a pessoa à
+   direita e o mordomo à esquerda; quem fala e a hora em cima de cada fala; a entrada (escrever, falar e enviar) no fim */
+.conversa { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-3); }
+.fala {
+  display: grid;
+  gap: var(--espaco-1);
+  max-width: 85%;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-2);
+  background: var(--superficie-2);
+  align-self: flex-start;
+}
+.fala p { margin: 0; }
+.fala--pessoa { align-self: flex-end; background: var(--superficie); border: var(--espessura-linha) solid var(--linha); }
+.conversa__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.conversa__entrada { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); margin-top: auto; }
+.conversa__entrada .campo { grid-column: 1 / -1; min-width: 0; }
