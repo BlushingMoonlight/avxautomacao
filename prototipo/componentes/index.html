@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Componentes · Protótipo · AVX</title>
 <!-- Protótipo de design (ADR 0004): os componentes da AVX em todos os estados, com dados inventados (a cobertura
-     simulada da demonstração). Fora do sitemap e com noindex. Os valores vêm só de assets/design/tokens.css. -->
+     simulada da demonstração). Fora do sitemap e com noindex. Os valores vêm só de assets/design/tokens.css.
+     É uma galeria: por isso tem várias ações principais; uma tela de verdade tem uma só. -->
 <link rel="stylesheet" href="../../assets/fontes/fontes.css">
 <link rel="stylesheet" href="../../assets/design/tokens.css">
 <link rel="stylesheet" href="../../assets/design/componentes.css">
@@ -21,10 +22,10 @@
 <body>
 <nav class="modos fileira" aria-label="Superfície e modo">
   <span class="rotulo">Ver como</span>
-  <button class="botao" type="button" data-superficie="site" data-tema="">Site (escuro)</button>
-  <button class="botao" type="button" data-superficie="app" data-tema="escuro">App · escuro</button>
-  <button class="botao" type="button" data-superficie="app" data-tema="claro">App · claro</button>
-  <button class="botao" type="button" data-superficie="painel" data-tema="">Painel (claro)</button>
+  <button class="botao" type="button" data-superficie="site" data-tema="" aria-pressed="false">Site (escuro)</button>
+  <button class="botao" type="button" data-superficie="app" data-tema="escuro" aria-pressed="false">App · escuro</button>
+  <button class="botao" type="button" data-superficie="app" data-tema="claro" aria-pressed="false">App · claro</button>
+  <button class="botao" type="button" data-superficie="painel" data-tema="" aria-pressed="false">Painel (claro)</button>
 </nav>
 
 <main class="pagina">
@@ -65,8 +66,8 @@
     <div class="grade">
       <label class="campo">
         <span class="rotulo">Nome da cena</span>
-        <input class="campo__entrada" type="text" placeholder="Por exemplo, Cinema">
-        <span class="campo__ajuda">Até 30 letras.</span>
+        <input class="campo__entrada" type="text" placeholder="Por exemplo, Cinema" aria-describedby="ajuda-nome">
+        <span class="campo__ajuda" id="ajuda-nome">Até 30 letras.</span>
       </label>
       <label class="campo campo--erro">
         <span class="rotulo">Nome da cena</span>
@@ -79,11 +80,11 @@
   <section class="secao" aria-labelledby="s-interruptor">
     <h2 class="titulo" id="s-interruptor">Interruptor</h2>
     <div class="fileira">
-      <button class="interruptor" type="button" role="switch" aria-checked="true" aria-label="Luz da sala">
-        <span class="interruptor__trilho"></span><span class="interruptor__estado">Acesa</span>
+      <button class="interruptor" type="button" role="switch" aria-checked="true">
+        <span class="interruptor__nome">Luz da sala</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Acesa</span>
       </button>
-      <button class="interruptor" type="button" role="switch" aria-checked="false" aria-label="Luz da varanda">
-        <span class="interruptor__trilho"></span><span class="interruptor__estado">Apagada</span>
+      <button class="interruptor" type="button" role="switch" aria-checked="false">
+        <span class="interruptor__nome">Luz da varanda</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Apagada</span>
       </button>
     </div>
   </section>
@@ -113,7 +114,7 @@
 
   <section class="secao" aria-labelledby="s-avisos">
     <h2 class="titulo" id="s-avisos">Aviso que pede ação</h2>
-    <div class="aviso aviso--alerta" role="status">
+    <div class="aviso aviso--alerta">
       <span class="selo selo--alerta">Atenção</span>
       <p class="aviso__texto">A janela do quarto ficou aberta e vai chover às <span class="numero">18:00</span>.</p>
       <div class="fileira"><button class="botao botao--principal" type="button">Fechar a janela</button></div>
@@ -157,6 +158,7 @@
     const h = document.documentElement;
     h.dataset.superficie = b.dataset.superficie;
     if (b.dataset.tema) h.dataset.tema = b.dataset.tema; else delete h.dataset.tema;
+    document.querySelectorAll('.modos [data-superficie]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   }));
   // O interruptor muda o estado e a palavra.
   document.querySelectorAll('.interruptor').forEach(i => i.addEventListener('click', () => {

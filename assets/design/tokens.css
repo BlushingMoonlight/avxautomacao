@@ -20,7 +20,7 @@
   --bone: #ECE8E1;
   --bone-dim: #B6B2AA;
   --ash: #8D8980;
-  --avx: #DA291C;          /* Vermelho AVX, o acento único */
+  --avx: #DA291C;          /* Vermelho AVX, o acento único; nunca como texto pequeno (cerca de 4:1) */
   --avx-hover: #C1241A;
 
   /* As cores de estado são de interface, não de marca (o alerta separado do acento; pesquisa, seções 5 e 9).
@@ -109,9 +109,11 @@
   --borda-segura-direita: env(safe-area-inset-right, 0px);
 }
 
-/* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). O acento, sobre o papel, passa como
-   texto (4,6:1). Os cinzas do texto são o --ink com transparência, conferidos sobre o papel. */
-:root[data-tema="claro"],
+/* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). Nunca no site, que é só escuro.
+   Os cinzas do texto são o --ink com transparência, conferidos sobre o papel.
+   O acento (Vermelho AVX), nos dois modos, só como texto grande, controle ou régua (3:1): como texto pequeno ele dá
+   cerca de 4:1 sobre o --ink e sobre o --paper, abaixo dos 4,5:1. */
+:root[data-tema="claro"]:not([data-superficie="site"]),
 :root[data-superficie="painel"]:not([data-tema="escuro"]) {
   --fundo: var(--paper);
   --superficie: var(--bone);

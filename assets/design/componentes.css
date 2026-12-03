@@ -80,6 +80,8 @@ body {
 .botao:hover { border-color: var(--texto); }
 .botao--principal { background: var(--acento); border-color: var(--acento); color: var(--texto-sobre-acento); }
 .botao--principal:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
+/* O perigoso e o erro usam o vermelho como borda (3:1) e sempre levam a palavra; o --estado-alerta como borda, no claro,
+   daria só 1,6:1. O alerta de estado (selo e aviso) fica no --estado-alerta, separado do acento. */
 .botao--perigo { border-color: var(--acento); color: var(--texto); }
 .botao--largo { width: 100%; }
 .botao[disabled], .botao[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
@@ -149,6 +151,7 @@ body {
 }
 .interruptor[aria-checked="true"] .interruptor__trilho { background: var(--acento); border-color: var(--acento); }
 .interruptor[aria-checked="true"] .interruptor__trilho::after { background: var(--texto-sobre-acento); transform: translate(calc(var(--alvo) / 2), -50%); }
+.interruptor__nome { font-weight: var(--peso-medio); }
 .interruptor__estado { font-size: var(--letra-pequena); color: var(--texto-2); min-width: 6ch; text-align: left; }
 
 /* O selo de estado: o fundo é a cor de interface, o texto é sempre --ink, e a palavra diz o estado */
