@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-superficie="site" data-variante="a">
+<html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,6 @@
 <link rel="stylesheet" href="../../assets/design/componentes.css">
 <link rel="stylesheet" href="../prancheta.css">
 <style>
-  /* As duas variantes da porta de entrada (H): A, o simulador como ação principal; B, o pedido de proposta */
-  .so-b { display: none; }
-  [data-variante="b"] .so-a { display: none; }
-  [data-variante="b"] .so-b { display: flex; }
 
   /* O site é largo: uma tela por linha, numa janela de navegador desenhada (não é o site) */
   .telas--site { grid-template-columns: 1fr; }
@@ -45,8 +41,14 @@
   .site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
   .site-bloco > p, .site-bloco > h2, .site-bloco > h3 { margin: 0; }
   .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
-  .site-acoes.so-b { display: none; }
-  [data-variante="b"] .site-acoes.so-b { display: flex; }
+
+  /* A faixa das marcas compatíveis: os nomes em texto, que quebram linha, sem logotipo */
+  .site-marcas { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: 0; padding: 0; list-style: none; color: var(--texto-2); font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
+
+  /* O portfólio: o lugar de cada projeto aprovado, sem inventar projeto */
+  .site-portfolio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+  @container (min-width: 44rem) { .site-portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .site-numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
 
   /* O lugar da foto: um espaço vazio com a legenda, nunca uma foto de casa */
   .site-imagem { display: grid; align-content: end; min-height: calc(var(--alvo) * 6); padding: var(--espaco-3); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
@@ -101,24 +103,17 @@
 </style>
 </head>
 <body>
-<nav class="modos fileira" aria-label="Variante">
-  <span class="rotulo">Site só no escuro</span>
-  <span class="rotulo">A porta de entrada</span>
-  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
-  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
-</nav>
 
 <main class="pagina">
   <header class="secao">
     <p class="eyebrow">Site novo · Prancheta</p>
     <h1 class="display">O caminho da venda</h1>
     <hr class="regua">
-    <p class="texto-2">O Início, o simulador e o formulário de contato, cada tela em todos os estados, na ordem do fluxograma da venda: o visitante monta o projeto no simulador, vê o resumo e pede a proposta, ou vai direto ao formulário. Montado com as peças já aprovadas do sistema de design; o que é só do site está no estilo desta prancheta.</p>
+    <p class="texto-2">O Início, o simulador e o formulário de contato, cada tela em todos os estados, na ordem do fluxograma da venda: o visitante monta o projeto no simulador, vê o resumo e pede a proposta, ou vai direto ao formulário. O Início com as seções novas volta para a aprovação do Jean. Montado com as peças já aprovadas do sistema de design; o que é só do site está no estilo desta prancheta.</p>
     <p class="texto-2">Só no escuro, o único modo do site. As frases da marca entram literalmente; o lugar de cada foto é um espaço vazio com a legenda "Imagem ilustrativa". Dados inventados: o projeto de exemplo tem uma sala e uma suíte, e o visitante é a Helena Prado.</p>
     <ul class="lista">
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: o simulador na frente</span><span class="lista__detalhe">A ação principal do Início é montar o projeto; pedir a proposta direto fica ao lado, como link.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: a proposta na frente</span><span class="lista__detalhe">A ação principal do Início é pedir a proposta; o simulador fica ao lado, como link. O resto da página é igual.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Fica de fora</span><span class="lista__detalhe">O portfólio, a faixa de marcas compatíveis, o número do imóvel automatizado e a demonstração do App AVX: nenhum está no caminho da venda do fluxograma. Estão na descrição do PR, para o Jean decidir.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O simulador na frente</span><span class="lista__detalhe">A variante escolhida pelo Jean: a ação principal do Início é montar o projeto; pedir a proposta direto fica ao lado, como link.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Novo nesta versão, para aprovar</span><span class="lista__detalhe">A demonstração do App AVX, a faixa das marcas compatíveis e o portfólio, com o número do imóvel automatizado e a fonte dele. O simulador continua no centro: na ação principal e na chamada final.</span></div></li>
     </ul>
   </header>
 
@@ -141,8 +136,7 @@
               <h2 class="display">A casa que age.</h2>
               <hr class="regua">
               <p class="texto-2">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
-              <div class="site-acoes so-a"><a class="botao botao--principal" href="#c-vazio">Montar meu projeto</a><a class="link link--alvo" href="#f-normal">Pedir proposta direto</a></div>
-              <div class="site-acoes so-b"><a class="botao botao--principal" href="#f-normal">Pedir proposta</a><a class="link link--alvo" href="#c-vazio">Montar no simulador antes</a></div>
+              <div class="site-acoes"><a class="botao botao--principal" href="#c-vazio">Montar meu projeto</a><a class="link link--alvo" href="#f-normal">Pedir proposta direto</a></div>
               <div class="site-imagem"><span class="site-imagem__legenda">Imagem ilustrativa</span></div>
             </div>
 
@@ -168,6 +162,33 @@
             </div>
 
             <div class="site-bloco">
+              <p class="eyebrow">Demonstração · casa simulada</p>
+              <h2 class="titulo">App AVX.</h2>
+              <p class="texto-2">A casa inteira no celular: as cenas, a luz, o clima e a segurança, numa casa simulada, sem cadastro e sem nada guardado.</p>
+              <div class="site-acoes"><a class="botao" href="../../app.html">Abrir a demonstração</a></div>
+            </div>
+
+            <div class="site-bloco">
+              <p class="eyebrow">Integração nativa</p>
+              <div class="marquee"><ul class="site-marcas" aria-label="Marcas compatíveis">
+                <li>Lutron</li><li>Crestron</li><li>Savant</li><li>Control4</li><li>KNX</li><li>Josh.ai</li><li>Sonos</li><li>Bang &amp; Olufsen</li><li>Bowers &amp; Wilkins</li><li>McIntosh</li><li>Harman Kardon</li><li>Bose</li><li>JBL</li><li>Denon</li><li>Marantz</li><li>Apple HomeKit</li><li>Google Home</li><li>Alexa</li><li>Philips Hue</li><li>WEG</li><li>Somfy</li><li>Hunter Douglas</li><li>Intelbras</li><li>Yale</li><li>Ring</li><li>Arlo</li><li>Ubiquiti</li><li>Starlink</li><li>Samsung SmartThings</li><li>LG ThinQ</li>
+              </ul></div>
+              <p class="texto-3">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+            </div>
+
+            <div class="site-bloco">
+              <p class="eyebrow">Portfólio</p>
+              <h2 class="titulo">Residências entregues.</h2>
+              <div class="site-portfolio">
+                <div class="site-imagem"><span class="site-imagem__legenda">Lugar de um projeto aprovado</span></div>
+                <div class="site-imagem"><span class="site-imagem__legenda">Lugar de um projeto aprovado</span></div>
+                <div class="site-imagem"><span class="site-imagem__legenda">Lugar de um projeto aprovado</span></div>
+              </div>
+              <p class="site-numero">valorização estimada de até 11,3%*</p>
+              <p class="texto-3">* Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina. Estimativa, não garantia.</p>
+            </div>
+
+            <div class="site-bloco">
               <p class="eyebrow">Como funciona</p>
               <h2 class="titulo">Do projeto à casa pronta.</h2>
               <ol class="site-passos">
@@ -181,7 +202,7 @@
             <div class="site-bloco">
               <p class="eyebrow">Sem compromisso</p>
               <h2 class="titulo">Inicie seu projeto.</h2>
-              <div class="site-acoes"><a class="botao" href="#f-normal">Ir ao formulário</a></div>
+              <div class="site-acoes"><a class="botao" href="#c-vazio">Montar meu projeto</a><a class="link link--alvo" href="#f-normal">Ir ao formulário</a></div>
             </div>
           </div>
           <footer class="site-rodape">
@@ -195,7 +216,7 @@
             <p class="texto-3">© 2026 AVX</p>
           </footer>
         </div>
-        <p class="tela__nota">Uma ação principal no alto, que muda com a variante. A chamada final leva ao formulário sem competir com ela. As três frases da marca copiadas como estão no padrão. O topo nunca tem ação principal.</p>
+        <p class="tela__nota">Uma ação principal no alto: montar o projeto. Na ordem da página de venda: a promessa, as três frases da marca (copiadas como estão no padrão), a linha AVX, a demonstração do App AVX (abre o app.html), as marcas compatíveis com a linha delas, o portfólio com o número e a fonte do asterisco logo embaixo, como funciona e a chamada final, que volta ao simulador sem competir com a ação do alto. O portfólio mostra só o lugar de cada projeto: os projetos entram quando o Jean aprovar cada um, sem construtora. O topo nunca tem ação principal.</p>
       </figure>
 
       <figure class="tela" id="h-menu">
@@ -358,6 +379,24 @@
         <p class="tela__nota">O pedido é a ação principal; o PDF, do lado, é gerado no próprio aparelho. "Recomeçar o projeto", o perigoso, fica separado das ações de pedir, depois da lista, e pede confirmação. Voltar a montar é pelo topo ("Simulador"). A frase do navegador repete o que a Política diz.</p>
       </figure>
 
+      <figure class="tela" id="c-recomecar">
+        <figcaption><span class="tela__codigo">C · Confirmar o recomeçar</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (o projeto fica só no navegador, até ele apagar ou recomeçar); toques: 2 (recomeçar, confirmar)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#h-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao site-abrir" href="#h-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="titulo">Recomeçar o projeto?</p>
+              <p class="texto-2">Os 2 ambientes e os 7 aparelhos saem deste navegador. Se quiser guardar, baixe o resumo em PDF antes.</p>
+              <div class="site-acoes"><button class="botao botao--perigo" type="button">Recomeçar</button><button class="botao" type="button">Agora não</button></div>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">A confirmação diz o que se perde e como guardar antes. "Recomeçar" no estilo do perigo; "Agora não" volta ao resumo.</p>
+      </figure>
+
       <figure class="tela" id="c-grande">
         <figcaption><span class="tela__codigo">C · O resumo grande demais para a mensagem</span><p class="tela__origem">Fluxograma: venda.md, seção 1 (a mensagem aceita até 3.000 letras: um projeto muito grande pode não caber inteiro)</p></figcaption>
         <div class="janela">
@@ -374,7 +413,7 @@
           </div>
           <div class="sim-fim"><button class="botao" type="button">Baixar o resumo em PDF</button><button class="botao botao--principal" type="button">Solicitar proposta</button></div>
         </div>
-        <p class="tela__nota">Avisa antes de pedir, sem cortar o projeto em silêncio. O texto do aviso é uma sugestão, na descrição do PR. Com o cadastro no banco, o projeto vai como dado e o aviso sai.</p>
+        <p class="tela__nota">Avisa antes de pedir, sem cortar o projeto em silêncio. Com o cadastro no banco, o projeto vai como dado e o aviso sai.</p>
       </figure>
     </div>
   </section>
@@ -534,10 +573,5 @@ Suíte: AVX-Touchpad 1 (1), AVX-H&amp;T (1), AVX-MMWave (1).</textarea><span cla
     </div>
   </section>
 </main>
-<script>
-  const h = document.documentElement;
-  const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
-</script>
 </body>
 </html>
