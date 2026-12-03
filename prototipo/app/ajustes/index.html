@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="app" data-variante="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ajustes · Prancheta do App AVX · AVX</title>
+<!-- Prancheta do App AVX (ADR 0004), seção Ajustes: os assuntos (J), convidar alguém (JC) e as telas J1 a J11, cada
+     uma em todos os estados, lado a lado, para a aprovação da seção inteira. Só os tokens, os componentes
+     (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados inventados (a cobertura simulada da
+     demonstração). Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma de onde veio. -->
+<link rel="stylesheet" href="../../../assets/fontes/fontes.css">
+<link rel="stylesheet" href="../../../assets/design/tokens.css">
+<link rel="stylesheet" href="../../../assets/design/componentes.css">
+<link rel="stylesheet" href="../../prancheta.css">
+<style>
+  /* As duas variantes da lista de assuntos (J): A, uma lista só; B, a mesma ordem em grupos com rótulo */
+  .so-b { display: none; }
+  [data-variante="b"] .so-a { display: none; }
+  [data-variante="b"] .so-b { display: block; }
+  /* O lugar do gêmeo: um espaço vazio, nunca a planta de uma casa */
+  .aj-gemeo { display: grid; place-items: center; min-height: calc(var(--alvo) * 5); }
+</style>
+</head>
+<body>
+<nav class="modos fileira" aria-label="Modo e variante">
+  <span class="rotulo">Ver</span>
+  <button class="botao" type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+  <button class="botao" type="button" data-tema="claro" aria-pressed="false">Claro</button>
+  <span class="rotulo">Assuntos</span>
+  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
+  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
+</nav>
+
+<main class="pagina">
+  <header class="secao">
+    <p class="eyebrow">App AVX · Prancheta · Seção Ajustes</p>
+    <h1 class="display">Ajustes</h1>
+    <hr class="regua">
+    <p class="texto-2">Convidar alguém, as pessoas, as regras, os avisos, os consentimentos, o mordomo, a mensalidade, a Central, os ambientes, o montar a casa e o entregar a casa. Cada tela em todos os estados, na ordem do fluxograma, montada com as peças das seções Casa, Cenas e Segurança, já aprovadas.</p>
+    <p class="texto-2">Dados inventados: a cobertura simulada da demonstração, com a Marina (titular), o Rafael (morador adulto), o Theo, de 9 anos (morador com limites), e o instalador, na casa em instalação.</p>
+    <ul class="lista">
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: a lista</span><span class="lista__detalhe">Os assuntos numa lista só, na ordem da árvore, cada um com como está, em palavra.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: os grupos</span><span class="lista__detalhe">A mesma ordem, em grupos com rótulo: quem usa, a casa sozinha, você e o mordomo, a casa.</span></div></li>
+    </ul>
+  </header>
+
+  <section class="secao" aria-labelledby="s-j">
+    <h2 class="titulo" id="s-j">J · Ajustes</h2>
+    <p class="texto-2">Os assuntos, na ordem da árvore; cada papel encontra só os seus.</p>
+    <div class="telas">
+      <figure class="tela" id="j-titular">
+        <figcaption><span class="tela__codigo">J · Titular</span><p class="tela__origem">Fluxograma: árvore, tela J; toques: abrir um assunto 2</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ajustes</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo">
+            <button class="botao botao--largo" type="button">Convidar alguém</button>
+            <div class="so-a"><div class="grupo"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">5 ligadas, 1 desligada</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">4 itens</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j6-ativa">Mensalidade</a><span class="lista__detalhe"><span class="selo selo--ok">Ativa</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe"><span class="selo selo--ok">Tudo certo</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div><div class="so-b"><div class="grupo"><p class="rotulo">Quem usa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa sozinha</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">5 ligadas, 1 desligada</span></div></li></ul></div><div class="grupo"><p class="rotulo">Você e o mordomo</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">4 itens</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j6-ativa">Mensalidade</a><span class="lista__detalhe"><span class="selo selo--ok">Ativa</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe"><span class="selo selo--ok">Tudo certo</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div>
+            <button class="botao botao--perigo botao--largo" type="button">Entregar a casa</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j-titular">Casa</a><a class="barra__item" href="#j-titular">Cenas</a><a class="barra__item" href="#j-titular">Segurança</a><a class="barra__item" href="#j-titular" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Convidar alguém no alto; os assuntos na ordem da árvore; o "entregar a casa" no fim e separado. Cada linha diz como está o assunto, em palavra.</p>
+      </figure>
+      <figure class="tela" id="j-morador">
+        <figcaption><span class="tela__codigo">J · Morador adulto</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ajustes</span><span class="texto-3">Oi, Rafael</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo">
+            <button class="botao botao--largo" type="button">Convidar alguém</button>
+            <div class="so-a"><div class="grupo"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">Só para ler</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">6 itens</span></div></li></ul></div></div><div class="so-b"><div class="grupo"><p class="rotulo">Quem usa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa sozinha</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">Só para ler</span></div></li></ul></div><div class="grupo"><p class="rotulo">Você e o mordomo</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">6 itens</span></div></li></ul></div></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j-morador">Casa</a><a class="barra__item" href="#j-morador">Cenas</a><a class="barra__item" href="#j-morador">Segurança</a><a class="barra__item" href="#j-morador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Sem mensalidade, A Central, Ambientes e o entregar a casa: são da titular.</p>
+      </figure>
+      <figure class="tela" id="j-limites">
+        <figcaption><span class="tela__codigo">J · Morador com limites</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ajustes</span><span class="texto-3">Oi, Theo</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo">
+            <div class="so-a"><div class="grupo"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Só no App AVX</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">Autorizados pela Marina</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">2 itens</span></div></li></ul></div></div><div class="so-b"><div class="grupo"><p class="rotulo">Você e o mordomo</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Só no App AVX</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">Autorizados pela Marina</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">2 itens</span></div></li></ul></div></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j-limites">Casa</a><a class="barra__item" href="#j-limites">Cenas</a><a class="barra__item" href="#j-limites">Segurança</a><a class="barra__item" href="#j-limites" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Sem convidar e sem pessoas. Vê os consentimentos e o que o mordomo lembra dele, sem mudar.</p>
+      </figure>
+      <figure class="tela" id="j-instalador">
+        <figcaption><span class="tela__codigo">J · Instalador, casa em instalação</span><p class="tela__origem">Fluxograma: árvore, tela J e "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ajustes</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo">
+            <div class="so-a"><div class="grupo"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j11-normal">Montar a casa</a><span class="lista__detalhe">2 de 7 ambientes prontos</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">As da instalação</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe">Os sinais técnicos</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div><div class="so-b"><div class="grupo"><p class="rotulo">Na instalação</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j11-normal">Montar a casa</a><span class="lista__detalhe">2 de 7 ambientes prontos</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa sozinha</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">As da instalação</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe">Os sinais técnicos</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j-instalador">Casa</a><a class="barra__item" href="#j-instalador">Cenas</a><a class="barra__item" href="#j-instalador">Segurança</a><a class="barra__item" href="#j-instalador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">"Montar a casa" vem primeiro e some na entrega. O instalador não tem o mordomo.</p>
+      </figure>
+      <figure class="tela" id="j-sem-internet">
+        <figcaption><span class="tela__codigo">J · Sem internet</span><p class="tela__origem">Fluxograma: árvore, "Sem internet e fora de casa"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ajustes</span><span class="texto-3">Sem internet</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo">
+            <div class="aviso"><span class="selo">Sem internet</span><p class="aviso__texto">Os ajustes da casa seguem funcionando. A mensalidade e o pedido de entregar a casa esperam a internet voltar.</p></div>
+            <button class="botao botao--largo" type="button">Convidar alguém</button>
+            <div class="so-a"><div class="grupo"><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">5 ligadas, 1 desligada</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">4 itens</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j6-ativa">Mensalidade</a><span class="lista__detalhe"><span class="selo selo--ok">Ativa</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe"><span class="selo selo--alerta">Sem internet</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div><div class="so-b"><div class="grupo"><p class="rotulo">Quem usa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1-normal">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa sozinha</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2-normal">Regras</a><span class="lista__detalhe">5 ligadas, 1 desligada</span></div></li></ul></div><div class="grupo"><p class="rotulo">Você e o mordomo</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j3-normal">Avisos</a><span class="lista__detalhe">Silêncio das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j4-normal">Consentimentos</a><span class="lista__detalhe">2 dados, 1 não</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j5-normal">Nome do mordomo</a><span class="lista__detalhe">Íris</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-normal">O que o mordomo lembra</a><span class="lista__detalhe">4 itens</span></div></li></ul></div><div class="grupo"><p class="rotulo">A casa</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j6-ativa">Mensalidade</a><span class="lista__detalhe"><span class="selo selo--ok">Ativa</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j7-normal">A Central</a><span class="lista__detalhe"><span class="selo selo--alerta">Sem internet</span></span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-normal">Ambientes</a><span class="lista__detalhe">7 ambientes</span></div></li></ul></div></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j-sem-internet">Casa</a><a class="barra__item" href="#j-sem-internet">Cenas</a><a class="barra__item" href="#j-sem-internet">Segurança</a><a class="barra__item" href="#j-sem-internet" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-jc">
+    <h2 class="titulo" id="s-jc">JC · Convidar alguém</h2>
+    <div class="telas">
+      <figure class="tela" id="jc-normal">
+        <figcaption><span class="tela__codigo">JC · Convidar alguém</span><p class="tela__origem">Fluxograma: jornada 1; toques: 4 (Ajustes › Convidar alguém › o celular › enviar)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Convidar alguém</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <label class="campo"><span class="rotulo">Celular</span><input class="campo__entrada" type="text" value=""><span class="campo__ajuda">Quem você convidar entra pelo celular, com um código.</span></label>
+            <div class="grupo"><p class="rotulo">Como</p><div class="fileira" role="group" aria-label="Papel"><button class="botao" type="button" aria-pressed="true">Morador</button><button class="botao" type="button" aria-pressed="false">Morador com limites</button></div><p class="texto-3">Escolhido: morador.</p></div>
+            <button class="botao botao--principal botao--largo" type="button">Enviar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#jc-normal">Casa</a><a class="barra__item" href="#jc-normal">Cenas</a><a class="barra__item" href="#jc-normal">Segurança</a><a class="barra__item" href="#jc-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Enviar abre o compartilhar do celular, com a mensagem pronta: quem convidou e o código, sem nada da casa. O convite vale 7 dias. Só a titular convida um morador com limites.</p>
+      </figure>
+      <figure class="tela" id="jc-morador">
+        <figcaption><span class="tela__codigo">JC · Morador adulto convida</span><p class="tela__origem">Fluxograma: jornada 1</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Convidar alguém</span><span class="texto-3">Oi, Rafael</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-morador">Ajustes</a>
+            <label class="campo"><span class="rotulo">Celular</span><input class="campo__entrada" type="text" value=""><span class="campo__ajuda">Quem você convidar entra pelo celular, com um código, como morador.</span></label>
+            <button class="botao botao--principal botao--largo" type="button">Enviar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#jc-morador">Casa</a><a class="barra__item" href="#jc-morador">Cenas</a><a class="barra__item" href="#jc-morador">Segurança</a><a class="barra__item" href="#jc-morador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O morador adulto convida só como morador.</p>
+      </figure>
+      <figure class="tela" id="jc-erro">
+        <figcaption><span class="tela__codigo">JC · Erro no celular</span><p class="tela__origem">Fluxograma: jornada 1</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Convidar alguém</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <label class="campo campo--erro"><span class="rotulo">Celular</span><input class="campo__entrada" type="text" value="11 9"><span class="campo__ajuda">Confira o número: faltam dígitos.</span></label>
+            <div class="grupo"><p class="rotulo">Como</p><div class="fileira" role="group" aria-label="Papel"><button class="botao" type="button" aria-pressed="true">Morador</button><button class="botao" type="button" aria-pressed="false">Morador com limites</button></div><p class="texto-3">Escolhido: morador.</p></div>
+            <button class="botao botao--principal botao--largo" type="button">Enviar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#jc-erro">Casa</a><a class="barra__item" href="#jc-erro">Cenas</a><a class="barra__item" href="#jc-erro">Segurança</a><a class="barra__item" href="#jc-erro" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j1">
+    <h2 class="titulo" id="s-j1">J1 · Pessoas</h2>
+    <div class="telas">
+      <figure class="tela" id="j1-normal">
+        <figcaption><span class="tela__codigo">J1 · Pessoas</span><p class="tela__origem">Fluxograma: árvore, tela J1; jornadas 1 e 18; toques: compartilhar o aviso 3</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Pessoas</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <div class="grupo"><p class="rotulo">Titular</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Marina</span><span class="lista__detalhe">Você</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Moradores</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1a-rafael">Rafael</a><span class="lista__detalhe">Morador</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j1a-theo">Theo</a><span class="lista__detalhe">Morador com limites</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Convites</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O celular que termina em 43</span><span class="lista__detalhe">Morador · convidado pelo Rafael · vale até 10/12</span></div><button class="botao" type="button">Cancelar</button></li></ul></div>
+            <button class="botao botao--principal botao--largo" type="button">Convidar</button>
+            <button class="botao botao--largo" type="button">Compartilhar o aviso para hóspedes e funcionários</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1-normal">Casa</a><a class="barra__item" href="#j1-normal">Cenas</a><a class="barra__item" href="#j1-normal">Segurança</a><a class="barra__item" href="#j1-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O convite pendente mostra o prazo; a titular cancela, e quem convidou reenvia. O aviso para hóspedes e funcionários abre o compartilhar do celular, com o texto pronto.</p>
+      </figure>
+      <figure class="tela" id="j1-morador">
+        <figcaption><span class="tela__codigo">J1 · Morador adulto</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Pessoas</span><span class="texto-3">Oi, Rafael</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-morador">Ajustes</a>
+            <div class="grupo"><p class="rotulo">Titular</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Marina</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Moradores</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Rafael</span><span class="lista__detalhe">Você</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Theo</span><span class="lista__detalhe">Morador com limites</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Convites</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O celular que termina em 43</span><span class="lista__detalhe">Morador · venceu em 01/12</span></div><button class="botao" type="button">Reenviar</button></li></ul></div>
+            <button class="botao botao--principal botao--largo" type="button">Convidar</button>
+            <button class="botao botao--largo" type="button">Compartilhar o aviso para hóspedes e funcionários</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1-morador">Casa</a><a class="barra__item" href="#j1-morador">Cenas</a><a class="barra__item" href="#j1-morador">Segurança</a><a class="barra__item" href="#j1-morador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O Rafael reenvia o convite que ele fez. Não abre as pessoas: papel, limites e tirar são da titular.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j1a">
+    <h2 class="titulo" id="s-j1a">J1a · Uma pessoa</h2>
+    <p class="texto-2">Só a titular abre uma pessoa.</p>
+    <div class="telas">
+      <figure class="tela" id="j1a-theo">
+        <figcaption><span class="tela__codigo">J1a · O morador com limites</span><p class="tela__origem">Fluxograma: árvore, tela J1a</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Theo</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j1-normal">Pessoas</a>
+            <div class="grupo"><p class="rotulo">Papel</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Com limites</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button></div>
+            <div class="grupo"><p class="rotulo">Ambientes liberados</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Quarto do Theo</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Living</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Varanda</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></div>
+            <div class="grupo"><p class="rotulo">Consentimentos dele</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O mordomo na nuvem</span><span class="lista__detalhe"><span class="selo selo--ok">Dado</span></span></div><button class="botao" type="button">Retirar</button></li></ul></div>
+            <a class="link link--alvo" href="#j10-limites">O que o mordomo lembra dele</a>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+            <button class="botao botao--perigo botao--largo" type="button">Tirar o Theo da casa</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1a-theo">Casa</a><a class="barra__item" href="#j1a-theo">Cenas</a><a class="barra__item" href="#j1a-theo">Segurança</a><a class="barra__item" href="#j1a-theo" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">A titular dá e retira os consentimentos do morador com limites, como responsável, e corrige e apaga o que o mordomo lembra dele. O tirar fica no fim e separado.</p>
+      </figure>
+      <figure class="tela" id="j1a-rafael">
+        <figcaption><span class="tela__codigo">J1a · Um morador</span><p class="tela__origem">Fluxograma: árvore, tela J1a; jornada 20; toques: tirar 5</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Rafael</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j1-normal">Pessoas</a>
+            <div class="grupo"><p class="rotulo">Papel</p><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Com limites</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></div>
+            <button class="botao botao--largo" type="button">Passar a titularidade ao Rafael</button>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+            <button class="botao botao--perigo botao--largo" type="button">Tirar o Rafael da casa</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1a-rafael">Casa</a><a class="barra__item" href="#j1a-rafael">Cenas</a><a class="barra__item" href="#j1a-rafael">Segurança</a><a class="barra__item" href="#j1a-rafael" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Os consentimentos do morador adulto são dele: a titular não os vê aqui.</p>
+      </figure>
+      <figure class="tela" id="j1a-tirar">
+        <figcaption><span class="tela__codigo">J1a · Tirar, confirmar</span><p class="tela__origem">Fluxograma: jornada 20; árvore, regra 7</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Rafael</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j1a-rafael">Rafael</a>
+            <p class="titulo">Tirar o Rafael da casa?</p>
+            <p class="texto-2">Ele perde o acesso à casa. As conversas e as fotos dele com o mordomo por mensagem são apagadas, e o que ele contou ao mordomo também. Não volta atrás.</p>
+            <button class="botao botao--perigo botao--largo" type="button">Tirar</button>
+            <button class="botao botao--largo" type="button">Agora não</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1a-tirar">Casa</a><a class="barra__item" href="#j1a-tirar">Cenas</a><a class="barra__item" href="#j1a-tirar">Segurança</a><a class="barra__item" href="#j1a-tirar" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j1a-titularidade">
+        <figcaption><span class="tela__codigo">J1a · Passar a titularidade, confirmar</span><p class="tela__origem">Fluxograma: árvore, tela J1a</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Rafael</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j1a-rafael">Rafael</a>
+            <p class="titulo">Passar a titularidade ao Rafael?</p>
+            <p class="texto-2">Você continua como moradora, até o Rafael tirar você.</p>
+            <button class="botao botao--principal botao--largo" type="button">Passar a titularidade</button>
+            <button class="botao botao--largo" type="button">Agora não</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j1a-titularidade">Casa</a><a class="barra__item" href="#j1a-titularidade">Cenas</a><a class="barra__item" href="#j1a-titularidade">Segurança</a><a class="barra__item" href="#j1a-titularidade" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j2">
+    <h2 class="titulo" id="s-j2">J2 · Regras</h2>
+    <p class="texto-2">E uma regra (J2a).</p>
+    <div class="telas">
+      <figure class="tela" id="j2-normal">
+        <figcaption><span class="tela__codigo">J2 · Regras</span><p class="tela__origem">Fluxograma: árvore, tela J2; casa, seção 4; toques: desligar uma automação 3</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Regras</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">A luz que segue o sol</a><span class="lista__detalhe">Da instalação</span></div><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Ligada</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">Chegar em casa</a><span class="lista__detalhe">Da Marina</span></div><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Ligada</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">As cortinas com o sol</a><span class="lista__detalhe">Da instalação</span></div><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Ligada</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j2-normal">Casa</a><a class="barra__item" href="#j2-normal">Cenas</a><a class="barra__item" href="#j2-normal">Segurança</a><a class="barra__item" href="#j2-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Cada regra com a origem e se está ligada, em palavra. Ligar e desligar vale na hora. O nome abre a regra.</p>
+      </figure>
+      <figure class="tela" id="j2-parada">
+        <figcaption><span class="tela__codigo">J2 · A regra parada, sem a mensalidade</span><p class="tela__origem">Fluxograma: casa, seção 4; jornada 16</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Regras</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">A luz que segue o sol</a><span class="lista__detalhe">Da instalação</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">Chegar em casa</a><span class="lista__detalhe">Parada: precisa da mensalidade</span></div><button class="botao" type="button">Assinar</button></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j2-parada">Casa</a><a class="barra__item" href="#j2-parada">Cenas</a><a class="barra__item" href="#j2-parada">Segurança</a><a class="barra__item" href="#j2-parada" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">A regra de chegar e sair para sem a mensalidade, com o motivo escrito; a titular vê o caminho para assinar. As outras seguem.</p>
+      </figure>
+      <figure class="tela" id="j2-morador">
+        <figcaption><span class="tela__codigo">J2 · Morador adulto, só para ler</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Regras</span><span class="texto-3">Oi, Rafael</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-morador">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A luz que segue o sol</span><span class="lista__detalhe">Da instalação</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Chegar em casa</span><span class="lista__detalhe">Da Marina</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">As cortinas com o sol</span><span class="lista__detalhe">Da instalação</span></div><span class="selo">Desligada</span></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j2-morador">Casa</a><a class="barra__item" href="#j2-morador">Cenas</a><a class="barra__item" href="#j2-morador">Segurança</a><a class="barra__item" href="#j2-morador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O morador lê as regras; quem liga e desliga é a titular.</p>
+      </figure>
+      <figure class="tela" id="j2-instalador">
+        <figcaption><span class="tela__codigo">J2 · Instalador</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"; casa, seção 4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Regras</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-instalador">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j2a-normal">A luz que segue o sol</a><span class="lista__detalhe">Da instalação</span></div><span class="selo selo--ok">Ligada</span></li></ul>
+            <button class="botao botao--principal botao--largo" type="button">Montar uma regra</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j2-instalador">Casa</a><a class="barra__item" href="#j2-instalador">Cenas</a><a class="barra__item" href="#j2-instalador">Segurança</a><a class="barra__item" href="#j2-instalador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O instalador monta as automações da instalação; elas rodam desde a entrega.</p>
+      </figure>
+      <figure class="tela" id="j2a-normal">
+        <figcaption><span class="tela__codigo">J2a · Uma regra</span><p class="tela__origem">Fluxograma: árvore, tela J2a; casa, seção 4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Chegar em casa</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j2-normal">Regras</a>
+            <div class="grupo"><p class="rotulo">Quando</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Alguém chega em casa</span><span class="lista__detalhe">Pela localização do celular</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Se</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Depois das <span class="numero">18:00</span></span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">Faça</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Ligar a cena Bom fim de tarde</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">O celular de cada um</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Marina</span><span class="lista__detalhe"><span class="selo selo--ok">Consentiu</span></span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Rafael</span><span class="lista__detalhe"><span class="selo">Ainda não</span></span></div>None</li></ul></div>
+            <div class="grupo"><p class="rotulo">Mensalidade</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Ativa</span><span class="lista__detalhe">A regra de chegar e sair precisa dela</span></div></li></ul></div>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j2a-normal">Casa</a><a class="barra__item" href="#j2a-normal">Cenas</a><a class="barra__item" href="#j2a-normal">Segurança</a><a class="barra__item" href="#j2a-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Sem o consentimento do Rafael, a regra ignora o celular dele e segue com o da Marina.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j3">
+    <h2 class="titulo" id="s-j3">J3 · Avisos</h2>
+    <div class="telas">
+      <figure class="tela" id="j3-normal">
+        <figcaption><span class="tela__codigo">J3 · Avisos</span><p class="tela__origem">Fluxograma: árvore, tela J3; jornada 2; toques: escolher 3</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Avisos</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <div class="grupo"><p class="rotulo">Segurança</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Os sensores de segurança</span><span class="lista__detalhe">Sempre, nos dois canais. Não se desliga nem silencia.</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">A cena nova do mordomo</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">No App AVX</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Por mensagem</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></div>
+            <div class="grupo"><p class="rotulo">O que o mordomo fez</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">No App AVX</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button><button class="interruptor" type="button" role="switch" aria-checked="false"><span class="interruptor__nome">Por mensagem</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Não</span></button></div>
+            <div class="grupo"><p class="rotulo">A casa vazia, destrancada ou desarmada</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">No App AVX</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Por mensagem</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button></div>
+            <div class="grupo"><p class="rotulo">Horário de silêncio</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Das <span class="numero">22:00</span> às <span class="numero">07:00</span></span><span class="lista__detalhe">O que chegar nesse tempo espera no início</span></div><button class="botao" type="button">Mudar</button></li></ul></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j3-normal">Casa</a><a class="barra__item" href="#j3-normal">Cenas</a><a class="barra__item" href="#j3-normal">Segurança</a><a class="barra__item" href="#j3-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Vale na hora, sem salvar. A lista completa tem também o número desconhecido e o convite feito pelo mordomo (a titular) e a regra parada. "Por mensagem" é o canal de mensagens do mordomo.</p>
+      </figure>
+      <figure class="tela" id="j3-limites">
+        <figcaption><span class="tela__codigo">J3 · Morador com limites</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Avisos</span><span class="texto-3">Oi, Theo</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-limites">Ajustes</a>
+            <div class="grupo"><p class="rotulo">O que o mordomo fez</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">No App AVX</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Sim</span></button></div>
+            <div class="grupo"><p class="rotulo">Horário de silêncio</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Das <span class="numero">22:00</span> às <span class="numero">07:00</span></span></div><button class="botao" type="button">Mudar</button></li></ul></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j3-limites">Casa</a><a class="barra__item" href="#j3-limites">Cenas</a><a class="barra__item" href="#j3-limites">Segurança</a><a class="barra__item" href="#j3-limites" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Só a notificação do App AVX. O alerta de segurança ele vê na tela, sem aviso no celular.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j4">
+    <h2 class="titulo" id="s-j4">J4 · Consentimentos</h2>
+    <div class="telas">
+      <figure class="tela" id="j4-normal">
+        <figcaption><span class="tela__codigo">J4 · Consentimentos</span><p class="tela__origem">Fluxograma: árvore, tela J4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Consentimentos</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O mordomo na nuvem</span><span class="lista__detalhe">A voz, os pedidos, o contexto e as fotos das câmeras vão à OpenAI, só na hora.<br><span class="selo selo--ok">Dado</span></span></div><button class="botao" type="button">Retirar</button></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">As mensagens com o mordomo</span><span class="lista__detalhe">As conversas e as fotos ficam guardadas fora da casa, até você retirar.<br><span class="selo selo--ok">Dado</span></span></div><button class="botao" type="button">Retirar</button></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A localização do celular</span><span class="lista__detalhe">Para a regra de chegar e sair.<br><span class="selo">Não dado</span></span></div><button class="botao" type="button">Dar</button></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j4-normal">Casa</a><a class="barra__item" href="#j4-normal">Cenas</a><a class="barra__item" href="#j4-normal">Segurança</a><a class="barra__item" href="#j4-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Um por finalidade, cada um com o que autoriza. Sem um deles, a casa funciona, e só aquela parte para.</p>
+      </figure>
+      <figure class="tela" id="j4-retirar">
+        <figcaption><span class="tela__codigo">J4 · Retirar, confirmar</span><p class="tela__origem">Fluxograma: árvore, tela J4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Consentimentos</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j4-normal">Consentimentos</a>
+            <p class="titulo">Retirar o consentimento das mensagens?</p>
+            <p class="texto-2">O mordomo deixa de responder por mensagem, e as conversas e as fotos guardadas são apagadas.</p>
+            <button class="botao botao--principal botao--largo" type="button">Retirar</button>
+            <button class="botao botao--largo" type="button">Agora não</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j4-retirar">Casa</a><a class="barra__item" href="#j4-retirar">Cenas</a><a class="barra__item" href="#j4-retirar">Segurança</a><a class="barra__item" href="#j4-retirar" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j4-limites">
+        <figcaption><span class="tela__codigo">J4 · Morador com limites</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Consentimentos</span><span class="texto-3">Oi, Theo</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-limites">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O mordomo na nuvem</span><span class="lista__detalhe">Autorizado pela Marina.<br><span class="selo selo--ok">Dado</span></span></div></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j4-limites">Casa</a><a class="barra__item" href="#j4-limites">Cenas</a><a class="barra__item" href="#j4-limites">Segurança</a><a class="barra__item" href="#j4-limites" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Ele vê o que está autorizado; quem dá e retira é a titular.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j5">
+    <h2 class="titulo" id="s-j5">J5 · Nome do mordomo</h2>
+    <div class="telas">
+      <figure class="tela" id="j5-normal">
+        <figcaption><span class="tela__codigo">J5 · Nome do mordomo</span><p class="tela__origem">Fluxograma: árvore, tela J5</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Nome do mordomo</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" value="Íris"><span class="campo__ajuda">É o nome que aparece na conversa e que ele atende pela voz.</span></label>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j5-normal">Casa</a><a class="barra__item" href="#j5-normal">Cenas</a><a class="barra__item" href="#j5-normal">Segurança</a><a class="barra__item" href="#j5-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j5-vazio">
+        <figcaption><span class="tela__codigo">J5 · Sem nome</span><p class="tela__origem">Fluxograma: árvore, tela J5</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Nome do mordomo</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" value=""><span class="campo__ajuda">Ainda sem nome: ele atende por mordomo.</span></label>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j5-vazio">Casa</a><a class="barra__item" href="#j5-vazio">Cenas</a><a class="barra__item" href="#j5-vazio">Segurança</a><a class="barra__item" href="#j5-vazio" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j10">
+    <h2 class="titulo" id="s-j10">J10 · O que o mordomo lembra</h2>
+    <div class="telas">
+      <figure class="tela" id="j10-normal">
+        <figcaption><span class="tela__codigo">J10 · O que o mordomo lembra</span><p class="tela__origem">Fluxograma: árvore, tela J10; jornada 19; toques: ver 2, apagar um item 3</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">O que o mordomo lembra</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p class="texto-2">O que você contou de si, do mais novo para o mais antigo.</p>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-corrigir">Gosta da sala a 23 graus</a><span class="lista__detalhe">28/11</span></div><button class="botao" type="button">Apagar</button></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-corrigir">Lê na varanda depois do almoço</a><span class="lista__detalhe">25/11</span></div><button class="botao" type="button">Apagar</button></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j10-corrigir">Acorda às 06:30 nos dias de semana</a><span class="lista__detalhe">20/11</span></div><button class="botao" type="button">Apagar</button></li></ul>
+            <button class="botao botao--perigo botao--largo" type="button">Apagar tudo</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j10-normal">Casa</a><a class="barra__item" href="#j10-normal">Cenas</a><a class="barra__item" href="#j10-normal">Segurança</a><a class="barra__item" href="#j10-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">A lista é só da própria pessoa. O texto abre o corrigir; o apagar tudo fica no fim.</p>
+      </figure>
+      <figure class="tela" id="j10-corrigir">
+        <figcaption><span class="tela__codigo">J10 · Corrigir um item</span><p class="tela__origem">Fluxograma: árvore, tela J10; jornada 19</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">O que o mordomo lembra</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j10-normal">O que o mordomo lembra</a>
+            <label class="campo"><span class="rotulo">O que o mordomo lembra</span><input class="campo__entrada" type="text" value="Gosta da sala a 22 graus"></label>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j10-corrigir">Casa</a><a class="barra__item" href="#j10-corrigir">Cenas</a><a class="barra__item" href="#j10-corrigir">Segurança</a><a class="barra__item" href="#j10-corrigir" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j10-vazio">
+        <figcaption><span class="tela__codigo">J10 · Vazio</span><p class="tela__origem">Fluxograma: árvore, tela J10</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">O que o mordomo lembra</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <div class="estado"><p class="estado__titulo">O mordomo ainda não guardou nada sobre você</p><p class="estado__texto">Quando você contar algo de si, como a temperatura de que gosta, aparece aqui.</p></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j10-vazio">Casa</a><a class="barra__item" href="#j10-vazio">Cenas</a><a class="barra__item" href="#j10-vazio">Segurança</a><a class="barra__item" href="#j10-vazio" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j10-limites">
+        <figcaption><span class="tela__codigo">J10 · Morador com limites</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">O que o mordomo lembra</span><span class="texto-3">Oi, Theo</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-limites">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Estuda no quarto depois da escola</span><span class="lista__detalhe">27/11</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Gosta da luz da escrivaninha acesa</span><span class="lista__detalhe">22/11</span></div></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j10-limites">Casa</a><a class="barra__item" href="#j10-limites">Cenas</a><a class="barra__item" href="#j10-limites">Segurança</a><a class="barra__item" href="#j10-limites" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Ele vê a própria lista, sem mudar; a titular corrige e apaga, por Pessoas › Theo.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j6">
+    <h2 class="titulo" id="s-j6">J6 · Mensalidade</h2>
+    <p class="texto-2">Só a titular.</p>
+    <div class="telas">
+      <figure class="tela" id="j6-ativa">
+        <figcaption><span class="tela__codigo">J6 · Mensalidade ativa</span><p class="tela__origem">Fluxograma: árvore, tela J6</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Mensalidade</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p><span class="selo selo--ok">Ativa</span></p>
+            <div class="grupo"><p class="rotulo">O que ela libera</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O mordomo na nuvem</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O acesso de fora de casa</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A regra de chegar e sair</span></div></li></ul></div>
+            <button class="botao botao--largo" type="button">Cancelar a mensalidade</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j6-ativa">Casa</a><a class="barra__item" href="#j6-ativa">Cenas</a><a class="barra__item" href="#j6-ativa">Segurança</a><a class="barra__item" href="#j6-ativa" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Dentro de casa, a casa funciona inteira com ou sem ela. O cancelar segue o caminho do mordomo.md (o mordomo não cancela).</p>
+      </figure>
+      <figure class="tela" id="j6-parada">
+        <figcaption><span class="tela__codigo">J6 · Parada</span><p class="tela__origem">Fluxograma: árvore, tela J6; jornada 16; toques: assinar 3</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Mensalidade</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Parada</span><p class="aviso__texto">O último pagamento não passou. O mordomo na nuvem, o acesso de fora e a regra de chegar e sair pararam.</p></div>
+            <button class="botao botao--principal botao--largo" type="button">Assinar de novo</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j6-parada">Casa</a><a class="barra__item" href="#j6-parada">Cenas</a><a class="barra__item" href="#j6-parada">Segurança</a><a class="barra__item" href="#j6-parada" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j6-sem">
+        <figcaption><span class="tela__codigo">J6 · Sem mensalidade</span><p class="tela__origem">Fluxograma: árvore, tela J6; instalação</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Mensalidade</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p><span class="selo">Sem mensalidade</span></p>
+            <div class="grupo"><p class="rotulo">O que ela libera</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O mordomo na nuvem</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O acesso de fora de casa</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A regra de chegar e sair</span></div></li></ul></div>
+            <button class="botao botao--principal botao--largo" type="button">Assinar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j6-sem">Casa</a><a class="barra__item" href="#j6-sem">Cenas</a><a class="barra__item" href="#j6-sem">Segurança</a><a class="barra__item" href="#j6-sem" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">A mensalidade é opcional: a titular assina quando quiser.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j7">
+    <h2 class="titulo" id="s-j7">J7 · A Central</h2>
+    <div class="telas">
+      <figure class="tela" id="j7-normal">
+        <figcaption><span class="tela__codigo">J7 · A Central</span><p class="tela__origem">Fluxograma: árvore, tela J7; frota</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">A Central</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p><span class="selo selo--ok">Tudo certo</span></p>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Ligada</span></div><span class="selo selo--ok">Sim</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Internet</span></div><span class="selo selo--ok">Conectada</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Espaço</span></div><span class="selo selo--ok">Com folga</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Temperatura</span></div><span class="selo selo--ok">Normal</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Versão</span></div><span class="selo selo--ok">Em dia</span></li></ul>
+            <div class="grupo"><p class="rotulo">O código da Central</p><p class="numero">AVX-7K2Q</p><p class="texto-3">Para pedir ajuda, escreva para sac@avxautomacao.com.br com este código.</p></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j7-normal">Casa</a><a class="barra__item" href="#j7-normal">Cenas</a><a class="barra__item" href="#j7-normal">Segurança</a><a class="barra__item" href="#j7-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Um resumo simples, só para ler. O suporte acha a Central pelo código.</p>
+      </figure>
+      <figure class="tela" id="j7-problema">
+        <figcaption><span class="tela__codigo">J7 · Sem internet</span><p class="tela__origem">Fluxograma: árvore, tela J7; frota</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">A Central</span><span class="texto-3">Sem internet</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem internet</span><p class="aviso__texto">A Central está sem internet há 2 horas. A casa segue funcionando dentro de casa.</p></div>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Ligada</span></div><span class="selo selo--ok">Sim</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Internet</span></div><span class="selo selo--alerta">Sem internet</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Espaço</span></div><span class="selo selo--ok">Com folga</span></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j7-problema">Casa</a><a class="barra__item" href="#j7-problema">Cenas</a><a class="barra__item" href="#j7-problema">Segurança</a><a class="barra__item" href="#j7-problema" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j7-instalador">
+        <figcaption><span class="tela__codigo">J7 · Instalador, os sinais técnicos</span><p class="tela__origem">Fluxograma: árvore, "O que cada papel encontra"; instalação</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">A Central</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-instalador">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Ligada</span><span class="lista__detalhe">Há <span class="numero">3</span> dias</span></div><span class="selo selo--ok">Sim</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Internet</span><span class="lista__detalhe">Pelo cabo</span></div><span class="selo selo--ok">Conectada</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Espaço</span><span class="lista__detalhe"><span class="numero">82%</span> livre</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Temperatura</span><span class="lista__detalhe"><span class="numero">48 °C</span></span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Versão</span><span class="lista__detalhe"><span class="numero">2026.12.1</span></span></div></li></ul>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j7-instalador">Casa</a><a class="barra__item" href="#j7-instalador">Cenas</a><a class="barra__item" href="#j7-instalador">Segurança</a><a class="barra__item" href="#j7-instalador" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O instalador vê os sinais técnicos daquela Central até a entrega.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j9">
+    <h2 class="titulo" id="s-j9">J9 · Ambientes</h2>
+    <p class="texto-2">A titular, depois da entrega; o instalador, na casa em instalação.</p>
+    <div class="telas">
+      <figure class="tela" id="j9-normal">
+        <figcaption><span class="tela__codigo">J9 · Ambientes</span><p class="tela__origem">Fluxograma: árvore, tela J9; toques: renomear 4, criar 4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Ambientes</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-renomear">Living</a><span class="lista__detalhe">Luz, cortina, TV e som</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-renomear">Cozinha</a><span class="lista__detalhe">Luz e sensores</span></div></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j9-renomear">Quarto do Theo</a><span class="lista__detalhe">Luz e clima</span></div></li></ul>
+            <button class="botao botao--principal botao--largo" type="button">Criar ambiente</button>
+            <p class="texto-3">A planta e o lugar dos aparelhos mudam com a equipe da AVX: peça pelo sac@avxautomacao.com.br.</p>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j9-normal">Casa</a><a class="barra__item" href="#j9-normal">Cenas</a><a class="barra__item" href="#j9-normal">Segurança</a><a class="barra__item" href="#j9-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O nome abre o renomear. Renomear e criar são exceções de toques aceitas.</p>
+      </figure>
+      <figure class="tela" id="j9-renomear">
+        <figcaption><span class="tela__codigo">J9 · Renomear</span><p class="tela__origem">Fluxograma: árvore, tela J9</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Living</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j9-normal">Ambientes</a>
+            <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" value="Living"><span class="campo__ajuda">É o nome que aparece em toda a casa e que o mordomo entende pela voz.</span></label>
+            <button class="botao botao--principal botao--largo" type="button">Salvar</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j9-renomear">Casa</a><a class="barra__item" href="#j9-renomear">Cenas</a><a class="barra__item" href="#j9-renomear">Segurança</a><a class="barra__item" href="#j9-renomear" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j11">
+    <h2 class="titulo" id="s-j11">J11 · Montar a casa</h2>
+    <p class="texto-2">Só o instalador, só na casa em instalação.</p>
+    <div class="telas">
+      <figure class="tela" id="j11-normal">
+        <figcaption><span class="tela__codigo">J11 · Montar a casa</span><p class="tela__origem">Fluxograma: árvore, tela J11; instalação</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Montar a casa</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-instalador">Ajustes</a>
+            <div class="grupo"><p class="rotulo">Ambientes</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j11-ambiente">Living</a><span class="lista__detalhe">4 aparelhos, todos no lugar</span></div><span class="selo selo--ok">Pronto</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j11-ambiente">Cozinha</a><span class="lista__detalhe">3 aparelhos, 1 fora do lugar</span></div><span class="selo selo--alerta">Falta</span></li><li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#j11-ambiente">Quarto do Theo</a><span class="lista__detalhe">Nenhum aparelho</span></div><span class="selo selo--alerta">Falta</span></li></ul></div>
+            <div class="grupo"><p class="rotulo">As câmeras do cliente</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Entrada</span><span class="lista__detalhe">Porta da frente</span></div><span class="selo selo--ok">Ligada</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Garagem</span></div><span class="selo selo--ok">Ligada</span></li></ul></div>
+            <div class="grupo"><p class="rotulo">Os sensores de segurança</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Fumaça</span><span class="lista__detalhe">Cozinha</span></div><span class="selo selo--ok">Instalado</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Inundação</span><span class="lista__detalhe">Lavanderia</span></div><span class="selo selo--ok">Instalado</span></li></ul></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j11-normal">Casa</a><a class="barra__item" href="#j11-normal">Cenas</a><a class="barra__item" href="#j11-normal">Segurança</a><a class="barra__item" href="#j11-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Só na casa em instalação, só o instalador; some na entrega. O gêmeo vem montado pela equipe da AVX, pela planta.</p>
+      </figure>
+      <figure class="tela" id="j11-ambiente">
+        <figcaption><span class="tela__codigo">J11 · Um ambiente</span><p class="tela__origem">Fluxograma: árvore, tela J11; toques: adicionar um aparelho 5, pôr no lugar 6</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Cozinha</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j11-normal">Montar a casa</a>
+            <ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Luz do teto</span><span class="lista__detalhe">No lugar</span></div><span class="selo selo--ok">Pronto</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Pendentes</span><span class="lista__detalhe">No lugar</span></div><span class="selo selo--ok">Pronto</span></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Sensor de fumaça</span><span class="lista__detalhe">Fora do lugar no gêmeo</span></div><button class="botao" type="button">Pôr no lugar</button></li></ul>
+            <button class="botao botao--principal botao--largo" type="button">Adicionar aparelho</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j11-ambiente">Casa</a><a class="barra__item" href="#j11-ambiente">Cenas</a><a class="barra__item" href="#j11-ambiente">Segurança</a><a class="barra__item" href="#j11-ambiente" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j11-adicionar">
+        <figcaption><span class="tela__codigo">J11 · Adicionar aparelho</span><p class="tela__origem">Fluxograma: árvore, tela J11</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Cozinha</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j11-ambiente">Cozinha</a>
+            <div class="grupo"><p class="rotulo">Do catálogo da AVX</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Touchpad</span></div><button class="botao" type="button">Escolher</button></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Socket</span></div><button class="botao" type="button">Escolher</button></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AVX-Curtain</span></div><button class="botao" type="button">Escolher</button></li></ul></div>
+            <div class="grupo"><p class="rotulo">Do cliente</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Outro aparelho</span><span class="lista__detalhe">Sem a garantia da AVX</span></div><button class="botao" type="button">Escolher</button></li></ul></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j11-adicionar">Casa</a><a class="barra__item" href="#j11-adicionar">Cenas</a><a class="barra__item" href="#j11-adicionar">Segurança</a><a class="barra__item" href="#j11-adicionar" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O aparelho do cliente entra se a Central o aceitar, sem a garantia da AVX.</p>
+      </figure>
+      <figure class="tela" id="j11-lugar">
+        <figcaption><span class="tela__codigo">J11 · Pôr no lugar</span><p class="tela__origem">Fluxograma: árvore, tela J11</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Cozinha</span><span class="texto-3">Em instalação</span></div></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j11-ambiente">Cozinha</a>
+            <p>Toque no lugar do sensor de fumaça no gêmeo.</p>
+            <div class="bloco aj-gemeo" role="img" aria-label="O gêmeo simulado da cozinha"><p class="texto-3">O gêmeo simulado da cozinha</p></div>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j11-lugar">Casa</a><a class="barra__item" href="#j11-lugar">Cenas</a><a class="barra__item" href="#j11-lugar">Segurança</a><a class="barra__item" href="#j11-lugar" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">O gêmeo da prancheta é um espaço vazio, nunca a planta de uma casa de verdade.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="s-j8">
+    <h2 class="titulo" id="s-j8">J8 · Entregar a casa</h2>
+    <p class="texto-2">No fim de Ajustes, separado. Só a titular.</p>
+    <div class="telas">
+      <figure class="tela" id="j8-normal">
+        <figcaption><span class="tela__codigo">J8 · Entregar a casa</span><p class="tela__origem">Fluxograma: árvore, tela J8; casa, seção 7; frota; toques: 4</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entregar a casa</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p class="titulo">Para passar a casa a um novo dono</p>
+            <div class="grupo"><p class="rotulo">O que sai</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Tudo o que está na Central</span><span class="lista__detalhe">Pessoas, cenas, inclusive as de entrega, regras, o que o mordomo lembra e o histórico</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">As conversas da casa com o mordomo</span></div></li><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A mensalidade</span><span class="lista__detalhe">A assinatura é cancelada</span></div></li></ul></div>
+            <div class="grupo"><p class="rotulo">O que fica</p><ul class="lista"><li class="lista__linha"><div class="lista__texto"><span class="lista__nome">O projeto da casa, na AVX</span><span class="lista__detalhe">Para o novo dono começar como numa entrega</span></div></li></ul></div>
+            <p class="texto-2">A AVX faz o pedido em até 15 dias, e você pode desistir enquanto isso.</p>
+            <button class="botao botao--perigo botao--largo" type="button">Pedir para entregar a casa</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j8-normal">Casa</a><a class="barra__item" href="#j8-normal">Cenas</a><a class="barra__item" href="#j8-normal">Segurança</a><a class="barra__item" href="#j8-normal" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Só a titular. Nada some na hora: a AVX faz o pedido.</p>
+      </figure>
+      <figure class="tela" id="j8-confirmar">
+        <figcaption><span class="tela__codigo">J8 · Confirmar</span><p class="tela__origem">Fluxograma: árvore, tela J8 e regra 7</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entregar a casa</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j8-normal">Entregar a casa</a>
+            <p class="titulo">Pedir para entregar a casa?</p>
+            <p class="texto-2">Quando a AVX fizer o pedido, tudo o que está na Central sai, e não volta atrás.</p>
+            <button class="botao botao--perigo botao--largo" type="button">Pedir</button>
+            <button class="botao botao--largo" type="button">Agora não</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j8-confirmar">Casa</a><a class="barra__item" href="#j8-confirmar">Cenas</a><a class="barra__item" href="#j8-confirmar">Segurança</a><a class="barra__item" href="#j8-confirmar" aria-current="page">Ajustes</a></nav>
+        </div>
+        
+      </figure>
+      <figure class="tela" id="j8-pedido">
+        <figcaption><span class="tela__codigo">J8 · Pedido feito</span><p class="tela__origem">Fluxograma: árvore, tela J8; frota</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entregar a casa</span><span class="texto-3">Cobertura</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#j-titular">Ajustes</a>
+            <p><span class="selo">Pedido feito</span></p>
+            <p class="texto-2">Pedido em 03/12. A AVX faz até 18/12. Até lá, a casa segue como está.</p>
+            <button class="botao botao--principal botao--largo" type="button">Desistir</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#j8-pedido">Casa</a><a class="barra__item" href="#j8-pedido">Cenas</a><a class="barra__item" href="#j8-pedido">Segurança</a><a class="barra__item" href="#j8-pedido" aria-current="page">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Depois do pedido, a ação da tela passa a ser desistir.</p>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<script>
+  // A página da prancheta: troca o modo e a variante; liga os interruptores e os papéis, como na tela de verdade.
+  const h = document.documentElement;
+  const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const temaAgora = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+  marcar('.modos [data-tema]', document.querySelector(`.modos [data-tema="${temaAgora}"]`));
+  document.querySelectorAll('.modos [data-tema]').forEach(b => b.addEventListener('click', () => { h.dataset.tema = b.dataset.tema; marcar('.modos [data-tema]', b); }));
+  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
+  document.querySelectorAll('.interruptor').forEach(i => i.addEventListener('click', () => {
+    const ligado = i.getAttribute('aria-checked') !== 'true';
+    i.setAttribute('aria-checked', String(ligado));
+    const e = i.querySelector('.interruptor__estado');
+    e.textContent = { 'Sim': 'Não', 'Não': 'Sim' }[e.textContent] || e.textContent;
+  }));
+</script>
+</body>
+</html>
