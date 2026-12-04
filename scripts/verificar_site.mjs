@@ -184,6 +184,27 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/aria-live="polite"/.test(s)) erro(`${arq}: o resumo das cenas é anunciado com aria-live="polite"`);
   }
 }
+// O material de vendas (DEC-177 do sistema): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
+// só com a redação fechada; nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
+// da página pela Action "Material de vendas", nunca entra no repositório.
+{
+  const CLAIMS = [[/dias úteis|em \d+ dias/, 'instalação sem obras, em média 7 dias úteis'], [/anos de garantia|garantia de \d/i, '5 anos de garantia com check-ups anuais inclusos'],
+    [/100% local/, 'processamento 100% local — a casa funciona com ou sem internet']];
+  const sm = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
+  for (const f of htmls.filter(f => f.split(path.sep)[0] === 'material')) {
+    const s = fs.readFileSync(f, 'utf8'), texto = visivel(s).replace(/\s+/g, ' ');
+    if (!/<meta name="robots" content="noindex, nofollow">/.test(s)) erro(`${f}: o material leva <meta name="robots" content="noindex, nofollow">`);
+    if (sm.includes('/material/')) erro('sitemap.xml: o material fica fora do sitemap');
+    const fotos = (s.match(/<figure class="foto/g) || []).length, legendas = (s.match(/>Imagem ilustrativa</g) || []).length;
+    if (legendas < fotos) erro(`${f}: ${fotos} fotos e só ${legendas} legendas "Imagem ilustrativa"`);
+    if (/<img(?![^>]*\balt="[^"]+")/.test(s)) erro(`${f}: foto sem o texto alternativo (alt)`);
+    for (const [re, claim] of CLAIMS) for (const m of texto.matchAll(new RegExp(re.source, 'g' + re.flags.replace('g', ''))))
+      if (![claim, claim[0].toUpperCase() + claim.slice(1)].some(c => texto.slice(Math.max(0, m.index - claim.length), m.index + claim.length).includes(c))) erro(`${f}: "${m[0]}" fora da redação fechada ("${claim}")`);
+    // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179 do sistema)
+    for (const m of texto.matchAll(/comiss[ãa]o|reserva técnica|\bRT\b|bonifica[çc][ãa]o|repasse|percentual/gi)) erro(`${f}: o material não fala de comissão nem de reserva técnica, nem para negar (achei "${m[0]}")`);
+  }
+  for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
+}
 if (avisos) console.log(`⚠️ ${avisos} aviso(s) (não bloqueiam).`);
 console.log(erros ? `${erros} problema(s).` : `Tudo certo (${htmls.length} páginas).`);
 process.exit(erros ? 1 : 0);

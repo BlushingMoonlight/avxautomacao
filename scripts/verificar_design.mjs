@@ -4,7 +4,8 @@
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
-// - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens.
+// - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
+// - o material de vendas (material/, DEC-177 do sistema), a folha e as páginas, também só com tokens.
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
 import fs from 'node:fs'; import path from 'node:path';
 let erros = 0;
@@ -73,7 +74,11 @@ if (!movimento || !['--tempo-curto', '--tempo-medio'].every(k => tempos.some(t =
 const andar = d => fs.existsSync(d) ? fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); return fs.statSync(p).isDirectory() ? andar(p) : [p]; }) : [];
 const prototipos = andar('prototipo').filter(f => f.endsWith('.html'));
 const folhasDeProtótipo = andar('prototipo').filter(f => f.endsWith('.css'));
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...prototipos.map(f => {
+// O material de vendas (DEC-177 do sistema): a folha e as páginas, também só com tokens
+const materiais = andar('material').filter(f => f.endsWith('.html'));
+const folhasDoMaterial = andar('material').filter(f => f.endsWith('.css'));
+for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: o material carrega tokens.css`);
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];
@@ -99,5 +104,5 @@ for (const f of prototipos) {
   if (sitemap.includes(url.replace(/index\.html$/, ''))) erro(`${f}: protótipo no sitemap.xml`);
   if (!/assets\/design\/tokens\.css"/.test(s) || !/assets\/design\/componentes\.css"/.test(s)) erro(`${f}: o protótipo carrega tokens.css e componentes.css`);
 }
-console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste nos dois modos, ${prototipos.length} protótipo(s), só tokens.`);
+console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste nos dois modos, ${prototipos.length} protótipo(s) e ${materiais.length} material(is), só tokens.`);
 process.exit(erros ? 1 : 0);
