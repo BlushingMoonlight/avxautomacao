@@ -26,12 +26,14 @@ body { font-family: var(--fonte); font-size: var(--letra-corpo); line-height: va
 
 /* Uma página: 9:16, a própria página é o contêiner dos tamanhos */
 .pagina {
-  container-type: inline-size; position: relative; overflow: hidden;
+  container-type: inline-size; position: relative;
   width: 100%; aspect-ratio: 9 / 16; background: var(--fundo);
+  display: flex; flex-direction: column;
   border: var(--espessura-linha) solid var(--linha-suave);
 }
-/* O conteúdo dentro da página (os tamanhos em cqw precisam de a página ser o contêiner de quem os usa) */
-.folha { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--espaco-material-3); padding: var(--espaco-material-4); }
+/* O conteúdo dentro da página (os tamanhos em cqw precisam de a página ser o contêiner de quem os usa). Na tela, se a
+   letra do celular (nunca abaixo de 12 px) pedir mais altura, a página cresce em vez de cortar; no PDF, ela é fixa. */
+.folha { position: relative; flex: 1; display: flex; flex-direction: column; gap: var(--espaco-material-3); padding: var(--espaco-material-4); }
 
 /* O alto de toda página: o logo e o que é este material, para cada página se entender sozinha */
 .topo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-material-2); }
@@ -66,14 +68,15 @@ p { margin: 0; }
 .numero { font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-eyebrow); color: var(--acento); font-weight: var(--peso-medio); font-feature-settings: var(--numeros-iguais); }
 
 /* A foto: grande, com a legenda "Imagem ilustrativa" */
-.foto { position: relative; flex: 1 1 0; min-height: 0; margin: 0 calc(-1 * var(--espaco-material-4)); }
+.foto { position: relative; flex: 1 1 0; min-height: var(--foto-material-minimo); margin: 0 calc(-1 * var(--espaco-material-4)); }
 .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Com uma foto na página, o texto fica com o que precisa, e a foto fica com o resto */
 .folha:has(> .foto) .miolo { flex: none; }
-.foto--fundo { position: absolute; inset: 0; margin: 0; }
+.foto--fundo { position: absolute; inset: 0; margin: 0; min-height: 0; }
 .foto--fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--fundo) 0%, transparent 22%, transparent 32%, var(--fundo) 62%); }
 .credito {
   position: absolute; right: var(--espaco-material-4); bottom: var(--espaco-material-2); z-index: 1;
+  padding: var(--espaco-material-1) var(--espaco-material-2); background: var(--fundo);
   font-size: var(--letra-material-rotulo); color: var(--texto); letter-spacing: var(--ls-rotulo); text-transform: uppercase;
 }
 .foto--fundo .credito { top: 11%; bottom: auto; }
@@ -101,6 +104,6 @@ p { margin: 0; }
 @media print {
   .barra-material { display: none; }
   .pilha { display: block; max-width: none; padding: 0; }
-  .pagina { width: var(--material-largura); aspect-ratio: auto; height: 1920px; border: 0; break-after: page; break-inside: avoid; }
+  .pagina { width: var(--material-largura); aspect-ratio: auto; height: 1920px; overflow: hidden; border: 0; break-after: page; break-inside: avoid; }
   .pagina:last-child { break-after: auto; }
 }

@@ -124,6 +124,7 @@
   --espaco-material-4: 8.889cqw;   /* 96 px: a margem da página */
   --regua-material-largura: 5.37cqw;              /* os 58 px da régua da marca */
   --regua-material-altura: max(1px, .185cqw);     /* os 2 px */
+  --foto-material-minimo: 28cqw;                  /* a foto nunca vira uma faixa: 302 px no PDF */
 }
 
 /* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). Nunca no site, que é só escuro.

@@ -14,7 +14,7 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 | `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento, prévia do app e a fonte Inter (`assets/fontes/`, com a licença) |
 | `assets/design/` | Os tokens e os componentes de design (a única fonte de cor, letra, espaço e tempo) |
 | `prototipo/` | Os protótipos de design em HTML, com noindex e fora do sitemap (a página de componentes) |
-| `scripts/` | `verificar_site.mjs` e `verificar_design.mjs` (rodam em todo PR) `app_telas.mjs` (fotos e conferência da demonstração, roda no computador) e `material_pdf.mjs` (o PDF do material, na Action) |
+| `scripts/` | `verificar_site.mjs` e `verificar_design.mjs` (rodam em todo PR), `app_telas.mjs` (fotos e conferência da demonstração, roda no computador) e `material_pdf.mjs` (o PDF do material, na Action) |
 
 ## No dia a dia
 

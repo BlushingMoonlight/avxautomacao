@@ -7,6 +7,7 @@
 // O que confere, em cada material:
 //   - a Inter do próprio site carregada e todas as fotos carregadas;
 //   - nenhuma página com o conteúdo maior que ela (nada cortado no PDF);
+//   - a página no celular (320, 360 e 390 px), que vai junto com o PDF: nada para o lado, nenhuma foto virando faixa;
 //   - de 6 a 10 páginas; o arquivo nunca acima de 10 MB (e avisa acima de 5 MB, o alvo do plano, que é inferência; menos
 //     que 2 MB é melhor ainda para mandar pelo celular);
 //   - o PDF com o título, o autor (AVX), o assunto e a língua (pt-BR), com as marcas de acessibilidade (tagged) e o
@@ -63,7 +64,7 @@ for (const [pasta, arquivo] of MATERIAIS) {
     inter: document.fonts.check('32px Inter'),
     fotos: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')),
     // Conteúdo maior que a página: a folha rola por dentro (o PDF cortaria)
-    cortadas: [...document.querySelectorAll('.pagina')].map((p, i) => { const f = p.querySelector('.folha'); return f && f.scrollHeight > f.clientHeight + 1 ? i + 1 : 0; }).filter(Boolean),
+    cortadas: [...document.querySelectorAll('.pagina')].map((p, i) => p.scrollHeight > p.clientHeight + 1 ? i + 1 : 0).filter(Boolean),
     paginas: document.querySelectorAll('.pagina').length,
   }));
   const nome = `material/${pasta}`;
@@ -72,6 +73,20 @@ for (const [pasta, arquivo] of MATERIAIS) {
   for (const n of info.cortadas) erro(`${nome}: a página ${n} tem mais conteúdo do que cabe nela`);
   if (info.paginas < 6 || info.paginas > 10) erro(`${nome}: ${info.paginas} páginas; o plano pede de 6 a 10`);
   if (info.autor !== 'AVX' || info.lingua !== 'pt-BR' || !info.titulo) erro(`${nome}: falta o título, o autor (AVX) ou o lang="pt-BR"`);
+
+  // A página no celular (o link que vai junto com o PDF): nada rola para o lado e nenhuma foto vira uma faixa
+  for (const largura of [320, 360, 390]) {
+    const tela = await navegador.newPage({ viewport: { width: largura, height: 844 } });
+    await tela.goto(`${base}/material/${pasta}/`, { waitUntil: 'networkidle' });
+    await tela.evaluate(() => document.fonts.ready);
+    const t = await tela.evaluate(() => ({
+      lado: document.documentElement.scrollWidth > innerWidth,
+      faixas: [...document.querySelectorAll('.foto:not(.foto--fundo)')].filter(f => f.getBoundingClientRect().height < 80).length,
+    }));
+    if (t.lado) erro(`${nome}: a ${largura} px, a página rola para o lado`);
+    if (t.faixas) erro(`${nome}: a ${largura} px, ${t.faixas} foto(s) com menos de 80 px de altura`);
+    await tela.close();
+  }
 
   if (capturas) {
     const secoes = await pagina.$$('.pagina');
