@@ -8,7 +8,8 @@
    A superfície vem do <html>:
      data-superficie="site"    só o escuro da marca (DEC-143);
      data-superficie="app"     o claro ou o escuro do celular (DEC-143);
-     data-superficie="painel"  começa no claro; data-tema="escuro" troca (DEC-143).
+     data-superficie="painel"  começa no claro; data-tema="escuro" troca (DEC-143);
+     data-superficie="material" o material de vendas, só o escuro da marca, como o site (DEC-177 do sistema).
    data-tema="claro" ou "escuro" força um modo (a página de componentes usa isso para mostrar os dois). */
 
 :root {
@@ -107,6 +108,22 @@
   --borda-segura-baixo: env(safe-area-inset-bottom, 0px);
   --borda-segura-esquerda: env(safe-area-inset-left, 0px);
   --borda-segura-direita: env(safe-area-inset-right, 0px);
+
+  /* O material de vendas (DEC-177 do sistema): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
+     largura da página (cqw, a página é o contêiner), para a mesma página caber na tela do celular e no PDF; o máximo é
+     o valor no PDF. O corpo fica em 32 px (24 pt), o topo da faixa de 16 a 24 pt do plano; nada abaixo de 26 px. */
+  --material-largura: 1080px;
+  --letra-material-rotulo: clamp(.75rem, 2.407cqw, 1.625rem);   /* 26 px no PDF: o eyebrow e o rodapé */
+  --letra-material-corpo: clamp(.75rem, 2.963cqw, 2rem);         /* 32 px (24 pt) */
+  --letra-material-destaque: clamp(.75rem, 4.074cqw, 2.75rem);   /* 44 px */
+  --letra-material-titulo: clamp(.75rem, 6.667cqw, 4.5rem);      /* 72 px */
+  --letra-material-display: clamp(.75rem, 10cqw, 6.75rem);       /* 108 px */
+  --espaco-material-1: 1.481cqw;   /* 16 px */
+  --espaco-material-2: 2.963cqw;   /* 32 px */
+  --espaco-material-3: 5.926cqw;   /* 64 px */
+  --espaco-material-4: 8.889cqw;   /* 96 px: a margem da página */
+  --regua-material-largura: 5.37cqw;              /* os 58 px da régua da marca */
+  --regua-material-altura: max(1px, .185cqw);     /* os 2 px */
 }
 
 /* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). Nunca no site, que é só escuro.
