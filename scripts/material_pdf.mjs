@@ -25,6 +25,7 @@ try { ({ chromium } = pegar('playwright')); ({ PDFDocument } = pegar('pdf-lib'))
 export const MATERIAIS = [
   ['arquiteto', 'avx-para-arquitetos.pdf'],
   ['cliente', 'avx-para-a-sua-casa.pdf'],
+  ['ficha', 'avx-ficha-tecnica.pdf'],
 ];
 const MB = 1024 * 1024;
 

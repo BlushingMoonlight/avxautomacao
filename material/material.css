@@ -107,3 +107,16 @@ p { margin: 0; }
   .pagina { width: var(--material-largura); aspect-ratio: auto; height: 1920px; overflow: hidden; border: 0; break-after: page; break-inside: avoid; }
   .pagina:last-child { break-after: auto; }
 }
+
+/* A ficha técnica (DEC-180 do sistema): uma tabela simples por produto, o que ele pede e a resposta */
+.ficha { width: 100%; border-collapse: collapse; font-size: var(--letra-material-corpo); }
+.ficha caption { text-align: left; padding-bottom: var(--espaco-material-1); font-size: var(--letra-material-destaque); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
+.ficha caption span { display: block; font-size: var(--letra-material-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
+.ficha th, .ficha td { text-align: left; vertical-align: top; padding: var(--espaco-material-1) 0; border-top: var(--espessura-linha) solid var(--linha); }
+.ficha th { width: 38%; color: var(--texto-2); font-weight: var(--peso-normal); padding-right: var(--espaco-material-2); }
+.ficha td { color: var(--texto); }
+.ficha .na-proposta { color: var(--texto-3); }
+.ficha caption span { padding-top: var(--espaco-material-1); }
+.miolo .ficha + .ficha { margin-top: var(--espaco-material-3); }
+/* O link no meio do texto (o material do arquiteto cita a ficha técnica) */
+.itens a { color: var(--texto); text-decoration-color: var(--acento); }
