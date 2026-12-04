@@ -2,7 +2,7 @@
 # - Em todo PR que mexe no material: gera os PDFs e as fotos das páginas e deixa tudo no artefato "material-pdf" do
 #   PR, para conferir antes do Merge (o PR não recebe o PDF no repositório).
 # - No Merge (push na main) e pelo "Run workflow": gera os PDFs e publica o site inteiro no GitHub Pages, com os PDFs
-#   nos endereços fixos avxautomacao.com.br/material/avx-para-arquitetos.pdf e .../avx-para-a-sua-casa.pdf.
+#   nos endereços fixos avxautomacao.com.br/material/avx-para-arquitetos.pdf, .../avx-para-a-sua-casa.pdf e .../avx-ficha-tecnica.pdf.
 #   Para isso, o Pages publica pela Action (Settings › Pages › Source: GitHub Actions), e não mais pela branch main.
 name: Material de vendas
 

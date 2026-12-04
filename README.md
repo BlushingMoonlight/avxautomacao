@@ -9,7 +9,7 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 | `index.html` | página inicial, com o formulário de contato |
 | `catalogo.html` | simulador de projeto (catálogo de dispositivos) |
 | `app.html` | demonstração do App AVX (casa simulada; não chama servidor nem guarda nada) |
-| `material/` | o material de vendas (para arquitetos e para a sua casa), com `noindex` e fora do sitemap; o PDF sai na Action "Material de vendas" |
+| `material/` | o material de vendas (para arquitetos, para a sua casa e a ficha técnica), com `noindex` e fora do sitemap; o PDF sai na Action "Material de vendas" |
 | `privacidade.html` e `termos.html` | Política de Privacidade e Termos de Uso (com versão e data no topo) |
 | `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento, prévia do app e a fonte Inter (`assets/fontes/`, com a licença) |
 | `assets/design/` | Os tokens e os componentes de design (a única fonte de cor, letra, espaço e tempo) |
