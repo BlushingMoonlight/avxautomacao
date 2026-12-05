@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="app" data-variante="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A entrada · Prancheta do App AVX · AVX</title>
+<!-- Prancheta do App AVX (ADR 0004): a entrada do celular, pelo link da mensagem, em todos os estados, e o aviso da
+     cena de entrega que guardou sem um aparelho. Para o Jean aprovar no iPad. Só os tokens, os componentes
+     (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados inventados (a cobertura simulada da
+     demonstração). Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma de onde veio. -->
+<link rel="stylesheet" href="../../../assets/fontes/fontes.css">
+<link rel="stylesheet" href="../../../assets/design/tokens.css">
+<link rel="stylesheet" href="../../../assets/design/componentes.css">
+<link rel="stylesheet" href="../../prancheta.css">
+<style>
+  /* A variante da tela sem o link: A, só a orientação; B, também a casa escrita à mão */
+  [data-variante="a"] .so-b, [data-variante="b"] .so-a { display: none; }
+  .en-form { display: grid; gap: var(--espaco-3); }
+  .celular .conteudo { display: flex; flex-direction: column; gap: var(--espaco-3); }
+</style>
+</head>
+<body>
+<nav class="modos fileira" aria-label="Modo e variante">
+  <span class="rotulo">Ver</span>
+  <button class="botao" type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+  <button class="botao" type="button" data-tema="claro" aria-pressed="false">Claro</button>
+  <span class="rotulo">Sem o link</span>
+  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
+  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
+</nav>
+
+<main class="pagina">
+  <header class="secao">
+    <p class="eyebrow">App AVX · Prancheta · A entrada</p>
+    <h1 class="display">A entrada</h1>
+    <hr class="regua">
+    <p class="texto-2">A primeira entrada de um celular na casa, pelo link da mensagem: o convite, o código de entrega ou o código novo de quem trocou de celular. O link já traz a casa e o código; a pessoa escreve o celular e entra. Depois, o aviso da cena de entrega que foi guardada sem um aparelho.</p>
+    <p class="texto-2">Dados inventados: a cobertura simulada da demonstração. A Marina (titular) convidou a Lúcia, que vem morar na casa; o Paulo é o titular de outra casa, na entrega.</p>
+    <ul class="lista">
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: sem o link, só a orientação</span><span class="lista__detalhe">Aberto sem o link, o App AVX diz para abrir o link da mensagem ou pedir um código novo. A casa nunca é escrita à mão.</span></div></li>
+      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: sem o link, também à mão</span><span class="lista__detalhe">Além da orientação, a pessoa pode escrever o código da Central e o código de entrada, como estão na mensagem.</span></div></li>
+    </ul>
+    <p class="texto-2">A escolha entre A e B só muda a tela sem o link; as outras são iguais nas duas.</p>
+  </header>
+
+  <section class="secao" aria-labelledby="s-e">
+    <h2 class="titulo" id="s-e">A entrada · pelo link</h2>
+    <p class="texto-2">O link abre o App AVX já na entrada: o código da Central e o código de entrada vão depois do "#" do endereço, a parte que o navegador não manda a nenhum servidor. Toques depois do link: o celular e entrar, 2.</p>
+    <div class="telas">
+      <figure class="tela" id="e-convite">
+        <figcaption><span class="tela__codigo">Entrada · Pelo convite</span><p class="tela__origem">Fluxograma: integracao.md, seção 2 (a entrada, passos 1 a 3); jornadas, jornada 1; toques: 2</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <p class="texto-2">O link do convite já trouxe a casa e o código. Escreva o celular para o qual o convite foi feito.</p>
+            <div class="en-form">
+              <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" autocomplete="tel" value="(48) 99999-0003" aria-describedby="e1-ajuda"><span class="campo__ajuda" id="e1-ajuda">Com o DDD.</span></label>
+              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="482 917" aria-describedby="e1-cod"><span class="campo__ajuda" id="e1-cod">Veio no link. Vale por 7 dias.</span></label>
+              <button class="botao botao--principal botao--largo" type="button">Entrar</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">O código vem preenchido e pode ser corrigido. Nada da casa aparece antes de a Central conferir: nem o nome dela, nem quem convidou.</p>
+      </figure>
+      <figure class="tela" id="e-entrega">
+        <figcaption><span class="tela__codigo">Entrada · Na entrega (titular)</span><p class="tela__origem">Fluxograma: instalacao.md, seção 5; integracao.md, seção 2; toques: 2</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Na entrega</span></div></div>
+          <div class="conteudo">
+            <p class="texto-2">O instalador mandou o link pelo celular dele, aqui na casa. Escreva o seu celular para receber a casa.</p>
+            <div class="en-form">
+              <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" autocomplete="tel" value="(48) 99999-0010"></label>
+              <label class="campo"><span class="rotulo">Código de entrega</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="305 664" aria-describedby="e2-cod"><span class="campo__ajuda" id="e2-cod">Vale por 1 hora.</span></label>
+              <button class="botao botao--principal botao--largo" type="button">Entrar</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota">Na entrega, o titular entra ao lado do instalador. Se não puder estar lá, o código vem do administrador, pelo mesmo link.</p>
+      </figure>
+      <figure class="tela" id="e-entrando">
+        <figcaption><span class="tela__codigo">Entrada · Conferindo</span><p class="tela__origem">Fluxograma: integracao.md, seção 2 (a Central confere)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <div class="estado"><p class="estado__titulo">Conferindo com a Central</p><p class="estado__texto">A Central da casa confere o celular e o código. Leva só alguns segundos.</p></div>
+          </div>
+        </div>
+        <p class="tela__nota">Quem confere é a Central da casa, não a AVX.</p>
+      </figure>
+      <figure class="tela" id="e-entrou">
+        <figcaption><span class="tela__codigo">Entrada · Entrou, no iPhone</span><p class="tela__origem">Fluxograma: integracao.md, seção 2 (passo 4)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Bem-vinda, Lúcia</span><span class="texto-3">Cobertura</span></div></div>
+          <div class="conteudo">
+            <div class="aviso"><span class="selo selo--ok">Entrou</span><p class="aviso__texto">Ponha o App AVX na Tela de Início: toque em Compartilhar e depois em "Adicionar à Tela de Início". Fora dela, o iPhone apaga a sua entrada depois de 7 dias sem abrir o app, e você precisaria de um código novo.</p></div>
+            <button class="botao botao--principal botao--largo" type="button">Ir para a casa</button>
+          </div>
+        </div>
+        <p class="tela__nota">Só no iPhone, e só quando o App AVX não está na Tela de Início. No Android, a pessoa vai direto para a casa.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-erros">
+    <h2 class="titulo" id="s-erros">A entrada · quando não dá</h2>
+    <p class="texto-2">Cada resposta diz o que fazer. Nenhuma diz se o celular está na casa.</p>
+    <div class="telas">
+      <figure class="tela" id="e-nao-confere">
+        <figcaption><span class="tela__codigo">Entrada · O código não confere</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-195 (a mesma resposta sempre)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <div class="en-form">
+              <label class="campo campo--erro"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" value="(48) 99999-0030" aria-invalid="true" aria-describedby="e5-ajuda"><span class="campo__ajuda" id="e5-ajuda">O código não confere. Confira o celular e o código e tente de novo.</span></label>
+              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="482 917"></label>
+              <button class="botao botao--principal botao--largo" type="button">Entrar</button>
+            </div>
+            <p class="texto-3">O código vence ou já foi usado? Peça um novo a quem mandou o convite.</p>
+          </div>
+        </div>
+        <p class="tela__nota">Errado, vencido ou já usado: a mesma resposta, para ninguém descobrir quem mora na casa.</p>
+      </figure>
+      <figure class="tela" id="e-espera">
+        <figcaption><span class="tela__codigo">Entrada · Muitas tentativas</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-195 (5 no celular, 20 na Central, 15 minutos)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Espere</span><p class="aviso__texto">Foram muitas tentativas. Espere 15 minutos e tente de novo.</p></div>
+            <button class="botao botao--largo" type="button">Voltar à entrada</button>
+          </div>
+        </div>
+        <p class="tela__nota">Quem já entrou na casa não é afetado.</p>
+      </figure>
+      <figure class="tela" id="e-de-fora">
+        <figcaption><span class="tela__codigo">Entrada · Pelo portão, sem a mensalidade</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-032</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <div class="aviso"><span class="selo">Dentro de casa</span><p class="aviso__texto">Esta entrada é feita dentro de casa, na rede da casa. O seu código continua valendo: abra o link de novo quando estiver lá.</p></div>
+            <button class="botao botao--largo" type="button">Voltar à entrada</button>
+          </div>
+        </div>
+        <p class="tela__nota">De fora, a primeira entrada é só dos adultos e com a mensalidade. O morador com limites entra sempre de dentro de casa.</p>
+      </figure>
+      <figure class="tela" id="e-sem-central">
+        <figcaption><span class="tela__codigo">Entrada · A Central não responde</span><p class="tela__origem">Fluxograma: integracao.md, seções 2 e 4 (a entrada de um celular novo precisa da Central)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Sem resposta</span><p class="aviso__texto">A Central da casa não respondeu. Confira a internet do celular e tente de novo. Na casa, ligue-se à rede dela.</p></div>
+            <button class="botao botao--principal botao--largo" type="button">Tentar de novo</button>
+          </div>
+        </div>
+        <p class="tela__nota">O código não é gasto quando a Central não responde.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-sem-link">
+    <h2 class="titulo" id="s-sem-link">A entrada · sem o link</h2>
+    <p class="texto-2">O App AVX aberto direto, sem entrada guardada: a pessoa apagou o app, trocou de celular ou abriu sem o link. A variante muda esta tela.</p>
+    <div class="telas">
+      <figure class="tela" id="e-sem-link">
+        <figcaption><span class="tela__codigo">Entrada · Sem o link</span><p class="tela__origem">Fluxograma: integracao.md, seção 2 (sem o link); DEC-195 (o código novo)</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">App AVX</span><span class="texto-3">Sem entrada neste celular</span></div></div>
+          <div class="conteudo">
+            <div class="estado"><p class="estado__titulo">Abra o link da mensagem</p><p class="estado__texto">Para entrar na casa, abra o link do convite ou do código de entrega que você recebeu. Trocou de celular ou apagou o app? Peça um código novo ao titular da casa; se você é o único titular, peça à AVX.</p></div>
+            <div class="en-form so-b">
+              <label class="campo"><span class="rotulo">Código da Central</span><input class="campo__entrada" type="text" value="" placeholder="Como está na mensagem" aria-describedby="e9-ajuda"><span class="campo__ajuda" id="e9-ajuda">Ele vem junto com o código de entrada.</span></label>
+              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value=""></label>
+              <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" value=""></label>
+              <button class="botao botao--principal botao--largo" type="button">Entrar</button>
+            </div>
+          </div>
+        </div>
+        <p class="tela__nota so-a">Variante A: sem campo nenhum. A casa só se acha pelo link (DEC-195), e a tela não tem ação principal além da orientação.</p>
+        <p class="tela__nota so-b">Variante B: também à mão, 3 campos e entrar. Serve a quem recebeu a mensagem em outro aparelho; a mensagem passa a mostrar o código da Central por escrito.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="s-c2">
+    <h2 class="titulo" id="s-c2">C2 · A cena de entrega guardada sem um aparelho</h2>
+    <p class="texto-2">Depois de salvar a cena de entrega, quando o Home Assistant não sabe guardar um aparelho nela (um ar-condicionado que não diz o modo), o resto fica guardado e a tela diz qual ficou de fora e o que fazer.</p>
+    <div class="telas">
+      <figure class="tela" id="c2-de-fora">
+        <figcaption><span class="tela__codigo">C2 · Guardada sem um aparelho (instalador)</span><p class="tela__origem">Fluxograma: árvore, tela C2; integracao.md, seção 3 (salvarCena); DEC-198</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Criar cena de entrega</span><span class="texto-3">Em instalação</span></div><button class="botao" type="button">Mordomo</button></div>
+          <div class="conteudo"><a class="link link--alvo" href="#c2-de-fora">Cenas</a>
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Guardada sem 1 aparelho</span><p class="aviso__texto">A cena "Chegar" foi guardada sem o ar-condicionado da suíte: ele não disse em que modo está. Ligue o ar uma vez, confira se ele responde e salve a cena de novo.</p></div>
+            <label class="campo"><span class="rotulo">Nome da cena</span><input class="campo__entrada" type="text" value="Chegar"></label>
+            <div class="grupo"><p class="rotulo">Hall</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Luz do hall</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Acesa</span></button></div>
+            <div class="grupo"><p class="rotulo">Suíte</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Ar-condicionado</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Ligado, fora da cena</span></button></div>
+            <button class="botao botao--principal botao--largo" type="button">Salvar de novo</button>
+          </div>
+          <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#c2-de-fora">Casa</a><a class="barra__item" href="#c2-de-fora" aria-current="page">Cenas</a><a class="barra__item" href="#c2-de-fora">Segurança</a><a class="barra__item" href="#c2-de-fora">Ajustes</a></nav>
+        </div>
+        <p class="tela__nota">Só nas cenas de entrega, que viram cenas do Home Assistant. As cenas da família guardam qualquer aparelho. O estado diz em palavra que o ar ficou fora da cena.</p>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<script>
+  // A página da prancheta: troca o modo e a variante.
+  const h = document.documentElement;
+  const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const temaAgora = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+  marcar('.modos [data-tema]', document.querySelector(`.modos [data-tema="${temaAgora}"]`));
+  document.querySelectorAll('.modos [data-tema]').forEach(b => b.addEventListener('click', () => { h.dataset.tema = b.dataset.tema; marcar('.modos [data-tema]', b); }));
+  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
+</script>
+</body>
+</html>
