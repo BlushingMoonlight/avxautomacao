@@ -56,7 +56,7 @@
             <p class="texto-2">O link do convite já trouxe a casa e o código. Escreva o celular para o qual o convite foi feito.</p>
             <div class="en-form">
               <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" autocomplete="tel" value="(48) 99999-0003" aria-describedby="e1-ajuda"><span class="campo__ajuda" id="e1-ajuda">Com o DDD.</span></label>
-              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="482 917" aria-describedby="e1-cod"><span class="campo__ajuda" id="e1-cod">Veio no link. Vale por 7 dias.</span></label>
+              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="482 917" aria-describedby="e1-cod"><span class="campo__ajuda" id="e1-cod">Veio no link. Vale 7 dias a partir do convite.</span></label>
               <button class="botao botao--principal botao--largo" type="button">Entrar</button>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <p class="texto-2">O instalador mandou o link pelo celular dele, aqui na casa. Escreva o seu celular para receber a casa.</p>
             <div class="en-form">
               <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" autocomplete="tel" value="(48) 99999-0010"></label>
-              <label class="campo"><span class="rotulo">Código de entrega</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="305 664" aria-describedby="e2-cod"><span class="campo__ajuda" id="e2-cod">Vale por 1 hora.</span></label>
+              <label class="campo"><span class="rotulo">Código de entrega</span><input class="campo__entrada numero" type="text" inputmode="numeric" value="305 664" aria-describedby="e2-cod"><span class="campo__ajuda" id="e2-cod">Vale 1 hora a partir da entrega.</span></label>
               <button class="botao botao--principal botao--largo" type="button">Entrar</button>
             </div>
           </div>
@@ -122,7 +122,7 @@
         <p class="tela__nota">Errado, vencido ou já usado: a mesma resposta, para ninguém descobrir quem mora na casa.</p>
       </figure>
       <figure class="tela" id="e-espera">
-        <figcaption><span class="tela__codigo">Entrada · Muitas tentativas</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-195 (5 no celular, 20 na Central, 15 minutos)</p></figcaption>
+        <figcaption><span class="tela__codigo">Entrada · Muitas tentativas</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-195</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
           <div class="conteudo">
@@ -137,11 +137,22 @@
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
           <div class="conteudo">
+            <div class="aviso"><span class="selo">Dentro de casa</span><p class="aviso__texto">O acesso de fora precisa da mensalidade. Entre de dentro de casa, na rede da casa, abrindo o link de novo quando estiver lá.</p></div>
+            <button class="botao botao--largo" type="button">Voltar à entrada</button>
+          </div>
+        </div>
+        <p class="tela__nota">De fora, a primeira entrada pede a mensalidade da casa. Esta resposta vem antes de a Central conferir o código.</p>
+      </figure>
+      <figure class="tela" id="e-com-limites">
+        <figcaption><span class="tela__codigo">Entrada · Pelo portão, morador com limites</span><p class="tela__origem">Fluxograma: integracao.md, seção 2; DEC-026, DEC-032</p></figcaption>
+        <div class="celular">
+          <div class="topo"><div class="topo__casa"><span class="topo__nome">Entrar na casa</span><span class="texto-3">Pelo convite</span></div></div>
+          <div class="conteudo">
             <div class="aviso"><span class="selo">Dentro de casa</span><p class="aviso__texto">Esta entrada é feita dentro de casa, na rede da casa. O seu código continua valendo: abra o link de novo quando estiver lá.</p></div>
             <button class="botao botao--largo" type="button">Voltar à entrada</button>
           </div>
         </div>
-        <p class="tela__nota">De fora, a primeira entrada é só dos adultos e com a mensalidade. O morador com limites entra sempre de dentro de casa.</p>
+        <p class="tela__nota">O código conferiu, mas o morador com limites entra sempre de dentro de casa. O código não é gasto.</p>
       </figure>
       <figure class="tela" id="e-sem-central">
         <figcaption><span class="tela__codigo">Entrada · A Central não responde</span><p class="tela__origem">Fluxograma: integracao.md, seções 2 e 4 (a entrada de um celular novo precisa da Central)</p></figcaption>
@@ -152,7 +163,7 @@
             <button class="botao botao--principal botao--largo" type="button">Tentar de novo</button>
           </div>
         </div>
-        <p class="tela__nota">O código não é gasto quando a Central não responde.</p>
+        <p class="tela__nota">Quando o pedido não chega à Central, o código não é gasto. Se a Central conferiu e a resposta se perdeu no caminho, ele já foi usado: aí a pessoa pede um código novo.</p>
       </figure>
     </div>
   </section>
@@ -176,29 +187,29 @@
           </div>
         </div>
         <p class="tela__nota so-a">Variante A: sem campo nenhum. A casa só se acha pelo link (DEC-195), e a tela não tem ação principal além da orientação.</p>
-        <p class="tela__nota so-b">Variante B: também à mão, 3 campos e entrar. Serve a quem recebeu a mensagem em outro aparelho; a mensagem passa a mostrar o código da Central por escrito.</p>
+        <p class="tela__nota so-b">Variante B: também à mão, 4 toques (o código da Central, o código, o celular e entrar). Serve a quem recebeu a mensagem em outro aparelho; a mensagem passa a mostrar o código da Central por escrito. Escolhida a B, ela detalha a DEC-195 numa decisão nova.</p>
       </figure>
     </div>
   </section>
 
   <section class="secao" aria-labelledby="s-c2">
     <h2 class="titulo" id="s-c2">C2 · A cena de entrega guardada sem um aparelho</h2>
-    <p class="texto-2">Depois de salvar a cena de entrega, quando o Home Assistant não sabe guardar um aparelho nela (um ar-condicionado que não diz o modo), o resto fica guardado e a tela diz qual ficou de fora e o que fazer.</p>
+    <p class="texto-2">Depois de salvar a cena de entrega, quando a Central não sabe guardar um aparelho nela (um ar-condicionado que não diz o modo), o resto fica guardado e a tela diz qual ficou de fora e o que fazer.</p>
     <div class="telas">
       <figure class="tela" id="c2-de-fora">
         <figcaption><span class="tela__codigo">C2 · Guardada sem um aparelho (instalador)</span><p class="tela__origem">Fluxograma: árvore, tela C2; integracao.md, seção 3 (salvarCena); DEC-198</p></figcaption>
         <div class="celular">
           <div class="topo"><div class="topo__casa"><span class="topo__nome">Criar cena de entrega</span><span class="texto-3">Em instalação</span></div><button class="botao" type="button">Mordomo</button></div>
           <div class="conteudo"><a class="link link--alvo" href="#c2-de-fora">Cenas</a>
-            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Guardada sem 1 aparelho</span><p class="aviso__texto">A cena "Chegar" foi guardada sem o ar-condicionado da suíte: ele não disse em que modo está. Ligue o ar uma vez, confira se ele responde e salve a cena de novo.</p></div>
+            <div class="aviso aviso--alerta"><span class="selo selo--alerta">Guardada sem 1 aparelho</span><p class="aviso__texto" id="c2f-aviso">A cena "Chegar" foi guardada sem o ar-condicionado da suíte: ele não disse em que modo está. Ligue o ar uma vez, confira se ele responde e salve a cena de novo.</p></div>
             <label class="campo"><span class="rotulo">Nome da cena</span><input class="campo__entrada" type="text" value="Chegar"></label>
             <div class="grupo"><p class="rotulo">Hall</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Luz do hall</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Acesa</span></button></div>
-            <div class="grupo"><p class="rotulo">Suíte</p><button class="interruptor" type="button" role="switch" aria-checked="true"><span class="interruptor__nome">Ar-condicionado</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Ligado, fora da cena</span></button></div>
+            <div class="grupo"><p class="rotulo">Suíte</p><button class="interruptor" type="button" role="switch" aria-checked="true" aria-describedby="c2f-aviso"><span class="interruptor__nome">Ar-condicionado</span><span class="interruptor__trilho" aria-hidden="true"></span><span class="interruptor__estado" aria-hidden="true">Ligado, fora da cena</span></button></div>
             <button class="botao botao--principal botao--largo" type="button">Salvar de novo</button>
           </div>
           <nav class="barra" aria-label="Seções do App AVX"><a class="barra__item" href="#c2-de-fora">Casa</a><a class="barra__item" href="#c2-de-fora" aria-current="page">Cenas</a><a class="barra__item" href="#c2-de-fora">Segurança</a><a class="barra__item" href="#c2-de-fora">Ajustes</a></nav>
         </div>
-        <p class="tela__nota">Só nas cenas de entrega, que viram cenas do Home Assistant. As cenas da família guardam qualquer aparelho. O estado diz em palavra que o ar ficou fora da cena.</p>
+        <p class="tela__nota">Só nas cenas de entrega, que a Central guarda de outro jeito. As cenas da família guardam qualquer aparelho. O estado diz em palavra que o ar ficou fora da cena.</p>
       </figure>
     </div>
   </section>
