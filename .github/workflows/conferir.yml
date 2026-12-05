@@ -1,16 +1,26 @@
 name: Conferir pull request
 
+# A conferência leve do site, em todo PR, sem paths (ADR 0016, item 2): o padrão de marca e da página
+# (verificar_site.mjs) e o sistema de design (verificar_design.mjs). Só Node, sem dependência nem navegador.
 on:
   pull_request:
 
 permissions:
   contents: read
 
+# Um push novo no mesmo PR cancela a conferência velha (ADR 0016, item 1).
+concurrency:
+  group: conferir-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   conferir:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
