@@ -4,13 +4,12 @@ name: Telas do App AVX
 # tamanhos de tela, alvos de 44 px, toque e arrasto, o modo embed e o movimento reduzido. É o teste pesado do site:
 # roda só quando o PR mexe na tela da demonstração, na fonte ou no próprio script (ADR 0016, item 2), e só depois de a
 # conferência leve passar (item 3). As fotos e a galeria ficam no artefato "telas-app" do PR, por 7 dias, para o Jean
-# ver no iPad antes do Merge (item 8). O `paths` cobre tudo o que o script abre (o app.html, o index.html do modo
-# embed e a fonte), então nenhum Merge muda essas telas sem o teste: não há rodada diária na main para este teste.
+# ver no iPad antes do Merge (item 8). O `paths` cobre tudo o que o script abre (o app.html, também no modo embed,
+# app.html?embed=1, e a fonte), então nenhum Merge muda essas telas sem o teste: não há rodada diária na main para este teste.
 on:
   pull_request:
     paths:
       - 'app.html'
-      - 'index.html'
       - 'assets/fontes/**'
       - 'scripts/app_telas.mjs'
       - '.github/workflows/app-telas.yml'
