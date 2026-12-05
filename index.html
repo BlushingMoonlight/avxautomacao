@@ -365,6 +365,8 @@ body.menu-open .sheet{opacity:1;visibility:visible}
 .field select option{background:var(--ink-soft);color:var(--bone)}
 .field select optgroup{background:var(--ink-soft);color:var(--ash);font-style:normal}
 .field select:disabled{opacity:.5;cursor:not-allowed}
+.field.aceite label{display:flex;align-items:flex-start;gap:.8rem;min-height:44px;padding:.6rem 0;cursor:pointer;font-size:.85rem;letter-spacing:.02em;text-transform:none;color:var(--bone)}
+.field.aceite input{width:1.2rem;height:1.2rem;flex:none;margin:.1rem 0 0;padding:0;accent-color:var(--avx);cursor:pointer}
 .cform .submit-row{grid-column:1/-1;display:flex;flex-direction:column;gap:1rem;margin-top:.6rem}
 .cform .btn{justify-content:center;width:100%;border:0;cursor:pointer;font-family:inherit}
 .cform .btn[disabled]{opacity:.6;cursor:wait}
@@ -374,6 +376,7 @@ body.menu-open .sheet{opacity:1;visibility:visible}
 .form-msg.ok{background:rgba(34,120,60,.14);border:1px solid rgba(80,200,120,.35);color:#9fe0b4}
 .form-msg.err{background:rgba(218,41,28,.12);border:1px solid rgba(218,41,28,.4);color:#f0a89f}
 .contact .privacy{text-align:center;font-size:.74rem;color:var(--ash);margin-top:1.4rem}
+.contact .privacy a{color:var(--bone);text-decoration:underline;text-underline-offset:.2em}
 
 /* ============================================================
    FOOTER
@@ -879,6 +882,9 @@ body.menu-open .sheet{opacity:1;visibility:visible}
       <label for="cf-message">Mensagem</label>
       <textarea id="cf-message" name="message" required maxlength="3000" placeholder="Descreva seu projeto, número de ambientes, prazo..."></textarea>
     </div>
+    <div class="field full aceite">
+      <label for="cf-aceite"><input type="checkbox" id="cf-aceite" name="aceite" value="sim"> <span>Aceito que a AVX fale comigo por mensagem no celular, inclusive pela assistente virtual dela.</span></label>
+    </div>
     <div class="hp" aria-hidden="true">
       <label for="cf-website">Deixe em branco</label>
       <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
@@ -889,7 +895,7 @@ body.menu-open .sheet{opacity:1;visibility:visible}
       <button type="submit" id="form-submit" class="btn"><span id="form-submit-text">Enviar Mensagem</span> <span class="arw">→</span></button>
     </div>
   </form>
-  <p class="privacy reveal">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto.</p>
+  <p class="privacy reveal">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto, como diz a <a href="privacidade.html#formulario">Política de Privacidade</a>.</p>
 </section>
 
 </main>
@@ -1032,6 +1038,11 @@ sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.b
     if(window.gtag) gtag('event','form_submit_contact');
     try{
       const dados=Object.fromEntries(new FormData(form));
+      // A caixa vem desmarcada; vai a versão do texto dela, para o cadastro guardar o que a pessoa leu.
+      dados.aceite=dados.aceite==='sim'; dados.aceite_versao='2026-12-v1';
+      // De onde a pessoa veio: a página, o site que a trouxe e a campanha do link (a automação corta o resto).
+      const q=new URLSearchParams(location.search);
+      dados.origem={pagina:location.pathname,referrer:document.referrer||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
       const res=await fetch(form.action,{method:'POST',body:JSON.stringify(dados),headers:{'Content-Type':'application/json','Accept':'application/json','x-avx-origem':'avx-site-2026'}});
       const resp=await res.json().catch(()=>({}));
       if(res.ok && resp.ok){
