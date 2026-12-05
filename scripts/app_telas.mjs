@@ -1,5 +1,6 @@
 // Fotos e conferência da demonstração do App AVX (app.html) no Chromium, em vários tamanhos de tela.
-// Não roda no GitHub (precisa do Playwright e do Chromium); roda na máquina de quem mexe no app:
+// Roda no GitHub pela Action "Telas do App AVX" (.github/workflows/app-telas.yml), só no PR que mexe no app.html, no
+// index.html, na fonte ou neste script (ADR 0016), e na máquina de quem mexe no app:
 //   node scripts/app_telas.mjs [--saida=pasta] [--tamanhos=390x844,1180x820]   (padrão: ./telas-app, no .gitignore)
 // O que confere, em cada largura (320 a 1440, em pé e deitado) e em cada ambiente:
 //   - nenhum texto cortado: todo texto visível cabe na caixa dele e dentro de quem o recorta (overflow hidden);

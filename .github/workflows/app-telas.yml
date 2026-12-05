@@ -1,0 +1,67 @@
+name: Telas do App AVX
+
+# Os testes de tela da demonstração do App AVX (scripts/app_telas.mjs, no Chromium): nenhum texto cortado em 12
+# tamanhos de tela, alvos de 44 px, toque e arrasto, o modo embed e o movimento reduzido. É o teste pesado do site:
+# roda só quando o PR mexe na tela da demonstração, na fonte ou no próprio script (ADR 0016, item 2), e só depois de a
+# conferência leve passar (item 3). As fotos e a galeria ficam no artefato "telas-app" do PR, por 7 dias, para o Jean
+# ver no iPad antes do Merge (item 8). O `paths` cobre tudo o que o script abre (o app.html, o index.html do modo
+# embed e a fonte), então nenhum Merge muda essas telas sem o teste: não há rodada diária na main para este teste.
+on:
+  pull_request:
+    paths:
+      - 'app.html'
+      - 'index.html'
+      - 'assets/fontes/**'
+      - 'scripts/app_telas.mjs'
+      - '.github/workflows/app-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/verificar_site.mjs
+      - run: node scripts/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/app_telas.mjs --saida=telas-app
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-app
+          path: telas-app/
+          retention-days: 7

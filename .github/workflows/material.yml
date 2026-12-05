@@ -4,6 +4,9 @@
 # - No Merge (push na main) e pelo "Run workflow": gera os PDFs e publica o site inteiro no GitHub Pages, com os PDFs
 #   nos endereços fixos avxautomacao.com.br/material/avx-para-arquitetos.pdf, .../avx-para-a-sua-casa.pdf e .../avx-ficha-tecnica.pdf.
 #   Para isso, o Pages publica pela Action (Settings › Pages › Source: GitHub Actions), e não mais pela branch main.
+# Economia (ADR 0016): o PR só roda com o material, os assets ou o script; um push novo cancela o velho; a publicação
+# na main não cancela (só enfileira); limite de tempo em cada job; o Playwright e o Chromium em cache; o artefato do PR
+# fica 7 dias, o tempo de o Jean ver as páginas no iPad antes do Merge.
 name: Material de vendas
 
 on:
@@ -28,11 +31,18 @@ jobs:
   conferir:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.63.0
       - run: npm install --no-save playwright@1.63.0 pdf-lib@1.17.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/material_pdf.mjs --saida=material-pdf --capturas=material-pdf/paginas
@@ -40,16 +50,23 @@ jobs:
         with:
           name: material-pdf
           path: material-pdf/
-          retention-days: 30
+          retention-days: 7
 
   montar:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.63.0
       - run: npm install --no-save playwright@1.63.0 pdf-lib@1.17.1
       - run: npx playwright install --with-deps chromium
       - name: Copiar o site (sem o que não é página; os .md ficam no GitHub, não no site)
@@ -64,6 +81,7 @@ jobs:
   publicar:
     needs: montar
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
