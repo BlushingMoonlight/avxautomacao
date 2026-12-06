@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="site">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-avx.png">
+<link rel="apple-touch-icon" href="/assets/favicon-avx.png">
+<title>{{TITULO_PAGINA}}</title>
+<meta name="description" content="{{DESCRICAO}}">
+<meta name="author" content="AVX">
+<meta name="robots" content="{{ROBOTS}}">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="{{OG_TIPO}}">
+<meta property="og:site_name" content="AVX">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="{{DESCRICAO}}">
+<meta property="og:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<meta property="og:image:alt" content="AVX — Automação Residencial Bespoke">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITULO}}">
+<meta name="twitter:description" content="{{DESCRICAO}}">
+<meta name="twitter:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<link rel="stylesheet" href="/assets/fontes/fontes.css">
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/componentes.css">
+<link rel="stylesheet" href="/assets/guias.css">
+{{DADOS_ESTRUTURADOS}}
+</head>
+<body>
+<a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+<!-- ===================== topo: os mesmos destinos do menu do site (index.html), sem JavaScript; no celular, o menu abre com details ===================== -->
+<header class="g-topo">
+  <div class="g-topo__faixa">
+    <a href="/" class="g-marca" aria-label="AVX, página inicial">AVX<span class="g-marca__ponto">.</span></a>
+    <nav class="g-menu" aria-label="Navegação principal">
+      <a href="/#top">Produtos</a>
+      <a href="/#projetos">Projetos</a>
+      <a href="/catalogo.html">Catálogo</a>
+      <a href="/#duvidas">Dúvidas</a>
+      {{MENU_GUIAS}}
+    </nav>
+    <a href="/#contato" class="botao botao--principal">Iniciar Projeto</a>
+    <details class="g-menu-m">
+      <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span class="sr">Menu</span></summary>
+      <nav class="g-folha" aria-label="Menu">
+        <a href="/#top">Produtos</a>
+        <a href="/#projetos">Projetos</a>
+        <a href="/catalogo.html">Catálogo</a>
+        <a href="/#duvidas">Dúvidas</a>
+        {{MENU_GUIAS}}
+        <a href="/#contato">Iniciar Projeto</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="conteudo">
+{{CONTEUDO}}
+</main>
+
+<!-- ===================== rodapé: a marca e os links do site; os guias não têm Google Analytics nem cookies ===================== -->
+<footer class="g-rodape">
+  <div class="g-rodape__faixa">
+    <div>
+      <a href="/" class="g-marca">AVX<span class="g-marca__ponto">.</span></a>
+      <p>A casa que age.</p>
+      <p>Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p>
+    </div>
+    <div>
+      <h2 class="g-rodape__tit">Navegação</h2>
+      <ul>
+        <li><a href="/#top">Linha AVX</a></li>
+        <li><a href="/catalogo.html">Catálogo</a></li>
+        <li><a href="/#duvidas">Dúvidas</a></li>
+        {{RODAPE_GUIAS}}
+        <li><a href="/#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="g-rodape__tit">Contato e legal</h2>
+      <ul>
+        <li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li>
+        <li><a href="/privacidade.html">Privacidade</a></li>
+        <li><a href="/termos.html">Termos de Uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-rodape__base">© 2026 AVX</div>
+</footer>
+</body>
+</html>
+
+<!-- ======================================================================================================
+     As 10 peças. O montador (scripts/guias_montar.mjs) copia cada uma daqui, troca os {{…}} e põe no lugar de
+     {{CONTEUDO}}. Nada abaixo desta linha vai para a página. Cada peça fica entre <!-- peça: nome --> e <!-- /peça -->.
+     ====================================================================================================== -->
+
+<!-- peça: pagina-guia -->
+<div class="guia">
+  <nav class="caminho" aria-label="Você está em"><ol><li>{{CAMINHO_GUIAS}}</li><li aria-current="page">{{TITULO}}</li></ol></nav>
+  {{FAIXA_RASCUNHO}}
+  <div class="guia-grade">
+    <nav class="indice" aria-labelledby="indice-tit"><div><p class="indice-tit" id="indice-tit">Neste guia</p><ol>{{INDICE}}</ol></div></nav>
+    <article class="leitura">
+      <header class="guia-cab">
+        <p class="eyebrow">{{TEMA_NOME}}</p>
+        <hr class="regua">
+        <h1>{{TITULO}}</h1>
+        <p class="guia-datas">Equipe AVX · Publicado em <time datetime="{{PUBLICADO_ISO}}">{{PUBLICADO}}</time> · Revisado em <time datetime="{{REVISADO_ISO}}">{{REVISADO}}</time></p>
+      </header>
+      <details class="indice-m"><summary>Neste guia</summary><ol>{{INDICE}}</ol></details>
+      {{CORPO}}
+      {{RELACIONADOS}}
+    </article>
+    <aside class="lateral" aria-label="Comece pelo projeto">
+      <div class="cartao-lateral">
+        <p class="cartao-lateral__tit">Comece pelo projeto</p>
+        <p>Conte sobre a casa pelo formulário. A AVX responde por e-mail e combina a conversa sobre o projeto.</p>
+        <a class="botao botao--principal" href="/#contato">Iniciar Projeto</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<!-- /peça -->
+
+<!-- peça: pagina-guias -->
+<div class="guias-pagina">
+  <header class="guias-cab">
+    <p class="eyebrow">Guias</p>
+    <hr class="regua">
+    <h1>Guias da AVX</h1>
+    <p>O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.</p>
+    <nav class="temas" aria-label="Temas"><ul>{{TEMAS_LINKS}}</ul></nav>
+  </header>
+  {{TEMAS}}
+  {{CHAMADA}}
+</div>
+<!-- /peça -->
+
+<!-- peça: tema -->
+<section class="tema" id="{{TEMA_ID}}" aria-labelledby="{{TEMA_ID}}-tit"><h2 id="{{TEMA_ID}}-tit">{{TEMA_NOME}}</h2><div class="cartoes">{{CARTOES}}</div></section>
+<!-- /peça -->
+
+<!-- peça: faixa-rascunho -->
+<p class="faixa-rascunho">Rascunho: esta página não aparece no Google, no mapa do site nem na lista de guias.</p>
+<!-- /peça -->
+
+<!-- peça: resposta-curta -->
+<div class="p-resposta-curta"><p class="p-rotulo">Resposta curta</p>{{TEXTO}}</div>
+<!-- /peça -->
+
+<!-- peça: na-avx -->
+<div class="p-na-avx"><p class="p-rotulo">Na AVX</p>{{TEXTO}}</div>
+<!-- /peça -->
+
+<!-- peça: passos -->
+<ol class="p-passos">{{ITENS}}</ol>
+<!-- /peça -->
+
+<!-- peça: tabela -->
+<div class="p-tabela" role="region" aria-label="{{LEGENDA}}" tabindex="0"><table><caption>{{LEGENDA}}</caption>{{TABELA}}</table></div>
+<!-- /peça -->
+
+<!-- peça: aviso -->
+<div class="p-aviso" role="note"><p class="p-rotulo">Atenção</p>{{TEXTO}}</div>
+<!-- /peça -->
+
+<!-- peça: para-conferir -->
+<figure class="p-conferir"><figcaption>{{LEGENDA}}</figcaption><ul>{{ITENS}}</ul></figure>
+<!-- /peça -->
+
+<!-- peça: imagem -->
+<figure class="p-imagem"><img src="{{SRC}}" alt="{{ALT}}" width="{{LARGURA}}" height="{{ALTURA}}" loading="lazy" decoding="async"><figcaption>{{LEGENDA}}</figcaption></figure>
+<!-- /peça -->
+
+<!-- peça: perguntas -->
+<section class="p-perguntas" aria-labelledby="perguntas"><h2 id="perguntas">Perguntas frequentes</h2>{{ITENS}}</section>
+<!-- /peça -->
+
+<!-- peça: pergunta -->
+<div class="p-pergunta"><h3>{{PERGUNTA}}</h3><p>{{RESPOSTA}}</p></div>
+<!-- /peça -->
+
+<!-- peça: chamada -->
+<div class="p-chamada"><p class="p-chamada__tit">{{TITULO}}</p><p>{{TEXTO}}</p><a class="botao botao--principal" href="/#contato">Iniciar Projeto</a><p class="p-chamada__pe">Pelo formulário do site. A AVX responde por e-mail.</p></div>
+<!-- /peça -->
+
+<!-- peça: cartao-de-guia -->
+<a class="p-cartao" href="/guias/{{ENDERECO}}/"><span class="p-cartao__tema">{{TEMA_NOME}}</span><span class="p-cartao__tit">{{TITULO}}</span><span class="p-cartao__desc">{{DESCRICAO}}</span></a>
+<!-- /peça -->
+
+<!-- peça: relacionados -->
+<section class="relacionados" aria-labelledby="relacionados"><h2 id="relacionados">Leia também</h2><div class="cartoes">{{CARTOES}}</div></section>
+<!-- /peça -->
