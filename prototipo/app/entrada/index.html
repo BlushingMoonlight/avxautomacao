@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-superficie="app" data-variante="a">
+<html lang="pt-BR" data-superficie="app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>A entrada · Prancheta do App AVX · AVX</title>
 <!-- Prancheta do App AVX (ADR 0004): a entrada do celular, pelo link da mensagem, em todos os estados, e o aviso da
-     cena de entrega que guardou sem um aparelho. Para o Jean aprovar no iPad. Só os tokens, os componentes
+     cena de entrega que guardou sem um aparelho. Aprovada pelo Jean em 05/12/2026, com a variante A na tela sem o link
+     (DEC-199). Só os tokens, os componentes
      (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); dados inventados (a cobertura simulada da
      demonstração). Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma de onde veio. -->
 <link rel="stylesheet" href="../../../assets/fontes/fontes.css">
@@ -14,20 +15,15 @@
 <link rel="stylesheet" href="../../../assets/design/componentes.css">
 <link rel="stylesheet" href="../../prancheta.css">
 <style>
-  /* A variante da tela sem o link: A, só a orientação; B, também a casa escrita à mão */
-  [data-variante="a"] .so-b, [data-variante="b"] .so-a { display: none; }
   .en-form { display: grid; gap: var(--espaco-3); }
   .celular .conteudo { display: flex; flex-direction: column; gap: var(--espaco-3); }
 </style>
 </head>
 <body>
-<nav class="modos fileira" aria-label="Modo e variante">
+<nav class="modos fileira" aria-label="Modo">
   <span class="rotulo">Ver</span>
   <button class="botao" type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
   <button class="botao" type="button" data-tema="claro" aria-pressed="false">Claro</button>
-  <span class="rotulo">Sem o link</span>
-  <button class="botao" type="button" data-variante="a" aria-pressed="true">Variante A</button>
-  <button class="botao" type="button" data-variante="b" aria-pressed="false">Variante B</button>
 </nav>
 
 <main class="pagina">
@@ -37,11 +33,7 @@
     <hr class="regua">
     <p class="texto-2">A primeira entrada de um celular na casa, pelo link da mensagem: o convite, o código de entrega ou o código novo de quem trocou de celular. O link já traz a casa e o código; a pessoa escreve o celular e entra. Depois, o aviso da cena de entrega que foi guardada sem um aparelho.</p>
     <p class="texto-2">Dados inventados: a cobertura simulada da demonstração. A Marina (titular) convidou a Lúcia, que vem morar na casa; o Paulo é o titular de outra casa, na entrega.</p>
-    <ul class="lista">
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante A: sem o link, só a orientação</span><span class="lista__detalhe">Aberto sem o link, o App AVX diz para abrir o link da mensagem ou pedir um código novo. A casa nunca é escrita à mão.</span></div></li>
-      <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Variante B: sem o link, também à mão</span><span class="lista__detalhe">Além da orientação, a pessoa pode escrever o código da Central e o código de entrada, como estão na mensagem.</span></div></li>
-    </ul>
-    <p class="texto-2">A escolha entre A e B só muda a tela sem o link; as outras são iguais nas duas.</p>
+    <p class="texto-2">Aprovada pelo Jean em 05/12/2026. Sem o link, o App AVX só orienta a abrir o link da mensagem: a casa nunca é escrita à mão (DEC-199).</p>
   </header>
 
   <section class="secao" aria-labelledby="s-e">
@@ -170,7 +162,7 @@
 
   <section class="secao" aria-labelledby="s-sem-link">
     <h2 class="titulo" id="s-sem-link">A entrada · sem o link</h2>
-    <p class="texto-2">O App AVX aberto direto, sem entrada guardada: a pessoa apagou o app, trocou de celular ou abriu sem o link. A variante muda esta tela.</p>
+    <p class="texto-2">O App AVX aberto direto, sem entrada guardada: a pessoa apagou o app, trocou de celular ou abriu sem o link.</p>
     <div class="telas">
       <figure class="tela" id="e-sem-link">
         <figcaption><span class="tela__codigo">Entrada · Sem o link</span><p class="tela__origem">Fluxograma: integracao.md, seção 2 (sem o link); DEC-195 (o código novo)</p></figcaption>
@@ -178,16 +170,9 @@
           <div class="topo"><div class="topo__casa"><span class="topo__nome">App AVX</span><span class="texto-3">Sem entrada neste celular</span></div></div>
           <div class="conteudo">
             <div class="estado"><p class="estado__titulo">Abra o link da mensagem</p><p class="estado__texto">Para entrar na casa, abra o link do convite ou do código de entrega que você recebeu. Trocou de celular ou apagou o app? Peça um código novo ao titular da casa; se você é o único titular, peça à AVX.</p></div>
-            <div class="en-form so-b">
-              <label class="campo"><span class="rotulo">Código da Central</span><input class="campo__entrada" type="text" value="" placeholder="Como está na mensagem" aria-describedby="e9-ajuda"><span class="campo__ajuda" id="e9-ajuda">Ele vem junto com o código de entrada.</span></label>
-              <label class="campo"><span class="rotulo">Código</span><input class="campo__entrada numero" type="text" inputmode="numeric" value=""></label>
-              <label class="campo"><span class="rotulo">Seu celular</span><input class="campo__entrada" type="tel" inputmode="tel" value=""></label>
-              <button class="botao botao--principal botao--largo" type="button">Entrar</button>
-            </div>
           </div>
         </div>
-        <p class="tela__nota so-a">Variante A: sem campo nenhum. A casa só se acha pelo link (DEC-195), e a tela não tem ação principal além da orientação.</p>
-        <p class="tela__nota so-b">Variante B: também à mão, 4 toques (o código da Central, o código, o celular e entrar). Serve a quem recebeu a mensagem em outro aparelho; a mensagem passa a mostrar o código da Central por escrito. Escolhida a B, ela detalha a DEC-195 numa decisão nova.</p>
+        <p class="tela__nota">Sem campo nenhum: a casa só se acha pelo link (DEC-195, DEC-199), e a tela não tem ação principal além da orientação.</p>
       </figure>
     </div>
   </section>
@@ -216,13 +201,12 @@
 </main>
 
 <script>
-  // A página da prancheta: troca o modo e a variante.
+  // A página da prancheta: troca o modo.
   const h = document.documentElement;
   const marcar = (sel, b) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   const temaAgora = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
   marcar('.modos [data-tema]', document.querySelector(`.modos [data-tema="${temaAgora}"]`));
   document.querySelectorAll('.modos [data-tema]').forEach(b => b.addEventListener('click', () => { h.dataset.tema = b.dataset.tema; marcar('.modos [data-tema]', b); }));
-  document.querySelectorAll('.modos [data-variante]').forEach(b => b.addEventListener('click', () => { h.dataset.variante = b.dataset.variante; marcar('.modos [data-variante]', b); }));
 </script>
 </body>
 </html>
