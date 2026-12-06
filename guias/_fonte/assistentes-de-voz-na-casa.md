@@ -6,8 +6,8 @@ tema: tecnologia
 pesquisa-alvo: assistente de voz na casa inteligente e privacidade
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: casa-que-funciona-sem-internet, matter-thread-zigbee-wifi
+rascunho: não
+relacionados: casa-que-funciona-sem-internet, cameras-seguranca-e-privacidade, matter-thread-zigbee-wifi
 perguntas:
   - pergunta: O assistente de voz fica ouvindo tudo o que eu falo?
     resposta: Os fabricantes dizem que o aparelho fica em espera, ouvindo só a palavra de ativação, e que nada é enviado antes dela. Depois da palavra, o pedido vai para a nuvem do fabricante.

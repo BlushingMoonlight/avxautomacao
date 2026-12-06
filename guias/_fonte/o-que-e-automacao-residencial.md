@@ -6,7 +6,7 @@ tema: casa
 pesquisa-alvo: o que é automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
+rascunho: não
 perguntas:
   - pergunta: O que é automação residencial?
     resposta: É ligar a iluminação, as cortinas, a climatização, o som, os sensores e a parte elétrica da casa a uma central, para que tudo seja comandado num lugar só (pelo celular, pela voz, pelo interruptor ou sozinho, por horário e presença).

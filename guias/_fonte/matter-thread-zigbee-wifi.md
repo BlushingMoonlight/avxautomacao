@@ -6,8 +6,8 @@ tema: tecnologia
 pesquisa-alvo: diferença entre Matter, Thread, Zigbee e Wi-Fi
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede
+rascunho: não
+relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra
 perguntas:
   - pergunta: O que é Matter na casa inteligente?
     resposta: É um padrão aberto, da Connectivity Standards Alliance, para os aparelhos de marcas diferentes conversarem entre si dentro da casa. Funciona pela rede Ethernet, Wi-Fi e Thread, e um mesmo aparelho pode ser usado por vários aplicativos.

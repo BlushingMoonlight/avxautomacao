@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: câmera em casa e LGPD
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: casa-que-funciona-sem-internet, assistentes-de-voz-na-casa
+rascunho: não
+relacionados: casa-que-funciona-sem-internet, assistentes-de-voz-na-casa, casa-de-praia-e-segunda-residencia
 perguntas:
   - pergunta: A LGPD vale para câmera em casa?
     resposta: A LGPD não se aplica ao tratamento feito por pessoa natural para fins exclusivamente particulares e não econômicos (art. 4º, I). A empresa que acessa, monitora ou guarda as imagens passa a tratar dados e precisa seguir a lei.

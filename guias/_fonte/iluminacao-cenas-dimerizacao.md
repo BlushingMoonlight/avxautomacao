@@ -6,8 +6,8 @@ tema: arquitetos
 pesquisa-alvo: iluminação automatizada com cenas e dimerização de LED
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: automacao-no-projeto-de-arquitetura, infraestrutura-eletrica-e-rede
+rascunho: não
+relacionados: automacao-no-projeto-de-arquitetura, cortinas-e-persianas-motorizadas, infraestrutura-eletrica-e-rede
 perguntas:
   - pergunta: Qual a temperatura de cor ideal para o quarto?
     resposta: A luz quente, por volta de 2.700 K, é a indicada para descanso, em quartos e salas de TV. A neutra, de 3.800 a 4.200 K, é comum em lugares de trabalho.

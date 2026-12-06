@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: como escolher empresa de automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede
+rascunho: não
+relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, automacao-no-projeto-de-arquitetura
 perguntas:
   - pergunta: O que perguntar antes de contratar automação residencial?
     resposta: O que continua funcionando sem internet, se o sistema segue padrão aberto, o que a garantia cobre por escrito, quem é o responsável técnico, quem instala, que documentação você recebe e onde ficam os dados da casa.

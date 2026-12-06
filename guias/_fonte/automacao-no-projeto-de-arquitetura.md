@@ -6,8 +6,8 @@ tema: arquitetos
 pesquisa-alvo: automação residencial no projeto de arquitetura
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: o-que-e-automacao-residencial, automacao-sem-obra
+rascunho: não
+relacionados: infraestrutura-eletrica-e-rede, iluminacao-cenas-dimerizacao, cortinas-e-persianas-motorizadas
 perguntas:
   - pergunta: Em que fase do projeto entra a automação residencial?
     resposta: O melhor momento é o projeto executivo, junto com o elétrico e o luminotécnico, antes do forro e da marcenaria. É quando os pontos, os circuitos e os caminhos dos cabos ainda podem mudar sem retrabalho.

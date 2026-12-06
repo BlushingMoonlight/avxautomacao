@@ -6,8 +6,8 @@ tema: arquitetos
 pesquisa-alvo: infraestrutura elétrica e de rede para automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: automacao-no-projeto-de-arquitetura, automacao-sem-obra
+rascunho: não
+relacionados: automacao-no-projeto-de-arquitetura, matter-thread-zigbee-wifi, casa-que-funciona-sem-internet
 perguntas:
   - pergunta: DR é obrigatório em casa?
     resposta: Pela NBR 5410 de 2004, o DR de até 30 mA é obrigatório nos circuitos de locais com chuveiro ou banheira, nas tomadas externas e, nas casas, nos pontos de cozinhas, copas, lavanderias, áreas de serviço e garagens.

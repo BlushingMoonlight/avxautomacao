@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: automação do ar-condicionado e economia de energia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: cortinas-e-persianas-motorizadas, o-que-e-automacao-residencial
+rascunho: não
+relacionados: cortinas-e-persianas-motorizadas, casa-de-praia-e-segunda-residencia, o-que-e-automacao-residencial
 perguntas:
   - pergunta: Quanto o ar-condicionado pesa na conta de luz?
     resposta: Depende da casa e do uso. No Brasil, o consumo dos aparelhos de ar-condicionado nas residências mais que triplicou em 12 anos e chegou a 18,7 TWh em 2017, segundo a Empresa de Pesquisa Energética.

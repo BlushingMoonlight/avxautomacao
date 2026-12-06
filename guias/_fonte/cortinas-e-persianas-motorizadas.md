@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: cortina e persiana motorizada automatizada
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: automacao-sem-obra, automacao-no-projeto-de-arquitetura, iluminacao-cenas-dimerizacao
+rascunho: não
+relacionados: iluminacao-cenas-dimerizacao, climatizacao-e-energia, automacao-sem-obra
 perguntas:
   - pergunta: Cortina automatizada economiza energia?
     resposta: Pode ajudar. Nos EUA, estudos de campo do Departamento de Energia mediram de 15% a 25% de economia na refrigeração de verão com o uso otimizado de persianas e cortinas de alta eficiência. A automação fecha e abre a cortina no horário certo, sem ninguém lembrar.

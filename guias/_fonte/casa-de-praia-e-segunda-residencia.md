@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: automação para casa de praia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: casa-que-funciona-sem-internet, climatizacao-e-energia, infraestrutura-eletrica-e-rede
+rascunho: não
+relacionados: casa-que-funciona-sem-internet, climatizacao-e-energia, cameras-seguranca-e-privacidade
 perguntas:
   - pergunta: Como monitorar a casa de praia à distância?
     resposta: Com sensores de vazamento, de umidade, de abertura e de presença ligados a uma central na casa, que avisa no celular e permite comandar de longe. O acesso de fora depende da internet; as regras locais continuam sem ela.

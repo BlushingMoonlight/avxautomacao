@@ -6,8 +6,8 @@ tema: casa
 pesquisa-alvo: automação residencial sem obra
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
-rascunho: sim
-relacionados: o-que-e-automacao-residencial
+rascunho: não
+relacionados: o-que-e-automacao-residencial, matter-thread-zigbee-wifi, cortinas-e-persianas-motorizadas
 perguntas:
   - pergunta: Dá para automatizar a casa sem quebrar parede?
     resposta: Dá. Módulos pequenos entram atrás do interruptor ou da tomada, dentro da caixa que já existe, e os sensores sem fio são colados ou parafusados. A fiação da casa é aproveitada.
