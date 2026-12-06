@@ -1,7 +1,10 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e a demonstração do App AVX.
+// o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e a demonstração do App AVX; e o GEO (DEC-203 do
+// sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
+import { montar as montarFaq } from './faq_montar.mjs';
+import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
 const N8N = 'https://avx-n8nwithpostgres-dbf537-187-127-49-110.sslip.io';   // o n8n da própria AVX (Dokploy, endereço automático; DEC-054 do avxautomacao-sistema)
 const FORMULARIO = N8N + '/webhook/formulario-avx', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
@@ -9,7 +12,8 @@ const erro = m => { erros++; console.log('::error::' + m); };
 const aviso = m => { avisos++; console.log('::warning::' + m); };
 const andar = (d, pular) => fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); if (pular(f)) return []; return fs.statSync(p).isDirectory() ? andar(p, pular) : [p]; });
 const todos = andar('.', f => f.startsWith('.') || f === 'node_modules' || f === 'scripts');
-const htmls = todos.filter(f => f.endsWith('.html'));
+// As fontes dos guias (guias/_fonte/, o molde) não são página: ficam fora da publicação.
+const htmls = todos.filter(f => f.endsWith('.html') && !f.split(path.sep).join('/').startsWith('guias/_fonte/'));
 // Texto que aparece na tela: sem <script>, <style>, comentários e marcação.
 const visivel = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
 const MARCAS = /\b(Rolls-Royce|Patek Philippe|Tesla|Palantir|Anduril|SpaceX|Starlink)\b/g;
@@ -55,7 +59,7 @@ for (const f of htmls) {
   for (const m of s.matchAll(/(?:title|alt|content|aria-label)="[^"]*\bbespoke\b/g)) erro(`${f}: "bespoke" com minúscula num atributo`);
   // Tipografia (15.5): a Inter vem do próprio site (assets/fontes), nunca do Google Fonts
   if (/fonts\.(googleapis|gstatic)\.com/.test(s)) erro(`${f}: carrega a fonte do Google; use assets/fontes/fontes.css`);
-  if (!/<link rel="stylesheet" href="(?:\.\.\/)*assets\/fontes\/fontes\.css">/.test(s)) erro(`${f}: falta a fonte do próprio site (assets/fontes/fontes.css)`);
+  if (!/<link rel="stylesheet" href="(?:\/|(?:\.\.\/)*)assets\/fontes\/fontes\.css">/.test(s)) erro(`${f}: falta a fonte do próprio site (assets/fontes/fontes.css)`);
   // Paleta e escala tipográfica no CSS da página
   const css = [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';');
   for (const m of css.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) if (!CORES.has(m[1].toUpperCase())) erro(`${f}: cor fora da paleta (#${m[1]})`);
@@ -77,7 +81,9 @@ for (const f of htmls) {
   const CERTIFICACOES = ['ISO 9001', 'ISO 27001'];
   const grupo = s.match(/<h2[^>]*>Certificações<\/h2>\s*<ul[^>]*>([\s\S]*?)<\/ul>/);
   if (grupo) for (const m of grupo[1].matchAll(/<b>([^<]+)<\/b>/g)) if (!CERTIFICACOES.includes(m[1].trim())) erro(`${f}: "${m[1].trim()}" está em "Certificações", mas a AVX só tem ${CERTIFICACOES.join(' e ')}`);
-  for (const m of texto.replace(/\s+/g, ' ').matchAll(/\b(LEED|PMI|LGPD)\b[^.]{0,40}certifica|certifica\w*[^.]{0,40}\b(LEED|PMI|LGPD)\b/gi)) erro(`${f}: ${m[1] || m[2]} aparece como certificação da AVX ("${m[0]}"); é norma ou método que seguimos`);
+  // Também as normas (NR-10, NR-12, NBR 5410) e o Padrão AVX, que são o que a AVX segue, nunca certificação dela.
+  const NORMAS = '(LEED|PMI|LGPD|NR-10|NR-12|NBR 5410|Padrão AVX)';
+  for (const m of texto.replace(/\s+/g, ' ').matchAll(new RegExp(`${NORMAS}[^.]{0,40}certifica|certifica\\w*[^.]{0,40}${NORMAS}`, 'gi'))) erro(`${f}: ${m[1] || m[2]} aparece como certificação da AVX ("${m[0]}"); é norma ou método que seguimos`);
 }
 // Documentos legais: versão e data no topo; os links do rodapé e o "Saiba mais" dos cookies levam a eles.
 // Ponto ainda em aberto (class="confirmar") só avisa: quem decide publicar é o Jean.
@@ -205,6 +211,50 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   }
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
 }
+// O robots.txt (DEC-203 do sistema, o mesmo padrão do site do RXSync): os buscadores e os robôs de IA nomeados e
+// liberados, o Bytespider barrado, as páginas de uso fora e o sitemap.
+{
+  const r = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
+  const grupos = r.split(/\n\s*\n/).map(g => g.split('\n').filter(l => l.trim() && !l.startsWith('#')));
+  const de = bot => grupos.find(g => g.some(l => new RegExp(`^User-agent:\\s*${bot.replace(/[.*]/g, '\\$&')}\\s*$`, 'i').test(l))) || [];
+  for (const bot of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', '*']) {
+    const g = de(bot);
+    if (!g.length) erro(`robots.txt: falta o "User-agent: ${bot}" (os robôs de IA ficam nomeados e liberados, DEC-203 do sistema)`);
+    else { if (!g.includes('Allow: /')) erro(`robots.txt: ${bot} precisa de "Allow: /"`); for (const d of ['/prototipo/', '/material/']) if (!g.includes('Disallow: ' + d)) erro(`robots.txt: ${bot} precisa de "Disallow: ${d}" (página de trabalho)`);
+      if (g.includes('Disallow: /app.html')) erro(`robots.txt: ${bot} não barra o /app.html (o robô precisa ler o noindex dela)`); }
+  }
+  if (!de('Bytespider').includes('Disallow: /')) erro('robots.txt: o Bytespider fica barrado ("User-agent: Bytespider" com "Disallow: /")');
+  if (!/^Sitemap: https:\/\/avxautomacao\.com\.br\/sitemap\.xml$/m.test(r)) erro('robots.txt: falta "Sitemap: https://avxautomacao.com.br/sitemap.xml"');
+  const sm = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
+  for (const u of sm.match(/<url>[\s\S]*?<\/url>/g) || []) if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u)) erro(`sitemap.xml: ${(u.match(/<loc>([^<]*)/) || [])[1]} sem <lastmod> (AAAA-MM-DD)`);
+}
+// As perguntas frequentes da página inicial: iguais ao scripts/faq.json (gerado do conhecimento da Maria, DEC-203 do
+// sistema), na página e no FAQPage dos dados estruturados.
+try { if (montarFaq() !== fs.readFileSync('index.html', 'utf8')) erro('index.html: as perguntas frequentes não batem com o scripts/faq.json; rode node scripts/faq_montar.mjs'); }
+catch (e) { erro(`perguntas frequentes: ${e.message}`); }
+// Os guias (guias/_fonte/, DEC-203 do sistema): cada página igual ao que o montador gera, nenhuma sem fonte, nenhum
+// script além dos dados estruturados, o rascunho com noindex, a seção "Fontes" com os links, os claims com a redação
+// fechada e a revisão em até 6 meses.
+try {
+  const { arquivos, guias } = montarGuias();
+  for (const [f, conteudo] of Object.entries(arquivos)) if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== conteudo) erro(`${f}: diferente do que os guias geram; rode node scripts/guias_montar.mjs`);
+  for (const f of paginasExistentes()) if (!arquivos[f]) erro(`${f}: página de guia sem fonte em guias/_fonte/ (rode node scripts/guias_montar.mjs)`);
+  const CLAIMS = [[/dias úteis/, 'instalação sem obras, em média 7 dias úteis'], [/anos de garantia|check-ups? anua/i, '5 anos de garantia com check-ups anuais inclusos'], [/100% local|com ou sem internet/, 'processamento 100% local — a casa funciona com ou sem internet']];
+  const hoje = new Date(Date.now() - 3 * 3600e3), seisMeses = new Date(hoje); seisMeses.setUTCMonth(seisMeses.getUTCMonth() - 6);
+  for (const g of guias) {
+    const f = `guias/${g.cab.endereco}/index.html`, s = arquivos[f], texto = visivel(s).replace(/\s+/g, ' ');
+    for (const m of s.matchAll(/<script\b([^>]*)>/g)) if (!/type="application\/ld\+json"/.test(m[1])) erro(`${f}: os guias não têm JavaScript (só os dados estruturados)`);
+    if (/style="/.test(s) || /<style/.test(s)) erro(`${f}: o estilo dos guias fica só no assets/guias.css`);
+    if (g.cab.rascunho !== /<meta name="robots" content="noindex/.test(s)) erro(`${f}: ${g.cab.rascunho ? 'o rascunho leva noindex' : 'o guia publicado não leva noindex'}`);
+    const fontes = g.corpo.split(/\n## Fontes\s*\n/)[1];
+    if (!fontes) erro(`${g.arquivo}: falta a seção "## Fontes" no fim (o guia cita as fontes, DEC-203 do sistema)`);
+    else if ((fontes.match(/\]\(https:\/\/[^)]+\)/g) || []).length < 2) erro(`${g.arquivo}: a seção "## Fontes" tem menos de 2 links https`);
+    for (const [re, claim] of CLAIMS) for (const m of texto.matchAll(new RegExp(re.source, 'g' + re.flags.replace('g', ''))))
+      if (![claim, claim[0].toUpperCase() + claim.slice(1)].some(c => texto.slice(Math.max(0, m.index - claim.length), m.index + claim.length).includes(c))) erro(`${f}: "${m[0]}" fora da redação fechada ("${claim}")`);
+    if (/\b(Alexa|Google Home|Google Assistente|Siri|HomeKit|Apple Home|SmartThings|Sonos|Lutron|Somfy|Philips Hue)\b/.test(texto) && !texto.includes(LINHA_COMPATIBILIDADE)) erro(`${f}: cita marca de terceiro sem a linha "${LINHA_COMPATIBILIDADE}"`);
+    if (new Date(g.cab['revisado-em'] + 'T12:00:00Z') < seisMeses) aviso(`${g.arquivo}: revisado em ${g.cab['revisado-em']}, há mais de 6 meses; confira os números e as fontes e mude revisado-em`);
+  }
+} catch (e) { erro(`guias: ${e.message}`); }
 if (avisos) console.log(`⚠️ ${avisos} aviso(s) (não bloqueiam).`);
 console.log(erros ? `${erros} problema(s).` : `Tudo certo (${htmls.length} páginas).`);
 process.exit(erros ? 1 : 0);

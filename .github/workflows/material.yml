@@ -69,10 +69,10 @@ jobs:
           key: playwright-${{ runner.os }}-1.63.0
       - run: npm install --no-save playwright@1.63.0 pdf-lib@1.17.1
       - run: npx playwright install --with-deps chromium
-      - name: Copiar o site (sem o que não é página; os .md ficam no GitHub, não no site)
+      - name: Copiar o site (sem o que não é página; os .md e as fontes dos guias ficam no GitHub, não no site)
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'scripts' --exclude 'material-pdf' --exclude 'package*.json' --exclude '*.md' ./ "$RUNNER_TEMP/site/"
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'scripts' --exclude 'material-pdf' --exclude 'package*.json' --exclude '*.md' --exclude 'guias/_fonte' ./ "$RUNNER_TEMP/site/"
       - run: node scripts/material_pdf.mjs --saida="$RUNNER_TEMP/site/material"
       - uses: actions/upload-pages-artifact@v3
         with:

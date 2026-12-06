@@ -1,4 +1,31 @@
+# AVX: o site público (página inicial, catálogo, guias, Política e Termos) é aberto a buscadores e assistentes de IA,
+# no mesmo padrão do site do RXSync (DEC-203 do avxautomacao-sistema). Ficam fora as páginas de trabalho: os protótipos
+# e o material de vendas, que vai por link. A demonstração do App AVX (app.html) fica liberada aqui para o robô ler o
+# noindex dela (com a página barrada, o endereço já indexado podia ficar na busca sem conteúdo).
+
+# Buscadores, as buscas dos assistentes de IA e os robôs de treino liberados
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
 User-agent: *
+Disallow: /prototipo/
+Disallow: /material/
 Allow: /
+
+# Robô de treino barrado
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://avxautomacao.com.br/sitemap.xml

@@ -1,0 +1,124 @@
+// Teste de tela dos guias e das perguntas frequentes (DEC-203 do avxautomacao-sistema), no Chromium.
+// Roda no GitHub pela Action "Telas dos guias" (.github/workflows/guias-telas.yml), só no PR que mexe nos guias, nas
+// perguntas, na folha ou neste script (ADR 0016), e na máquina de quem mexe:
+//   node scripts/guias_telas.mjs [--saida=pasta]   (padrão: ./telas-guias, no .gitignore)
+// O que confere, em 320, 390, 820, 1280 e 1440 px de largura:
+//   - nada rola para o lado;
+//   - nos guias e nas perguntas, nenhuma letra abaixo de 12 px e todo alvo de toque (menu, índice, cartão, botão,
+//     pergunta) com pelo menos 44 px de altura (os links dentro do texto corrido não contam);
+//   - cada link do índice ("Neste guia") leva a um título que existe; os dados estruturados abrem como JSON;
+//   - nas perguntas da página inicial: tantas perguntas quanto o FAQPage, e a pergunta abre e fecha com um toque;
+//   - nenhum guia roda JavaScript (a regra de segurança da página não deixa) e nada é pedido fora do site.
+// Os rascunhos também são testados (eles existem como página, com noindex). As fotos ficam na pasta de saída.
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require('playwright')); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
+
+const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const saida = path.resolve((process.argv.find(a => a.startsWith('--saida=')) || '--saida=telas-guias').slice(8));
+fs.mkdirSync(saida, { recursive: true });
+
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
+const servidor = http.createServer((q, r) => {
+  let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0].split('#')[0]));
+  if (f.startsWith(raiz) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+}).listen(0, '127.0.0.1');
+await new Promise(ok => servidor.on('listening', ok));
+const BASE = `http://127.0.0.1:${servidor.address().port}`;
+
+const guias = fs.existsSync(path.join(raiz, 'guias')) ? fs.readdirSync(path.join(raiz, 'guias'), { withFileTypes: true })
+  .filter(d => d.isDirectory() && !d.name.startsWith('_') && fs.existsSync(path.join(raiz, 'guias', d.name, 'index.html'))).map(d => `/guias/${d.name}/`) : [];
+const paginas = [...guias, ...(fs.existsSync(path.join(raiz, 'guias', 'index.html')) ? ['/guias/'] : [])];
+const LARGURAS = [[320, 640], [390, 844], [820, 1180], [1280, 800], [1440, 900]];
+
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+let falhas = 0;
+const falha = m => { falhas++; console.log('✗ ' + m); };
+const ok = m => console.log('✓ ' + m);
+
+// Dentro da página: rolagem para o lado, letra mínima e alvos (só no escopo dado).
+const medir = escopo => {
+  const r = { largura: document.documentElement.scrollWidth - innerWidth, letras: [], alvos: [] };
+  const raizes = [...document.querySelectorAll(escopo)];
+  const visivel = e => { const c = getComputedStyle(e), b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+  for (const raiz of raizes) for (const e of [raiz, ...raiz.querySelectorAll('*')]) {
+    if (!visivel(e) || !e.childNodes.length) continue;
+    const temTexto = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (temTexto && parseFloat(getComputedStyle(e).fontSize) < 12) r.letras.push(`${e.tagName.toLowerCase()}.${e.className} "${e.textContent.trim().slice(0, 30)}" ${getComputedStyle(e).fontSize}`);
+  }
+  for (const raiz of raizes) for (const e of raiz.querySelectorAll('a, button, summary')) {
+    if (!visivel(e)) continue;
+    if (e.closest('p, li') && e.closest('.leitura, .g-rodape p, .faq-mais') && !e.closest('.indice-m, .p-cartao') && e.tagName === 'A' && !e.classList.contains('botao') && !e.classList.contains('p-cartao')) continue;   // link dentro do texto corrido
+    const h = e.getBoundingClientRect().height;
+    if (h < 43.5) r.alvos.push(`${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 30)}" ${Math.round(h)} px`);
+  }
+  return r;
+};
+
+const fora = [];
+for (const url of paginas) {
+  for (const [w, h] of LARGURAS) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } }), page = await ctx.newPage();
+    page.on('request', q => { if (!q.url().startsWith(BASE)) fora.push(`${url}: ${q.url()}`); });
+    const erros = []; page.on('pageerror', e => erros.push(e.message));
+    await page.goto(BASE + url, { waitUntil: 'load' });
+    const m = await page.evaluate(medir, '.g-topo, main, .g-rodape');
+    const nome = `${url.replace(/\//g, '_').replace(/^_|_$/g, '') || 'inicio'} ${w}px`;
+    if (m.largura > 0) falha(`${nome}: rola ${m.largura} px para o lado`);
+    for (const l of m.letras) falha(`${nome}: letra abaixo de 12 px: ${l}`);
+    for (const a of m.alvos) falha(`${nome}: alvo menor que 44 px: ${a}`);
+    if (w === 390) {
+      // O índice leva a títulos que existem; os dados estruturados abrem
+      const quebrados = await page.evaluate(() => [...document.querySelectorAll('.indice a, .indice-m a')].map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1))));
+      for (const q of quebrados) falha(`${nome}: o índice leva a ${q}, que não existe`);
+      const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { JSON.parse(s.textContent); return true; } catch { return false; } }));
+      if (!ld.length || ld.includes(false)) falha(`${nome}: os dados estruturados não abrem como JSON`);
+      // O menu do celular abre com um toque
+      const summary = page.locator('.g-menu-m > summary');
+      if (await summary.isVisible()) { await summary.click(); if (!(await page.locator('.g-folha').isVisible())) falha(`${nome}: o menu do celular não abre`); await summary.click(); }
+    }
+    if (erros.length) falha(`${nome}: erro na página: ${erros[0]}`);
+    if (w === 390 || w === 1280) await page.screenshot({ path: path.join(saida, `${nome.replace(' ', '-')}.png`), fullPage: true });
+    await ctx.close();
+  }
+  ok(`${url}: ${LARGURAS.map(l => l[0]).join(', ')} px`);
+}
+
+// As perguntas frequentes da página inicial
+for (const [w, h] of LARGURAS) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' }), page = await ctx.newPage();
+  await page.route(u => !u.toString().startsWith(BASE), r => r.abort());   // as fotos do banco de imagens e o resto de fora não importam aqui
+  await page.goto(BASE + '/index.html#duvidas', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.querySelectorAll('#duvidas .reveal').forEach(e => e.classList.add('in')));
+  const nome = `inicio-duvidas ${w}px`;
+  const m = await page.evaluate(medir, '#duvidas');
+  if (m.largura > 0) falha(`${nome}: a página inicial rola ${m.largura} px para o lado`);
+  for (const l of m.letras.filter(l => !/eyebrow/.test(l))) falha(`${nome}: letra abaixo de 12 px: ${l}`);
+  for (const a of m.alvos) falha(`${nome}: alvo menor que 44 px: ${a}`);
+  if (w === 390) {
+    const { itens, ld } = await page.evaluate(() => {
+      const g = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+      return { itens: document.querySelectorAll('#duvidas details.faq-item').length, ld: (g.find(x => x['@type'] === 'FAQPage') || { mainEntity: [] }).mainEntity.length };
+    });
+    if (!itens || itens !== ld) falha(`${nome}: ${itens} perguntas na página e ${ld} no FAQPage`);
+    const primeira = page.locator('#duvidas details.faq-item').first();
+    await primeira.locator('summary').click();
+    if (!(await primeira.evaluate(d => d.open))) falha(`${nome}: a pergunta não abre com um toque`);
+    await primeira.locator('summary').click();
+    if (await primeira.evaluate(d => d.open)) falha(`${nome}: a pergunta não fecha com um toque`);
+    await primeira.locator('summary').click();
+  }
+  // Na foto, sem o menu fixo e o aviso de cookies por cima (só na captura)
+  await page.evaluate(() => { for (const e of document.querySelectorAll('#nav, #cookie-banner')) e.style.visibility = 'hidden'; });
+  if (w === 390 || w === 1280) await page.locator('#duvidas').screenshot({ path: path.join(saida, `inicio-duvidas-${w}px.png`) });
+  await ctx.close();
+}
+ok(`as perguntas frequentes da página inicial: ${LARGURAS.map(l => l[0]).join(', ')} px`);
+
+for (const f of [...new Set(fora)]) falha(`pedido fora do site: ${f}`);
+await browser.close(); servidor.close();
+console.log(falhas ? `${falhas} problema(s) nas telas dos guias.` : `Telas dos guias: tudo certo (${paginas.length} página(s) e as perguntas frequentes). Fotos em ${saida}`);
+process.exit(falhas ? 1 : 0);

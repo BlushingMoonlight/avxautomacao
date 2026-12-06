@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="site">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-avx.png">
+<link rel="apple-touch-icon" href="/assets/favicon-avx.png">
+<title>Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam | Guias AVX</title>
+<meta name="description" content="Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.">
+<meta name="author" content="AVX">
+<meta name="robots" content="index, follow">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AVX">
+<meta property="og:url" content="https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/">
+<meta property="og:title" content="Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam">
+<meta property="og:description" content="Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.">
+<meta property="og:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<meta property="og:image:alt" content="AVX — Automação Residencial Bespoke">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam">
+<meta name="twitter:description" content="Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.">
+<meta name="twitter:image" content="https://avxautomacao.com.br/assets/og-avx.png">
+<link rel="stylesheet" href="/assets/fontes/fontes.css">
+<link rel="stylesheet" href="/assets/design/tokens.css">
+<link rel="stylesheet" href="/assets/design/componentes.css">
+<link rel="stylesheet" href="/assets/guias.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam","description":"Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"pt-BR","image":"https://avxautomacao.com.br/assets/og-avx.png","mainEntityOfPage":"https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/","author":{"@id":"https://avxautomacao.com.br/#organizacao","@type":"Organization","name":"AVX","url":"https://avxautomacao.com.br/"},"publisher":{"@id":"https://avxautomacao.com.br/#organizacao","@type":"Organization","name":"AVX","url":"https://avxautomacao.com.br/","logo":{"@type":"ImageObject","url":"https://avxautomacao.com.br/assets/og-avx.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guias","item":"https://avxautomacao.com.br/guias/"},{"@type":"ListItem","position":2,"name":"Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam","item":"https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O assistente de voz fica ouvindo tudo o que eu falo?","acceptedAnswer":{"@type":"Answer","text":"Os fabricantes dizem que o aparelho fica em espera, ouvindo só a palavra de ativação, e que nada é enviado antes dela. Depois da palavra, o pedido vai para a nuvem do fabricante."}},{"@type":"Question","name":"Como apagar as gravações do assistente de voz?","acceptedAnswer":{"@type":"Answer","text":"Pelo aplicativo do próprio assistente, na área de privacidade: dá para ver, apagar e, em alguns, escolher não guardar as gravações. Confira o ajuste depois de cada atualização grande."}},{"@type":"Question","name":"A Siri grava o que eu falo?","acceptedAnswer":{"@type":"Answer","text":"Desde agosto de 2019, a Apple diz que não guarda as gravações de áudio da Siri por padrão. Enviar o áudio para melhorar o serviço é uma opção que a pessoa liga nos ajustes."}},{"@type":"Question","name":"O assistente de voz funciona com Matter?","acceptedAnswer":{"@type":"Answer","text":"Os três grandes ecossistemas aceitam aparelhos Matter, cada um com a sua central (uma caixa de som, uma tela ou um aparelho de TV). Pelo multi-admin, o mesmo aparelho pode aparecer no assistente e no aplicativo da automação."}},{"@type":"Question","name":"O comando de voz funciona sem internet?","acceptedAnswer":{"@type":"Answer","text":"Na maior parte dos pedidos, não: a Alexa, por exemplo, manda todos os pedidos à nuvem desde 2025. Numa casa com central local, o interruptor, o aplicativo na rede da casa e as automações continuam sem internet."}}]}]}</script>
+</head>
+<body>
+<a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+<!-- ===================== topo: os mesmos destinos do menu do site (index.html), sem JavaScript; no celular, o menu abre com details ===================== -->
+<header class="g-topo">
+  <div class="g-topo__faixa">
+    <a href="/" class="g-marca" aria-label="AVX, página inicial">AVX<span class="g-marca__ponto">.</span></a>
+    <nav class="g-menu" aria-label="Navegação principal">
+      <a href="/#top">Produtos</a>
+      <a href="/#projetos">Projetos</a>
+      <a href="/catalogo.html">Catálogo</a>
+      <a href="/#duvidas">Dúvidas</a>
+      <a href="/guias/">Guias</a>
+    </nav>
+    <a href="/#contato" class="botao botao--principal">Iniciar Projeto</a>
+    <details class="g-menu-m">
+      <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span class="sr">Menu</span></summary>
+      <nav class="g-folha" aria-label="Menu">
+        <a href="/#top">Produtos</a>
+        <a href="/#projetos">Projetos</a>
+        <a href="/catalogo.html">Catálogo</a>
+        <a href="/#duvidas">Dúvidas</a>
+        <a href="/guias/">Guias</a>
+        <a href="/#contato">Iniciar Projeto</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="conteudo">
+<div class="guia">
+  <nav class="caminho" aria-label="Você está em"><ol><li><a href="/guias/">Guias</a></li><li aria-current="page">Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam</li></ol></nav>
+  <div class="guia-grade">
+    <nav class="indice" aria-labelledby="indice-tit"><div><p class="indice-tit" id="indice-tit">Neste guia</p><ol><li><a href="#o-que-cada-assistente-diz-que-faz-com-a-sua-voz">O que cada assistente diz que faz com a sua voz</a></li><li><a href="#como-os-assistentes-se-ligam-a-automacao">Como os assistentes se ligam à automação</a></li><li><a href="#a-voz-e-dado-pessoal">A voz é dado pessoal</a></li><li><a href="#perguntas">Perguntas frequentes</a></li><li><a href="#fontes">Fontes</a></li></ol></div></nav>
+    <article class="leitura">
+      <header class="guia-cab">
+        <p class="eyebrow">Tecnologia</p>
+        <hr class="regua">
+        <h1>Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam</h1>
+        <p class="guia-datas">Equipe AVX · Publicado em <time datetime="2026-12-05">05/12/2026</time> · Revisado em <time datetime="2026-12-05">05/12/2026</time></p>
+      </header>
+      <details class="indice-m"><summary>Neste guia</summary><ol><li><a href="#o-que-cada-assistente-diz-que-faz-com-a-sua-voz">O que cada assistente diz que faz com a sua voz</a></li><li><a href="#como-os-assistentes-se-ligam-a-automacao">Como os assistentes se ligam à automação</a></li><li><a href="#a-voz-e-dado-pessoal">A voz é dado pessoal</a></li><li><a href="#perguntas">Perguntas frequentes</a></li><li><a href="#fontes">Fontes</a></li></ol></details>
+      <div class="p-resposta-curta"><p class="p-rotulo">Resposta curta</p><p>Os assistentes de voz da Amazon, do Google e da Apple ficam em espera ouvindo a palavra de ativação e, depois dela, mandam o pedido para a nuvem do fabricante. Cada um tem um ajuste para não guardar ou apagar as gravações. Na automação, eles entram como mais um jeito de comandar a casa, pelo Matter, e param quando a internet cai.</p></div>
+<h2 id="o-que-cada-assistente-diz-que-faz-com-a-sua-voz">O que cada assistente diz que faz com a sua voz</h2>
+<div class="p-tabela" role="region" aria-label="O que os fabricantes dizem sobre a voz" tabindex="0"><table><caption>O que os fabricantes dizem sobre a voz</caption><thead><tr><th scope="col">Assistente</th><th scope="col">Antes da palavra de ativação</th><th scope="col">Depois</th><th scope="col">Gravações</th></tr></thead><tbody><tr><td>Google</td><td>Em espera, sem enviar nada aos servidores</td><td>O pedido vai ao Google</td><td>Não guarda áudio por padrão; guardar é opção</td></tr><tr><td>Amazon</td><td>Nada é guardado nem enviado</td><td>O pedido vai à nuvem, que confere a palavra de novo</td><td>Desde 28/03/2025, todo pedido vai à nuvem</td></tr><tr><td>Apple</td><td>Em espera</td><td>Parte é tratada no aparelho, parte vai à Apple</td><td>Não guarda áudio por padrão desde 2019; enviar é opção</td></tr></tbody></table></div>
+<p>O Google diz que o assistente fica em espera até ouvir a ativação e que, em espera, não manda o que você fala aos servidores dele (<a href="https://support.google.com/assistant/answer/11091714?hl=en">fonte: Google, privacidade do Assistente</a>). A Amazon diz que nenhum áudio é guardado nem enviado antes da palavra de ativação (<a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V">fonte: Amazon, Alexa e privacidade</a>), mas desde 28/03/2025 acabou a opção que processava a voz no próprio Echo, por causa dos recursos de IA generativa (<a href="https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28">fonte: TechCrunch, 2025</a>). A Apple anunciou em 2019 que &quot;would no longer retain audio recordings of Siri interactions&quot; por padrão (<a href="https://www.apple.com/newsroom/2019/08/improving-siris-privacy-protections/">fonte: Apple Newsroom, 2019</a>).</p>
+<h2 id="como-os-assistentes-se-ligam-a-automacao">Como os assistentes se ligam à automação</h2>
+<p>Os três aceitam aparelhos Matter, cada um com a sua central:</p>
+<ul><li><strong>Apple Home:</strong> pede uma central da casa para os acessórios Matter; para os Thread, uma central com Thread, como o Apple TV 4K ou o HomePod mini (<a href="https://support.apple.com/102135">fonte: Apple, Matter</a>).</li><li><strong>Google Home:</strong> pede uma central compatível com Matter na rede, que seja também roteador de borda Thread se houver aparelhos Thread (<a href="https://support.google.com/googlehome/answer/12391458">fonte: Google, Matter</a>).</li><li><strong>Alexa:</strong> o Echo é o administrador Matter que liga os aparelhos localmente, por Wi-Fi ou Thread (<a href="https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html">fonte: Amazon Developer, Matter</a>).</li></ul>
+<p>Pelo &quot;multi-admin&quot; do Matter, o mesmo aparelho pode ser usado por mais de uma plataforma ao mesmo tempo (<a href="https://csa-iot.org/all-solutions/matter/matter-faq/">fonte: CSA, Matter FAQ, 2026</a>): a automação da casa comanda as cenas, e o assistente vira mais um jeito de pedir.</p>
+<h2 id="a-voz-e-dado-pessoal">A voz é dado pessoal</h2>
+<p>Pela LGPD, dado biométrico vinculado a uma pessoa é dado sensível (art. 5º, II) (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">fonte: Lei nº 13.709/2018</a>). A voz vira biometria quando é usada para reconhecer quem fala. Por isso vale saber quem guarda o áudio, por quanto tempo e como apagar.</p>
+<ol class="p-passos"><li>Abra o aplicativo do assistente e procure a área de privacidade.</li><li>Veja o histórico de voz e apague o que não quer guardar.</li><li>Desligue o envio de gravações para melhorar o serviço, se ele estiver ligado.</li><li>Escolha a exclusão automática do histórico, onde houver.</li><li>Repita a conferência depois de cada atualização grande do assistente.</li></ol>
+
+<div class="p-na-avx"><p class="p-rotulo">Na AVX</p><p>Na AVX, a casa responde pela voz, pelo App AVX e por um toque no interruptor. Os assistentes de voz entram como compatibilidade, sem vínculo oficial com as marcas. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Os assistentes de voz de terceiros dependem da internet deles; o App AVX na rede da casa e o interruptor da parede, não.</p></div>
+<p>As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+<section class="p-perguntas" aria-labelledby="perguntas"><h2 id="perguntas">Perguntas frequentes</h2><div class="p-pergunta"><h3>O assistente de voz fica ouvindo tudo o que eu falo?</h3><p>Os fabricantes dizem que o aparelho fica em espera, ouvindo só a palavra de ativação, e que nada é enviado antes dela. Depois da palavra, o pedido vai para a nuvem do fabricante.</p></div><div class="p-pergunta"><h3>Como apagar as gravações do assistente de voz?</h3><p>Pelo aplicativo do próprio assistente, na área de privacidade: dá para ver, apagar e, em alguns, escolher não guardar as gravações. Confira o ajuste depois de cada atualização grande.</p></div><div class="p-pergunta"><h3>A Siri grava o que eu falo?</h3><p>Desde agosto de 2019, a Apple diz que não guarda as gravações de áudio da Siri por padrão. Enviar o áudio para melhorar o serviço é uma opção que a pessoa liga nos ajustes.</p></div><div class="p-pergunta"><h3>O assistente de voz funciona com Matter?</h3><p>Os três grandes ecossistemas aceitam aparelhos Matter, cada um com a sua central (uma caixa de som, uma tela ou um aparelho de TV). Pelo multi-admin, o mesmo aparelho pode aparecer no assistente e no aplicativo da automação.</p></div><div class="p-pergunta"><h3>O comando de voz funciona sem internet?</h3><p>Na maior parte dos pedidos, não: a Alexa, por exemplo, manda todos os pedidos à nuvem desde 2025. Numa casa com central local, o interruptor, o aplicativo na rede da casa e as automações continuam sem internet.</p></div></section>
+
+<div class="cartoes"><a class="p-cartao" href="/guias/matter-thread-zigbee-wifi/"><span class="p-cartao__tema">Tecnologia</span><span class="p-cartao__tit">Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa</span><span class="p-cartao__desc">As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.</span></a></div>
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://support.google.com/assistant/answer/11091714?hl=en">Google, How Google Assistant is designed for your privacy</a></li><li><a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V">Amazon, Alexa, Echo Devices and Your Privacy</a></li><li><a href="https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28">TechCrunch, Echo e as gravações de voz na nuvem, 2025</a></li><li><a href="https://www.apple.com/newsroom/2019/08/improving-siris-privacy-protections/">Apple Newsroom, Improving Siri's privacy protections, 2019</a></li><li><a href="https://support.apple.com/102135">Apple, Pair and manage your Matter accessories</a></li><li><a href="https://support.google.com/googlehome/answer/12391458">Google, Prepare your smart home for Matter</a></li><li><a href="https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html">Amazon Developer, Understand Smart Home Matter Support</a></li><li><a href="https://csa-iot.org/all-solutions/matter/matter-faq/">Connectivity Standards Alliance, Matter FAQ, 2026</a></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709/2018 (LGPD), Planalto</a></li></ul>
+<div class="p-chamada"><p class="p-chamada__tit">Comece a sua casa pelo projeto</p><p>Conte sobre o imóvel e o momento da obra. A AVX responde e combina a conversa sobre o projeto.</p><a class="botao botao--principal" href="/#contato">Iniciar Projeto</a><p class="p-chamada__pe">Pelo formulário do site.</p></div>
+
+      <section class="relacionados" aria-labelledby="relacionados"><h2 id="relacionados">Leia também</h2><div class="cartoes"><a class="p-cartao" href="/guias/casa-que-funciona-sem-internet/"><span class="p-cartao__tema">Tecnologia</span><span class="p-cartao__tit">Casa inteligente funciona se a internet cair? O que muda com o processamento local</span><span class="p-cartao__desc">O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.</span></a><a class="p-cartao" href="/guias/cameras-seguranca-e-privacidade/"><span class="p-cartao__tema">Para a sua casa</span><span class="p-cartao__tit">Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber</span><span class="p-cartao__desc">Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.</span></a><a class="p-cartao" href="/guias/matter-thread-zigbee-wifi/"><span class="p-cartao__tema">Tecnologia</span><span class="p-cartao__tit">Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa</span><span class="p-cartao__desc">As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.</span></a></div></section>
+    </article>
+    <aside class="lateral" aria-label="Comece pelo projeto">
+      <div class="cartao-lateral">
+        <p class="cartao-lateral__tit">Comece pelo projeto</p>
+        <p>Conte sobre a casa pelo formulário. A AVX responde e combina a conversa sobre o projeto.</p>
+        <a class="botao botao--principal" href="/#contato">Iniciar Projeto</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<!-- ===================== rodapé: a marca e os links do site; os guias não têm Google Analytics nem cookies ===================== -->
+<footer class="g-rodape">
+  <div class="g-rodape__faixa">
+    <div>
+      <a href="/" class="g-marca">AVX<span class="g-marca__ponto">.</span></a>
+      <p>A casa que age.</p>
+      <p>Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p>
+    </div>
+    <div>
+      <h2 class="g-rodape__tit">Navegação</h2>
+      <ul>
+        <li><a href="/#top">Linha AVX</a></li>
+        <li><a href="/catalogo.html">Catálogo</a></li>
+        <li><a href="/#duvidas">Dúvidas</a></li>
+        <li><a href="/guias/">Guias</a></li>
+        <li><a href="/#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="g-rodape__tit">Contato e legal</h2>
+      <ul>
+        <li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li>
+        <li><a href="/privacidade.html">Privacidade</a></li>
+        <li><a href="/termos.html">Termos de Uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="g-rodape__base">© 2026 AVX</div>
+</footer>
+</body>
+</html>

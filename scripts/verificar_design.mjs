@@ -5,7 +5,9 @@
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
 // - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
-// - o material de vendas (material/, DEC-177 do sistema), a folha e as páginas, também só com tokens.
+// - o material de vendas (material/, DEC-177 do sistema), a folha e as páginas, também só com tokens;
+// - os guias (guias/, DEC-203 do sistema): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
+//   componentes e nenhum estilo dentro da página.
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
 import fs from 'node:fs'; import path from 'node:path';
 let erros = 0;
@@ -78,7 +80,16 @@ const folhasDeProtótipo = andar('prototipo').filter(f => f.endsWith('.css'));
 const materiais = andar('material').filter(f => f.endsWith('.html'));
 const folhasDoMaterial = andar('material').filter(f => f.endsWith('.css'));
 for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: o material carrega tokens.css`);
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...[...prototipos, ...materiais].map(f => {
+// Os guias: as páginas montadas (fora as fontes em guias/_fonte/) e a folha deles
+const GUIAS_CSS = 'assets/guias.css';
+const paginasDeGuia = andar('guias').filter(f => f.endsWith('.html') && !f.split(path.sep).includes('_fonte'));
+for (const f of paginasDeGuia) {
+  const s = fs.readFileSync(f, 'utf8');
+  if (!/href="\/assets\/design\/tokens\.css"/.test(s) || !/href="\/assets\/design\/componentes\.css"/.test(s) || !/href="\/assets\/guias\.css"/.test(s)) erro(`${f}: o guia carrega tokens.css, componentes.css e guias.css`);
+  if (/<style|style="/.test(s)) erro(`${f}: estilo dentro da página; o estilo dos guias fica só no ${GUIAS_CSS}`);
+  if (!/<html lang="pt-BR" data-superficie="site">/.test(s)) erro(`${f}: o guia é do site, só no escuro (data-superficie="site", DEC-143)`);
+}
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];
@@ -104,5 +115,5 @@ for (const f of prototipos) {
   if (sitemap.includes(url.replace(/index\.html$/, ''))) erro(`${f}: protótipo no sitemap.xml`);
   if (!/assets\/design\/tokens\.css"/.test(s) || !/assets\/design\/componentes\.css"/.test(s)) erro(`${f}: o protótipo carrega tokens.css e componentes.css`);
 }
-console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste nos dois modos, ${prototipos.length} protótipo(s) e ${materiais.length} material(is), só tokens.`);
+console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste nos dois modos, ${prototipos.length} protótipo(s), ${materiais.length} material(is) e ${paginasDeGuia.length} página(s) de guia, só tokens.`);
 process.exit(erros ? 1 : 0);
