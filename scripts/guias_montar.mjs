@@ -40,7 +40,7 @@ const textoPuro = t => String(t).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([
 export const ancora = t => textoPuro(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'secao';
 const data = iso => iso.split('-').reverse().join('/');
 // A chamada de toda página é a mesma do site: a conversa sobre o projeto, só pelo formulário (o padrão de marca).
-const CHAMADA = ['Comece a sua casa pelo projeto', 'Conte sobre o imóvel e o momento da obra. A AVX responde por e-mail e combina a conversa sobre o projeto.'];
+const CHAMADA = ['Comece a sua casa pelo projeto', 'Conte sobre o imóvel e o momento da obra. A AVX responde e combina a conversa sobre o projeto.'];
 
 // ---------------------------------------------------------------- fontes
 export function lerCabecalho(txt, arq) {
