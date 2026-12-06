@@ -24,7 +24,7 @@
     {
       "id": "R-005",
       "pergunta": "A casa funciona sem internet?",
-      "resposta": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre."
+      "resposta": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
     },
     {
       "id": "R-006",
