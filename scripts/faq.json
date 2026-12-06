@@ -34,7 +34,7 @@
     {
       "id": "R-007",
       "pergunta": "Como se comanda a casa?",
-      "resposta": "A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. As marcas de voz e de som são citadas como compatibilidade: As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial."
+      "resposta": "A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
     },
     {
       "id": "R-009",
@@ -74,12 +74,12 @@
     {
       "id": "R-022",
       "pergunta": "Como pedir uma proposta?",
-      "resposta": "Pelo formulário do site, com o tipo do imóvel e a cidade. A AVX responde por e-mail e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+      "resposta": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
     },
     {
       "id": "R-023",
       "pergunta": "A AVX faz automação comercial?",
-      "resposta": "Não. A AVX faz só automação residencial: casas e apartamentos, prontos, em obra ou na planta."
+      "resposta": "A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de projeto, escreva pelo formulário do site, na opção \"Outro\"."
     }
   ]
 }

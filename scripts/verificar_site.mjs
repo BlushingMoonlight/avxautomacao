@@ -81,7 +81,9 @@ for (const f of htmls) {
   const CERTIFICACOES = ['ISO 9001', 'ISO 27001'];
   const grupo = s.match(/<h2[^>]*>Certificações<\/h2>\s*<ul[^>]*>([\s\S]*?)<\/ul>/);
   if (grupo) for (const m of grupo[1].matchAll(/<b>([^<]+)<\/b>/g)) if (!CERTIFICACOES.includes(m[1].trim())) erro(`${f}: "${m[1].trim()}" está em "Certificações", mas a AVX só tem ${CERTIFICACOES.join(' e ')}`);
-  for (const m of texto.replace(/\s+/g, ' ').matchAll(/\b(LEED|PMI|LGPD)\b[^.]{0,40}certifica|certifica\w*[^.]{0,40}\b(LEED|PMI|LGPD)\b/gi)) erro(`${f}: ${m[1] || m[2]} aparece como certificação da AVX ("${m[0]}"); é norma ou método que seguimos`);
+  // Também as normas (NR-10, NR-12, NBR 5410) e o Padrão AVX, que são o que a AVX segue, nunca certificação dela.
+  const NORMAS = '(LEED|PMI|LGPD|NR-10|NR-12|NBR 5410|Padrão AVX)';
+  for (const m of texto.replace(/\s+/g, ' ').matchAll(new RegExp(`${NORMAS}[^.]{0,40}certifica|certifica\\w*[^.]{0,40}${NORMAS}`, 'gi'))) erro(`${f}: ${m[1] || m[2]} aparece como certificação da AVX ("${m[0]}"); é norma ou método que seguimos`);
 }
 // Documentos legais: versão e data no topo; os links do rodapé e o "Saiba mais" dos cookies levam a eles.
 // Ponto ainda em aberto (class="confirmar") só avisa: quem decide publicar é o Jean.
@@ -218,7 +220,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   for (const bot of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', '*']) {
     const g = de(bot);
     if (!g.length) erro(`robots.txt: falta o "User-agent: ${bot}" (os robôs de IA ficam nomeados e liberados, DEC-203 do sistema)`);
-    else { if (!g.includes('Allow: /')) erro(`robots.txt: ${bot} precisa de "Allow: /"`); for (const d of ['/app.html', '/prototipo/', '/material/']) if (!g.includes('Disallow: ' + d)) erro(`robots.txt: ${bot} precisa de "Disallow: ${d}" (página de uso ou de trabalho)`); }
+    else { if (!g.includes('Allow: /')) erro(`robots.txt: ${bot} precisa de "Allow: /"`); for (const d of ['/prototipo/', '/material/']) if (!g.includes('Disallow: ' + d)) erro(`robots.txt: ${bot} precisa de "Disallow: ${d}" (página de trabalho)`);
+      if (g.includes('Disallow: /app.html')) erro(`robots.txt: ${bot} não barra o /app.html (o robô precisa ler o noindex dela)`); }
   }
   if (!de('Bytespider').includes('Disallow: /')) erro('robots.txt: o Bytespider fica barrado ("User-agent: Bytespider" com "Disallow: /")');
   if (!/^Sitemap: https:\/\/avxautomacao\.com\.br\/sitemap\.xml$/m.test(r)) erro('robots.txt: falta "Sitemap: https://avxautomacao.com.br/sitemap.xml"');

@@ -251,8 +251,14 @@ export function montar({ previa = false } = {}) {
   const arquivos = {};
   for (const g of guias) arquivos[`guias/${g.cab.endereco}/index.html`] = paginaGuia(previa ? { ...g, cab: { ...g.cab, rascunho: false } } : g, ctx);
   if (lista.length) arquivos['guias/index.html'] = paginaGuias(ctx);
+  const inicio = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  arquivos['index.html'] = menuSiteCom(inicio, lista.length > 0);
   arquivos['sitemap.xml'] = sitemapCom(fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8'), lista);
-  arquivos['index.html'] = menuSiteCom(fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'), lista.length > 0);
+  // O link "Guias" mudou a página inicial: o lastmod dela no sitemap vira a data de hoje (horário de Brasília).
+  if (arquivos['index.html'] !== inicio) {
+    const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    arquivos['sitemap.xml'] = arquivos['sitemap.xml'].replace(/(<loc>https:\/\/avxautomacao\.com\.br\/<\/loc>\s*<lastmod>)\d{4}-\d{2}-\d{2}/, `$1${hoje}`);
+  }
   return { arquivos, guias, publicados: lista };
 }
 // As páginas de guia que existem no repositório (para achar as que sobraram sem fonte).
