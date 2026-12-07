@@ -118,6 +118,9 @@ p { margin: 0; }
 .matriz thead th { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); text-align: left; vertical-align: bottom; padding: 0 var(--espaco-material-1) var(--espaco-material-1) 0; }
 .matriz tbody th, .matriz td { text-align: left; vertical-align: top; padding: var(--espaco-material-2) var(--espaco-material-1) var(--espaco-material-2) 0; border-top: var(--espessura-linha) solid var(--linha); }
 .matriz tbody th { font-weight: var(--peso-medio); color: var(--texto); width: 34%; }
+.matriz .familia { font-weight: inherit; }
+/* No PDF, o nome da família não quebra no hífen ("AVX-Pro- / Server"); no celular, quebra para não rolar para o lado */
+@media print { .matriz .familia { white-space: nowrap; } }
 .matriz tbody th span { display: block; margin-top: var(--espaco-material-1); font-size: var(--letra-material-rotulo); font-weight: var(--peso-normal); color: var(--texto-2); }
 .matriz td { color: var(--texto); font-weight: var(--peso-normal); }
 .matriz .nao { color: var(--texto-3); }
