@@ -5,7 +5,7 @@ endereco: como-escolher-empresa-de-automacao
 tema: casa
 pesquisa-alvo: como escolher empresa de automação residencial
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-07
 rascunho: não
 relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, automacao-no-projeto-de-arquitetura
 perguntas:
@@ -57,7 +57,7 @@ A empresa que trata dados de quem mora precisa de medidas de segurança (art. 46
 :::na-avx
 Na AVX: 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato. Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet, e os dados da casa ficam na própria casa.
 
-A AVX tem duas certificações: ISO 9001 e ISO 27001. Entre as normas e os métodos que ela segue estão a NR-10, a NR-12, a NBR 5410, a LGPD e o método PMI.
+A AVX tem duas certificações: ISO 9001 e ISO 27001. Entre as normas e os métodos que ela segue estão a NR-10, a NBR 5410, a LGPD e as práticas do PMI (PMBOK).
 :::
 
 :::perguntas

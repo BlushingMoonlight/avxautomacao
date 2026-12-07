@@ -209,6 +209,10 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179 do sistema)
     for (const m of texto.matchAll(/comiss[ãa]o|reserva técnica|\bRT\b|bonifica[çc][ãa]o|repasse|percentual/gi)) erro(`${f}: o material não fala de comissão nem de reserva técnica, nem para negar (achei "${m[0]}")`);
   }
+  // Para fora, o Jean não aparece pelo nome: quem atende e faz a reunião é "a equipe da AVX" (DEC-221 do sistema). Ficam
+  // de fora a Política e os Termos (o encarregado é nomeado, art. 41 da LGPD) e os protótipos (páginas de trabalho).
+  for (const f of htmls.filter(f => !['prototipo'].includes(f.split(path.sep)[0]) && !/^(privacidade|termos)\.html$/.test(f)))
+    if (/\bJean\b/.test(visivel(fs.readFileSync(f, 'utf8')))) erro(`${f}: para fora, o Jean não aparece pelo nome; escreva "a equipe da AVX" (DEC-221 do sistema)`);
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
 }
 // O robots.txt (DEC-203 do sistema, o mesmo padrão do site do RXSync): os buscadores e os robôs de IA nomeados e

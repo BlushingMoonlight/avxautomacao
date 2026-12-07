@@ -111,17 +111,21 @@
 
   /* O material de vendas (DEC-177 do sistema): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
      largura da página (cqw, a página é o contêiner), para a mesma página caber na tela do celular e no PDF; o máximo é
-     o valor no PDF. O corpo fica em 32 px (24 pt), o topo da faixa de 16 a 24 pt do plano; nada abaixo de 26 px. */
+     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-221 do sistema): o corpo fica em
+     37 px, o eyebrow e o rodapé em 30 px, e a régua e o título sempre na mesma altura (y≈215). */
   --material-largura: 1080px;
-  --letra-material-rotulo: clamp(.75rem, 2.407cqw, 1.625rem);   /* 26 px no PDF: o eyebrow e o rodapé */
-  --letra-material-corpo: clamp(.75rem, 2.963cqw, 2rem);         /* 32 px (24 pt) */
-  --letra-material-destaque: clamp(.75rem, 4.074cqw, 2.75rem);   /* 44 px */
+  --letra-material-legenda: clamp(.75rem, 2.222cqw, 1.5rem);    /* 24 px no PDF: só o "Imagem ilustrativa", discreto */
+  --letra-material-rotulo: clamp(.75rem, 2.778cqw, 1.875rem);   /* 30 px no PDF: o eyebrow, o rodapé e o cabeçalho da tabela */
+  --letra-material-corpo: clamp(.75rem, 3.426cqw, 2.3125rem);    /* 37 px: o texto e os valores da tabela */
+  --letra-material-destaque: clamp(.75rem, 4.444cqw, 3rem);      /* 48 px */
   --letra-material-titulo: clamp(.75rem, 6.667cqw, 4.5rem);      /* 72 px */
-  --letra-material-display: clamp(.75rem, 10cqw, 6.75rem);       /* 108 px */
+  --letra-material-display: clamp(.75rem, 9.259cqw, 6.25rem);    /* 100 px: o título da capa */
+  --letra-material-numero: clamp(.75rem, 14.815cqw, 10rem);      /* 160 px: o número grande no espaço livre */
   --espaco-material-1: 1.481cqw;   /* 16 px */
   --espaco-material-2: 2.963cqw;   /* 32 px */
   --espaco-material-3: 5.926cqw;   /* 64 px */
   --espaco-material-4: 8.889cqw;   /* 96 px: a margem da página */
+  --material-topo: 11.019cqw;      /* 119 px: o logo e o eyebrow; com a margem, a régua cai em y≈215 */
   --regua-material-largura: 5.37cqw;              /* os 58 px da régua da marca */
   --regua-material-altura: max(1px, .185cqw);     /* os 2 px */
   --foto-material-minimo: 28cqw;                  /* a foto nunca vira uma faixa: 302 px no PDF */
