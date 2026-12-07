@@ -1,0 +1,8 @@
+# O material de vendas: as regras
+
+Para as sessões do Claude e o revisor. Os arquivos `.md` ficam fora da publicação (a Action "Material de vendas" copia
+o site sem eles): nada daqui vira página. O `CLAUDE.md` da raiz fica curto, só com a regra que vale sempre (ADR 0017
+do `saas-standards`, item 8; DEC-224 do sistema), e aponta para cá. O texto abaixo é o que estava no `CLAUDE.md` até
+07/12/2026, sem corte; o fluxo de cada página está no `docs/fluxo/material.md` do `avxautomacao-sistema`.
+
+- `material/` (o material de vendas, DEC-177 do sistema): uma página por material (para arquitetos, para a sua casa e a ficha técnica, DEC-180 do sistema, por família desde a DEC-193 do sistema: o que cada família faz e o que a obra costuma pedir, com o modelo e as medidas definidos no projeto, e nada inventado), com `noindex` e fora do sitemap, só tokens e o padrão de marca inteiro; o material não fala de comissão nem de "reserva técnica", nem para negar; a chamada é a reunião com a equipe da AVX, gratuita e sem compromisso, só pelo formulário do site, com a origem no link (`utm_campaign`). Desde a DEC-221 do sistema: a grade fixa (a régua e o título em y≈215), a letra para o celular (corpo de 37 px no PDF), uma foto por página, sem repetir entre os materiais, e a ficha técnica numa matriz (família × o que deixar previsto na obra). O PDF não entra no repositório: a Action "Material de vendas" gera no artefato do PR e, no Merge, publica o site no Pages com os PDFs em `material/avx-para-arquitetos.pdf`, `material/avx-para-a-sua-casa.pdf` e `material/avx-ficha-tecnica.pdf`. Mexeu nele: `node scripts/material_pdf.mjs --capturas=pasta` (nada cortado, de 5 a 10 páginas, até 10 MB).
