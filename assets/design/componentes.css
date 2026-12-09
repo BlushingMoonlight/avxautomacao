@@ -1,5 +1,5 @@
 /* Os componentes de design da AVX: as peças com que o site, os guias e o material são montados (a AVX fica só com o
-   site, DEC-221 do sistema). Só usam os tokens (assets/design/tokens.css), nunca um valor solto. Cada componente, em todos os estados,
+   site, DEC-221). Só usam os tokens (assets/design/tokens.css), nunca um valor solto. Cada componente, em todos os estados,
    aparece na página prototipo/componentes/. Quem confere: scripts/verificar_design.mjs. */
 
 /* A base */

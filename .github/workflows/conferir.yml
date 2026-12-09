@@ -1,7 +1,8 @@
 name: Conferir pull request
 
 # A conferência leve do site, em todo PR, sem paths (ADR 0016, item 2): o padrão de marca e da página
-# (verificar_site.mjs) e o sistema de design (verificar_design.mjs). Só Node, sem dependência nem navegador.
+# (verificar_site.mjs), o sistema de design (verificar_design.mjs) e o conhecimento da Maria
+# (maria_conhecimento.mjs), com o FAQ do site igual ao que sai dele. Só Node, sem dependência nem navegador.
 on:
   pull_request:
 
@@ -26,3 +27,10 @@ jobs:
           node-version: 22
       - run: node scripts/verificar_site.mjs
       - run: node scripts/verificar_design.mjs
+      # O conhecimento da Maria (DEC-192): as seções, as respostas e as perguntas; e o scripts/faq.json igual ao que
+      # sai dele (o FAQ do site nunca é editado à mão).
+      - run: node scripts/maria_conhecimento.mjs
+      - run: |
+          node scripts/maria_conhecimento.mjs --faq "$RUNNER_TEMP/faq.json"
+          diff -q scripts/faq.json "$RUNNER_TEMP/faq.json" || { echo "scripts/faq.json diferente do maria/conhecimento.md: rode node scripts/maria_conhecimento.mjs --faq scripts/faq.json e node scripts/faq_montar.mjs"; exit 1; }
+          node scripts/faq_montar.mjs --conferir

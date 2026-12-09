@@ -1,12 +1,12 @@
-// Conferência do sistema de design (ADR 0004; a pesquisa de design do avxautomacao-sistema, docs/design/pesquisa.md):
+// Conferência do sistema de design (ADR 0004; a pesquisa de design da AVX):
 // - o contraste da WCAG 2.2, par por par, no modo escuro dos tokens (assets/design/tokens.css): 4,5:1 para texto,
 //   3:1 para bordas de controle, foco e o acento como texto grande;
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
 // - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
-// - o material de vendas (material/, DEC-177 do sistema), a folha e as páginas, também só com tokens;
-// - os guias (guias/, DEC-203 do sistema): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
+// - o material de vendas (material/, DEC-177), a folha e as páginas, também só com tokens;
+// - os guias (guias/, DEC-203): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
 //   componentes e nenhum estilo dentro da página.
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
 import fs from 'node:fs'; import path from 'node:path';
@@ -16,10 +16,10 @@ const TOKENS = 'assets/design/tokens.css', COMPONENTES = 'assets/design/componen
 const tokens = fs.readFileSync(TOKENS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 // O bloco de variáveis: o :root, o escuro da marca. O site é só escuro (DEC-143): o modo claro saiu com o App AVX e o
-// painel técnico (DEC-221 do sistema), e nenhum seletor pode voltar a pôr o site no claro.
+// painel técnico (DEC-221), e nenhum seletor pode voltar a pôr o site no claro.
 const vars = bloco => Object.fromEntries([...bloco.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
 const raiz = vars(tokens.match(/:root\s*\{([\s\S]*?)\n\}/)[1]);
-if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site é só escuro (DEC-143); o modo claro saiu com o App AVX (DEC-221 do sistema)`);
+if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site é só escuro (DEC-143); o modo claro saiu com o App AVX (DEC-221)`);
 const modos = { escuro: raiz };
 
 // Cor: #hex ou rgba(); var() resolvido no modo. Transparência, misturada sobre o fundo do par.
@@ -69,7 +69,7 @@ if (!movimento || !['--tempo-curto', '--tempo-medio'].every(k => tempos.some(t =
 const andar = d => fs.existsSync(d) ? fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); return fs.statSync(p).isDirectory() ? andar(p) : [p]; }) : [];
 const prototipos = andar('prototipo').filter(f => f.endsWith('.html'));
 const folhasDeProtótipo = andar('prototipo').filter(f => f.endsWith('.css'));
-// O material de vendas (DEC-177 do sistema): a folha e as páginas, também só com tokens
+// O material de vendas (DEC-177): a folha e as páginas, também só com tokens
 const materiais = andar('material').filter(f => f.endsWith('.html'));
 const folhasDoMaterial = andar('material').filter(f => f.endsWith('.css'));
 for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: o material carrega tokens.css`);

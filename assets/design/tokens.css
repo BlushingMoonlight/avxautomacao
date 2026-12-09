@@ -1,13 +1,13 @@
 /* Os tokens de design da AVX: a única fonte de cor, tamanho de letra, espaço, raio, sombra e tempo do site, dos guias e
-   do material (a AVX fica só com o site, DEC-221 do sistema). Os outros arquivos só usam var(--...).
+   do material (a AVX fica só com o site, DEC-221). Os outros arquivos só usam var(--...).
 
-   Vêm do padrão de marca (CLAUDE.md deste repositório) e da pesquisa de design do avxautomacao-sistema
-   (docs/design/pesquisa.md, DEC-142 a DEC-144). Quem confere: scripts/verificar_design.mjs (contraste par por par,
+   Vêm do padrão de marca (CLAUDE.md deste repositório) e da pesquisa de design da AVX
+   (DEC-142 a DEC-144, no DECISOES.md da raiz). Quem confere: scripts/verificar_design.mjs (contraste par por par,
    tamanhos e valores fora dos tokens) e scripts/verificar_site.mjs (paleta e letter-spacing).
 
    A superfície vem do <html>, sempre no escuro da marca (DEC-143):
      data-superficie="site"     o site e os guias;
-     data-superficie="material" o material de vendas (DEC-177 do sistema). */
+     data-superficie="material" o material de vendas (DEC-177). */
 
 :root {
   /* A paleta da marca (fixa; nunca muda com o modo) */
@@ -106,9 +106,9 @@
   --borda-segura-esquerda: env(safe-area-inset-left, 0px);
   --borda-segura-direita: env(safe-area-inset-right, 0px);
 
-  /* O material de vendas (DEC-177 do sistema): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
+  /* O material de vendas (DEC-177): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
      largura da página (cqw, a página é o contêiner), para a mesma página caber na tela do celular e no PDF; o máximo é
-     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-226 do sistema): o corpo fica em
+     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-226): o corpo fica em
      37 px, o eyebrow e o rodapé em 30 px, e a régua e o título sempre na mesma altura (y≈215). */
   --material-largura: 1080px;
   --letra-material-legenda: clamp(.75rem, 2.222cqw, 1.5rem);    /* 24 px no PDF: só o "Imagem ilustrativa", discreto */

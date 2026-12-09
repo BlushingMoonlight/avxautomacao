@@ -1,0 +1,58 @@
+# Decisões citadas neste repositório
+
+O resumo das decisões da AVX (DEC-NNN) que as páginas, os scripts e o conhecimento da Maria citam. É para quem mantém
+o site: as sessões do Claude e o revisor. Desde a DEC-229, este repositório é o único da AVX, e este arquivo é o lugar
+das decisões; decisão nova entra aqui, no topo da sua faixa, no mesmo PR que a aplica.
+
+Cada linha diz o que vale hoje. O que saiu com a DEC-221 (o produto, o servidor e o banco) não está aqui.
+
+## O negócio e a venda
+
+| DEC | O que vale |
+| --- | --- |
+| DEC-005 | Quem compra: quem vai morar na casa, a incorporadora e o arquiteto, os três igualmente. |
+| DEC-007 | Os jeitos de comandar a casa: o interruptor e o keypad (AVX-Touchpad) sempre funcionam; as assistentes de voz de mercado comandam cenas. |
+| DEC-011 | Projeto e instalação pagos uma vez; "5 anos de garantia com check-ups anuais inclusos" cobrem os aparelhos, a mão de obra e um check-up por ano. A parte da cobrança mensal foi substituída pela DEC-224. |
+| DEC-015 | "Processamento 100% local — a casa funciona com ou sem internet": a casa funciona inteira sem internet. |
+| DEC-017 | Se a central da casa falhar, a AVX reinstala a casa como foi entregue, a partir do projeto da casa. |
+| DEC-021 | O "2.500+ dispositivos compatíveis" saiu do site e não volta sem nova decisão. |
+| DEC-025 | Na incorporadora e no arquiteto, quem vai morar na casa é o titular; o arquiteto fica como quem indicou. |
+| DEC-099 | Há visita técnica antes da proposta: na casa pronta, uma visita sem custo; na casa em obra, o estudo pela planta. |
+| DEC-100 | A proposta vai em PDF, com validade de 15 dias; o aceite é o contrato assinado pela assinatura eletrônica do gov.br. |
+| DEC-102 | O formulário do site é só residencial. |
+| DEC-103 | Na incorporadora, uma proposta por empreendimento; cada unidade é uma casa. |
+| DEC-190 | Onde a AVX atende: vale o que o site diz. |
+| DEC-193 | Cada nome AVX (AVX-Touchpad, AVX-Socket, AVX-H&T, AVX-MMWave, AVX-IP, AVX-Curtain, AVX-Pro-Server) é uma família de produto, não um modelo; o modelo e as medidas se definem no projeto de cada casa. |
+| DEC-221 | A AVX fica só com o site. O produto que existia além dele (o aplicativo, o painel técnico, o servidor e o banco) saiu e não volta ao site. Ficam a Central de Controle, o AVX-Pro-Server, AI Security e a garantia. |
+| DEC-224 | Não há cobrança mensal da AVX; a garantia continua. Substitui a DEC-032 (a antiga cobrança mensal). |
+| DEC-228 | Quem pergunta de cobrança mensal: a AVX não cobra, e o acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. |
+
+## O site, o design e os guias
+
+| DEC | O que vale |
+| --- | --- |
+| DEC-142 | O visual segue o padrão de marca do `CLAUDE.md`, sem copiar a moda de um sistema de celular. |
+| DEC-143 | O site é só no escuro da marca. |
+| DEC-144 | Quando o aparelho pede menos movimento, saem as animações. |
+| DEC-203 | O site é escrito para ser lido e citado pela busca e pelos assistentes de IA (GEO), no mesmo padrão do site do RXSync: guias, perguntas frequentes e dados estruturados. |
+| DEC-231 | O site novo (a prancheta aprovada em `prototipo/site/`) vira código depois de 14/12/2026, num PR próprio do site. |
+
+## O material de vendas
+
+| DEC | O que vale |
+| --- | --- |
+| DEC-177 | O material de vendas: uma página por material, em HTML que vira PDF, com `noindex` e fora do sitemap. |
+| DEC-179 | O material não fala de comissão nem de reserva técnica, nem para negar. |
+| DEC-180 | A ficha técnica é o terceiro material: o que cada família pede da obra. |
+| DEC-226 | O material refeito: a reunião é com a equipe da AVX, a grade fixa, a letra para o celular, uma foto por página e a ficha numa matriz. Para fora, quem atende é "a equipe da AVX". |
+
+## A Maria e o formulário
+
+| DEC | O que vale |
+| --- | --- |
+| DEC-189 | Reclamação de cliente e contato de imprensa vão direto à equipe da AVX. |
+| DEC-191 | Nesses casos, a Maria não responde ao mérito, não promete prazo e não comenta o caso (a R-018). |
+| DEC-192 | O que a Maria pode dizer pela AVX mora em `maria/conhecimento.md`, com as perguntas em `maria/perguntas.json`; as respostas com "site: sim" ou "site: só" viram as perguntas frequentes do site. |
+| DEC-222 | Tudo o que chega pelo site da AVX vai à Maria. |
+| DEC-229 | A AVX fica só com este repositório: o do sistema é apagado no fim do encerramento, e o resto volta ao estado de fábrica. |
+| DEC-230 | O formulário do site vai direto à Maria, com o cabeçalho de origem do site. |

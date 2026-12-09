@@ -1,7 +1,7 @@
 name: Telas dos guias
 
-# O teste de tela dos guias e das perguntas frequentes (scripts/guias_telas.mjs, no Chromium; DEC-203 do
-# avxautomacao-sistema): nada rolando para o lado, letra de no mínimo 12 px, alvos de 44 px, o índice, os dados
+# O teste de tela dos guias e das perguntas frequentes (scripts/guias_telas.mjs, no Chromium;
+# DEC-203): nada rolando para o lado, letra de no mínimo 12 px, alvos de 44 px, o índice, os dados
 # estruturados e as perguntas abrindo com um toque, em 320 a 1440 px. Roda só quando o PR mexe nos guias, nas
 # perguntas, na folha, na fonte ou no próprio script (ADR 0016, item 2), e só depois de a conferência leve passar
 # (item 3). As fotos ficam no artefato "telas-guias" do PR, por 7 dias, para o Jean ver no iPad antes do Merge.

@@ -1,11 +1,11 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria e nada do produto que saiu (DEC-221 do sistema); e o GEO (DEC-203 do
+// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria e nada do produto que saiu (DEC-221); e o GEO (DEC-203 do
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
 import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
-// O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222 do sistema): o
+// O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
 const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
@@ -152,7 +152,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   for (const m of form.matchAll(/\bname="([^"]+)"/g)) if (!ACEITOS.includes(m[1])) erro(`index.html: o campo "${m[1]}" do formulário não é aceito pela Maria (o workflow 95)`);
   // O que o JS acrescenta ao envio (dados.x=...) também tem de estar na lista do 95.
   for (const m of ix.matchAll(/\bdados\.(\w+)\s*=/g)) if (![...ACEITOS, 'origem', 'formulario', 'campos'].includes(m[1])) erro(`index.html: o envio acrescenta "${m[1]}", que a Maria (o workflow 95) não aceita`);
-  // O produto é só residencial (DEC-005 e DEC-102 do sistema): o tipo de projeto não oferece comercial nem industrial.
+  // O produto é só residencial (DEC-005 e DEC-102): o tipo de projeto não oferece comercial nem industrial.
   for (const v of ['loja', 'escritorio', 'hospitalidade', 'industria', 'galpao-cd', 'silo-almoxarifado']) {
     if (ix.includes(`<option value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
   }
@@ -169,16 +169,16 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (ferramenta.test(fs.readFileSync(f, 'latin1'))) erro(`${f}: cita a ferramenta de design de terceiros; o design é em HTML (ADR 0004)`);
   }
 }
-// A AVX fica só com o site (DEC-221 do sistema): o App AVX, o mordomo e a mensalidade saíram. Nenhuma página, guia,
+// A AVX fica só com o site (DEC-221): o App AVX, o mordomo e a mensalidade saíram. Nenhuma página, guia,
 // material ou o FAQ cita esses nomes; a demonstração (app.html) não volta.
 {
-  if (fs.existsSync('app.html')) erro('app.html: a demonstração do App AVX saiu com o produto (DEC-221 do sistema)');
+  if (fs.existsSync('app.html')) erro('app.html: a demonstração do App AVX saiu com o produto (DEC-221)');
   const SAIU = /App AVX|mordomo|mensalidade opcional/i;
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo')
     .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY)\.md$/.test(f) && !f.endsWith('LEIA-ME.md'));
-  for (const f of onde) { const m = fs.readFileSync(f, 'utf8').match(SAIU); if (m) erro(`${f}: cita "${m[0]}", que saiu com o produto (DEC-221 do sistema)`); }
+  for (const f of onde) { const m = fs.readFileSync(f, 'utf8').match(SAIU); if (m) erro(`${f}: cita "${m[0]}", que saiu com o produto (DEC-221)`); }
 }
-// O material de vendas (DEC-177 do sistema): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
+// O material de vendas (DEC-177): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
 // só com a redação fechada; nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
 // da página pela Action "Material de vendas", nunca entra no repositório.
 {
@@ -194,25 +194,32 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (/<img(?![^>]*\balt="[^"]+")/.test(s)) erro(`${f}: foto sem o texto alternativo (alt)`);
     for (const [re, claim] of CLAIMS) for (const m of texto.matchAll(new RegExp(re.source, 'g' + re.flags.replace('g', ''))))
       if (![claim, claim[0].toUpperCase() + claim.slice(1)].some(c => texto.slice(Math.max(0, m.index - claim.length), m.index + claim.length).includes(c))) erro(`${f}: "${m[0]}" fora da redação fechada ("${claim}")`);
-    // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179 do sistema)
+    // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179)
     for (const m of texto.matchAll(/comiss[ãa]o|reserva técnica|\bRT\b|bonifica[çc][ãa]o|repasse|percentual/gi)) erro(`${f}: o material não fala de comissão nem de reserva técnica, nem para negar (achei "${m[0]}")`);
   }
-  // Para fora, o Jean não aparece pelo nome: quem atende e faz a reunião é "a equipe da AVX" (DEC-226 do sistema). Ficam
+  // Para fora, o Jean não aparece pelo nome: quem atende e faz a reunião é "a equipe da AVX" (DEC-226). Ficam
   // de fora a Política e os Termos (o encarregado é nomeado, art. 41 da LGPD) e os protótipos (páginas de trabalho).
   for (const f of htmls.filter(f => !['prototipo'].includes(f.split(path.sep)[0]) && !/^(privacidade|termos)\.html$/.test(f)))
-    if (/\bJean\b/.test(visivel(fs.readFileSync(f, 'utf8')))) erro(`${f}: para fora, o Jean não aparece pelo nome; escreva "a equipe da AVX" (DEC-226 do sistema)`);
+    if (/\bJean\b/.test(visivel(fs.readFileSync(f, 'utf8')))) erro(`${f}: para fora, o Jean não aparece pelo nome; escreva "a equipe da AVX" (DEC-226)`);
   // O mesmo no que não aparece na página mas sai para fora: o JSON-LD do FAQ e o scripts/faq.json; e a NR-12 saiu das
-  // normas (DEC-226 do sistema)
+  // normas (DEC-226)
   for (const f of htmls.filter(f => !['prototipo'].includes(f.split(path.sep)[0]) && !/^(privacidade|termos)\.html$/.test(f))) {
     const s = fs.readFileSync(f, 'utf8');
     for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
-      if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226 do sistema)`);
-    if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226 do sistema)`);
+      if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
+    if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226)`);
   }
-  if (fs.existsSync('scripts/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/faq.json', 'utf8'))) erro('scripts/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226 do sistema)');
+  // O conhecimento da Maria vai para fora (as respostas e o FAQ): sem o nome do Jean e sem citar repositório privado
+  for (const f of ['maria/conhecimento.md', 'maria/perguntas.json'].filter(f => fs.existsSync(f))) {
+    const s = fs.readFileSync(f, 'utf8');
+    if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
+    const priv = s.match(/[a-z]+-sistema\b/);
+    if (priv) erro(`${f}: cita um repositório privado ("${priv[0]}"); este repositório é público`);
+  }
+  if (fs.existsSync('scripts/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/faq.json', 'utf8'))) erro('scripts/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226)');
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
 }
-// O robots.txt (DEC-203 do sistema, o mesmo padrão do site do RXSync): os buscadores e os robôs de IA nomeados e
+// O robots.txt (DEC-203, o mesmo padrão do site do RXSync): os buscadores e os robôs de IA nomeados e
 // liberados, o Bytespider barrado, as páginas de uso fora e o sitemap.
 {
   const r = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
@@ -220,7 +227,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const de = bot => grupos.find(g => g.some(l => new RegExp(`^User-agent:\\s*${bot.replace(/[.*]/g, '\\$&')}\\s*$`, 'i').test(l))) || [];
   for (const bot of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', '*']) {
     const g = de(bot);
-    if (!g.length) erro(`robots.txt: falta o "User-agent: ${bot}" (os robôs de IA ficam nomeados e liberados, DEC-203 do sistema)`);
+    if (!g.length) erro(`robots.txt: falta o "User-agent: ${bot}" (os robôs de IA ficam nomeados e liberados, DEC-203)`);
     else { if (!g.includes('Allow: /')) erro(`robots.txt: ${bot} precisa de "Allow: /"`); for (const d of ['/prototipo/', '/material/']) if (!g.includes('Disallow: ' + d)) erro(`robots.txt: ${bot} precisa de "Disallow: ${d}" (página de trabalho)`);
     }
   }
@@ -233,7 +240,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
 // sistema), na página e no FAQPage dos dados estruturados.
 try { if (montarFaq() !== fs.readFileSync('index.html', 'utf8')) erro('index.html: as perguntas frequentes não batem com o scripts/faq.json; rode node scripts/faq_montar.mjs'); }
 catch (e) { erro(`perguntas frequentes: ${e.message}`); }
-// Os guias (guias/_fonte/, DEC-203 do sistema): cada página igual ao que o montador gera, nenhuma sem fonte, nenhum
+// Os guias (guias/_fonte/, DEC-203): cada página igual ao que o montador gera, nenhuma sem fonte, nenhum
 // script além dos dados estruturados, o rascunho com noindex, a seção "Fontes" com os links, os claims com a redação
 // fechada e a revisão em até 6 meses.
 try {
@@ -248,7 +255,7 @@ try {
     if (/style="/.test(s) || /<style/.test(s)) erro(`${f}: o estilo dos guias fica só no assets/guias.css`);
     if (g.cab.rascunho !== /<meta name="robots" content="noindex/.test(s)) erro(`${f}: ${g.cab.rascunho ? 'o rascunho leva noindex' : 'o guia publicado não leva noindex'}`);
     const fontes = g.corpo.split(/\n## Fontes\s*\n/)[1];
-    if (!fontes) erro(`${g.arquivo}: falta a seção "## Fontes" no fim (o guia cita as fontes, DEC-203 do sistema)`);
+    if (!fontes) erro(`${g.arquivo}: falta a seção "## Fontes" no fim (o guia cita as fontes, DEC-203)`);
     else if ((fontes.match(/\]\(https:\/\/[^)]+\)/g) || []).length < 2) erro(`${g.arquivo}: a seção "## Fontes" tem menos de 2 links https`);
     for (const [re, claim] of CLAIMS) for (const m of texto.matchAll(new RegExp(re.source, 'g' + re.flags.replace('g', ''))))
       if (![claim, claim[0].toUpperCase() + claim.slice(1)].some(c => texto.slice(Math.max(0, m.index - claim.length), m.index + claim.length).includes(c))) erro(`${f}: "${m[0]}" fora da redação fechada ("${claim}")`);
