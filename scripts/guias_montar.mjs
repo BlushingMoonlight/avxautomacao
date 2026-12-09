@@ -1,4 +1,4 @@
-// Guias do site da AVX (DEC-203 do avxautomacao-sistema, no mesmo formato dos guias do site do RXSync): monta as páginas
+// Guias do site da AVX (DEC-203, no mesmo formato dos guias do site do RXSync): monta as páginas
 // a partir das fontes em guias/_fonte/.
 // - guias/_fonte/<endereço>.md: um guia por arquivo, com o cabeçalho (entre as linhas ---) e o texto, que usa as peças
 //   pelo nome (:::nome … :::). A pasta começa com "_" e fica fora da publicação (a Action "Material de vendas" copia o

@@ -1,7 +1,7 @@
 // Monta as perguntas frequentes da página inicial (index.html, a seção #duvidas) e o FAQPage dos dados estruturados, a
-// partir do scripts/faq.json. O faq.json é gerado do conhecimento da Maria (maria/conhecimento.md do
-// avxautomacao-sistema, as respostas com "site: sim" ou "site: só") pelo node scripts/maria_conhecimento.mjs --faq de lá
-// (DEC-203 do sistema; o mesmo caminho do site do RXSync). O texto muda lá, por PR; aqui só se copia o faq.json e se
+// partir do scripts/faq.json. O faq.json é gerado do conhecimento da Maria (maria/conhecimento.md deste
+// repositório, as respostas com "site: sim" ou "site: só") pelo node scripts/maria_conhecimento.mjs --faq scripts/faq.json
+// (DEC-203; o mesmo caminho do site do RXSync). O texto muda no conhecimento, por PR; depois se gera o faq.json e se
 // monta de novo. Nunca edite as perguntas à mão.
 // Uso: node scripts/faq_montar.mjs (grava o index.html) · node scripts/faq_montar.mjs --conferir (só confere; o
 // verificar_site.mjs chama o mesmo e acusa o FAQ diferente do arquivo).

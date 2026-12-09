@@ -1,0 +1,38 @@
+name: Publicar na Maria
+
+# O conhecimento da Maria (maria/conhecimento.md, ADR 0014, DEC-192): no Merge que muda maria/ ou o script, confere de
+# novo e manda o arquivo inteiro ao n8n dela (POST /webhook/api/v1/conhecimento). A AVX não tem tabela de preços: os
+# preços vão vazios. Nasce desligada, esperando a chave de conhecimento nova que a sessão da Maria emite: sem os
+# segredos MARIA_URL e MARIA_CHAVE_CONHECIMENTO neste repositório, só diz que está desligada e fica verde.
+# Quando roda (ADR 0016): só no Merge que muda o conhecimento, e pelo "Run workflow". A publicação não cancela.
+on:
+  push:
+    branches: [main]
+    paths: ['maria/**', 'scripts/maria_conhecimento.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-maria
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MARIA_URL: ${{ secrets.MARIA_URL }}
+      MARIA_CHAVE_CONHECIMENTO: ${{ secrets.MARIA_CHAVE_CONHECIMENTO }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+      - name: Conferir o conhecimento
+        run: node scripts/maria_conhecimento.mjs
+      - name: Publicar na Maria
+        run: node scripts/maria_conhecimento.mjs --publicar

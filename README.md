@@ -13,7 +13,9 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 | `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento e a fonte Inter (`assets/fontes/`, com a licença) |
 | `assets/design/` | Os tokens e os componentes de design (a única fonte de cor, letra, espaço e tempo) |
 | `prototipo/` | Os protótipos de design em HTML, com noindex e fora do sitemap (a página de componentes) |
-| `scripts/` | `verificar_site.mjs` e `verificar_design.mjs` (rodam em todo PR) e `material_pdf.mjs` (o PDF do material, na Action) |
+| `maria/` | o que a assistente virtual (a Maria) pode dizer pela AVX; as perguntas frequentes do site saem daqui |
+| `DECISOES.md` | o resumo das decisões que as páginas e os scripts citam |
+| `scripts/` | `verificar_site.mjs`, `verificar_design.mjs` e `maria_conhecimento.mjs` (rodam em todo PR), `faq_montar.mjs` (as perguntas frequentes), `material_pdf.mjs` (o PDF do material, na Action) |
 
 ## No dia a dia
 

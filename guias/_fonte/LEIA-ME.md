@@ -1,6 +1,6 @@
 # Fontes dos guias
 
-As fontes dos guias do site da AVX (DEC-203 do `avxautomacao-sistema`), no mesmo formato dos guias do site do RXSync.
+As fontes dos guias do site da AVX (DEC-203, no `DECISOES.md` da raiz), no mesmo formato dos guias do site do RXSync.
 Para as sessões do Claude e o revisor. Esta pasta começa com "_" e fica fora da publicação (a Action "Material de vendas"
 copia o site sem ela): nada daqui vira página, nem este arquivo. As páginas são montadas por
 `node scripts/guias_montar.mjs` e conferidas pelo `node scripts/verificar_site.mjs` e pelo `node scripts/guias_telas.mjs`.
@@ -34,7 +34,7 @@ chamada-texto: (opcional) o texto da chamada
 - `**negrito**` e `[texto](/endereço-do-site)` ou `[texto](https://…)`.
 - **Todo número precisa da fonte no mesmo trecho:** `(fonte: Nome, ano)`. Citações, números com fonte e fontes de
   referência aumentam a chance de um assistente de IA citar a página; a mesma palavra-chave repetida piora (o estudo
-  do GEO, na pesquisa do `avxautomacao-sistema`).
+  do GEO, na pesquisa de design da AVX).
 - O padrão de marca do `CLAUDE.md` deste repositório vale inteiro: os claims só com a redação fechada ("instalação sem
   obras, em média 7 dias úteis"; "5 anos de garantia com check-ups anuais inclusos"; "processamento 100% local — a casa
   funciona com ou sem internet"), a valorização só com o asterisco e a fonte, certificação só ISO 9001 e ISO 27001,

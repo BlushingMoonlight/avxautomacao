@@ -1,5 +1,5 @@
 {
-  "_sobre": "FAQ da página inicial, gerado do maria/conhecimento.md do avxautomacao-sistema (as respostas com site: sim ou só) por node scripts/maria_conhecimento.mjs --faq. Não edite à mão: mude a resposta lá, por PR, e copie de novo (DEC-203 do avxautomacao-sistema).",
+  "_sobre": "FAQ da página inicial, gerado do maria/conhecimento.md (as respostas com site: sim ou só) por node scripts/maria_conhecimento.mjs --faq scripts/faq.json. Não edite à mão: mude a resposta no conhecimento, no mesmo PR (DEC-203).",
   "respostas": [
     {
       "id": "R-001",

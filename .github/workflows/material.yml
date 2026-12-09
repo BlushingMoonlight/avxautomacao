@@ -1,4 +1,4 @@
-# O material de vendas (DEC-177 do avxautomacao-sistema): o PDF de cada página de material/, pelo Chromium.
+# O material de vendas (DEC-177): o PDF de cada página de material/, pelo Chromium.
 # - Em todo PR que mexe no material: gera os PDFs e as fotos das páginas e deixa tudo no artefato "material-pdf" do
 #   PR, para conferir antes do Merge (o PR não recebe o PDF no repositório).
 # - No Merge (push na main) e pelo "Run workflow": gera os PDFs e publica o site inteiro no GitHub Pages, com os PDFs

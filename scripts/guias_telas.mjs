@@ -1,4 +1,4 @@
-// Teste de tela dos guias e das perguntas frequentes (DEC-203 do avxautomacao-sistema), no Chromium.
+// Teste de tela dos guias e das perguntas frequentes (DEC-203), no Chromium.
 // Roda no GitHub pela Action "Telas dos guias" (.github/workflows/guias-telas.yml), só no PR que mexe nos guias, nas
 // perguntas, na folha ou neste script (ADR 0016), e na máquina de quem mexe:
 //   node scripts/guias_telas.mjs [--saida=pasta]   (padrão: ./telas-guias, no .gitignore)

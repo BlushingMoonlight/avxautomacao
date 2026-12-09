@@ -1,5 +1,5 @@
 /* Os guias do site da AVX (guias/<endereço>/ e guias/, montados pelo scripts/guias_montar.mjs a partir do
-   guias/_fonte/molde.html; DEC-203 do avxautomacao-sistema, no mesmo formato dos guias do site do RXSync).
+   guias/_fonte/molde.html; DEC-203, no mesmo formato dos guias do site do RXSync).
    Só tokens (assets/design/tokens.css) e as peças de assets/design/componentes.css; só o escuro da marca
    (data-superficie="site", DEC-143). Nenhum JavaScript: o menu e o índice do celular abrem com <details>.
    Quem confere: scripts/verificar_design.mjs (só tokens) e scripts/verificar_site.mjs (paleta e escala). */
