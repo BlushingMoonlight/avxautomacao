@@ -54,5 +54,5 @@ Cada linha diz o que vale hoje. O que saiu com a DEC-221 (o produto, o servidor 
 | DEC-191 | Nesses casos, a Maria não responde ao mérito, não promete prazo e não comenta o caso (a R-018). |
 | DEC-192 | O que a Maria pode dizer pela AVX mora em `maria/conhecimento.md`, com as perguntas em `maria/perguntas.json`; as respostas com "site: sim" ou "site: só" viram as perguntas frequentes do site. |
 | DEC-222 | Tudo o que chega pelo site da AVX vai à Maria. |
-| DEC-229 | A AVX fica só com este repositório: o do sistema é apagado no fim do encerramento, e o resto volta ao estado de fábrica. |
+| DEC-229 | A AVX fica só com este repositório: o do sistema é apagado no fim do encerramento, e saem as chaves, os segredos e os serviços que só serviam ao produto. Ficam o domínio, o e-mail (`sac@` e `privacidade@`), o Search Console, o Analytics e a Maria. |
 | DEC-230 | O formulário do site vai direto à Maria, com o cabeçalho de origem do site. |
