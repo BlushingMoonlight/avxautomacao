@@ -150,6 +150,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const ACEITOS = ['name', 'email', 'phone', 'state', 'city', 'subject', 'message', 'website'];
   const form = (ix.match(/<form id="contact-form"[\s\S]*?<\/form>/) || [''])[0];
   for (const m of form.matchAll(/\bname="([^"]+)"/g)) if (!ACEITOS.includes(m[1])) erro(`index.html: o campo "${m[1]}" do formulário não é aceito pela Maria (o workflow 95)`);
+  // O que o JS acrescenta ao envio (dados.x=...) também tem de estar na lista do 95.
+  for (const m of ix.matchAll(/\bdados\.(\w+)\s*=/g)) if (![...ACEITOS, 'origem', 'formulario', 'campos'].includes(m[1])) erro(`index.html: o envio acrescenta "${m[1]}", que a Maria (o workflow 95) não aceita`);
   // O produto é só residencial (DEC-005 e DEC-102 do sistema): o tipo de projeto não oferece comercial nem industrial.
   for (const v of ['loja', 'escritorio', 'hospitalidade', 'industria', 'galpao-cd', 'silo-almoxarifado']) {
     if (ix.includes(`<option value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
