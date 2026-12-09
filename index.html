@@ -499,9 +499,6 @@ body.menu-open .sheet{opacity:1;visibility:visible}
 .field select option{background:var(--ink-soft);color:var(--bone)}
 .field select optgroup{background:var(--ink-soft);color:var(--ash);font-style:normal}
 .field select:disabled{opacity:.5;cursor:not-allowed}
-.field.aceite label{display:flex;align-items:flex-start;gap:.8rem;min-height:44px;padding:.6rem 0;cursor:pointer;font-size:.85rem;letter-spacing:.02em;text-transform:none;color:var(--bone)}
-.field.aceite input:focus-visible{outline:2px solid var(--avx);outline-offset:2px}
-.field.aceite input{width:1.2rem;height:1.2rem;flex:none;margin:.1rem 0 0;padding:0;accent-color:var(--avx);cursor:pointer}
 .cform .submit-row{grid-column:1/-1;display:flex;flex-direction:column;gap:1rem;margin-top:.6rem}
 .cform .btn{justify-content:center;width:100%;border:0;cursor:pointer;font-family:inherit}
 .cform .btn[disabled]{opacity:.6;cursor:wait}
@@ -1036,7 +1033,7 @@ body.menu-open .sheet{opacity:1;visibility:visible}
     <p class="lead reveal d2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
   </div>
 
-  <form id="contact-form" class="cform reveal d2" action="https://avx-n8nwithpostgres-dbf537-187-127-49-110.sslip.io/webhook/formulario-avx" method="POST">
+  <form id="contact-form" class="cform reveal d2" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST">
     <div class="field">
       <label for="cf-name">Nome</label>
       <input type="text" id="cf-name" name="name" required placeholder="Seu nome completo">
@@ -1076,9 +1073,6 @@ body.menu-open .sheet{opacity:1;visibility:visible}
     <div class="field full">
       <label for="cf-message">Mensagem</label>
       <textarea id="cf-message" name="message" required maxlength="3000" placeholder="Descreva seu projeto, número de ambientes, prazo..."></textarea>
-    </div>
-    <div class="field full aceite">
-      <label for="cf-aceite"><input type="checkbox" id="cf-aceite" name="aceite" value="sim"> <span>Aceito que a AVX fale comigo por mensagem no celular, inclusive pela assistente virtual dela.</span></label>
     </div>
     <div class="hp" aria-hidden="true">
       <label for="cf-website">Deixe em branco</label>
@@ -1236,8 +1230,6 @@ sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.b
     if(window.gtag) gtag('event','form_submit_contact');
     try{
       const dados=Object.fromEntries(new FormData(form));
-      // A caixa vem desmarcada; vai a versão do texto dela, para o cadastro guardar o que a pessoa leu.
-      dados.aceite=dados.aceite==='sim'; dados.aceite_versao='2026-12-v1';
       // De onde a pessoa veio: a página, só o domínio do site que a trouxe e a campanha do link.
       const q=new URLSearchParams(location.search);
       dados.origem={pagina:location.pathname,referrer:(()=>{try{return document.referrer?new URL(document.referrer).hostname:''}catch(e){return ''}})(),utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};

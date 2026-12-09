@@ -1,12 +1,14 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e nada do produto que saiu (DEC-221 do sistema); e o GEO (DEC-203 do
+// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria e nada do produto que saiu (DEC-221 do sistema); e o GEO (DEC-203 do
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
 import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
-const N8N = 'https://avx-n8nwithpostgres-dbf537-187-127-49-110.sslip.io';   // o n8n da própria AVX (Dokploy, endereço automático; DEC-054 do avxautomacao-sistema)
-const FORMULARIO = N8N + '/webhook/formulario-avx', ORIGEM = 'avx-site-2026';
+// O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222 do sistema): o
+// endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
+const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
+const FORMULARIO = N8N + '/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92', ORIGEM = 'avx-site-2026';
 let erros = 0, avisos = 0;
 const erro = m => { erros++; console.log('::error::' + m); };
 const aviso = m => { avisos++; console.log('::warning::' + m); };
@@ -136,12 +138,18 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!locs.includes(url) && !locs.includes(url.replace(/index\.html$/, ''))) erro(`${f}: página pública fora do sitemap.xml`);
   }
 }
-// Formulário de contato: vai ao n8n da AVX (workflow 10) com o cabeçalho do site; o serviço antigo não volta.
+// Formulário de contato: vai direto à Maria (o workflow 95 dela) com o cabeçalho do site; o n8n da AVX e o serviço antigo não voltam.
+// A caixa de mensagem no celular saiu: a Maria responde ao pedido uma vez, com a base legal do pedido do titular.
 {
   const ix = fs.existsSync('index.html') ? fs.readFileSync('index.html', 'utf8') : '';
   if (!ix.includes(`id="contact-form"`) || !ix.includes(`action="${FORMULARIO}"`)) erro(`index.html: o formulário de contato precisa apontar para ${FORMULARIO}`);
   if (!ix.includes(`'x-avx-origem':'${ORIGEM}'`)) erro(`index.html: o envio do formulário precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
   if (!/name="website"/.test(ix)) erro('index.html: falta o campo escondido "website" do formulário');
+  if (/avx-n8nwithpostgres/.test(ix)) erro('index.html: ainda cita o n8n da AVX, que saiu; o formulário vai à Maria');
+  // Só os campos que o workflow 95 aceita: outro nome faz a Maria recusar o envio (400).
+  const ACEITOS = ['name', 'email', 'phone', 'state', 'city', 'subject', 'message', 'website'];
+  const form = (ix.match(/<form id="contact-form"[\s\S]*?<\/form>/) || [''])[0];
+  for (const m of form.matchAll(/\bname="([^"]+)"/g)) if (!ACEITOS.includes(m[1])) erro(`index.html: o campo "${m[1]}" do formulário não é aceito pela Maria (o workflow 95)`);
   // O produto é só residencial (DEC-005 e DEC-102 do sistema): o tipo de projeto não oferece comercial nem industrial.
   for (const v of ['loja', 'escritorio', 'hospitalidade', 'industria', 'galpao-cd', 'silo-almoxarifado']) {
     if (ix.includes(`<option value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
