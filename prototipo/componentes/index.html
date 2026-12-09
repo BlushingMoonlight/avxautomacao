@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-superficie="app">
+<html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Componentes · Protótipo · AVX</title>
-<!-- Protótipo de design (ADR 0004): os componentes da AVX em todos os estados, com dados inventados (a cobertura
-     simulada da demonstração). Fora do sitemap e com noindex. Os valores vêm só de assets/design/tokens.css.
+<!-- Protótipo de design (ADR 0004): os componentes da AVX em todos os estados, com dados inventados (uma casa
+     inventada). Fora do sitemap e com noindex. Os valores vêm só de assets/design/tokens.css.
      É uma galeria: por isso tem várias ações principais; uma tela de verdade tem uma só. -->
 <link rel="stylesheet" href="../../assets/fontes/fontes.css">
 <link rel="stylesheet" href="../../assets/design/tokens.css">
@@ -16,24 +16,15 @@
   .secao { display: grid; gap: var(--espaco-4); }
   .fileira { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; }
   .grade { display: grid; gap: var(--espaco-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .modos { position: sticky; top: 0; z-index: 1; background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha); padding: var(--espaco-2) var(--shell); }
 </style>
 </head>
 <body>
-<nav class="modos fileira" aria-label="Superfície e modo">
-  <span class="rotulo">Ver como</span>
-  <button class="botao" type="button" data-superficie="site" data-tema="" aria-pressed="false">Site (escuro)</button>
-  <button class="botao" type="button" data-superficie="app" data-tema="escuro" aria-pressed="false">App · escuro</button>
-  <button class="botao" type="button" data-superficie="app" data-tema="claro" aria-pressed="false">App · claro</button>
-  <button class="botao" type="button" data-superficie="painel" data-tema="" aria-pressed="false">Painel (claro)</button>
-</nav>
-
 <main class="pagina">
   <header class="secao">
     <p class="eyebrow">Sistema de design · Protótipo</p>
     <h1 class="display">Componentes</h1>
     <hr class="regua">
-    <p class="texto-2">Cada peça em todos os estados, só com os tokens. Dados inventados: a cobertura simulada da demonstração.</p>
+    <p class="texto-2">Cada peça em todos os estados, só com os tokens. Só no escuro da marca, a única superfície da AVX (o site, DEC-221 do sistema). Dados inventados.</p>
   </header>
 
   <section class="secao" aria-labelledby="s-texto">
@@ -135,61 +126,20 @@
     <div class="grade">
       <div class="estado"><p class="estado__titulo">Nenhuma cena ainda</p><p class="estado__texto">Crie a primeira com o que você faz toda noite.</p><button class="botao botao--principal" type="button">Criar cena</button></div>
       <div class="estado"><p class="estado__titulo">Não deu certo</p><p class="estado__texto">A Central não respondeu. Tente de novo em instantes.</p><button class="botao" type="button">Tentar de novo</button></div>
-      <div class="estado"><p class="estado__titulo">Sem internet</p><p class="estado__texto">A casa segue funcionando. O mordomo volta quando a internet voltar.</p></div>
+      <div class="estado"><p class="estado__titulo">Sem internet</p><p class="estado__texto">A casa segue funcionando. Para só o acesso de fora de casa.</p></div>
       <div class="estado"><p class="estado__titulo">Fora de casa</p><p class="estado__texto">Você está vendo a casa de longe, pela AVX.</p></div>
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="s-app">
-    <h2 class="titulo" id="s-app">As peças das telas do App AVX</h2>
-    <p class="texto-2">Das seções Casa, Cenas, Segurança e Ajustes (a variante A das quatro) e da conversa com o mordomo (a variante B, os balões), aprovadas pelo Jean. As telas do App AVX são montadas com elas. A lista do App AVX é sempre a mesma: o nome abre o item, o estado vem em palavra embaixo dele, e a ação fica à direita.</p>
+  <section class="secao" aria-labelledby="s-pecas">
+    <h2 class="titulo" id="s-pecas">Topo, grupo e passo</h2>
+    <p class="texto-2">As peças que os guias e o material usam: o topo da página, o grupo com rótulo, o link que é alvo de toque e o passo.</p>
     <div class="bloco">
       <div class="topo">
-        <div class="topo__casa"><span class="topo__nome">Cobertura</span><span class="texto-3">Boa noite, Marina</span></div>
-        <button class="botao" type="button">Mordomo</button>
+        <div class="topo__casa"><span class="topo__nome">Guias</span><span class="texto-3">Automação residencial, sem jargão</span></div>
       </div>
       <div class="conteudo">
-        <a class="link link--alvo" href="#s-app">Casa</a>
-        <div class="grupo">
-          <p class="rotulo">Favoritas</p>
-          <div class="favoritas">
-            <button class="cena" type="button" aria-pressed="false"><span class="cena__nome">Jantar</span><span class="cena__detalhe">Living e cozinha</span><span class="selo selo--ok cena__estado">Ligada</span></button>
-            <button class="cena" type="button" aria-pressed="true"><span class="cena__nome">Cinema</span><span class="cena__detalhe">Living</span><span class="selo selo--ok cena__estado">Ligada</span></button>
-          </div>
-        </div>
-        <div class="grupo">
-          <p class="rotulo">Da entrega</p>
-          <ul class="lista">
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Chegar</a><span class="lista__detalhe">A casa toda</span></div><button class="botao" type="button">Ligar</button></li>
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Cinema</a><span class="lista__detalhe">Living</span></div><span class="selo selo--ok">Ligada</span></li>
-          </ul>
-        </div>
-        <div class="grupo">
-          <p class="rotulo">Portas</p>
-          <ul class="lista">
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Porta da frente</a><span class="lista__detalhe"><span class="selo selo--ok">Trancada</span></span></div><button class="botao" type="button">Destrancar</button></li>
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Porta da cozinha</a><span class="lista__detalhe"><span class="selo selo--alerta">Destrancada</span></span></div><button class="botao" type="button">Trancar</button></li>
-          </ul>
-        </div>
-        <div class="grupo">
-          <p class="rotulo">Ajustes</p>
-          <ul class="lista">
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Pessoas</a><span class="lista__detalhe">3 pessoas · 1 convite pendente</span></div></li>
-            <li class="lista__linha"><div class="lista__texto"><a class="lista__nome link link--alvo" href="#s-app">Mensalidade</a><span class="lista__detalhe"><span class="selo selo--ok">Ativa</span></span></div></li>
-          </ul>
-          <button class="botao botao--perigo botao--largo" type="button">Entregar a casa</button>
-        </div>
-        <div class="grupo">
-          <p class="rotulo">Conversa com o mordomo</p>
-          <ol class="conversa">
-            <li class="fala fala--pessoa"><span class="rotulo">Você · <span class="numero">19:02</span></span><p>Liga a cena Jantar.</p></li>
-            <li class="fala"><span class="rotulo">Íris · <span class="numero">19:02</span></span><p>Liguei a cena Jantar.</p><div class="conversa__acoes"><button class="botao" type="button">Desfazer</button></div></li>
-          </ol>
-          <div class="conversa__entrada">
-            <label class="campo"><span class="sr">Escrever para a Íris</span><input class="campo__entrada" type="text" placeholder="Escreva aqui"></label>
-            <button class="botao botao--principal" type="button">Falar</button><button class="botao" type="button">Enviar</button>
-          </div>
-        </div>
+        <a class="link link--alvo" href="#s-pecas">Voltar</a>
         <div class="grupo">
           <p class="rotulo">Clima</p>
           <div class="passo">
@@ -201,31 +151,9 @@
       </div>
     </div>
   </section>
-
-  <section class="secao" aria-labelledby="s-barra">
-    <h2 class="titulo" id="s-barra">Barra de baixo do App AVX</h2>
-    <p class="texto-2">As quatro seções; o mordomo fica a 1 toque de qualquer tela, no topo, e não é uma seção.</p>
-    <nav class="barra" aria-label="Seções do App AVX">
-      <a class="barra__item" href="#s-barra" aria-current="page">Casa</a>
-      <a class="barra__item" href="#s-barra">Cenas</a>
-      <a class="barra__item" href="#s-barra">Segurança</a>
-      <a class="barra__item" href="#s-barra">Ajustes</a>
-    </nav>
-  </section>
 </main>
 
 <script>
-  // Troca a superfície e o modo da página inteira, para mostrar os tokens em cada um.
-  document.querySelectorAll('.modos [data-superficie]').forEach(b => b.addEventListener('click', () => {
-    const h = document.documentElement;
-    h.dataset.superficie = b.dataset.superficie;
-    if (b.dataset.tema) h.dataset.tema = b.dataset.tema; else delete h.dataset.tema;
-    document.querySelectorAll('.modos [data-superficie]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  }));
-  // A cena favorita: 1 toque liga, e só a ligada mostra "Ligada".
-  document.querySelectorAll('.favoritas').forEach(g => g.querySelectorAll('.cena').forEach(c => c.addEventListener('click', () => {
-    g.querySelectorAll('.cena').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
-  })));
   // O interruptor muda o estado e a palavra.
   document.querySelectorAll('.interruptor').forEach(i => i.addEventListener('click', () => {
     const ligado = i.getAttribute('aria-checked') !== 'true';

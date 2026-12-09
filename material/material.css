@@ -1,8 +1,8 @@
-/* O material de vendas da AVX (DEC-177 e DEC-221 do avxautomacao-sistema; o fluxo em docs/fluxo/material.md de lá).
+/* O material de vendas da AVX (DEC-177 e DEC-226 do avxautomacao-sistema; o fluxo em docs/fluxo/material.md de lá).
    Páginas de celular em pé (9:16): na tela, uma pilha que cabe na largura do celular; no PDF, 1080 × 1920 px por página,
    gerado pelo scripts/material_pdf.mjs. Só tokens (assets/design/tokens.css): os tamanhos andam com a largura da
    página (cqw), e o máximo é o valor no PDF. Só o escuro da marca.
-   A grade é fixa (DEC-221): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
+   A grade é fixa (DEC-226): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
    para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada. */
 
 @page { size: 1080px 1920px; margin: 0; }
@@ -112,7 +112,7 @@ p { margin: 0; }
   .pagina:last-child { break-after: auto; }
 }
 
-/* A ficha técnica (DEC-180 e DEC-221 do sistema): uma matriz, família × o que deixar previsto na obra; só o que tem
+/* A ficha técnica (DEC-180 e DEC-226 do sistema): uma matriz, família × o que deixar previsto na obra; só o que tem
    valor de verdade, com o estado sempre em palavra */
 .matriz { width: 100%; border-collapse: collapse; font-size: var(--letra-material-corpo); line-height: var(--altura-linha-titulo); }
 .matriz thead th { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); text-align: left; vertical-align: bottom; padding: 0 var(--espaco-material-1) var(--espaco-material-1) 0; }

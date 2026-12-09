@@ -1,5 +1,5 @@
-/* Os componentes de design da AVX: as peças com que as pranchetas do App AVX, do painel técnico e do site novo são
-   montadas. Só usam os tokens (assets/design/tokens.css), nunca um valor solto. Cada componente, em todos os estados,
+/* Os componentes de design da AVX: as peças com que o site, os guias e o material são montados (a AVX fica só com o
+   site, DEC-221 do sistema). Só usam os tokens (assets/design/tokens.css), nunca um valor solto. Cada componente, em todos os estados,
    aparece na página prototipo/componentes/. Quem confere: scripts/verificar_design.mjs. */
 
 /* A base */
@@ -218,30 +218,7 @@ body {
 .estado__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
 .estado__texto { margin: 0; color: var(--texto-2); }
 
-/* A barra de baixo do App AVX: respeita as bordas seguras do celular */
-.barra {
-  display: flex;
-  justify-content: space-around;
-  padding: 0 var(--borda-segura-direita) var(--borda-segura-baixo) var(--borda-segura-esquerda);
-  border-top: var(--espessura-linha) solid var(--linha);
-  background: var(--superficie-2);
-}
-.barra__item {
-  display: grid;
-  place-items: center;
-  min-width: var(--alvo);
-  min-height: var(--alvo-confortavel);
-  padding: 0 var(--espaco-2);
-  color: var(--texto-2);
-  font-size: var(--letra-rotulo);
-  letter-spacing: var(--ls-texto);
-  text-decoration: none;
-}
-.barra__item[aria-current="page"] { color: var(--texto); font-weight: var(--peso-forte); }
-
-/* ===== As peças das telas do App AVX (a seção Casa, aprovada pelo Jean em 03/12/2026, a variante A) ===== */
-
-/* O topo de toda tela: o nome da casa ou da tela, uma linha de apoio e o mordomo a 1 toque (que não é uma seção) */
+/* O topo da página: o nome e uma linha de apoio */
 .topo {
   display: flex;
   align-items: center;
@@ -252,12 +229,12 @@ body {
 }
 .topo__casa { flex: 1; min-width: 0; display: grid; }
 .topo__nome { font-weight: var(--peso-medio); }
-/* O miolo da tela e um grupo com rótulo (Favoritas, Ambientes, Aparelhos) */
+/* O miolo da página e um grupo com rótulo */
 .conteudo { display: grid; align-content: start; gap: var(--espaco-5); padding: var(--espaco-4); }
 .grupo { display: grid; gap: var(--espaco-3); }
 .grupo > p { margin: 0; }
 
-/* O link solto (o voltar, "A casa agiu", "Renomear") é um alvo de toque: 44 px no mínimo */
+/* O link solto (o voltar) é um alvo de toque: 44 px no mínimo */
 .link--alvo {
   display: inline-flex;
   align-items: center;
@@ -265,30 +242,6 @@ body {
   min-height: var(--alvo);
   min-width: var(--alvo);
 }
-
-/* A cena que se liga com 1 toque (as favoritas do início, até 4): a ligada mostra "Ligada", além da borda */
-.favoritas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
-.cena {
-  display: grid;
-  align-content: space-between;
-  justify-items: start;
-  gap: var(--espaco-2);
-  min-height: calc(var(--alvo-confortavel) * 1.5);
-  padding: var(--espaco-3);
-  border: var(--espessura-linha) solid var(--borda-controle);
-  border-radius: var(--raio-2);
-  background: var(--superficie);
-  color: var(--texto);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--tempo-curto) var(--easing);
-}
-.cena__nome { font-weight: var(--peso-medio); }
-.cena__detalhe { font-size: var(--letra-pequena); color: var(--texto-2); }
-.cena[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 var(--espessura-linha) var(--acento); }
-.cena__estado { display: none; }
-.cena[aria-pressed="true"] .cena__estado { display: inline-flex; }
 
 /* O passo (o clima, o brilho): descer, o número e subir, cada toque um passo */
 .passo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
@@ -301,21 +254,3 @@ body {
   white-space: nowrap;
   font-feature-settings: var(--numeros-iguais);
 }
-
-/* A conversa com o mordomo (a tela M, aprovada pelo Jean em 03/12/2026, a variante B): as falas em balões, a pessoa à
-   direita e o mordomo à esquerda; quem fala e a hora em cima de cada fala; a entrada (escrever, falar e enviar) no fim */
-.conversa { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-3); }
-.fala {
-  display: grid;
-  gap: var(--espaco-1);
-  max-width: 85%;
-  padding: var(--espaco-2) var(--espaco-3);
-  border-radius: var(--raio-2);
-  background: var(--superficie-2);
-  align-self: flex-start;
-}
-.fala p { margin: 0; }
-.fala--pessoa { align-self: flex-end; background: var(--superficie); border: var(--espessura-linha) solid var(--linha); }
-.conversa__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-.conversa__entrada { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); margin-top: auto; }
-.conversa__entrada .campo { grid-column: 1 / -1; min-width: 0; }

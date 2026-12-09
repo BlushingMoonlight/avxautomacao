@@ -8,7 +8,7 @@
 //   - a Inter do próprio site carregada e todas as fotos carregadas;
 //   - nenhuma página com o conteúdo maior que ela (nada cortado no PDF);
 //   - a página no celular (320, 360 e 390 px), que vai junto com o PDF: nada para o lado, nenhuma foto virando faixa;
-//   - de 5 a 10 páginas (a ficha técnica tem 5, DEC-221 do sistema); o arquivo nunca acima de 10 MB (e avisa acima de 5 MB, o alvo do plano, que é inferência; menos
+//   - de 5 a 10 páginas (a ficha técnica tem 5, DEC-226 do sistema); o arquivo nunca acima de 10 MB (e avisa acima de 5 MB, o alvo do plano, que é inferência; menos
 //     que 2 MB é melhor ainda para mandar pelo celular);
 //   - o PDF com o título, o autor (AVX), o assunto e a língua (pt-BR), com as marcas de acessibilidade (tagged) e o
 //     sumário das páginas (outline).
@@ -72,7 +72,7 @@ for (const [pasta, arquivo] of MATERIAIS) {
   if (!info.inter) erro(`${nome}: a Inter do próprio site não carregou`);
   for (const f of info.fotos) erro(`${nome}: a foto ${f} não carregou`);
   for (const n of info.cortadas) erro(`${nome}: a página ${n} tem mais conteúdo do que cabe nela`);
-  if (info.paginas < 5 || info.paginas > 10) erro(`${nome}: ${info.paginas} páginas; o plano pede de 5 a 10 (a ficha, de 5, DEC-221 do sistema)`);
+  if (info.paginas < 5 || info.paginas > 10) erro(`${nome}: ${info.paginas} páginas; o plano pede de 5 a 10 (a ficha, de 5, DEC-226 do sistema)`);
   if (info.autor !== 'AVX' || info.lingua !== 'pt-BR' || !info.titulo) erro(`${nome}: falta o título, o autor (AVX) ou o lang="pt-BR"`);
 
   // A página no celular (o link que vai junto com o PDF): nada rola para o lado e nenhuma foto vira uma faixa

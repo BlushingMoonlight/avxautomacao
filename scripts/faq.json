@@ -4,7 +4,7 @@
     {
       "id": "R-001",
       "pergunta": "O que é a AVX?",
-      "resposta": "A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num único App AVX. A tecnologia some na arquitetura; fica o resultado."
+      "resposta": "A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num só sistema. A tecnologia some na arquitetura; fica o resultado."
     },
     {
       "id": "R-002",
@@ -24,17 +24,17 @@
     {
       "id": "R-005",
       "pergunta": "A casa funciona sem internet?",
-      "resposta": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
+      "resposta": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
     },
     {
       "id": "R-006",
       "pergunta": "Onde ficam os dados da casa?",
-      "resposta": "Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o mordomo e o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br."
+      "resposta": "Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br."
     },
     {
       "id": "R-007",
       "pergunta": "Como se comanda a casa?",
-      "resposta": "A casa inteira fica num único App AVX, e também responde pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
+      "resposta": "A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
     },
     {
       "id": "R-009",
@@ -44,7 +44,7 @@
     {
       "id": "R-011",
       "pergunta": "Tem mensalidade?",
-      "resposta": "O projeto e a instalação são pagos uma vez. Há uma mensalidade opcional, para o mordomo e o acesso de fora de casa; o valor vem na proposta, e a casa funciona sem ela."
+      "resposta": "O projeto e a instalação são pagos uma vez, sem mensalidade da AVX. 5 anos de garantia com check-ups anuais inclusos."
     },
     {
       "id": "R-015",
@@ -69,7 +69,7 @@
     {
       "id": "R-021",
       "pergunta": "O que a automação da AVX controla?",
-      "resposta": "Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados à Central de Controle e comandados por um único App AVX."
+      "resposta": "Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados à Central de Controle."
     },
     {
       "id": "R-022",

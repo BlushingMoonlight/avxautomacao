@@ -5,7 +5,7 @@ endereco: casa-que-funciona-sem-internet
 tema: tecnologia
 pesquisa-alvo: casa inteligente funciona sem internet
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-09
 rascunho: não
 relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade
 perguntas:
@@ -60,7 +60,7 @@ A voz é a exceção. Desde 28/03/2025, a Amazon deixou de oferecer a opção qu
 :::
 
 :::na-avx
-Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param o mordomo e o acesso de fora de casa, e os assistentes de voz de terceiros, que dependem da internet deles; o interruptor da parede funciona sempre. Os dados da casa ficam na própria casa, na Central de Controle.
+Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param o acesso de fora de casa e os assistentes de voz de terceiros, que dependem da internet deles; o interruptor da parede funciona sempre. Os dados da casa ficam na própria casa, na Central de Controle.
 :::
 
 As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.

@@ -5,7 +5,7 @@ endereco: casa-de-praia-e-segunda-residencia
 tema: casa
 pesquisa-alvo: automação para casa de praia
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-09
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, climatizacao-e-energia, cameras-seguranca-e-privacidade
 perguntas:
@@ -63,7 +63,7 @@ Se um aparelho queimar por problema na rede, a Resolução ANEEL nº 1.000/2021 
 :::
 
 :::na-avx
-Para a casa que fica fechada, a AVX usa o AVX-Flood (vazamentos e inundações), o AVX-H&T (temperatura e umidade), o AVX-GasGLP (gás), o AVX-Door Window e o AVX-MMWave (abertura e presença), comandados pela Central de Controle. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet; sem internet, param só o mordomo e o acesso de fora de casa.
+Para a casa que fica fechada, a AVX usa o AVX-Flood (vazamentos e inundações), o AVX-H&T (temperatura e umidade), o AVX-GasGLP (gás), o AVX-Door Window e o AVX-MMWave (abertura e presença), comandados pela Central de Controle. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet; sem internet, para só o acesso de fora de casa.
 :::
 
 :::perguntas

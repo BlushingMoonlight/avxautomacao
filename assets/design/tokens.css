@@ -1,16 +1,13 @@
-/* Os tokens de design da AVX: a única fonte de cor, tamanho de letra, espaço, raio, sombra e tempo das três
-   superfícies (o site novo, o App AVX e o painel técnico). Os outros arquivos só usam var(--...).
+/* Os tokens de design da AVX: a única fonte de cor, tamanho de letra, espaço, raio, sombra e tempo do site, dos guias e
+   do material (a AVX fica só com o site, DEC-221 do sistema). Os outros arquivos só usam var(--...).
 
    Vêm do padrão de marca (CLAUDE.md deste repositório) e da pesquisa de design do avxautomacao-sistema
    (docs/design/pesquisa.md, DEC-142 a DEC-144). Quem confere: scripts/verificar_design.mjs (contraste par por par,
    tamanhos e valores fora dos tokens) e scripts/verificar_site.mjs (paleta e letter-spacing).
 
-   A superfície vem do <html>:
-     data-superficie="site"    só o escuro da marca (DEC-143);
-     data-superficie="app"     o claro ou o escuro do celular (DEC-143);
-     data-superficie="painel"  começa no claro; data-tema="escuro" troca (DEC-143);
-     data-superficie="material" o material de vendas, só o escuro da marca, como o site (DEC-177 do sistema).
-   data-tema="claro" ou "escuro" força um modo (a página de componentes usa isso para mostrar os dois). */
+   A superfície vem do <html>, sempre no escuro da marca (DEC-143):
+     data-superficie="site"     o site e os guias;
+     data-superficie="material" o material de vendas (DEC-177 do sistema). */
 
 :root {
   /* A paleta da marca (fixa; nunca muda com o modo) */
@@ -111,7 +108,7 @@
 
   /* O material de vendas (DEC-177 do sistema): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
      largura da página (cqw, a página é o contêiner), para a mesma página caber na tela do celular e no PDF; o máximo é
-     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-221 do sistema): o corpo fica em
+     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-226 do sistema): o corpo fica em
      37 px, o eyebrow e o rodapé em 30 px, e a régua e o título sempre na mesma altura (y≈215). */
   --material-largura: 1080px;
   --letra-material-legenda: clamp(.75rem, 2.222cqw, 1.5rem);    /* 24 px no PDF: só o "Imagem ilustrativa", discreto */
@@ -131,41 +128,7 @@
   --foto-material-minimo: 28cqw;                  /* a foto nunca vira uma faixa: 302 px no PDF */
 }
 
-/* O modo claro: só o --paper, o --bone e o --ink da paleta, sem cor nova (DEC-143). Nunca no site, que é só escuro.
-   Os cinzas do texto são o --ink com transparência, conferidos sobre o papel.
-   O acento (Vermelho AVX), nos dois modos, só como texto grande, controle ou régua (3:1): como texto pequeno ele dá
-   cerca de 4:1 sobre o --ink e sobre o --paper, abaixo dos 4,5:1. */
-:root[data-tema="claro"]:not([data-superficie="site"]),
-:root[data-superficie="painel"]:not([data-tema="escuro"]) {
-  --fundo: var(--paper);
-  --superficie: var(--bone);
-  --superficie-2: var(--paper);
-  --texto: var(--ink);
-  --texto-2: rgba(11, 11, 12, .74);
-  --texto-3: rgba(11, 11, 12, .64);
-  --linha: rgba(11, 11, 12, .14);
-  --linha-suave: rgba(11, 11, 12, .08);
-  --borda-controle: rgba(11, 11, 12, .5);
-  --foco: var(--ink);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: light) {
-  :root[data-superficie="app"]:not([data-tema="escuro"]) {
-    --fundo: var(--paper);
-    --superficie: var(--bone);
-    --superficie-2: var(--paper);
-    --texto: var(--ink);
-    --texto-2: rgba(11, 11, 12, .74);
-    --texto-3: rgba(11, 11, 12, .64);
-    --linha: rgba(11, 11, 12, .14);
-    --linha-suave: rgba(11, 11, 12, .08);
-    --borda-controle: rgba(11, 11, 12, .5);
-    --foco: var(--ink);
-    color-scheme: light;
-  }
-}
-
-/* Menos movimento: saem as animações, não o conteúdo (o gêmeo continua em 3D, DEC-144) */
+/* Menos movimento: saem as animações, não o conteúdo */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --tempo-curto: 0ms;
