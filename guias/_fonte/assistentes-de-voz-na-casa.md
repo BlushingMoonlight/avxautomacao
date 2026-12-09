@@ -5,7 +5,7 @@ endereco: assistentes-de-voz-na-casa
 tema: tecnologia
 pesquisa-alvo: assistente de voz na casa inteligente e privacidade
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-09
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, cameras-seguranca-e-privacidade, matter-thread-zigbee-wifi
 perguntas:
@@ -59,7 +59,7 @@ Pela LGPD, dado biométrico vinculado a uma pessoa é dado sensível (art. 5º, 
 :::
 
 :::na-avx
-Na AVX, a casa responde pela voz, pelo App AVX e por um toque no interruptor. Os assistentes de voz entram como compatibilidade, sem vínculo oficial com as marcas. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Os assistentes de voz de terceiros dependem da internet deles; o App AVX na rede da casa e o interruptor da parede, não.
+Na AVX, a casa responde pela voz, pelo app no celular e por um toque no interruptor. Os assistentes de voz entram como compatibilidade, sem vínculo oficial com as marcas. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Os assistentes de voz de terceiros dependem da internet deles; o interruptor da parede, não.
 :::
 
 As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.

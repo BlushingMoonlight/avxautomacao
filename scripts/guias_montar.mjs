@@ -231,13 +231,13 @@ export function sitemapCom(atual, lista) {
 // O link "Guias" no menu, no menu do celular e no rodapé da página inicial: só com pelo menos um guia publicado. As
 // linhas com data-guias são deste montador (saem e voltam a cada montagem).
 export function menuSiteCom(html, tem) {
-  // O "Iniciar Projeto" do menu do celular fica sempre por último: 06 sem os guias, 07 com eles.
-  let s = html.replace(/\n[^\n]*data-guias[^\n]*(?=\n)/g, '').replace('<span class="num">07</span>Iniciar Projeto', '<span class="num">06</span>Iniciar Projeto');
+  // O "Iniciar Projeto" do menu do celular fica sempre por último: 05 sem os guias, 06 com eles.
+  let s = html.replace(/\n[^\n]*data-guias[^\n]*(?=\n)/g, '').replace('<span class="num">06</span>Iniciar Projeto', '<span class="num">05</span>Iniciar Projeto');
   if (!tem) return s;
-  s = s.replace('<span class="num">06</span>Iniciar Projeto', '<span class="num">07</span>Iniciar Projeto');
+  s = s.replace('<span class="num">05</span>Iniciar Projeto', '<span class="num">06</span>Iniciar Projeto');
   const por = (depois, novo) => { if (!s.includes(depois)) throw new Error(`index.html: não achei "${depois.trim()}" para pôr o link "Guias"`); s = s.replace(depois, depois + '\n' + novo); };
   por('    <a href="#duvidas">Dúvidas</a>', '    <a href="guias/" data-guias>Guias</a>');
-  por('  <a href="#duvidas"><span class="num">05</span>Dúvidas</a>', '  <a href="guias/" data-guias><span class="num">06</span>Guias</a>');
+  por('  <a href="#duvidas"><span class="num">04</span>Dúvidas</a>', '  <a href="guias/" data-guias><span class="num">05</span>Guias</a>');
   por('        <li><a href="#duvidas">Dúvidas</a></li>', '        <li data-guias><a href="guias/">Guias</a></li>');
   return s;
 }

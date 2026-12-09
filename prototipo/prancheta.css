@@ -1,4 +1,4 @@
-/* A moldura das pranchetas do App AVX (não é o App AVX): a página, a legenda de cada tela e o celular desenhado.
+/* A moldura das pranchetas do site: a página, a legenda de cada tela e o celular desenhado.
    As telas dentro do celular só usam assets/design/componentes.css. Só tokens; conferido pelo verificar_design.mjs. */
 .pagina { max-width: var(--max); margin: 0 auto; padding: var(--espaco-6) var(--shell) var(--espaco-8); display: grid; gap: var(--espaco-7); }
 .secao { display: grid; gap: var(--espaco-5); }

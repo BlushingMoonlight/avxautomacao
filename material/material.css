@@ -1,7 +1,9 @@
-/* O material de vendas da AVX (DEC-177 do avxautomacao-sistema; o fluxo em docs/fluxo/material.md de lá).
+/* O material de vendas da AVX (DEC-177 e DEC-226 do avxautomacao-sistema; o fluxo em docs/fluxo/material.md de lá).
    Páginas de celular em pé (9:16): na tela, uma pilha que cabe na largura do celular; no PDF, 1080 × 1920 px por página,
    gerado pelo scripts/material_pdf.mjs. Só tokens (assets/design/tokens.css): os tamanhos andam com a largura da
-   página (cqw), e o máximo é o valor no PDF. Só o escuro da marca. */
+   página (cqw), e o máximo é o valor no PDF. Só o escuro da marca.
+   A grade é fixa (DEC-226): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
+   para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada. */
 
 @page { size: 1080px 1920px; margin: 0; }
 
@@ -31,22 +33,22 @@ body { font-family: var(--fonte); font-size: var(--letra-corpo); line-height: va
   display: flex; flex-direction: column;
   border: var(--espessura-linha) solid var(--linha-suave);
 }
-/* O conteúdo dentro da página (os tamanhos em cqw precisam de a página ser o contêiner de quem os usa). Na tela, se a
-   letra do celular (nunca abaixo de 12 px) pedir mais altura, a página cresce em vez de cortar; no PDF, ela é fixa. */
-.folha { position: relative; flex: 1; display: flex; flex-direction: column; gap: var(--espaco-material-3); padding: var(--espaco-material-4); }
+/* O conteúdo dentro da página. Na tela, se a letra do celular (nunca abaixo de 12 px) pedir mais altura, a página
+   cresce em vez de cortar; no PDF, ela é fixa. */
+.folha { position: relative; flex: 1; display: flex; flex-direction: column; padding: var(--espaco-material-4); padding-bottom: var(--espaco-material-3); }
 
-/* O alto de toda página: o logo e o que é este material, para cada página se entender sozinha */
-.topo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-material-2); }
+/* O alto de toda página: o logo e o assunto, para cada página se entender sozinha; a altura fixa põe a régua em y≈215 */
+.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espaco-material-2); min-height: var(--material-topo); }
 .logo { height: var(--letra-material-destaque); width: auto; overflow: visible; }
 .logo text { fill: var(--texto); font-family: var(--fonte); font-weight: var(--peso-forte); letter-spacing: var(--ls-display); }
 .logo .logo__ponto { fill: var(--acento); }
 .eyebrow {
   margin: 0; color: var(--texto-2); font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase; font-weight: var(--peso-medio);
+  text-transform: uppercase; font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); text-align: right;
 }
 
-.miolo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--espaco-material-2); }
-.miolo--fim { justify-content: flex-end; }
+/* O texto: começa na régua, sempre na mesma altura; o que sobra da página fica embaixo */
+.miolo { display: flex; flex-direction: column; gap: var(--espaco-material-2); }
 .regua { width: var(--regua-material-largura); height: var(--regua-material-altura); background: var(--acento); border: 0; margin: 0; }
 h1, h2 {
   margin: 0; font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: var(--altura-linha-titulo);
@@ -54,51 +56,53 @@ h1, h2 {
 h1 { font-size: var(--letra-material-display); }
 h2 { font-size: var(--letra-material-titulo); }
 p { margin: 0; }
-.texto { font-size: var(--letra-material-corpo); color: var(--texto-2); max-width: 30em; }
-.destaque { font-size: var(--letra-material-destaque); font-weight: var(--peso-leve); line-height: var(--altura-linha-titulo); }
-.destaque--claim { color: var(--texto); }
-.asterisco { font-size: var(--letra-material-rotulo); color: var(--texto-3); letter-spacing: var(--ls-texto); }
+.texto { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); }
+.destaque { font-size: var(--letra-material-destaque); font-weight: var(--peso-leve); line-height: var(--altura-linha-titulo); color: var(--texto); }
+.texto a, .itens a { color: var(--texto); text-decoration-color: var(--texto-3); text-underline-offset: .15em; }
 
-/* As listas: passos numerados, itens e as duas colunas do "na parede" e "fora da vista" */
-.passos, .itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-material-3); }
-.itens { gap: var(--espaco-material-2); }
+/* As listas: passos numerados e itens (o título do item em peso 500; o texto em --texto-2, peso 400) */
+.passos, .itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-material-2); }
 .passos li, .itens li { display: flex; flex-direction: column; gap: var(--espaco-material-1); border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-material-2); }
-.passos b, .itens b { font-size: var(--letra-material-destaque); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
-.passos span, .itens span { font-size: var(--letra-material-corpo); color: var(--texto-2); }
-.numero { font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-eyebrow); color: var(--acento); font-weight: var(--peso-medio); font-feature-settings: var(--numeros-iguais); }
+.passos b, .itens b { font-size: var(--letra-material-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); color: var(--texto); }
+.passos span, .itens span { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
+.passos .numero { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); font-feature-settings: var(--numeros-iguais); }
+.itens--curtos { gap: var(--espaco-material-1); }
+.itens--curtos li { padding-top: var(--espaco-material-1); }
 
-/* A foto: grande, com a legenda "Imagem ilustrativa" */
-.foto { position: relative; flex: 1 1 0; min-height: var(--foto-material-minimo); margin: 0 calc(-1 * var(--espaco-material-4)); }
-.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Com uma foto na página, o texto fica com o que precisa, e a foto fica com o resto */
-.folha:has(> .foto) .miolo { flex: none; }
-.foto--fundo { position: absolute; inset: 0; margin: 0; min-height: 0; }
-.foto--fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--fundo) 0%, transparent 22%, transparent 32%, var(--fundo) 62%); }
-.credito {
-  position: absolute; right: var(--espaco-material-4); bottom: var(--espaco-material-2); z-index: 1;
-  padding: var(--espaco-material-1) var(--espaco-material-2); background: var(--fundo);
-  font-size: var(--letra-material-rotulo); color: var(--texto); letter-spacing: var(--ls-rotulo); text-transform: uppercase;
-}
-.foto--fundo .credito { top: 11%; bottom: auto; }
+/* O espaço livre embaixo: a foto ou um número grande */
+.livre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+.numero-grande { display: flex; flex-direction: column; gap: var(--espaco-material-1); padding-bottom: var(--espaco-material-3); }
+.numero-grande b { font-size: var(--letra-material-numero); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: 1; font-feature-settings: var(--numeros-iguais); }
+.numero-grande span { font-size: var(--letra-material-corpo); color: var(--texto-2); }
 
-/* A chamada única */
+/* A foto: uma por página, até as bordas, com a legenda discreta embaixo (sem caixa) */
+.foto { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--espaco-material-1); min-height: var(--foto-material-minimo); margin: var(--espaco-material-3) calc(-1 * var(--espaco-material-4)) 0; }
+.foto img { display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; }
+.foto figcaption { padding: 0 var(--espaco-material-4); text-align: right; font-size: var(--letra-material-legenda); color: var(--texto-2); }
+/* Na capa, a foto sobe do preto sólido: o texto fica sempre sobre o preto, nunca sobre a foto */
+.foto--capa { position: relative; }
+.foto--capa::before { content: ''; position: absolute; inset: 0 0 auto; height: 35%; background: linear-gradient(to bottom, var(--fundo), transparent); pointer-events: none; }
+
+/* A chamada única, a sequência depois do formulário e a assinatura */
 .chamada {
   display: inline-flex; align-items: center; align-self: flex-start;
   padding: var(--espaco-material-2) var(--espaco-material-3); background: var(--acento); color: var(--texto-sobre-acento);
   font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-botao); text-transform: uppercase; font-weight: var(--peso-forte);
   text-decoration: none;
 }
-.endereco { font-size: var(--letra-material-destaque); color: var(--texto); text-decoration: none; border-bottom: var(--regua-material-altura) solid var(--acento); align-self: flex-start; }
+.assinatura { display: flex; flex-direction: column; gap: var(--espaco-material-1); margin-top: var(--espaco-material-3); padding-top: var(--espaco-material-2); border-top: var(--espessura-linha) solid var(--linha); }
+.assinatura .logo { align-self: flex-start; }
+.assinatura span { font-size: var(--letra-material-rotulo); color: var(--texto-2); letter-spacing: var(--ls-texto); }
 
-/* O rodapé de toda página: a assinatura curta e a página */
+/* O rodapé: na capa, o nome do material e o número; nas outras, só o número */
 .rodape {
-  display: flex; justify-content: space-between; gap: var(--espaco-material-2);
-  padding-top: var(--espaco-material-2); border-top: var(--espessura-linha) solid var(--linha);
+  display: flex; justify-content: space-between; gap: var(--espaco-material-2); margin-top: auto;
+  padding-top: var(--espaco-material-2);
   font-size: var(--letra-material-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); text-transform: uppercase;
   font-feature-settings: var(--numeros-iguais);
 }
-.assinatura { display: flex; flex-direction: column; gap: var(--espaco-material-1); font-size: var(--letra-material-corpo); color: var(--texto-2); }
-.assinatura b { color: var(--texto); font-weight: var(--peso-forte); }
+.rodape span:only-child { margin-left: auto; }
+.livre + .rodape, .foto + .rodape { margin-top: 0; }
 
 /* O PDF: cada página exatamente 1080 × 1920, sem a barra e sem os espaços da tela */
 @media print {
@@ -108,15 +112,17 @@ p { margin: 0; }
   .pagina:last-child { break-after: auto; }
 }
 
-/* A ficha técnica (DEC-180 do sistema): uma tabela simples por produto, o que ele pede e a resposta */
-.ficha { width: 100%; border-collapse: collapse; font-size: var(--letra-material-corpo); }
-.ficha caption { text-align: left; padding-bottom: var(--espaco-material-1); font-size: var(--letra-material-destaque); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
-.ficha caption span { display: block; font-size: var(--letra-material-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
-.ficha th, .ficha td { text-align: left; vertical-align: top; padding: var(--espaco-material-1) 0; border-top: var(--espessura-linha) solid var(--linha); }
-.ficha th { width: 38%; color: var(--texto-2); font-weight: var(--peso-normal); padding-right: var(--espaco-material-2); }
-.ficha td { color: var(--texto); }
-.ficha .na-proposta { color: var(--texto-3); }
-.ficha caption span { padding-top: var(--espaco-material-1); }
-.miolo .ficha + .ficha { margin-top: var(--espaco-material-3); }
-/* O link no meio do texto (o material do arquiteto cita a ficha técnica) */
-.itens a { color: var(--texto); text-decoration-color: var(--acento); }
+/* A ficha técnica (DEC-180 e DEC-226 do sistema): uma matriz, família × o que deixar previsto na obra; só o que tem
+   valor de verdade, com o estado sempre em palavra */
+.matriz { width: 100%; border-collapse: collapse; font-size: var(--letra-material-corpo); line-height: var(--altura-linha-titulo); }
+.matriz thead th { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); text-align: left; vertical-align: bottom; padding: 0 var(--espaco-material-1) var(--espaco-material-1) 0; }
+.matriz tbody th, .matriz td { text-align: left; vertical-align: top; padding: var(--espaco-material-2) var(--espaco-material-1) var(--espaco-material-2) 0; border-top: var(--espessura-linha) solid var(--linha); }
+.matriz tbody th { font-weight: var(--peso-medio); color: var(--texto); width: 34%; }
+.matriz .familia { font-weight: inherit; }
+/* No PDF, o nome da família não quebra no hífen ("AVX-Pro- / Server"); no celular, quebra para não rolar para o lado */
+@media print { .matriz .familia { white-space: nowrap; } }
+.matriz tbody th span { display: block; margin-top: var(--espaco-material-1); font-size: var(--letra-material-rotulo); font-weight: var(--peso-normal); color: var(--texto-2); }
+.matriz td { color: var(--texto); font-weight: var(--peso-normal); }
+.matriz .nao { color: var(--texto-3); }
+.matriz caption { caption-side: bottom; text-align: left; padding-top: var(--espaco-material-2); }
+.nota { font-size: var(--letra-material-corpo); color: var(--texto-2); line-height: var(--altura-linha-titulo); }

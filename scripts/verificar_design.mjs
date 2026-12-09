@@ -1,5 +1,5 @@
 // Conferência do sistema de design (ADR 0004; a pesquisa de design do avxautomacao-sistema, docs/design/pesquisa.md):
-// - o contraste da WCAG 2.2, par por par, nos dois modos dos tokens (assets/design/tokens.css): 4,5:1 para texto,
+// - o contraste da WCAG 2.2, par por par, no modo escuro dos tokens (assets/design/tokens.css): 4,5:1 para texto,
 //   3:1 para bordas de controle, foco e o acento como texto grande;
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
@@ -15,19 +15,12 @@ const erro = m => { erros++; console.log('::error::' + m); };
 const TOKENS = 'assets/design/tokens.css', COMPONENTES = 'assets/design/componentes.css';
 const tokens = fs.readFileSync(TOKENS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-// Os blocos de variáveis: o :root (o escuro da marca) e o primeiro bloco do claro.
+// O bloco de variáveis: o :root, o escuro da marca. O site é só escuro (DEC-143): o modo claro saiu com o App AVX e o
+// painel técnico (DEC-221 do sistema), e nenhum seletor pode voltar a pôr o site no claro.
 const vars = bloco => Object.fromEntries([...bloco.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
 const raiz = vars(tokens.match(/:root\s*\{([\s\S]*?)\n\}/)[1]);
-const blocoClaro = tokens.match(/:root\[data-tema="claro"\][^{]*\{([\s\S]*?)\n\}/);
-if (!blocoClaro) erro(`${TOKENS}: falta o bloco do modo claro (:root[data-tema="claro"])`);
-// O site é só escuro (DEC-143): nenhum seletor do claro pode valer para data-superficie="site".
-for (const m of tokens.matchAll(/([^{}]*)\{/g)) for (const sel of m[1].split(',').map(s => s.trim()))
-  if (/data-tema="claro"/.test(sel) && !/:not\(\[data-superficie="site"\]\)/.test(sel)) erro(`${TOKENS}: o seletor "${sel}" deixa o site no claro; o site é só escuro (DEC-143)`);
-const modos = { escuro: raiz, claro: { ...raiz, ...vars(blocoClaro ? blocoClaro[1] : '') } };
-// O claro do App AVX (seguindo o celular) tem de ser igual ao claro forçado.
-const blocoApp = tokens.match(/@media \(prefers-color-scheme: light\)\s*\{[^{]*\{([\s\S]*?)\n  \}/);
-if (!blocoApp) erro(`${TOKENS}: falta o claro do App AVX que segue o celular (prefers-color-scheme: light)`);
-else { const a = vars(blocoApp[1]), c = vars(blocoClaro[1]); for (const k of new Set([...Object.keys(a), ...Object.keys(c)])) if (a[k] !== c[k]) erro(`${TOKENS}: o claro do App AVX difere do claro forçado em ${k}`); }
+if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site é só escuro (DEC-143); o modo claro saiu com o App AVX (DEC-221 do sistema)`);
+const modos = { escuro: raiz };
 
 // Cor: #hex ou rgba(); var() resolvido no modo. Transparência, misturada sobre o fundo do par.
 const cor = (v, m, prof = 0) => {
@@ -103,7 +96,7 @@ for (const [f, css0] of folhas) {
 }
 // Os alvos de toque: cada peça que se toca tem a altura mínima de --alvo.
 const comp = fs.readFileSync(COMPONENTES, 'utf8');
-for (const sel of ['.botao', '.campo__entrada', '.interruptor', '.barra__item', '.link--alvo', '.cena']) {
+for (const sel of ['.botao', '.campo__entrada', '.interruptor', '.link--alvo']) {
   const r = comp.match(new RegExp('\\n' + sel.replace('.', '\\.') + '\\s*\\{([^}]*)\\}'));
   if (!r || !/min-height:\s*(?:var\(--alvo(?:-confortavel)?\)|calc\(var\(--alvo(?:-confortavel)?\)\s*\*\s*[1-9][\d.]*\))/.test(r[1])) erro(`${COMPONENTES}: ${sel} precisa de min-height: var(--alvo) (44 px)`);
 }
@@ -115,5 +108,5 @@ for (const f of prototipos) {
   if (sitemap.includes(url.replace(/index\.html$/, ''))) erro(`${f}: protótipo no sitemap.xml`);
   if (!/assets\/design\/tokens\.css"/.test(s) || !/assets\/design\/componentes\.css"/.test(s)) erro(`${f}: o protótipo carrega tokens.css e componentes.css`);
 }
-console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste nos dois modos, ${prototipos.length} protótipo(s), ${materiais.length} material(is) e ${paginasDeGuia.length} página(s) de guia, só tokens.`);
+console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste no escuro, ${prototipos.length} protótipo(s), ${materiais.length} material(is) e ${paginasDeGuia.length} página(s) de guia, só tokens.`);
 process.exit(erros ? 1 : 0);

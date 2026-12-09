@@ -1,6 +1,6 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e a demonstração do App AVX; e o GEO (DEC-203 do
+// o Google Analytics só depois do aceite, o sitemap, o formulário no n8n e nada do produto que saiu (DEC-221 do sistema); e o GEO (DEC-203 do
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
@@ -159,36 +159,14 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (ferramenta.test(fs.readFileSync(f, 'latin1'))) erro(`${f}: cita a ferramenta de design de terceiros; o design é em HTML (ADR 0004)`);
   }
 }
-// Demonstração do App AVX (app.html): tudo simulado na página. Nenhum pedido a servidor, nada guardado no navegador,
-// nenhum script de fora (os ícones do Lucide ficam dentro da página), sem Google Analytics, o selo sempre presente e
-// nenhum assistente de voz, plataforma de automação ou serviço de música de terceiros.
+// A AVX fica só com o site (DEC-221 do sistema): o App AVX, o mordomo e a mensalidade saíram. Nenhuma página, guia,
+// material ou o FAQ cita esses nomes; a demonstração (app.html) não volta.
 {
-  const arq = 'app.html';
-  if (!fs.existsSync(arq)) erro(`${arq}: não existe`);
-  else {
-    const s = fs.readFileSync(arq, 'utf8');
-    const PROIBIDOS = [[/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\s*\(/, 'pedido a servidor'],
-      [/localStorage|sessionStorage|indexedDB|document\.cookie|caches\./, 'algo guardado no navegador'],
-      [/googletagmanager|gtag\(|google-analytics/i, 'Google Analytics'],
-      [/<script[^>]*\bsrc=/i, 'script de fora (os ícones ficam dentro da página)'],
-      [/html\.embed[^{]*\.selo[^{]*\{[^}]*display:\s*none/, 'o selo escondido no modo embed (ele fica visível dentro do index)'],
-      [new RegExp(['Home ' + 'Assistant', 'Alexa', 'Siri', 'Google Home', 'HomeKit', 'Spotify', 'Deezer', 'YouTube', 'Apple Music', 'Amazon Music', 'Tidal'].join('|'), 'i'), 'nome de assistente, plataforma ou serviço de terceiros']];
-    for (const [re, nome] of PROIBIDOS) { const m = s.match(re); if (m) erro(`${arq}: ${nome} não pode aparecer na demonstração (achei "${m[0]}")`); }
-    // <link> que baixa algo (o canonical só aponta o endereço da própria página): nada vem de fora.
-    for (const m of s.matchAll(/<link\b([^>]*)>/g)) {
-      const href = (m[1].match(/href="([^"]+)"/) || [])[1] || '', rel = (m[1].match(/rel="([^"]+)"/) || [])[1] || '';
-      if (/^https?:/.test(href) && rel !== 'canonical') erro(`${arq}: carrega coisa de fora (${href})`);
-    }
-    // O modelo AVX fica só na folha de detalhes, nunca no cartão
-    const cartao = (s.match(/function cartao\(d\) \{([\s\S]*?)\n\}/) || [])[1] || '';
-    if (!cartao) erro(`${arq}: não achei a função cartao()`); else if (/modelo/.test(cartao)) erro(`${arq}: o cartão mostra o modelo AVX; ele fica só na folha de detalhes`);
-    if (!/class="tile-mais"/.test(s)) erro(`${arq}: falta o "⋯" dos cartões (os detalhes não podem depender de segurar o dedo)`);
-    // O index.html mostra o app de verdade numa moldura, carregando só quando a seção aparece
-    const ix = fs.existsSync('index.html') ? fs.readFileSync('index.html', 'utf8') : '';
-    if (!/<iframe src="app\.html\?embed=1" loading="lazy"/.test(ix)) erro('index.html: a seção App AVX mostra o app num <iframe src="app.html?embed=1" loading="lazy">');
-    if (!s.includes('Demonstração · casa simulada')) erro(`${arq}: falta o selo "Demonstração · casa simulada"`);
-    if (!/aria-live="polite"/.test(s)) erro(`${arq}: o resumo das cenas é anunciado com aria-live="polite"`);
-  }
+  if (fs.existsSync('app.html')) erro('app.html: a demonstração do App AVX saiu com o produto (DEC-221 do sistema)');
+  const SAIU = /App AVX|mordomo|mensalidade opcional/i;
+  const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo')
+    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY)\.md$/.test(f) && !f.endsWith('LEIA-ME.md'));
+  for (const f of onde) { const m = fs.readFileSync(f, 'utf8').match(SAIU); if (m) erro(`${f}: cita "${m[0]}", que saiu com o produto (DEC-221 do sistema)`); }
 }
 // O material de vendas (DEC-177 do sistema): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
 // só com a redação fechada; nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
@@ -209,6 +187,19 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179 do sistema)
     for (const m of texto.matchAll(/comiss[ãa]o|reserva técnica|\bRT\b|bonifica[çc][ãa]o|repasse|percentual/gi)) erro(`${f}: o material não fala de comissão nem de reserva técnica, nem para negar (achei "${m[0]}")`);
   }
+  // Para fora, o Jean não aparece pelo nome: quem atende e faz a reunião é "a equipe da AVX" (DEC-226 do sistema). Ficam
+  // de fora a Política e os Termos (o encarregado é nomeado, art. 41 da LGPD) e os protótipos (páginas de trabalho).
+  for (const f of htmls.filter(f => !['prototipo'].includes(f.split(path.sep)[0]) && !/^(privacidade|termos)\.html$/.test(f)))
+    if (/\bJean\b/.test(visivel(fs.readFileSync(f, 'utf8')))) erro(`${f}: para fora, o Jean não aparece pelo nome; escreva "a equipe da AVX" (DEC-226 do sistema)`);
+  // O mesmo no que não aparece na página mas sai para fora: o JSON-LD do FAQ e o scripts/faq.json; e a NR-12 saiu das
+  // normas (DEC-226 do sistema)
+  for (const f of htmls.filter(f => !['prototipo'].includes(f.split(path.sep)[0]) && !/^(privacidade|termos)\.html$/.test(f))) {
+    const s = fs.readFileSync(f, 'utf8');
+    for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
+      if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226 do sistema)`);
+    if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226 do sistema)`);
+  }
+  if (fs.existsSync('scripts/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/faq.json', 'utf8'))) erro('scripts/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226 do sistema)');
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
 }
 // O robots.txt (DEC-203 do sistema, o mesmo padrão do site do RXSync): os buscadores e os robôs de IA nomeados e
@@ -221,7 +212,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const g = de(bot);
     if (!g.length) erro(`robots.txt: falta o "User-agent: ${bot}" (os robôs de IA ficam nomeados e liberados, DEC-203 do sistema)`);
     else { if (!g.includes('Allow: /')) erro(`robots.txt: ${bot} precisa de "Allow: /"`); for (const d of ['/prototipo/', '/material/']) if (!g.includes('Disallow: ' + d)) erro(`robots.txt: ${bot} precisa de "Disallow: ${d}" (página de trabalho)`);
-      if (g.includes('Disallow: /app.html')) erro(`robots.txt: ${bot} não barra o /app.html (o robô precisa ler o noindex dela)`); }
+    }
   }
   if (!de('Bytespider').includes('Disallow: /')) erro('robots.txt: o Bytespider fica barrado ("User-agent: Bytespider" com "Disallow: /")');
   if (!/^Sitemap: https:\/\/avxautomacao\.com\.br\/sitemap\.xml$/m.test(r)) erro('robots.txt: falta "Sitemap: https://avxautomacao.com.br/sitemap.xml"');

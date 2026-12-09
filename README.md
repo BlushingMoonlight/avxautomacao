@@ -8,13 +8,12 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 |---|---|
 | `index.html` | página inicial, com o formulário de contato |
 | `catalogo.html` | simulador de projeto (catálogo de dispositivos) |
-| `app.html` | demonstração do App AVX (casa simulada; não chama servidor nem guarda nada) |
 | `material/` | o material de vendas (para arquitetos, para a sua casa e a ficha técnica), com `noindex` e fora do sitemap; o PDF sai na Action "Material de vendas" |
 | `privacidade.html` e `termos.html` | Política de Privacidade e Termos de Uso (com versão e data no topo) |
-| `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento, prévia do app e a fonte Inter (`assets/fontes/`, com a licença) |
+| `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento e a fonte Inter (`assets/fontes/`, com a licença) |
 | `assets/design/` | Os tokens e os componentes de design (a única fonte de cor, letra, espaço e tempo) |
 | `prototipo/` | Os protótipos de design em HTML, com noindex e fora do sitemap (a página de componentes) |
-| `scripts/` | `verificar_site.mjs` e `verificar_design.mjs` (rodam em todo PR), `app_telas.mjs` (fotos e conferência da demonstração, roda no computador e na Action "Telas do App AVX", só no PR que mexe na tela) e `material_pdf.mjs` (o PDF do material, na Action) |
+| `scripts/` | `verificar_site.mjs` e `verificar_design.mjs` (rodam em todo PR) e `material_pdf.mjs` (o PDF do material, na Action) |
 
 ## No dia a dia
 

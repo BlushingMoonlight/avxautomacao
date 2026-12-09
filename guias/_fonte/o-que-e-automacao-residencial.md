@@ -5,7 +5,7 @@ endereco: o-que-e-automacao-residencial
 tema: casa
 pesquisa-alvo: o que é automação residencial
 publicado-em: 2026-12-05
-revisado-em: 2026-12-05
+revisado-em: 2026-12-09
 rascunho: não
 perguntas:
   - pergunta: O que é automação residencial?
@@ -65,7 +65,7 @@ Antes de comprar, pergunte o que continua funcionando quando a internet cai e o 
 :::
 
 :::na-avx
-A AVX liga Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos à Central de Controle, comandados por um único App AVX, pela voz e pelo interruptor. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, param só o mordomo e o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles.
+A AVX liga Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos à Central de Controle, comandados pelo app no celular, pela voz e pelo interruptor. Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles.
 :::
 
 :::perguntas
