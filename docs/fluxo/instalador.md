@@ -9,7 +9,7 @@ com o arquiteto. Este documento conta:
 
 Não diz **como** nada aparece (regra do [LEIA-ME.md](LEIA-ME.md)). É o passo 1 do método, aprovado pelo Jean em
 10/12/2026 com as respostas às Q-001 a Q-008 (DEC-233). Depois dele vêm a pesquisa e a prancheta em HTML, e só então o
-código.
+código (a partir de 14/12/2026, DEC-232).
 
 **O AVX-CamLift** é a câmera de teto retrátil da AVX:
 
@@ -74,7 +74,7 @@ Os endereços que já existem continuam funcionando: `catalogo.html`, `guias/`, 
 /catalogo.html, /guias/, /material/..., /privacidade.html, /termos.html   iguais
 ```
 
-- **A estrutura nasce definitiva (DEC-233).** A área do instalador existe já, com o AVX-CamLift como o primeiro produto.
+- **A estrutura nasce definitiva (DEC-233).** A área do instalador nasce com o AVX-CamLift como o primeiro produto.
   As duas páginas entram no Google e no sitemap, com a prévia do link e os dados estruturados.
 - **O endereço não leva o nome do produto.** O nome AVX-CamLift é provisório (DEC-232). Com "camera-retratil", os
   links já mandados continuam valendo se o nome mudar.
@@ -230,7 +230,7 @@ produto e do lote. Os assistentes de IA leem as duas pelo robots, como os guias.
 
 ## Questões respondidas (DEC-233, 10/12/2026)
 
-- **Q-001.** A estrutura nasce definitiva, sem estado provisório. A área `/instaladores/` existe já, com o AVX-CamLift
+- **Q-001.** A estrutura nasce definitiva, sem estado provisório. A área `/instaladores/` nasce com o AVX-CamLift
   como o primeiro produto, e a página dele fica em `/instaladores/camera-retratil/`.
 - **Q-002.** As duas páginas entram no Google e no sitemap, e o produto aparece também na categoria AI Security. O
   preço do lote fica na área do instalador. A página é completa sem foto nem vídeo, e o vídeo e as fotos entram quando
@@ -243,5 +243,5 @@ produto e do lote. Os assistentes de IA leem as duas pelo robots, como os guias.
   1, a Tapo C200, com as medidas publicadas pelo fabricante e a fonte. O furo, o espaço acima do forro e o curso a
   equipe confirma no pedido.
 - **Q-006.** Não é coleta nova: a quantidade e as câmeras vão no campo de mensagem, que a Política já cobre.
-- **Q-007.** Só o instalador, agora.
+- **Q-007.** Só o instalador, por enquanto.
 - **Q-008.** Confirmado: a ficha diz "a câmera mantém a homologação Anatel do fabricante".
