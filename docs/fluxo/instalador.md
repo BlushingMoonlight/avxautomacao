@@ -219,7 +219,7 @@ produto e do lote. Os assistentes de IA leem as duas pelo robots, como os guias.
   - os números de mercado, o preço do elevador importado e as medidas da Tapo C200 conferidos de novo, com a fonte e a
     data;
   - a prancheta da área e da página do produto no padrão da prancheta aprovada, em 390, 820 e 1024 px.
-- **O código (passo 3)**, num PR próprio:
+- **O código (passo 3)**, num PR próprio, na segunda etapa, a partir de 14/12/2026 (DEC-232):
   - o site novo inteiro, com a área e a página do produto;
   - a prévia em toda página;
   - os endereços antigos funcionando;
