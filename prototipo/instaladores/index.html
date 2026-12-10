@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-superficie="site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Instaladores · Prancheta · AVX</title>
+<!-- Prancheta da área do instalador e da página do AVX-CamLift (ADR 0004; DEC-232 e DEC-233), no padrão da prancheta
+     aprovada do site novo (prototipo/site/): cada tela em todos os estados, lado a lado, só no escuro. Só os tokens, os
+     componentes (assets/design/) e a moldura das pranchetas (prototipo/prancheta.css); o instalador é inventado.
+     Fora do sitemap e com noindex. Cada tela diz o trecho do fluxograma (docs/fluxo/instalador.md) de onde veio, e a
+     pesquisa está em docs/design/pesquisa-instalador.md. Não é o site: nada aqui envia formulário nem grava no navegador. -->
+<link rel="stylesheet" href="../../assets/fontes/fontes.css">
+<link rel="stylesheet" href="../../assets/design/tokens.css">
+<link rel="stylesheet" href="../../assets/design/componentes.css">
+<link rel="stylesheet" href="../prancheta.css">
+<style>
+  /* O site é largo: uma tela por linha, numa janela de navegador desenhada (não é o site) */
+  .telas--site { grid-template-columns: 1fr; }
+  .janela {
+    container-type: inline-size;
+    max-width: 64rem;
+    border: var(--espessura-linha) solid var(--linha);
+    border-radius: var(--raio-2);
+    background: var(--fundo);
+    overflow: hidden;
+  }
+
+  /* O topo do site: o logo, o menu e uma ação que nunca é a principal da tela */
+  .site-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); min-height: var(--navh); padding: 0 var(--espaco-5); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
+  .site-logo { display: inline-flex; align-items: center; min-height: var(--alvo); font-size: var(--letra-destaque); font-weight: var(--peso-forte); letter-spacing: var(--ls-display); color: var(--texto); text-decoration: none; }
+  .site-logo__ponto { color: var(--acento); }
+  .site-menu { display: none; gap: var(--espaco-5); }
+  .site-menu a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo); min-width: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
+  .site-menu a[aria-current="page"] { color: var(--texto); }
+  @container (min-width: 44rem) { .site-menu { display: flex; } .site-abrir { display: none; } }
+
+  /* O corpo de cada tela do site */
+  .site-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); padding: var(--espaco-7) var(--espaco-5); }
+  .site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+  .site-bloco > p, .site-bloco > h2, .site-bloco > h3 { margin: 0; }
+  .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
+
+  /* A faixa das marcas compatíveis: os nomes em texto, que quebram linha, sem logotipo */
+  .site-marcas { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: 0; padding: 0; list-style: none; color: var(--texto-2); font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
+
+  /* O portfólio: o lugar de cada projeto aprovado, sem inventar projeto */
+  .site-portfolio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+  @container (min-width: 44rem) { .site-portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .site-numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
+
+  /* O lugar da foto: um espaço vazio com a legenda, nunca uma foto de casa */
+  .site-imagem { display: grid; align-content: end; min-height: calc(var(--alvo) * 6); padding: var(--espaco-3); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
+  .site-imagem__legenda { font-size: var(--letra-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); }
+
+  /* As três frases da marca, em fila no largo e uma embaixo da outra no estreito */
+  .site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
+  .site-frase { display: grid; gap: var(--espaco-2); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
+  .site-frase__numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
+  @container (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, 1fr); } }
+
+  /* As categorias da linha AVX */
+  .site-categorias { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  @container (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, 1fr); column-gap: var(--espaco-6); } }
+
+  /* Como funciona: os passos do caminho da venda, em ordem */
+  .site-passos { display: grid; gap: var(--espaco-4); margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+  .site-passo { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-1) var(--espaco-4); counter-increment: passo; }
+  .site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
+  .site-passo > span { color: var(--texto-2); }
+
+  /* O rodapé */
+  .site-rodape { display: grid; gap: var(--espaco-6); padding: var(--espaco-7) var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
+  .site-rodape__colunas { display: grid; gap: var(--espaco-5); }
+  @container (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(3, 1fr); } }
+  .site-rodape ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .site-rodape p { margin: 0; }
+
+  /* O menu aberto no celular */
+  .site-folha { display: grid; gap: 0; padding: var(--espaco-4) var(--espaco-5) var(--espaco-7); }
+  .site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); color: var(--texto); text-decoration: none; font-size: var(--letra-destaque); }
+
+  /* O aviso de cookies, embaixo da página, com as duas respostas do mesmo peso */
+  .site-cookies { display: grid; gap: var(--espaco-4); padding: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); background: var(--superficie); }
+  .site-cookies p { margin: 0; }
+  .site-cookies .site-acoes .botao { flex: 1; }
+
+  /* O simulador */
+  .sim-ambientes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); }
+  .sim-quantidade .numero { min-width: 2ch; text-align: center; font-weight: var(--peso-medio); }
+  .sim-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding: var(--espaco-4) var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); background: var(--superficie); }
+  .sim-fim p { margin: 0; }
+
+  /* O formulário: uma coluna no estreito e duas no largo, a mensagem na largura toda */
+  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); }
+  .form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  select.campo__entrada { width: 100%; max-width: 100%; }
+  @container (min-width: 44rem) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form__toda { grid-column: 1 / -1; } }
+  textarea.campo__entrada { min-height: calc(var(--alvo) * 3); padding: var(--espaco-3) var(--espaco-4); resize: vertical; }
+  .form__opcional { color: var(--texto-3); }
+
+  /* A área do instalador e a página do produto: o que é só delas */
+  .ins-produto { display: grid; gap: var(--espaco-3); padding: var(--espaco-5); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); background: var(--superficie); }
+  .ins-produto p { margin: 0; }
+  .ins-numeros { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
+  @container (min-width: 44rem) { .ins-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ins-numero { display: grid; gap: var(--espaco-2); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
+  .ins-numero__valor { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
+  .ins-fonte { color: var(--texto-3); font-size: var(--letra-pequena); }
+  .ins-estados { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
+  @container (min-width: 44rem) { .ins-estados { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ins-estado { display: grid; gap: var(--espaco-2); }
+  .ins-estado p { margin: 0; }
+  .desenho { width: 100%; max-width: calc(var(--alvo) * 4); height: auto; display: block; color: var(--texto-2); }
+  .desenho .forro { stroke: var(--texto-3); }
+  .desenho .corpo, .desenho .camera, .desenho .haste { stroke: var(--texto); fill: none; }
+  .desenho .camera--ligada { stroke: var(--texto); fill: var(--superficie-2); }
+  .desenho .seta { stroke: var(--acento); fill: none; }
+  .ins-tabela-rolagem { overflow-x: auto; }
+  .ins-tabela { width: 100%; border-collapse: collapse; font-size: var(--letra-pequena); }
+  .ins-tabela caption { text-align: left; padding-bottom: var(--espaco-3); color: var(--texto-2); }
+  .ins-tabela th, .ins-tabela td { text-align: left; vertical-align: top; padding: var(--espaco-3) var(--espaco-3) var(--espaco-3) 0; border-top: var(--espessura-linha) solid var(--linha); }
+  .ins-tabela th[scope="row"] { color: var(--texto-2); font-weight: var(--peso-medio); }
+  .ins-tabela td.numero, .ins-tabela .numero { font-feature-settings: var(--numeros-iguais); }
+  .ins-lote { display: grid; gap: var(--espaco-4); padding: var(--espaco-5); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); background: var(--superficie); }
+  .ins-lote p { margin: 0; }
+  .ins-lote__preco { font-size: var(--letra-display); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: 1; }
+  .ins-previa { display: grid; max-width: 32rem; border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); background: var(--superficie); overflow: hidden; }
+  .ins-previa__arte { aspect-ratio: 1200 / 630; display: grid; align-content: space-between; padding: var(--espaco-5); background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha); container-type: inline-size; }
+  .ins-previa__arte p { margin: 0; }
+  .ins-previa__texto { display: grid; gap: var(--espaco-1); padding: var(--espaco-3) var(--espaco-4); }
+  .ins-previa__texto p { margin: 0; }
+</style>
+</head>
+<body>
+
+<main class="pagina">
+  <header class="secao">
+    <p class="eyebrow">Site novo · Prancheta</p>
+    <h1 class="display">O caminho do instalador</h1>
+    <hr class="regua">
+    <p class="texto-2">A área do instalador e a página do AVX-CamLift, na ordem do fluxograma (docs/fluxo/instalador.md): o instalador chega pelo link, pela área ou pela categoria AI Security, lê a página e reserva o lote 1 na própria página. Montada com as peças da prancheta aprovada do site novo; o que é só destas páginas está no estilo desta prancheta.</p>
+    <p class="texto-2">Só no escuro. Sem foto nem vídeo do produto: desenhos e a marca (DEC-233). Os números de mercado e as medidas da câmera conferidos em 10/12/2026, com a fonte junto de cada um. Dados inventados: o instalador é o Rafael Souza, de Joinville.</p>
+  </header>
+
+  <section class="secao" id="area" aria-labelledby="s-i">
+    <h2 class="titulo" id="s-i">I · A área do instalador</h2>
+    <p class="texto-2">A porta do profissional: para quem é, os produtos com a condição do lote, como funciona a compra e o suporte. A ação principal é abrir o produto.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="i-normal">
+        <figcaption><span class="tela__codigo">I · Normal</span><p class="tela__origem">Fluxograma: instalador.md, seção 2; toques: 2 do Início até aqui (menu, "Para instaladores"), 1 daqui ao produto</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal" aria-current="page">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Para instaladores</p>
+              <h2 class="display">Produtos da AVX para o instalador.</h2>
+              <hr class="regua">
+              <p class="texto-2">Para o instalador de câmera e alarme e o integrador: produtos de engenharia da AVX para vender e instalar na sua base de clientes, com nota fiscal e a equipe da AVX no suporte.</p>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Os produtos</p>
+              <div class="ins-produto">
+                <p class="rotulo">AI Security · Lote 1 aberto</p>
+                <h2 class="titulo">AVX-CamLift</h2>
+                <p class="texto-2">A câmera interna que some no forro: recolhida e sem energia quando há pessoas, desce quando a central de alarme arma.</p>
+                <p class="texto-2"><span class="numero">R$ 890</span> por unidade, mínimo de 5, entrega em 30 a 45 dias.</p>
+                <div class="site-acoes"><a class="botao botao--principal" href="#p-normal">Conhecer o AVX-CamLift</a></div>
+              </div>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Como funciona a compra</p>
+              <h2 class="titulo">Da reserva à entrega.</h2>
+              <ol class="site-passos">
+                <li class="site-passo"><b>Reserve</b><span>Na página do produto, com a quantidade e as câmeras que você mais instala.</span></li>
+                <li class="site-passo"><b>A equipe da AVX responde</b><span>Confirma as medidas do ponto para a sua câmera e fecha com 50% de entrada.</span></li>
+                <li class="site-passo"><b>Receba</b><span>No prazo do lote, com nota fiscal.</span></li>
+              </ol>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Suporte</p>
+              <p class="texto-2">Quem atende é a equipe da AVX, pelo formulário da página do produto e pelo sac@avxautomacao.com.br.</p>
+            </div>
+          </div>
+          <footer class="site-rodape">
+            <div><a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p></div>
+            <div class="site-rodape__colunas">
+              <div><p class="rotulo">Contato</p><ul><li><a class="link link--alvo" href="#p-reserva">Formulário</a></li><li><span class="texto-2">sac@avxautomacao.com.br</span></li><li><span class="texto-2">privacidade@avxautomacao.com.br</span></li></ul></div>
+              <div><p class="rotulo">Legal</p><ul><li><a class="link link--alvo" href="#i-normal">Política de Privacidade</a></li><li><a class="link link--alvo" href="#i-normal">Termos de Uso</a></li></ul></div>
+              <div><p class="rotulo">Para instaladores</p><ul><li><a class="link link--alvo" href="#i-normal">A área do instalador</a></li><li><a class="link link--alvo" href="#p-normal">AVX-CamLift</a></li></ul></div>
+            </div>
+            <p class="texto-3">AVX. · A casa que age. · Engenharia Bespoke · avxautomacao.com.br</p>
+            <p class="texto-3">© 2026 AVX</p>
+          </footer>
+        </div>
+        <p class="tela__nota">Uma ação principal: conhecer o produto. O preço do lote aparece aqui, na área do profissional, e em nenhum outro lugar fora dela (DEC-233). Quando houver um segundo produto, ele entra na mesma lista, e a ação principal passa a ser a de cada produto, sem uma geral.</p>
+      </figure>
+
+      <figure class="tela" id="i-menu">
+        <figcaption><span class="tela__codigo">I · Menu aberto, no celular</span><p class="tela__origem">Fluxograma: instalador.md, a árvore do site novo; toques: 2 até a área (menu, "Para instaladores")</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <a class="botao" href="#i-normal">Fechar</a>
+          </header>
+          <nav class="site-folha" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal" aria-current="page">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+        </div>
+        <p class="tela__nota">O menu do site novo ganha um destino, "Para instaladores", entre o simulador e o contato. O topo largo mostra os mesmos quatro.</p>
+      </figure>
+      <figure class="tela" id="h-ai">
+        <figcaption><span class="tela__codigo">H · O Início: a categoria AI Security</span><p class="tela__origem">Fluxograma: instalador.md, seção 1 (o produto aparece também na categoria AI Security); toques: 1 até o produto</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">A linha AVX</p>
+              <h2 class="titulo">Sete categorias, um sistema.</h2>
+              <ul class="lista site-categorias">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Multimídia</span><span class="lista__detalhe">AVX-IP</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AI Security</span><span class="lista__detalhe">AVX-MMWave · AVX-CamLift, para instaladores: <a class="link link--alvo" href="#p-normal">a câmera de teto retrátil</a></span></div></li>
+              </ul>
+            </div>
+          </div>
+          
+        </div>
+        <p class="tela__nota">Só a linha da categoria muda, no Início aprovado: o nome do produto, para quem ele é e o caminho até a página. Sem preço: o Início fala com quem vai morar na casa (DEC-233).</p>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="secao" id="produto" aria-labelledby="s-p">
+    <h2 class="titulo" id="s-p">P · A página do AVX-CamLift</h2>
+    <p class="texto-2">A ordem do fluxograma: a abertura, o problema, como funciona, a integração, onde vender, o comparativo, a conta, a ficha, o lote, as garantias e a reserva. Uma ação principal: "Reservar no lote 1", na abertura e de novo no lote.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="p-normal">
+        <figcaption><span class="tela__codigo">P · Normal: a página inteira</span><p class="tela__origem">Fluxograma: instalador.md, seções 3 e 4; toques: 1 do link até aqui, 1 até a reserva, 1 para enviar</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="site-bloco">
+              <p class="eyebrow">Para instaladores · AI Security</p>
+              <h2 class="display">A câmera interna que some no forro.</h2>
+              <hr class="regua">
+              <p class="texto-2">AVX-CamLift: recolhida e sem energia quando há pessoas. Desce quando a central de alarme arma.</p>
+              <div class="site-acoes"><a class="botao botao--principal" href="#p-reserva">Reservar no lote 1</a><a class="link link--alvo" href="#ficha">Ver a ficha técnica</a></div>
+              <p class="texto-3">Lote 1: R$ 890 por unidade, mínimo de 5, entrega em 30 a 45 dias.</p>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">A oportunidade</p>
+              <h2 class="titulo">O mercado cresce. A câmera interna trava na privacidade.</h2>
+              <ul class="ins-numeros">
+                <li class="ins-numero"><span class="ins-numero__valor numero">R$ 16 bilhões</span><span class="texto-2">Cerca disso movimentou a segurança eletrônica no Brasil em 2025, alta de 16%.</span><span class="ins-fonte">Fonte: ABESE, citada pelo InvestNews, jun. 2026.</span></li>
+                <li class="ins-numero"><span class="ins-numero__valor numero">+40%</span><span class="texto-2">Na venda de câmeras de segurança e fechaduras em lojas especializadas, em um ano.</span><span class="ins-fonte">Fonte: reportagem do Jornal da Band, 11/01/2026.</span></li>
+                <li class="ins-numero"><span class="ins-numero__valor numero">36% contra 62%</span><span class="texto-2">Dos adultos nos EUA, 36% usam câmera interna; 62% usam câmera externa.</span><span class="ins-fonte">Fonte: pesquisa com 1.200 adultos nos EUA, out. 2025, citada pelo SecurityInfoWatch.</span></li>
+                <li class="ins-numero"><span class="ins-numero__valor">A barreira é a privacidade</span><span class="texto-2">Câmeras em casa preocupam mais, em privacidade, do que os outros sensores da casa.</span><span class="ins-fonte">Fonte: Aalborg University, conferência DIS 2024.</span></li>
+              </ul>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Como funciona</p>
+              <h2 class="titulo">Três estados, comandados pela central.</h2>
+              <ol class="ins-estados">
+                <li class="ins-estado"><svg class="desenho" viewBox="0 0 140 130" role="img" aria-label="Desenho: a câmera recolhida">
+                  <line class="forro" x1="4" y1="60" x2="136" y2="60" stroke-width="2"/>
+                  <rect class="corpo" x="44" y="8" width="52" height="52" stroke-width="2"/>
+                  <line class="haste" x1="70" y1="8" x2="70" y2="30" stroke-width="2"/>
+                  <rect class="camera" x="54" y="30" width="32" height="28" rx="4" stroke-width="2"/>
+                  
+                </svg><p><b>Recolhida</b></p><p class="texto-2">A câmera fica dentro do forro, sem energia. No teto, a aparência é de um spot embutido.</p></li>
+                <li class="ins-estado"><svg class="desenho" viewBox="0 0 140 130" role="img" aria-label="Desenho: a câmera descendo">
+                  <line class="forro" x1="4" y1="60" x2="136" y2="60" stroke-width="2"/>
+                  <rect class="corpo" x="44" y="8" width="52" height="52" stroke-width="2"/>
+                  <line class="haste" x1="70" y1="8" x2="70" y2="58" stroke-width="2"/>
+                  <rect class="camera camera--ligada" x="54" y="58" width="32" height="28" rx="4" stroke-width="2"/>
+                  <path class="seta" d="M104 40 V80 M98 72 L104 80 L110 72" stroke-width="2"/>
+                </svg><p><b>Descendo</b></p><p class="texto-2">A central arma: a câmera liga, inicia e só então desce.</p></li>
+                <li class="ins-estado"><svg class="desenho" viewBox="0 0 140 130" role="img" aria-label="Desenho: a câmera estendida">
+                  <line class="forro" x1="4" y1="60" x2="136" y2="60" stroke-width="2"/>
+                  <rect class="corpo" x="44" y="8" width="52" height="52" stroke-width="2"/>
+                  <line class="haste" x1="70" y1="8" x2="70" y2="86" stroke-width="2"/>
+                  <rect class="camera camera--ligada" x="54" y="86" width="32" height="28" rx="4" stroke-width="2"/>
+                  
+                </svg><p><b>Estendida</b></p><p class="texto-2">Abaixo da linha do forro, operando pelo app dela. Desarmou: ela sobe até o fim do curso, e a energia da câmera é cortada.</p></li>
+              </ol>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">A integração</p>
+              <h2 class="titulo">A central decide. A câmera obedece.</h2>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Saída PGM da central</span><span class="lista__detalhe">Programada para acompanhar o estado armado ou desarmado.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Por horário</span><span class="lista__detalhe">Nas centrais com a PGM programável por horário.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Botão ou pulsador</span><span class="lista__detalhe">Por contato seco, para quem não tem central.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Automação residencial</span><span class="lista__detalhe">Por uma saída de relé ou de contato seco.</span></div></li>
+              </ul>
+              <p class="texto-2">A PGM só dá o sinal; quem move o motor é a fonte de 12 V do AVX-CamLift. Na Intelbras ANM 24 Net, por exemplo, a PGM é de 13 Vdc / 50 mA. Confira o modo de acionamento no manual de cada central.</p>
+              <p class="ins-fonte">Fonte: manual da Intelbras ANM 24 Net, rev. 04/26. As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Onde vender</p>
+              <h2 class="titulo">Quem recusou câmera interna é o seu cliente.</h2>
+              <ul class="lista site-categorias">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Residência</span><span class="lista__detalhe">Câmera na sala só quando a casa está vazia.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Alto padrão e arquitetura</span><span class="lista__detalhe">Recolhida, é mais um spot no projeto do forro.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Escritório e clínica</span><span class="lista__detalhe">Desce fora do expediente; ninguém é atendido sob câmera.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Loja e showroom</span><span class="lista__detalhe">Vigia a loja fechada, sem poluir o ambiente de venda.</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">A sua base de alarme</span><span class="lista__detalhe">Quem já tem central sua tem a PGM pronta.</span></div></li>
+              </ul>
+              <div class="aviso aviso--alerta"><span class="selo selo--alerta">Uso responsável</span><p class="aviso__texto">Não instale em banheiro, quarto de terceiros, vestiário ou área de descanso de funcionários, nem em imóvel anunciado no Airbnb, que proíbe câmera interna desde 30/04/2024 (fonte: Central de Ajuda do Airbnb).</p></div>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Comparativo</p>
+              <h2 class="titulo">O que o cliente tem hoje.</h2>
+              <div class="ins-tabela-rolagem"><table class="ins-tabela">
+                <caption>Preços de referência pesquisados em dezembro de 2026.</caption>
+                <thead><tr><th scope="col">Solução</th><th scope="col">Some quando há pessoas?</th><th scope="col">Referência</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Câmera aparente</th><td>Não: é a que o cliente recusa</td><td class="numero">R$ 180 a R$ 330</td></tr>
+                  <tr><th scope="row">Modo privacidade</th><td>Não: a lente vira, a câmera fica</td><td>Já vem na câmera</td></tr>
+                  <tr><th scope="row">Elevador importado</th><td>Sim, sob encomenda, 6 a 8 semanas, sem câmera</td><td class="numero">US$ 1.444 (DCL-R2) e US$ 2.890 (DCL-R3, câmeras maiores)</td></tr>
+                  <tr><th scope="row">AVX-CamLift</th><td>Sim, e fica sem energia. Embutida no forro, comando pela PGM</td><td class="numero">R$ 890 no lote 1</td></tr>
+                </tbody>
+              </table></div>
+              <p class="ins-fonte">Fontes: a câmera aparente, preços de varejo de câmeras Wi-Fi comuns em lojas on-line, dez. 2026; o elevador importado, Future Automation DCL-R, na Sound Approach. As marcas citadas pertencem aos seus donos.</p>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">A sua conta</p>
+              <h2 class="titulo">Um ponto a mais por obra.</h2>
+              <div class="ins-tabela-rolagem"><table class="ins-tabela">
+                <caption>Exemplo para a conta: cada instalador define o próprio preço.</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">O seu custo</th><th scope="col">Ao cliente</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">AVX-CamLift</th><td class="numero">R$ 890</td><td class="numero">R$ 1.490</td></tr>
+                  <tr><th scope="row">Câmera</th><td>A que você já compra</td><td>O seu preço</td></tr>
+                  <tr><th scope="row">Instalação e PGM</th><td>A sua mão de obra</td><td>O seu preço</td></tr>
+                </tbody>
+              </table></div>
+              <p class="texto-2"><span class="numero">R$ 600</span> a mais do que o seu custo do módulo, por ponto, no exemplo. O preço ao cliente é seu.</p>
+            </div>
+            <div class="site-bloco" id="ficha">
+              <p class="eyebrow">Ficha técnica</p>
+              <h2 class="titulo">O que o ponto pede.</h2>
+              <div class="ins-tabela-rolagem"><table class="ins-tabela">
+                <caption>Para todas as câmeras compatíveis.</caption>
+                <tbody>
+                  <tr><th scope="row">Forro</th><td>Gesso, drywall ou madeira</td></tr>
+                  <tr><th scope="row">Energia</th><td>Tomada até a fonte de 12 V, inclusa</td></tr>
+                  <tr><th scope="row">Comando</th><td>Cabo de 2 vias até a PGM ou o botão</td></tr>
+                  <tr><th scope="row">Rede</th><td>Wi-Fi 2,4 GHz no ponto</td></tr>
+                  <tr><th scope="row">Rádio</th><td>Sem rádio próprio: o comando é por fio, e a câmera mantém a homologação Anatel do fabricante</td></tr>
+                  <tr><th scope="row">Garantia</th><td>90 dias, do produto (veja "Garantia")</td></tr>
+                </tbody>
+              </table></div>
+              <div class="ins-tabela-rolagem"><table class="ins-tabela">
+                <caption>Câmera compatível no lote 1: Tapo C200.</caption>
+                <tbody>
+                  <tr><th scope="row">Dimensões da câmera</th><td class="numero">86,6 × 85 × 117,7 mm</td></tr>
+                  <tr><th scope="row">Peso da câmera</th><td class="numero">190 g</td></tr>
+                  <tr><th scope="row">Temperatura de operação</th><td class="numero">0 °C a 40 °C</td></tr>
+                  <tr><th scope="row">Furo, espaço acima do forro e curso</th><td>Acompanham o tamanho desta câmera; a equipe da AVX confirma no pedido</td></tr>
+                </tbody>
+              </table></div>
+              <p class="ins-fonte">Fonte das medidas da câmera: a página de especificações da Tapo C200 no site da TP-Link Brasil. As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+            </div>
+            <div class="ins-lote">
+              <p class="eyebrow">Lote 1</p>
+              <h2 class="titulo">Pré-venda para instaladores.</h2>
+              <p class="ins-lote__preco numero">R$ 890</p>
+              <p class="texto-2">por unidade, sem a câmera</p>
+              <ul class="lista">
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Mínimo de 5 unidades</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">50% de entrada na reserva</span></div></li>
+                <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Entrega em 30 a 45 dias, com nota fiscal</span></div></li>
+              </ul>
+              <a class="botao" href="#p-reserva">Reservar no lote 1</a>
+            </div>
+            <div class="site-bloco">
+              <p class="eyebrow">Garantia</p>
+              <p class="texto-2">O AVX-CamLift tem garantia de 90 dias, própria do produto vendido ao instalador. Os 5 anos de garantia com check-ups anuais inclusos são dos projetos de automação residencial da AVX, não deste produto.</p>
+            </div>
+            <div class="site-bloco" id="p-reserva-ancora"><p class="eyebrow">Reserva</p><h2 class="titulo">Reservar no lote 1.</h2><p class="texto-2">Diga a quantidade, as câmeras que você mais instala e a sua cidade.</p></div>
+            <form class="form" action="#p-reserva" onsubmit="return false">
+              
+              <label class="campo"><span class="rotulo">Quantidade</span><input class="campo__entrada" type="number" inputmode="numeric" min="5" placeholder="A partir de 5" aria-describedby="aj-q-pagina" autocomplete="off"><span class="campo__ajuda" id="aj-q-pagina">Mínimo de 5 unidades.</span></label>
+              <label class="campo"><span class="rotulo">Câmeras que você mais instala</span><input class="campo__entrada" type="text" placeholder="Modelos e marcas" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Selecione o estado</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada" disabled><option>Selecione o estado primeiro</option></select></label>
+              <div class="form__toda site-bloco">
+                <p class="texto-2">A reserva não cobra nada. A equipe da AVX responde para fechar: confirma as medidas do ponto para a sua câmera, pede a entrada de 50% e emite a nota fiscal.</p>
+                <button class="botao" type="button">Enviar a reserva</button>
+                <p class="texto-3">Seus dados são tratados conforme a LGPD e usados apenas para responder à sua reserva. <a class="link" href="#p-reserva">Política de Privacidade</a>.</p>
+              </div>
+            </form>
+          </div>
+          <footer class="site-rodape">
+            <div><a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p></div>
+            <div class="site-rodape__colunas">
+              <div><p class="rotulo">Contato</p><ul><li><a class="link link--alvo" href="#p-reserva">Formulário</a></li><li><span class="texto-2">sac@avxautomacao.com.br</span></li><li><span class="texto-2">privacidade@avxautomacao.com.br</span></li></ul></div>
+              <div><p class="rotulo">Legal</p><ul><li><a class="link link--alvo" href="#i-normal">Política de Privacidade</a></li><li><a class="link link--alvo" href="#i-normal">Termos de Uso</a></li></ul></div>
+              <div><p class="rotulo">Para instaladores</p><ul><li><a class="link link--alvo" href="#i-normal">A área do instalador</a></li><li><a class="link link--alvo" href="#p-normal">AVX-CamLift</a></li></ul></div>
+            </div>
+            <p class="texto-3">AVX. · A casa que age. · Engenharia Bespoke · avxautomacao.com.br</p>
+            <p class="texto-3">© 2026 AVX</p>
+          </footer>
+        </div>
+        <p class="tela__nota">Cada número com a fonte junto; as medidas da câmera são as do fabricante, e as do ponto a equipe confirma no pedido. A ficha é uma tabela por câmera: a segunda câmera compatível entra como outra tabela igual. Os desenhos mostram os três estados sem foto do produto. As tabelas largas rolam dentro delas mesmas no celular, sem rolar a página para o lado. A ação principal é "Reservar no lote 1" na abertura; no lote, a mesma ação volta com o peso comum, e "Enviar a reserva" fica comum aqui, na página inteira: ele só é a ação principal nas telas da reserva (R), quando o formulário é o que está na tela.</p>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="secao" id="reserva" aria-labelledby="s-r">
+    <h2 class="titulo" id="s-r">R · A reserva do lote 1</h2>
+    <p class="texto-2">Na própria página, depois do lote. Vai à Maria pelo caminho do formulário do site, com o tipo "Outro" e a quantidade e as câmeras escritas no começo da mensagem; nenhum campo novo.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="p-reserva">
+        <figcaption><span class="tela__codigo">R · Normal</span><p class="tela__origem">Fluxograma: instalador.md, seção 4; toques: a quantidade, as câmeras e o contato, mais 1 (enviar)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <form class="form" action="#p-reserva" onsubmit="return false">
+              
+              <label class="campo"><span class="rotulo">Quantidade</span><input class="campo__entrada" type="number" inputmode="numeric" min="5" placeholder="A partir de 5" aria-describedby="aj-q-normal" autocomplete="off"><span class="campo__ajuda" id="aj-q-normal">Mínimo de 5 unidades.</span></label>
+              <label class="campo"><span class="rotulo">Câmeras que você mais instala</span><input class="campo__entrada" type="text" placeholder="Modelos e marcas" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Selecione o estado</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada" disabled><option>Selecione o estado primeiro</option></select></label>
+              <div class="form__toda site-bloco">
+                <p class="texto-2">A reserva não cobra nada. A equipe da AVX responde para fechar: confirma as medidas do ponto para a sua câmera, pede a entrada de 50% e emite a nota fiscal.</p>
+                <button class="botao botao--principal" type="button">Enviar a reserva</button>
+                <p class="texto-3">Seus dados são tratados conforme a LGPD e usados apenas para responder à sua reserva. <a class="link" href="#p-reserva">Política de Privacidade</a>.</p>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+        <p class="tela__nota">Uma coluna no celular, duas no largo. A quantidade começa vazia, com "A partir de 5". O telefone é opcional, como no formulário do site. O que acontece depois vem antes do botão.</p>
+      </figure>
+
+      <figure class="tela" id="p-erro">
+        <figcaption><span class="tela__codigo">R · Erro: menos de 5 unidades</span><p class="tela__origem">Fluxograma: instalador.md, seção 4 (quantidade abaixo de 5)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <form class="form" action="#p-reserva" onsubmit="return false">
+              <div class="aviso aviso--alerta form__toda"><span class="selo selo--alerta">Confira a quantidade</span><p class="aviso__texto">O lote 1 pede no mínimo 5 unidades.</p></div>
+              <label class="campo campo--erro"><span class="rotulo">Quantidade</span><input class="campo__entrada" type="number" inputmode="numeric" min="5" value="4" aria-invalid="true" aria-describedby="aj-q-erro" autocomplete="off"><span class="campo__ajuda" id="aj-q-erro">O lote 1 pede no mínimo 5 unidades.</span></label>
+              <label class="campo"><span class="rotulo">Câmeras que você mais instala</span><input class="campo__entrada" type="text" placeholder="Modelos e marcas" value="Tapo C200 e câmeras Wi-Fi de linha" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" value="Rafael Souza" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" value="rafael@exemplo.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Santa Catarina</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada"><option>Joinville</option></select></label>
+              <div class="form__toda site-bloco">
+                <p class="texto-2">A reserva não cobra nada. A equipe da AVX responde para fechar: confirma as medidas do ponto para a sua câmera, pede a entrada de 50% e emite a nota fiscal.</p>
+                <button class="botao botao--principal" type="button">Enviar a reserva</button>
+                <p class="texto-3">Seus dados são tratados conforme a LGPD e usados apenas para responder à sua reserva. <a class="link" href="#p-reserva">Política de Privacidade</a>.</p>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+        <p class="tela__nota">Um aviso só, no alto, e o erro no próprio campo, em palavra. Nada do que foi escrito se perde.</p>
+      </figure>
+
+      <figure class="tela" id="p-enviando">
+        <figcaption><span class="tela__codigo">R · Enviando</span><p class="tela__origem">Fluxograma: instalador.md, seção 4</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <form class="form" action="#p-reserva" onsubmit="return false">
+              
+              <label class="campo"><span class="rotulo">Quantidade</span><input class="campo__entrada" type="number" inputmode="numeric" min="5" placeholder="A partir de 5" value="10" aria-describedby="aj-q-enviando" autocomplete="off"><span class="campo__ajuda" id="aj-q-enviando">Mínimo de 5 unidades.</span></label>
+              <label class="campo"><span class="rotulo">Câmeras que você mais instala</span><input class="campo__entrada" type="text" placeholder="Modelos e marcas" value="Tapo C200 e câmeras Wi-Fi de linha" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Nome</span><input class="campo__entrada" type="text" placeholder="Seu nome completo" value="Rafael Souza" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">E-mail</span><input class="campo__entrada" type="email" placeholder="seu@email.com" value="rafael@exemplo.com" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Telefone <span class="form__opcional">(opcional)</span></span><input class="campo__entrada" type="tel" placeholder="(48) 9 0000-0000" autocomplete="off"></label>
+              <label class="campo"><span class="rotulo">Estado</span><select class="campo__entrada"><option>Santa Catarina</option></select></label>
+              <label class="campo"><span class="rotulo">Cidade</span><select class="campo__entrada"><option>Joinville</option></select></label>
+              <div class="form__toda site-bloco">
+                <p class="texto-2">A reserva não cobra nada. A equipe da AVX responde para fechar: confirma as medidas do ponto para a sua câmera, pede a entrada de 50% e emite a nota fiscal.</p>
+                <button class="botao botao--principal" type="button" aria-busy="true" disabled>Enviando…</button>
+                <p class="texto-3">Seus dados são tratados conforme a LGPD e usados apenas para responder à sua reserva. <a class="link" href="#p-reserva">Política de Privacidade</a>.</p>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+        <p class="tela__nota">O botão diz o que está acontecendo e não aceita um segundo toque.</p>
+      </figure>
+
+      <figure class="tela" id="p-enviada">
+        <figcaption><span class="tela__codigo">R · Enviada</span><p class="tela__origem">Fluxograma: instalador.md, seção 4 (o agradecimento e o que acontece agora)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="estado">
+              <p class="estado__titulo"><span class="selo selo--ok">Enviada</span> Reserva enviada.</p>
+              <p class="estado__texto">A equipe da AVX responde pelo e-mail rafael@exemplo.com para confirmar as medidas do ponto e fechar a reserva, com 50% de entrada e nota fiscal.</p>
+              <a class="link link--alvo" href="#p-normal">Voltar ao AVX-CamLift</a>
+            </div>
+          </div>
+          
+        </div>
+        <p class="tela__nota">Repete o e-mail, para conferir onde vai a resposta, e diz o próximo passo. Sem ação principal: o caminho acabou.</p>
+      </figure>
+
+      <figure class="tela" id="p-falhou">
+        <figcaption><span class="tela__codigo">R · Fora do ar</span><p class="tela__origem">Fluxograma: instalador.md, seção 4 (se nada der certo, o erro e tentar de novo)</p></figcaption>
+        <div class="janela">
+          <header class="site-topo">
+            <a class="site-logo" href="#i-normal">AVX<span class="site-logo__ponto">.</span></a>
+            <nav class="site-menu" aria-label="Site"><a href="#h-ai">Início</a><a href="#h-ai">Simulador</a><a href="#i-normal">Para instaladores</a><a href="#h-ai">Contato</a></nav>
+            <a class="botao site-abrir" href="#i-menu">Menu</a>
+          </header>
+          <div class="site-corpo">
+            <div class="estado">
+              <p class="estado__titulo">Não foi possível enviar agora.</p>
+              <p class="estado__texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p>
+              <button class="botao botao--principal" type="button">Tentar de novo</button>
+            </div>
+          </div>
+          
+        </div>
+        <p class="tela__nota">O texto do formulário do site, com a saída pelo e-mail público. Nunca outro canal.</p>
+      </figure>
+
+    </div>
+  </section>
+
+  <section class="secao" id="previa" aria-labelledby="s-v">
+    <h2 class="titulo" id="s-v">V · A prévia do link</h2>
+    <p class="texto-2">O que o instalador vê na conversa antes de abrir: o título, a frase, o endereço e a arte da marca.</p>
+    <div class="telas telas--site">
+      <figure class="tela" id="v-previa">
+        <figcaption><span class="tela__codigo">V · As duas prévias</span><p class="tela__origem">Fluxograma: instalador.md, seção 6</p></figcaption>
+        <div class="site-bloco">
+              <p class="texto-2">Como o link aparece na conversa, antes de abrir. A imagem é uma arte da marca, sem foto do produto; no site, um arquivo de 1200 × 630 com menos de 300 KB.</p>
+              <div class="ins-previa">
+                <div class="ins-previa__arte">
+                  <p class="site-logo">AVX<span class="site-logo__ponto">.</span></p>
+                  <div class="site-bloco">
+                    <p class="rotulo">Para instaladores</p>
+                    <p class="titulo">AVX-CamLift</p>
+                    <hr class="regua">
+                    <p class="texto-2">A câmera interna que some no forro.</p>
+                  </div>
+                </div>
+                <div class="ins-previa__texto">
+                  <p><b>AVX-CamLift para instaladores</b></p>
+                  <p class="texto-2">A câmera interna que some no forro. Recolhida e sem energia quando há pessoas; desce quando a central de alarme arma.</p>
+                  <p class="texto-3">avxautomacao.com.br</p>
+                </div>
+              </div>
+              <div class="ins-previa">
+                <div class="ins-previa__arte">
+                  <p class="site-logo">AVX<span class="site-logo__ponto">.</span></p>
+                  <div class="site-bloco">
+                    <p class="titulo">Para instaladores</p>
+                    <hr class="regua">
+                    <p class="texto-2">Produtos da AVX para o instalador.</p>
+                  </div>
+                </div>
+                <div class="ins-previa__texto">
+                  <p><b>AVX para instaladores</b></p>
+                  <p class="texto-2">Produtos de engenharia da AVX para o instalador de câmera e alarme vender e instalar, com nota fiscal.</p>
+                  <p class="texto-3">avxautomacao.com.br</p>
+                </div>
+              </div>
+            </div>
+        <p class="tela__nota">A arte só com a marca: o logo, o rótulo, o nome, a régua e a frase, no escuro. O título e a frase são os mesmos da página. As duas páginas entram no Google e no sitemap.</p>
+      </figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
