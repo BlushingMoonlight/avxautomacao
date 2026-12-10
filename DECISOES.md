@@ -35,7 +35,8 @@ Cada linha diz o que vale hoje. O que saiu com a DEC-221 (o produto, o servidor 
 | DEC-143 | O site é só no escuro da marca. |
 | DEC-144 | Quando o aparelho pede menos movimento, saem as animações. |
 | DEC-203 | O site é escrito para ser lido e citado pela busca e pelos assistentes de IA (GEO), no mesmo padrão do site do RXSync: guias, perguntas frequentes e dados estruturados. |
-| DEC-231 | O site novo (a prancheta aprovada em `prototipo/site/`) vira código depois de 14/12/2026, num PR próprio do site. |
+| DEC-231 | O site novo (a prancheta aprovada em `prototipo/site/`) vira código num PR próprio do site, sem o produto que saiu. A espera até 14/12/2026 foi substituída pela DEC-232. |
+| DEC-232 | O site novo vira código agora, sem esperar 14/12/2026, e já nasce com o AVX-CamLift, a câmera de teto retrátil para o instalador de câmera e alarme (o fluxo em `docs/fluxo/instalador.md`). O nome é provisório. A garantia é de 90 dias, própria do produto vendido ao instalador; os "5 anos de garantia com check-ups anuais inclusos" são dos projetos da AVX, e a página separa as duas. Lote 1: R$ 890 por unidade, mínimo de 5, 50% de entrada, entrega em 30 a 45 dias, com nota fiscal, para a Tapo C200. As medidas são as do produto pronto, nunca inventadas. Por enquanto, o site não leva foto nem vídeo do produto; a prévia do link é uma arte da marca. Uso responsável: nunca banheiro, quarto de terceiros, vestiário, área de descanso de funcionários nem imóvel do Airbnb. |
 
 ## O material de vendas
 
