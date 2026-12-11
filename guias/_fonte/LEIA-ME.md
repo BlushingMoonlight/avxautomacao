@@ -59,10 +59,11 @@ Cada peça abre com `:::nome` e fecha com `:::`, sozinhos na linha.
 | `:::chamada` | vazia: o "Iniciar Projeto", que leva ao formulário do site |
 | `:::cartao-de-guia endereço` | o cartão de outro guia publicado |
 
-O topo, o rodapé e o HTML de cada peça ficam no `molde.html`; o estilo, no `assets/guias.css` (só tokens).
+O topo, o rodapé e o HTML de cada peça ficam no `molde.html`. O topo e o rodapé são os mesmos do Início, com o estilo
+no `assets/site.css`; o das peças fica no `assets/guias.css` (só tokens).
 
 ## Rascunho e publicação
 
 Um PR por guia, sempre com `rascunho: sim`: a página existe, com noindex, e fica fora do sitemap, da página Guias, dos
 "Leia também" e do menu. O último PR do trabalho troca todos para `rascunho: não` de uma vez: aí nascem a página
-`/guias/`, o link "Guias" no menu e no rodapé e as entradas no `sitemap.xml`, com a data de revisão de cada guia.
+`/guias/`, o link "Guias" no rodapé e as entradas no `sitemap.xml`, com a data de revisão de cada guia.

@@ -8,29 +8,7 @@ html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 a { color: inherit; }
-.pular { position: absolute; left: var(--espaco-4); top: calc(-1 * var(--navh)); z-index: 10; padding: var(--espaco-3) var(--espaco-4); background: var(--superficie); color: var(--texto); }
-.pular:focus { top: var(--espaco-4); }
-
-/* ---------------- o topo: o logo, o menu e a chamada; no celular, o menu abre com details */
-.g-topo { position: sticky; top: 0; z-index: 5; background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha); }
-.g-topo__faixa { max-width: var(--max); margin: 0 auto; min-height: var(--navh); padding: 0 var(--shell); display: flex; align-items: center; gap: var(--espaco-5); }
-.g-marca { display: inline-flex; align-items: center; min-height: var(--alvo); font-size: var(--letra-destaque); font-weight: var(--peso-forte); letter-spacing: var(--ls-display); text-decoration: none; }
-.g-marca__ponto { color: var(--acento); }
-.g-menu { display: none; gap: var(--espaco-1); margin-left: auto; }
-.g-menu a, .g-folha a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-3); color: var(--texto-2); text-decoration: none; font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
-.g-menu a:hover, .g-folha a:hover, .g-menu a[aria-current="page"] { color: var(--texto); }
-.g-topo .botao { margin-left: auto; }
-.g-menu-m { position: relative; }
-.g-menu-m > summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--alvo); min-height: var(--alvo); cursor: pointer; color: var(--texto); }
-.g-menu-m > summary::-webkit-details-marker { display: none; }
-.g-menu-m > summary svg { width: var(--letra-destaque); height: var(--letra-destaque); }
-.g-folha { position: absolute; right: 0; top: calc(100% + var(--espaco-2)); min-width: 16rem; display: grid; padding: var(--espaco-2); background: var(--superficie); border: var(--espessura-linha) solid var(--linha); }
-@media (min-width: 1080px) {
-  .g-menu { display: flex; }
-  .g-topo .botao { margin-left: 0; }
-  .g-menu-m { display: none; }
-}
-@media (max-width: 479px) { .g-topo .botao { display: none; } .g-menu-m { margin-left: auto; } }
+/* O topo, o menu e o rodapé são os do Início: vêm do assets/site.css (DEC-234). */
 
 /* ---------------- a página de um guia: o caminho, o índice, a leitura e a chamada ao lado */
 .guia { max-width: var(--max); margin: 0 auto; padding: var(--espaco-5) var(--shell) var(--espaco-8); }
@@ -120,14 +98,3 @@ a { color: inherit; }
 .tema { margin-top: var(--espaco-7); }
 .tema h2 { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
 .guias-pagina .p-chamada { max-width: 72ch; }
-
-/* ---------------- o rodapé: a marca, os links e as normas */
-.g-rodape { border-top: var(--espessura-linha) solid var(--linha); }
-.g-rodape__faixa { max-width: var(--max); margin: 0 auto; padding: var(--espaco-7) var(--shell) var(--espaco-6); display: grid; gap: var(--espaco-6); }
-@media (min-width: 720px) { .g-rodape__faixa { grid-template-columns: 2fr 1fr 1fr; } }
-.g-rodape p { margin: var(--espaco-2) 0 0; color: var(--texto-2); font-size: var(--letra-pequena); font-weight: var(--peso-leve); }
-.g-rodape__tit { margin: 0 0 var(--espaco-2); font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--texto-3); }
-.g-rodape ul { list-style: none; margin: 0; padding: 0; }
-.g-rodape li a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); }
-.g-rodape li a:hover { color: var(--texto); }
-.g-rodape__base { max-width: var(--max); margin: 0 auto; padding: var(--espaco-4) var(--shell) var(--espaco-6); border-top: var(--espessura-linha) solid var(--linha-suave); color: var(--texto-3); font-size: var(--letra-pequena); }

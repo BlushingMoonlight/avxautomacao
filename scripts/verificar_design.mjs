@@ -81,7 +81,8 @@ const SITE_CSS = 'assets/site.css';
 const paginasDeGuia = andar('guias').filter(f => f.endsWith('.html') && !f.split(path.sep).includes('_fonte'));
 for (const f of paginasDeGuia) {
   const s = fs.readFileSync(f, 'utf8');
-  if (!/href="\/assets\/design\/tokens\.css"/.test(s) || !/href="\/assets\/design\/componentes\.css"/.test(s) || !/href="\/assets\/guias\.css"/.test(s)) erro(`${f}: o guia carrega tokens.css, componentes.css e guias.css`);
+  if (!/href="\/assets\/design\/tokens\.css"/.test(s) || !/href="\/assets\/design\/componentes\.css"/.test(s) || !/href="\/assets\/site\.css"/.test(s) || !/href="\/assets\/guias\.css"/.test(s)) erro(`${f}: o guia carrega tokens.css, componentes.css, site.css (o topo e o rodapé do Início) e guias.css`);
+  if (!/<header class="site-topo"/.test(s) || !/<footer class="miolo site-rodape">/.test(s)) erro(`${f}: o guia usa o topo e o rodapé do Início (site-topo e site-rodape, DEC-234)`);
   if (/<style|style="/.test(s)) erro(`${f}: estilo dentro da página; o estilo dos guias fica só no ${GUIAS_CSS}`);
   if (!/<html lang="pt-BR" data-superficie="site">/.test(s)) erro(`${f}: o guia é do site, só no escuro (data-superficie="site", DEC-143)`);
 }

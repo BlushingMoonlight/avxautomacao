@@ -4,7 +4,7 @@
 //   pelo nome (:::nome … :::). A pasta começa com "_" e fica fora da publicação (a Action "Material de vendas" copia o
 //   site sem ela): as fontes não viram página. O molde (topo, rodapé e as 10 peças) é o guias/_fonte/molde.html.
 // - gera guias/<endereço>/index.html de cada fonte e, com pelo menos um guia publicado, guias/index.html (a página Guias);
-// - atualiza o sitemap.xml (só os guias publicados, com a data de revisão) e o link "Guias" no menu e no rodapé do
+// - atualiza o sitemap.xml (só os guias publicados, com a data de revisão) e o link "Guias" no rodapé do
 //   index.html (só com pelo menos um guia publicado);
 // - rascunho (rascunho: sim): a página é gerada com noindex e fica fora do sitemap, da página Guias e dos relacionados;
 // - nenhum JavaScript nos guias: o índice do celular e o menu usam <details>; a regra de segurança (CSP) do molde não
@@ -198,7 +198,7 @@ function paginaGuia(g, ctx) {
   return pagina(ctx, { TITULO_PAGINA: esc(textoPuro(cab.titulo)) + ' | Guias AVX', TITULO: esc(textoPuro(cab.titulo)), DESCRICAO: esc(textoPuro(cab.descricao)), ROBOTS: cab.rascunho ? 'noindex, nofollow' : 'index, follow',
     URL: url, OG_TIPO: 'article', DADOS: dados, CONTEUDO: conteudo });
 }
-const linksSite = ctx => ({ MENU_GUIAS: ctx.temPublicado ? '<a href="/guias/">Guias</a>' : '', RODAPE_GUIAS: ctx.temPublicado ? '<li><a href="/guias/">Guias</a></li>' : '' });
+const linksSite = ctx => ({ RODAPE_GUIAS: ctx.temPublicado ? '<li><a href="/guias/">Guias</a></li>' : '' });
 function pagina(ctx, v) {
   return preencher(ctx.molde.pagina, { ...v, DADOS_ESTRUTURADOS: `<script type="application/ld+json">${JSON.stringify(v.DADOS).replace(/</g, '\\u003c')}</script>`, ...linksSite(ctx) });
 }

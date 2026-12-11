@@ -51,7 +51,7 @@ const medir = escopo => {
   }
   for (const raiz of raizes) for (const e of raiz.querySelectorAll('a, button, summary')) {
     if (!visivel(e)) continue;
-    if (e.closest('p, li') && e.closest('.leitura, .g-rodape p, .faq-mais') && !e.closest('.indice-m, .p-cartao') && e.tagName === 'A' && !e.classList.contains('botao') && !e.classList.contains('p-cartao')) continue;   // link dentro do texto corrido
+    if (e.closest('p, li') && e.closest('.leitura, .site-rodape p, .faq-mais') && !e.closest('.indice-m, .p-cartao') && e.tagName === 'A' && !e.classList.contains('botao') && !e.classList.contains('p-cartao')) continue;   // link dentro do texto corrido
     const h = e.getBoundingClientRect().height;
     if (h < 43.5) r.alvos.push(`${e.tagName.toLowerCase()} "${e.textContent.trim().slice(0, 30)}" ${Math.round(h)} px`);
   }
@@ -65,7 +65,7 @@ for (const url of paginas) {
     page.on('request', q => { if (!q.url().startsWith(BASE)) fora.push(`${url}: ${q.url()}`); });
     const erros = []; page.on('pageerror', e => erros.push(e.message));
     await page.goto(BASE + url, { waitUntil: 'load' });
-    const m = await page.evaluate(medir, '.g-topo, main, .g-rodape');
+    const m = await page.evaluate(medir, '.site-topo, main, .site-rodape');
     const nome = `${url.replace(/\//g, '_').replace(/^_|_$/g, '') || 'inicio'} ${w}px`;
     if (m.largura > 0) falha(`${nome}: rola ${m.largura} px para o lado`);
     for (const l of m.letras) falha(`${nome}: letra abaixo de 12 px: ${l}`);
@@ -77,8 +77,8 @@ for (const url of paginas) {
       const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => { try { JSON.parse(s.textContent); return true; } catch { return false; } }));
       if (!ld.length || ld.includes(false)) falha(`${nome}: os dados estruturados não abrem como JSON`);
       // O menu do celular abre com um toque
-      const summary = page.locator('.g-menu-m > summary');
-      if (await summary.isVisible()) { await summary.click(); if (!(await page.locator('.g-folha').isVisible())) falha(`${nome}: o menu do celular não abre`); await summary.click(); }
+      const summary = page.locator('.site-menu-m > summary');
+      if (await summary.isVisible()) { await summary.click(); if (!(await page.locator('.site-menu-m .site-folha').isVisible())) falha(`${nome}: o menu do celular não abre`); await summary.click(); }
     }
     if (erros.length) falha(`${nome}: erro na página: ${erros[0]}`);
     if (w === 390 || w === 1280) await page.screenshot({ path: path.join(saida, `${nome.replace(' ', '-')}.png`), fullPage: true });
