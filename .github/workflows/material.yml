@@ -2,7 +2,7 @@
 # - Em todo PR que mexe no material: gera os PDFs e as fotos das páginas e deixa tudo no artefato "material-pdf" do
 #   PR, para conferir antes do Merge (o PR não recebe o PDF no repositório).
 # - No Merge (push na main) e pelo "Run workflow": gera os PDFs e publica o site inteiro no GitHub Pages, com os PDFs
-#   nos endereços fixos avxautomacao.com.br/material/avx-para-arquitetos.pdf, .../avx-para-a-sua-casa.pdf e .../avx-ficha-tecnica.pdf.
+#   nos endereços fixos avxautomacao.com.br/material/avx-para-arquitetos.pdf, .../avx-para-a-sua-casa.pdf, .../avx-ficha-tecnica.pdf e .../avx-camlift.pdf.
 #   Para isso, o Pages publica pela Action (Settings › Pages › Source: GitHub Actions), e não mais pela branch main.
 # Economia (ADR 0016): o PR só roda com o material, os assets ou o script; um push novo cancela o velho; a publicação
 # na main não cancela (só enfileira); limite de tempo em cada job; o Playwright e o Chromium em cache; o artefato do PR
