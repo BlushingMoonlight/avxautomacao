@@ -22,9 +22,8 @@ fim de cada documento, nunca para o texto como se estivesse decidido.
 
 ## Os documentos
 
-| Documento | O que responde |
-| --- | --- |
-| [instalador.md](instalador.md) | O instalador de câmera e alarme, um público novo no site: a área do instalador, a página do AVX-CamLift, o que ele lê em que ordem e o caminho até a reserva do lote 1 (DEC-232 e DEC-233) |
-
-O caminho de quem vai morar na casa e do arquiteto (o simulador, o pedido de proposta e o formulário, que vai direto à
-Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231), resumido na seção 1 do [instalador.md](instalador.md).
+Nenhum fluxo aberto. O caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
+direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-CamLift
+saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. A ordem do código está no
+[plano do site novo](../plano-site-novo.md). Uma página que a prancheta não tem passa por um fluxo aqui antes da
+prancheta e do código.

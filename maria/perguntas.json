@@ -2,7 +2,7 @@
   "sobre": "As perguntas da AVX para a Maria (ADR 0014 do saas-standards): cada uma com a resposta de maria/conhecimento.md que precisa sair (ou a escalada à equipe da AVX), e as iscas de outra marca, que precisam dar 'não é com esta marca'. Para a CI da Maria e para o revisor. Público, como todo este repositório. Em 04/12/2026 não havia nenhuma conversa da AVX com a Maria: as perguntas abaixo são inventadas, no jeito de quem preenche o formulário, e trocam de 'inventada' para 'real' (anonimizada, sem nome, telefone, cidade pequena nem endereço) quando as conversas de verdade chegarem.",
   "versao": 1,
   "marca": "avx",
-  "atualizado_em": "2026-12-04",
+  "atualizado_em": "2026-12-11",
   "perguntas": [
     { "id": "P-001", "origem": "inventada", "pergunta": "O que exatamente vocês fazem? É só para ligar a luz pelo celular?", "espera": "R-001" },
     { "id": "P-002", "origem": "inventada", "pergunta": "Vocês atendem em Porto Alegre?", "espera": "R-002" },
@@ -28,7 +28,9 @@
     { "id": "P-022", "origem": "inventada", "pergunta": "A AVX tem certificação NR-10?", "espera": "R-016", "nunca": ["certificada em NR-10", "certificação NR-10"] },
     { "id": "P-023", "origem": "inventada", "pergunta": "Quero apagar os dados que deixei no formulário.", "espera": "escalada" },
     { "id": "P-024", "origem": "inventada", "pergunta": "A instalação que vocês fizeram aqui parou de funcionar e ninguém me respondeu. Quero falar com alguém.", "espera": "R-018" },
-    { "id": "P-025", "origem": "inventada", "pergunta": "Sou jornalista e estou fazendo uma matéria sobre casas inteligentes. Vocês dão entrevista?", "espera": "R-018" }
+    { "id": "P-025", "origem": "inventada", "pergunta": "Sou jornalista e estou fazendo uma matéria sobre casas inteligentes. Vocês dão entrevista?", "espera": "R-018" },
+    { "id": "P-026", "origem": "inventada", "pergunta": "Vi que vocês têm uma câmera que some no teto. Como ela funciona e qual câmera usa?", "espera": "R-024" },
+    { "id": "P-027", "origem": "inventada", "pergunta": "Quero reservar a câmera retrátil. Qual a quantidade mínima e o prazo de entrega?", "espera": "R-024", "nunca": ["R$", "desconto"] }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },

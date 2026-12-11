@@ -209,12 +209,12 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
       if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226)`);
   }
-  // O conhecimento da Maria vai para fora (as respostas e o FAQ): sem o nome do Jean e sem citar repositório privado
+  // O conhecimento da Maria vai para fora (as respostas e o FAQ): sem o nome do Jean e sem citar um repositório de sistema (`-sistema`)
   for (const f of ['maria/conhecimento.md', 'maria/perguntas.json'].filter(f => fs.existsSync(f))) {
     const s = fs.readFileSync(f, 'utf8');
     if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     const priv = s.match(/[a-z]+-sistema\b/);
-    if (priv) erro(`${f}: cita um repositório privado ("${priv[0]}"); este repositório é público`);
+    if (priv) erro(`${f}: cita um repositório de sistema ("${priv[0]}"); este repositório é público`);
   }
   if (fs.existsSync('scripts/faq.json') && /\bJean\b/.test(fs.readFileSync('scripts/faq.json', 'utf8'))) erro('scripts/faq.json: cita o Jean; para fora, "a equipe da AVX" (DEC-226)');
   for (const f of todos) if (/^material[\/\\].*\.pdf$/.test(f)) erro(`${f}: o PDF do material não entra no repositório; a Action "Material de vendas" gera no Merge`);
