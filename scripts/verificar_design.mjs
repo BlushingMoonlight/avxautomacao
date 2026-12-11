@@ -6,6 +6,7 @@
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
 // - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
 // - o material de vendas (material/, DEC-177), a folha e as páginas, também só com tokens;
+// - o estilo do site (assets/site.css, DEC-234), também só com tokens;
 // - os guias (guias/, DEC-203): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
 //   componentes e nenhum estilo dentro da página.
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
@@ -75,6 +76,8 @@ const folhasDoMaterial = andar('material').filter(f => f.endsWith('.css'));
 for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: o material carrega tokens.css`);
 // Os guias: as páginas montadas (fora as fontes em guias/_fonte/) e a folha deles
 const GUIAS_CSS = 'assets/guias.css';
+// O estilo do site (o topo, o rodapé e as seções do Início, DEC-234): também só com tokens
+const SITE_CSS = 'assets/site.css';
 const paginasDeGuia = andar('guias').filter(f => f.endsWith('.html') && !f.split(path.sep).includes('_fonte'));
 for (const f of paginasDeGuia) {
   const s = fs.readFileSync(f, 'utf8');
@@ -82,7 +85,7 @@ for (const f of paginasDeGuia) {
   if (/<style|style="/.test(s)) erro(`${f}: estilo dentro da página; o estilo dos guias fica só no ${GUIAS_CSS}`);
   if (!/<html lang="pt-BR" data-superficie="site">/.test(s)) erro(`${f}: o guia é do site, só no escuro (data-superficie="site", DEC-143)`);
 }
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];

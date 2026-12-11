@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -221,741 +221,131 @@
 }
 </script>
 
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop" media="(max-width: 799px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1800&auto=format&fit=crop" media="(min-width: 800px) and (max-width: 1399px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=2400&auto=format&fit=crop" media="(min-width: 1400px)" fetchpriority="high">
+<!-- A base do site novo (DEC-234, o PR 2 do plano em docs/plano-site-novo.md), a partir da prancheta aprovada em
+     prototipo/site/ (DEC-231): os tokens, os componentes e o estilo do site (assets/site.css). O simulador
+     (catalogo.html), o formulário e os guias ganham o visual novo nos próximos PRs do plano. -->
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" fetchpriority="high">
 <link rel="preload" href="assets/fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fontes/fontes.css">
-
-<style>
-/* ============================================================
-   AVX — Design tokens
-   ============================================================ */
-:root{
-  --ink:#0b0b0c;          /* near-black, warm */
-  --ink-soft:#141416;
-  --paper:#f0ede7;         /* off-white inversion sections */
-  --panel:#111113; --line-soft:rgba(236,232,225,.07); /* tokens compartilhados com o catálogo */
-  --bone:#ece8e1;         /* primary text on dark */
-  --bone-dim:#b6b2aa;
-  --ash:#8d8980;          /* muted / secondary */
-  --avx:#da291c;          /* signature accent — brand-locked */
-  --line:rgba(236,232,225,.12);
-  --ease:cubic-bezier(.4,0,0,1);
-
-  --shell:clamp(1.25rem,5vw,6.5rem);   /* horizontal page padding */
-  --max:1320px;
-  --navh:64px;
-}
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-::selection{background:var(--avx);color:#fff}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--avx);color:#fff;padding:.7rem 1.2rem;font-size:.85rem;border-radius:0 0 8px 0}
-.skip-link:focus{left:0}
-
-body{
-  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
-  background:var(--ink);
-  color:var(--bone);
-  line-height:1.6;
-  overflow-x:hidden;
-  font-weight:400;
-  -webkit-font-smoothing:antialiased;
-}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-
-/* ---------- Type primitives ---------- */
-.eyebrow{
-  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
-  font-size:11px;font-weight:600;
-  letter-spacing:.26em;text-transform:uppercase;
-  color:var(--ash);
-}
-.eyebrow .dot{color:var(--avx)}
-.display{
-  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
-  font-weight:400;
-  line-height:1.1;
-  letter-spacing:-.025em;
-}
-.lead{
-  color:var(--bone-dim);
-  font-weight:300;
-  font-size:clamp(1rem,1.4vw,1.18rem);
-  max-width:46ch;
-}
-
-/* ---------- Quiet link with growing rule ---------- */
-.qlink{
-  display:inline-flex;align-items:center;gap:.6em;min-height:44px;
-  font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
-  padding-bottom:.4em;position:relative;color:var(--bone);
-  transition:color .4s var(--ease);
-}
-.qlink .arw{transition:transform .4s var(--ease)}
-.qlink::after{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
-  background:var(--line);
-}
-.qlink::before{
-  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
-  background:var(--avx);transition:width .5s var(--ease);z-index:1;
-}
-.qlink:hover::before{width:100%}
-.qlink:hover .arw{transform:translateX(5px)}
-
-/* ============================================================
-   NAV
-   ============================================================ */
-.nav{
-  position:fixed;inset:0 0 auto 0;z-index:80;
-  height:var(--navh);padding:0 var(--shell);
-  display:flex;align-items:center;justify-content:space-between;
-  background:transparent;border-bottom:1px solid transparent;
-  transition:background .5s var(--ease),border-color .5s var(--ease);
-}
-.nav.scrolled{
-  background:rgba(11,11,12,.72);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.brand{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:1.5rem;letter-spacing:.02em}
-.brand .dot{color:var(--avx);display:inline-block}
-.nav-links{display:flex;align-items:center;gap:2.4rem}
-.nav-links a{
-  font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--bone-dim);transition:color .3s var(--ease);
-}
-.nav-links a:hover{color:var(--bone)}
-.nav-links a.cat{color:var(--bone)}
-.nav-links a.cat::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--avx);margin-right:.55em;vertical-align:middle}
-.nav-cta{
-  border:1px solid var(--line);border-radius:100px;
-  padding:.62rem 1.3rem;color:var(--bone)!important;
-  transition:border-color .4s var(--ease),background .4s var(--ease);
-}
-.nav-cta:hover{border-color:var(--bone);background:var(--bone);color:var(--ink)!important}
-.burger{display:none;background:none;border:0;color:var(--bone);cursor:pointer;width:44px;height:44px;position:relative;margin-right:-7px}
-.burger span{position:absolute;left:7px;height:1.5px;width:30px;background:currentColor;transition:.35s var(--ease)}
-.burger span:nth-child(1){top:14px}
-.burger span:nth-child(2){top:21px}
-.burger span:nth-child(3){top:28px}
-body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
-body.menu-open .burger span:nth-child(2){opacity:0}
-body.menu-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
-
-/* mobile menu sheet */
-.sheet{
-  position:fixed;inset:0;z-index:70;background:var(--ink);
-  display:flex;flex-direction:column;justify-content:center;gap:.4rem;
-  padding:0 var(--shell);
-  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
-}
-body.menu-open .sheet{opacity:1;visibility:visible}
-.sheet a{
-  font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:300;letter-spacing:-.025em;
-  font-size:clamp(1.8rem,7vw,2.6rem);color:var(--bone);
-  padding:.3rem 0;border-bottom:1px solid var(--line);
-}
-.sheet a .num{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:.7rem;color:var(--ash);letter-spacing:.2em;margin-right:1rem;vertical-align:middle}
-
-/* ============================================================
-   HERO — presence-aware
-   ============================================================ */
-/* HERO — auto-sliding product features */
-.hero{position:relative;height:100svh;overflow:hidden}
-.hero-track{display:flex;height:100%;width:100%;transition:transform 1s var(--ease)}
-.slide{position:relative;flex:0 0 100%;height:100%;display:flex;align-items:flex-end;padding:0 var(--shell) clamp(5rem,11vh,7.5rem);overflow:hidden}
-.slide-bg{position:absolute;inset:0;z-index:0;background:var(--ink) center/cover no-repeat;transform:scale(1.08)}
-.slide-bg-1{background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200&auto=format&fit=crop')}
-@media(min-width:800px){.slide-bg-1{background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1800&auto=format&fit=crop')}}
-@media(min-width:1400px){.slide-bg-1{background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=2400&auto=format&fit=crop')}}
-.credito{position:absolute;right:var(--shell);top:calc(var(--navh) + 1rem);z-index:4;font-size:.7rem;font-weight:400;letter-spacing:.02em;color:rgba(236,232,225,.6);text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.slide.active .slide-bg{animation:kenburns 8s linear forwards}
-@keyframes kenburns{from{transform:scale(1.08)}to{transform:scale(1.17)}}
-.slide-veil{position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(11,11,12,.5),rgba(11,11,12,.08) 32%,rgba(11,11,12,.6) 74%,var(--ink)),
-  radial-gradient(120% 80% at 18% 100%,rgba(218,41,28,.12),transparent 55%),
-  radial-gradient(120% 80% at 20% 100%,rgba(11,11,12,.7),transparent 62%);}
-.slide-inner{position:relative;z-index:3;max-width:var(--max);width:100%;margin:0 auto}
-.slide .eyebrow{color:var(--bone);text-shadow:0 1px 14px rgba(0,0,0,.55);opacity:0;transform:translateY(16px);transition:.7s var(--ease) .15s}
-.slide h1,.slide h2{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:300;margin:1.1rem 0 1.4rem;max-width:18ch;opacity:0;transform:translateY(22px);transition:.7s var(--ease) .28s}
-.slide h1 em,.slide h2 em{font-style:normal;font-weight:500;color:var(--bone)}
-.slide .lead{opacity:0;transform:translateY(22px);transition:.7s var(--ease) .4s}
-.slide.active .eyebrow,.slide.active h1,.slide.active h2,.slide.active .lead,.slide.active .hero-actions{opacity:1;transform:none}
-.aviso-marcas{margin-top:.7rem;font-size:.72rem;font-weight:400;letter-spacing:.02em;color:rgba(236,232,225,.62);opacity:0;transition:.7s var(--ease) .45s}
-.slide.active .aviso-marcas{opacity:1}
-.hero-actions{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;align-items:center;margin-top:1.9rem;opacity:0;transform:translateY(22px);transition:.7s var(--ease) .52s}
-
-.hero-h1{position:absolute;left:var(--shell);top:calc(var(--navh) + 1rem);z-index:6;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--bone-dim);text-shadow:0 1px 10px rgba(0,0,0,.6);max-width:60%}
-@media(max-width:560px){.hero-h1{max-width:55%}}
-/* hero controls */
-.hero-ui{position:absolute;left:0;right:0;bottom:1.8rem;z-index:6;padding:0 var(--shell);
-  display:flex;align-items:center;gap:1.4rem;max-width:var(--max);margin:0 auto}
-.hero-dots{display:flex;gap:.55rem;flex:1;flex-wrap:wrap;row-gap:0}
-.hero-dot{position:relative;height:44px;width:38px;background:none;border:0;padding:0;cursor:pointer;transition:width .4s var(--ease)}
-.hero-dot::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line);transition:background .4s var(--ease)}
-.hero-dot.active{width:64px}
-.hero-dot.active::before{background:var(--avx)}
-#heroPausa{font-size:.62rem;letter-spacing:.02em}
-.hero-nav{display:flex;gap:.5rem}
-.hero-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,11,12,.35);
-  backdrop-filter:blur(6px);color:var(--bone);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:1rem;transition:.3s var(--ease)}
-.hero-arrow:hover{border-color:var(--bone);background:var(--bone);color:var(--ink)}
-
-.btn{
-  display:inline-flex;align-items:center;gap:.7em;
-  background:var(--avx);color:#fff;
-  font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  padding:1.05rem 2rem;border-radius:100px;
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease);
-}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(218,41,28,.6);background:#c1241a}
-.btn .arw{transition:transform .4s var(--ease)}
-.btn:hover .arw{transform:translateX(4px)}
-
-/* ============================================================
-   INTEGRATIONS (single row marquee)
-   ============================================================ */
-.integrations{padding:clamp(3.5rem,8vh,5.5rem) 0;border-top:1px solid var(--line);overflow:hidden}
-.integrations .cap{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
-  margin-bottom:2.4rem;padding:0 var(--shell)}
-.mq-aviso{text-align:center;margin-top:1.1rem;padding:0 var(--shell);font-size:.74rem;font-weight:300;letter-spacing:.02em;color:var(--ash)}
-.integrations .cap .t{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-dim)}
-.mq-wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee{display:flex;width:max-content;animation:slide 60s linear infinite}
-.integrations:hover .marquee{animation-play-state:paused}
-.marquee span{display:inline-flex;align-items:center;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:500;
-  font-size:1rem;letter-spacing:.02em;color:var(--bone-dim);padding:0 1.9rem;white-space:nowrap;opacity:.7}
-.marquee span::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--ash);margin-left:3.8rem;opacity:.6}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* ============================================================
-   STATS — technical spec strip
-   ============================================================ */
-.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--paper)}
-.spec{position:relative;padding:clamp(2.6rem,5vw,4rem) clamp(1.5rem,3.5vw,3rem);border-left:1px solid rgba(0,0,0,.12)}
-.spec:first-child{border-left:0}
-.spec-top{color:rgba(11,11,12,.7)!important}
-.spec-top .ix{color:rgba(11,11,12,.62)!important}
-.spec-val .num{color:var(--ink)!important}
-.spec-val .unit{color:rgba(11,11,12,.7)!important}
-.spec-key{color:rgba(11,11,12,.7)!important}
-.spec-top{display:flex;align-items:center;justify-content:space-between;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);margin-bottom:1.6rem}
-.spec-top .ix{color:var(--ash)}
-.spec-val{display:flex;align-items:baseline;gap:.5rem;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:300;line-height:1}
-.spec-val .num{font-size:clamp(3rem,7vw,4.6rem);letter-spacing:-.025em}
-.spec-val .unit{font-weight:400;font-size:1rem;color:var(--bone-dim)}
-.spec-key{font-size:.86rem;font-weight:300;line-height:1.55;color:var(--bone-dim);margin-top:1.1rem;max-width:26ch}
-
-/* ============================================================
-   PROJECTS
-   ============================================================ */
-.projects{padding:clamp(5rem,10vh,8rem) var(--shell);border-top:1px solid var(--line)}
-.projects .head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap}
-.projects h2{font-size:clamp(2.2rem,4.5vw,3.6rem)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-@media(max-width:1080px){.grid3{grid-template-columns:repeat(2,1fr)}}
-.pcard{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink-soft);border-radius:0;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);transition:background .4s var(--ease)}
-.pcard img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 1.2s var(--ease)}
-.pcard:hover img{transform:scale(1.1)}
-.pcard:hover{background:linear-gradient(var(--line-soft),var(--line-soft)),var(--ink-soft)}
-.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,11,12,.85))}
-.pcard .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.5rem;display:flex;flex-direction:column;gap:.3rem}
-.pcard .name{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:1.22rem;letter-spacing:-.025em;line-height:1.15;margin-bottom:.85rem}
-.pcard .pspecs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.pcard .pspecs .r{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.pcard .pspecs .r:last-child{border-bottom:0}
-.pcard .pspecs .k{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);white-space:nowrap}
-.pcard .pspecs .v{font-size:.64rem;color:var(--bone-dim);font-weight:300;text-align:right;line-height:1.3}
-
-/* ============================================================
-   CONTACT FORM
-   ============================================================ */
-.contact{border-top:1px solid var(--line);padding:clamp(5rem,11vh,8rem) var(--shell);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27480%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2760%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%2780%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27100%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27120%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27140%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27200%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27220%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27240%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27260%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27280%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27320%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27340%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27360%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27180%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27380%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27160%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27200%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27400%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27400%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27420%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27440%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%270%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%2720%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%2740%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%2760%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%2780%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27100%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27120%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27140%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27220%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27240%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27260%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%23090b14%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27280%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27300%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27320%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27340%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2307080f%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27360%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27380%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27420%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27440%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3Crect%20x%3D%27460%27%20y%3D%27460%27%20width%3D%2720%27%20height%3D%2720%27%20fill%3D%27%2305060b%27%2F%3E%3C%2Fsvg%3E");background-size:480px;background-repeat:repeat}
-.contact .head{text-align:center;max-width:46ch;margin:0 auto clamp(2.5rem,5vh,3.5rem)}
-.contact h2{font-size:clamp(2.4rem,6vw,4.4rem);margin:1rem 0 1.2rem}
-.contact .head .lead{margin:0 auto}
-.cform{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
-.field{display:flex;flex-direction:column;gap:.5rem}
-.field.full{grid-column:1/-1}
-.field label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
-.field label .opt{text-transform:none;letter-spacing:.02em;color:var(--ash);opacity:.7}
-.field input,.field select,.field textarea{
-  font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:.95rem;color:var(--bone);
-  background:rgba(236,232,225,.04);border:1px solid var(--line);border-radius:12px;
-  padding:.95rem 1.1rem;transition:border-color .3s var(--ease),background .3s var(--ease);width:100%}
-.field textarea{resize:vertical;min-height:130px}
-.field input::placeholder,.field textarea::placeholder{color:var(--ash);opacity:.6}
-.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--avx);background:rgba(236,232,225,.06)}
-.field select{appearance:none;cursor:pointer;
-  background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%238d8980' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-  background-repeat:no-repeat;background-position:right 1rem center;background-size:1.1em;padding-right:2.6rem}
-.field select option{background:var(--ink-soft);color:var(--bone)}
-.field select optgroup{background:var(--ink-soft);color:var(--ash);font-style:normal}
-.field select:disabled{opacity:.5;cursor:not-allowed}
-.cform .submit-row{grid-column:1/-1;display:flex;flex-direction:column;gap:1rem;margin-top:.6rem}
-.cform .btn{justify-content:center;width:100%;border:0;cursor:pointer;font-family:inherit}
-.cform .btn[disabled]{opacity:.6;cursor:wait}
-.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-msg{display:none;padding:1rem 1.2rem;border-radius:12px;font-size:.9rem;font-weight:500}
-.form-msg.show{display:block}
-.form-msg.ok{background:rgba(34,120,60,.14);border:1px solid rgba(80,200,120,.35);color:#9fe0b4}
-.form-msg.err{background:rgba(218,41,28,.12);border:1px solid rgba(218,41,28,.4);color:#f0a89f}
-.contact .privacy{text-align:center;font-size:.74rem;color:var(--ash);margin-top:1.4rem}
-.contact .privacy a{color:var(--bone);text-decoration:underline;text-underline-offset:.2em}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.footer{border-top:1px solid var(--line);padding:clamp(3.5rem,7vh,5rem) var(--shell) 2.2rem}
-.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:2.5rem;max-width:var(--max);margin:0 auto clamp(2.5rem,5vh,3.5rem)}
-.footer .brand{font-size:1.7rem;display:inline-block;margin-bottom:.35rem}
-.footer .brand-tagline{display:block;font-weight:300;font-size:.95rem;letter-spacing:.02em;color:var(--bone-dim);margin-bottom:1.1rem}
-.footer p{color:var(--ash);font-weight:300;font-size:.92rem;line-height:1.65;max-width:36ch}
-.footer h4{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-bottom:1.3rem}
-.footer ul{list-style:none;display:flex;flex-direction:column;gap:0}
-.footer ul a{display:inline-block;padding:.72rem 0;color:var(--ash);font-size:.9rem;transition:color .3s}
-@media(hover:hover){.footer ul a:hover{color:var(--bone)}}
-.footer-base{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
-  max-width:var(--max);margin:0 auto;padding-top:1.9rem;border-top:1px solid var(--line);
-  font-size:.78rem;color:var(--ash);letter-spacing:.02em;
-}
-.certs{max-width:var(--max);margin:0 auto 1.9rem;padding-top:1.9rem;border-top:1px solid var(--line)}
-.certs .certs-lbl{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-bottom:1rem}
-.certs .certs-lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem 1.6rem}
-.certs .certs-lista li{font-size:.84rem;font-weight:300;color:var(--ash);line-height:1.5;letter-spacing:.02em}
-.certs .certs-lista b{display:block;font-weight:500;color:var(--bone-dim)}
-.certs .certs-grupo+.certs-grupo{margin-top:1.6rem}
-
-
-/* ============================================================
-   MANIFESTO — statement section
-   ============================================================ */
-.manifesto{padding:clamp(5rem,12vh,9rem) var(--shell);border-top:1px solid var(--line)}
-.manifesto-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
-.manifesto-tag{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ash);padding-top:.6rem}
-.manifesto-tag .dot{color:var(--avx)}
-.manifesto-line{display:block;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.025em;line-height:1.25;color:var(--bone)}
-.manifesto-line em{font-style:normal;font-weight:500;color:var(--bone)}
-.manifesto-line.dim{color:var(--ash)}
-.manifesto-line.break{margin-top:1.3rem}
-.manifesto-spec{display:block;font-size:1rem;font-weight:300;line-height:1.9;color:var(--bone-dim)}
-.manifesto-spec b{font-weight:500;color:var(--bone)}
-.manifesto-rule{width:58px;height:2px;background:var(--avx);margin:2.2rem 0}
-@media(max-width:760px){.manifesto-inner{grid-template-columns:1fr;gap:1.6rem}}
-
-/* ============================================================
-   REVEAL animation
-   ============================================================ */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media(max-width:920px){
-  .nav-links{display:none}
-  .burger{display:block}
-  .hero-arrow{display:none}
-  .specs{grid-template-columns:1fr}
-  .spec{border-left:0;border-top:1px solid rgba(0,0,0,.12)}
-  .spec:first-child{border-top:0}
-  .cform{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .footer-base{justify-content:flex-start}
-}
-@media(max-width:560px){
-  .footer-grid{grid-template-columns:1fr}
-  .grid3{grid-template-columns:1fr}
-}
-
-}
-
-/* ============================================================
-   ACCESSIBILITY
-   ============================================================ */
-:focus-visible{outline:2px solid var(--avx);outline-offset:3px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-/* ============================================================
-   COOKIE CONSENT (LGPD)
-   ============================================================ */
-.cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:400;max-width:580px;margin:0 auto;
-  background:var(--ink-soft);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;
-  box-shadow:0 24px 60px -20px rgba(0,0,0,.7);transform:translateY(170%);opacity:0;visibility:hidden;
-  transition:transform .55s var(--ease),opacity .55s var(--ease),visibility .55s}
-.cookie.show{transform:none;opacity:1;visibility:visible}
-.cookie-in{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
-.cookie p{flex:1;min-width:230px;font-size:.82rem;font-weight:300;line-height:1.55;color:var(--bone-dim)}
-.cookie p a{color:var(--bone);text-decoration:underline;text-underline-offset:2px}
-.cookie-btns{display:flex;gap:.6rem;flex-shrink:0}
-.cookie-btns button{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  padding:.7rem 1.25rem;border-radius:100px;border:1px solid var(--line);cursor:pointer;transition:.3s var(--ease)}
-.ck-decline{background:transparent;color:var(--bone-dim)}
-.ck-decline:hover{border-color:var(--bone);color:var(--bone)}
-.ck-accept{background:var(--avx);color:#fff;border-color:var(--avx)}
-.ck-accept:hover{background:#c1241a}
-
-/* ============================================================
-   PERGUNTAS FREQUENTES (montadas pelo scripts/faq_montar.mjs a partir do scripts/faq.json; DEC-203)
-   ============================================================ */
-.faq{padding:clamp(5rem,10vh,8rem) var(--shell);border-top:1px solid var(--line)}
-.faq .head{max-width:var(--max);margin:0 auto 3rem}
-.faq h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin-top:.9rem}
-.faq-lista{max-width:var(--max);margin:0 auto;border-top:1px solid var(--line)}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:44px;padding:1.3rem 0;cursor:pointer;list-style:none;font-size:clamp(1rem,1.5vw,1.18rem);font-weight:400;letter-spacing:.02em;color:var(--bone)}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+";flex:none;color:var(--avx);font-weight:300;font-size:1.4rem;line-height:1;transition:transform .3s var(--ease)}
-.faq-item[open] summary::after{transform:rotate(45deg)}
-.faq-item summary:focus-visible{outline:2px solid var(--bone);outline-offset:4px}
-.faq-item p{margin:0 0 1.5rem;max-width:72ch;color:var(--bone-dim);font-weight:300;line-height:1.65}
-.faq-mais{max-width:var(--max);margin:2rem auto 0;color:var(--ash);font-size:.9rem;font-weight:300}
-.faq-mais a{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
-
-/* ============================================================
-   MOTION PREFERENCES
-   ============================================================ */
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-  .slide-bg{transform:none}
-}
-@media(max-width:560px){
-  .cookie{left:.6rem;right:.6rem;bottom:.6rem;padding:.85rem .95rem}
-  .cookie-in{gap:.7rem}
-  .cookie p{font-size:.78rem;min-width:0}
-  .cookie-btns{width:100%}
-  .cookie-btns button{flex:1;min-height:44px}
-}
-</style>
+<link rel="stylesheet" href="assets/design/tokens.css">
+<link rel="stylesheet" href="assets/design/componentes.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-
-<!-- ===================== NAV ===================== -->
-<nav class="nav" id="nav">
-  <a href="#top" class="brand">AVX<span class="dot">.</span></a>
-  <div class="nav-links">
-    <a href="#top">Produtos</a>
-    <a href="#projetos">Projetos</a>
-    <a href="catalogo.html" class="cat">Catálogo</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a href="guias/" data-guias>Guias</a>
-    <a href="#contato" class="nav-cta">Iniciar Projeto</a>
-  </div>
-  <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-</nav>
-
-<!-- ===================== MOBILE SHEET ===================== -->
-<div class="sheet" id="sheet">
-  <a href="#top"><span class="num">01</span>Produtos</a>
-  <a href="#projetos"><span class="num">02</span>Projetos</a>
-  <a href="catalogo.html"><span class="num">03</span>Catálogo</a>
-  <a href="#duvidas"><span class="num">04</span>Dúvidas</a>
-  <a href="guias/" data-guias><span class="num">05</span>Guias</a>
-  <a href="#contato"><span class="num">06</span>Iniciar Projeto</a>
-</div>
-
-<main id="conteudo">
-
-<!-- ===================== HERO — auto-sliding product features ===================== -->
-<header class="hero" id="top">
-  <h1 class="hero-h1">AVX · Automação Residencial Bespoke</h1>
-  <div class="hero-track" id="heroTrack">
-
-    <!-- Iluminação -->
-    <div class="slide active">
-      <div class="slide-bg slide-bg-1"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Iluminação <span class="dot">·</span> AVX-Touchpad</p>
-        <h2 class="display">A luz que <em>segue o sol.</em></h2>
-        <p class="lead">Keypads de vidro de cristal e cenas circadianas que afinam sono, foco e humor — sem você tocar em nada.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
+<!-- ===================== O TOPO: o logo, o menu e nenhuma ação principal ===================== -->
+<header class="site-topo" id="nav">
+  <div class="miolo">
+    <div class="site-topo__linha">
+      <a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a>
+      <nav class="site-menu" aria-label="Site"><a href="#top" aria-current="page">Início</a><a href="catalogo.html">Simulador</a><a href="#contato">Contato</a></nav>
+      <button class="botao site-abrir" type="button" id="menu-abrir" aria-expanded="false" aria-controls="menu-folha">Menu</button>
     </div>
-
-    <!-- Climatização -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1556909211-36987daf7b4d?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Climatização <span class="dot">·</span> AVX-H&amp;T</p>
-        <h2 class="display">O conforto que <em>antecipa.</em></h2>
-        <p class="lead">Sensores de temperatura e umidade ajustam o ambiente antes do desconforto existir. A casa age em silêncio.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- AI Security -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">AI Security <span class="dot">·</span> AVX-MMWave</p>
-        <h2 class="display">Sente sua presença. <em>Ignora seus pets.</em></h2>
-        <p class="lead">Radar de alta precisão que detecta respiração e micro-movimentos. Sem câmeras, sem invasão.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Multimídia -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Multimídia <span class="dot">·</span> AVX-IP</p>
-        <h2 class="display">Cinema e som <em>em cada ambiente.</em></h2>
-        <p class="lead">Integração nativa com Sonos, Bowers &amp; Wilkins, Bang &amp; Olufsen e os maiores nomes do áudio mundial.</p>
-        <p class="aviso-marcas">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cortinas & Persianas -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Cortinas &amp; Persianas <span class="dot">·</span> AVX-Curtain</p>
-        <h2 class="display">Sombra e luz, <em>no horário certo.</em></h2>
-        <p class="lead">Motorização silenciosa que protege seu mobiliário e sua privacidade conforme o movimento do sol.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tomadas & Elétrica -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Elétrica &amp; Acabamentos <span class="dot">·</span> AVX-Socket</p>
-        <h2 class="display">Tomadas em cristal <em>que medem energia.</em></h2>
-        <p class="lead">Acabamento de joalheria, monitoramento de consumo em tempo real e gestão de energia invisível.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Central de Controle -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Central de Controle <span class="dot">·</span> AVX-Pro-Server</p>
-        <h2 class="display">Funciona com ou <em>sem internet.</em></h2>
-        <p class="lead">Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Controle por Voz -->
-    <div class="slide">
-      <div class="slide-bg" data-bg="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=2400&auto=format&fit=crop"></div>
-      <div class="slide-veil"></div>
-      <span class="credito">Imagem ilustrativa</span>
-      <div class="slide-inner">
-        <p class="eyebrow">Controle por Voz <span class="dot">·</span> Compatibilidade</p>
-        <h2 class="display">Uma frase liga <em>a casa inteira.</em></h2>
-        <p class="lead">"Modo cinema", "boa noite", "cheguei" — comande tudo pela voz, pelo app ou por um toque no cristal. Compatível com Amazon Alexa, Google Home e Apple HomeKit.</p>
-        <p class="aviso-marcas">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
-        <div class="hero-actions">
-          <a href="#contato" class="btn">Iniciar Projeto <span class="arw">→</span></a>
-          <a href="catalogo.html" class="qlink">Ver no Catálogo <span class="arw">→</span></a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- controls -->
-  <div class="hero-ui">
-    <div class="hero-dots" id="heroDots">
-      <button class="hero-dot active" aria-label="Iluminação"></button>
-      <button class="hero-dot" aria-label="Climatização"></button>
-      <button class="hero-dot" aria-label="AI Security"></button>
-      <button class="hero-dot" aria-label="Multimídia"></button>
-      <button class="hero-dot" aria-label="Cortinas &amp; Persianas"></button>
-      <button class="hero-dot" aria-label="Elétrica &amp; Acabamentos"></button>
-      <button class="hero-dot" aria-label="Central de Controle"></button>
-      <button class="hero-dot" aria-label="Controle por Voz"></button>
-    </div>
-    <div class="hero-nav">
-      <button class="hero-arrow" id="heroPausa" aria-pressed="false" aria-label="Pausar o carrossel">❚❚</button>
-      <button class="hero-arrow" id="heroPrev" aria-label="Anterior">←</button>
-      <button class="hero-arrow" id="heroNext" aria-label="Próximo">→</button>
-    </div>
+    <nav class="site-folha" id="menu-folha" aria-label="Site" hidden><a href="#top" aria-current="page">Início</a><a href="catalogo.html">Simulador</a><a href="#contato">Contato</a></nav>
   </div>
 </header>
 
+<main id="conteudo" class="miolo site-corpo">
 
-<!-- ===================== INTEGRATIONS ===================== -->
-<section class="integrations">
-  <div class="cap reveal">
-    <span class="t">Integração nativa</span>
+<!-- ===================== A PROMESSA: uma ação principal só, no alto ===================== -->
+<section class="site-bloco" id="top" aria-labelledby="titulo-inicio">
+  <div class="site-bloco site-promessa">
+    <p class="eyebrow">Automação Residencial Bespoke</p>
+    <h1 class="display" id="titulo-inicio"><span class="sr">AVX · Automação Residencial Bespoke. </span>A casa que age.</h1>
+    <hr class="regua">
+    <p class="texto-2">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
+    <div class="site-acoes"><a class="botao botao--principal" href="catalogo.html">Montar meu projeto</a><a class="link link--alvo" href="#contato">Pedir proposta direto</a></div>
   </div>
-  <div class="mq-wrap reveal d1">
-    <div class="marquee">
-      <span>Lutron</span><span>Crestron</span><span>Savant</span><span>Control4</span><span>KNX</span><span>Josh.ai</span><span>Sonos</span><span>Bang &amp; Olufsen</span><span>Bowers &amp; Wilkins</span><span>McIntosh</span><span>Harman Kardon</span><span>Bose</span><span>JBL</span><span>Denon</span><span>Marantz</span><span>Apple HomeKit</span><span>Google Home</span><span>Alexa</span><span>Philips Hue</span><span>WEG</span><span>Somfy</span><span>Hunter Douglas</span><span>Intelbras</span><span>Yale</span><span>Ring</span><span>Arlo</span><span>Ubiquiti</span><span>Starlink</span><span>Samsung SmartThings</span><span>LG ThinQ</span>
-      <span>Lutron</span><span>Crestron</span><span>Savant</span><span>Control4</span><span>KNX</span><span>Josh.ai</span><span>Sonos</span><span>Bang &amp; Olufsen</span><span>Bowers &amp; Wilkins</span><span>McIntosh</span><span>Harman Kardon</span><span>Bose</span><span>JBL</span><span>Denon</span><span>Marantz</span><span>Apple HomeKit</span><span>Google Home</span><span>Alexa</span><span>Philips Hue</span><span>WEG</span><span>Somfy</span><span>Hunter Douglas</span><span>Intelbras</span><span>Yale</span><span>Ring</span><span>Arlo</span><span>Ubiquiti</span><span>Starlink</span><span>Samsung SmartThings</span><span>LG ThinQ</span>
-    </div>
-  </div>
-  <p class="mq-aviso reveal d2">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+  <figure class="site-imagem">
+    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" alt="Sala de estar ampla, com luz natural e iluminação embutida" width="1600" height="900" fetchpriority="high">
+    <figcaption>Imagem ilustrativa</figcaption>
+  </figure>
 </section>
 
+<!-- ===================== AS TRÊS FRASES DA MARCA (redação fechada) ===================== -->
+<ul class="site-frases" aria-label="O que a AVX entrega">
+  <li class="site-frase"><span class="rotulo">Entrega</span><span class="site-frase__numero numero">7 dias úteis</span><span class="texto-2">instalação sem obras, em média 7 dias úteis</span></li>
+  <li class="site-frase"><span class="rotulo">Processamento</span><span class="site-frase__numero numero">100% local</span><span class="texto-2">processamento 100% local — a casa funciona com ou sem internet</span></li>
+  <li class="site-frase"><span class="rotulo">Garantia</span><span class="site-frase__numero numero">5 anos</span><span class="texto-2">5 anos de garantia com check-ups anuais inclusos</span></li>
+</ul>
 
-<!-- ===================== MANIFESTO ===================== -->
-<section class="manifesto">
-  <div class="manifesto-inner reveal">
-    <span class="manifesto-tag">Princípio <span class="dot">·</span> 01</span>
-    <div class="manifesto-body">
-      <span class="manifesto-line dim">Automação convencional conecta dispositivos.</span>
-      <span class="manifesto-line break">A AVX constrói <em>sistemas.</em></span>
-      <div class="manifesto-rule"></div>
-      <span class="manifesto-spec"><b>Projeto exclusivo.</b> Cada sistema é desenhado para a planta baixa e o estilo de vida do usuário.</span>
-      <span class="manifesto-spec"><b>Design que desaparece.</b> A tecnologia some na arquitetura — só o resultado permanece visível.</span>
-      <span class="manifesto-spec"><b>Integração total.</b> Iluminação, clima, áudio, segurança e cortinas operam como um sistema único.</span>
-      <div class="manifesto-rule"></div>
-      <span class="manifesto-line break">Engenharia <em>Bespoke.</em></span>
-    </div>
-  </div>
+<!-- ===================== O PRINCÍPIO (o texto que já estava no site) ===================== -->
+<section class="site-bloco site-principio" aria-label="Princípio">
+  <p class="eyebrow">Princípio · 01</p>
+  <p class="titulo"><span class="texto-2">Automação convencional conecta dispositivos.</span> A AVX constrói <em>sistemas.</em></p>
+  <ul class="site-principios">
+    <li><b>Projeto exclusivo.</b> Cada sistema é desenhado para a planta baixa e o estilo de vida do usuário.</li>
+    <li><b>Design que desaparece.</b> A tecnologia some na arquitetura — só o resultado permanece visível.</li>
+    <li><b>Integração total.</b> Iluminação, clima, áudio, segurança e cortinas operam como um sistema único.</li>
+  </ul>
+  <p class="titulo">Engenharia <em>Bespoke.</em></p>
 </section>
 
-<!-- ===================== STATS ===================== -->
-<section class="specs">
-  <div class="spec reveal">
-    <div class="spec-top"><span>Entrega</span><span class="ix">01</span></div>
-    <div class="spec-val"><span class="num">7</span><span class="unit">dias úteis</span></div>
-    <div class="spec-key">instalação sem obras, em média 7 dias úteis</div>
+<!-- ===================== A LINHA AVX, POR CATEGORIA (o AVX-CamLift só com o nome, DEC-234) ===================== -->
+<section class="site-bloco" id="linha" aria-labelledby="titulo-linha">
+  <p class="eyebrow">A linha AVX</p>
+  <h2 class="titulo" id="titulo-linha">Sete categorias, um sistema.</h2>
+  <div class="site-categorias">
+    <article class="site-categoria"><p class="rotulo">Central de Controle</p><h3 class="site-categoria__titulo">Funciona com ou <em>sem internet.</em></h3><p class="texto-2">Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet.</p><p class="lista__detalhe">AVX-Pro-Server</p></article>
+    <article class="site-categoria"><p class="rotulo">Iluminação</p><h3 class="site-categoria__titulo">A luz que <em>segue o sol.</em></h3><p class="texto-2">Keypads de vidro de cristal e cenas circadianas que afinam sono, foco e humor — sem você tocar em nada.</p><p class="lista__detalhe">AVX-Touchpad · AVX-Dimmer</p></article>
+    <article class="site-categoria"><p class="rotulo">Elétrica &amp; Acabamentos</p><h3 class="site-categoria__titulo">Tomadas em cristal <em>que medem energia.</em></h3><p class="texto-2">Acabamento de joalheria, monitoramento de consumo em tempo real e gestão de energia invisível.</p><p class="lista__detalhe">AVX-Socket</p></article>
+    <article class="site-categoria"><p class="rotulo">Climatização</p><h3 class="site-categoria__titulo">O conforto que <em>antecipa.</em></h3><p class="texto-2">Sensores de temperatura e umidade ajustam o ambiente antes do desconforto existir. A casa age em silêncio.</p><p class="lista__detalhe">AVX-H&amp;T</p></article>
+    <article class="site-categoria"><p class="rotulo">Cortinas &amp; Persianas</p><h3 class="site-categoria__titulo">Sombra e luz, <em>no horário certo.</em></h3><p class="texto-2">Motorização silenciosa que protege seu mobiliário e sua privacidade conforme o movimento do sol.</p><p class="lista__detalhe">AVX-Curtain</p></article>
+    <article class="site-categoria"><p class="rotulo">Multimídia</p><h3 class="site-categoria__titulo">Cinema e som <em>em cada ambiente.</em></h3><p class="texto-2">Integração nativa com Sonos, Bowers &amp; Wilkins, Bang &amp; Olufsen e os maiores nomes do áudio mundial.</p><p class="lista__detalhe">AVX-IP</p></article>
+    <article class="site-categoria"><p class="rotulo">AI Security</p><h3 class="site-categoria__titulo">Sente sua presença. <em>Ignora seus pets.</em></h3><p class="texto-2">Radar de alta precisão que detecta respiração e micro-movimentos. Sem câmeras, sem invasão.</p><p class="lista__detalhe">AVX-MMWave · AVX-CamLift</p></article>
+    <article class="site-categoria"><p class="rotulo">Controle por Voz · Compatibilidade</p><h3 class="site-categoria__titulo">Uma frase liga <em>a casa inteira.</em></h3><p class="texto-2">"Modo cinema", "boa noite", "cheguei" — comande tudo pela voz, pelo app ou por um toque no cristal. Compatível com Amazon Alexa, Google Home e Apple HomeKit.</p></article>
   </div>
-  <div class="spec reveal d1">
-    <div class="spec-top"><span>Processamento</span><span class="ix">02</span></div>
-    <div class="spec-val"><span class="num">100</span><span class="unit">% local</span></div>
-    <div class="spec-key">processamento 100% local — a casa funciona com ou sem internet</div>
-  </div>
-  <div class="spec reveal d2">
-    <div class="spec-top"><span>Garantia</span><span class="ix">03</span></div>
-    <div class="spec-val"><span class="num">5</span><span class="unit">anos</span></div>
-    <div class="spec-key">5 anos de garantia com check-ups anuais inclusos</div>
-  </div>
+  <p class="texto-3">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+  <figure class="site-imagem">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Ambiente de casa contemporânea, com marcenaria e iluminação" width="1600" height="900" loading="lazy">
+    <figcaption>Imagem ilustrativa</figcaption>
+  </figure>
 </section>
 
-<!-- ===================== PROJECTS ===================== -->
-<section class="projects" id="projetos">
-  <div class="head">
-    <div>
-      <p class="eyebrow reveal">Portfólio</p>
-      <h2 class="display reveal d1">Residências entregues.</h2>
-    </div>
-    <p class="lead reveal d2" style="max-width:38ch">Cada projeto é único. Uma seleção de ambientes que já transformamos.</p>
-  </div>
-  <div class="grid3">
-    <a class="pcard reveal" href="#contato">
-      <div class="meta">
-        <span class="name">Albamar Residence</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Itapema · SC</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Apartamento</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-    <a class="pcard reveal d1" href="#contato">
-      <div class="meta">
-        <span class="name">The One Palace</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Itapema · SC</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Cobertura</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-    <a class="pcard reveal d2" href="#contato">
-      <div class="meta">
-        <span class="name">Trevi</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Batel · Curitiba · PR</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Apartamento</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-    <a class="pcard reveal d3" href="#contato">
-      <div class="meta">
-        <span class="name">Seas Palace</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Balneário Camboriú · SC</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Apartamento</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-    <a class="pcard reveal d1" href="#contato">
-      <div class="meta">
-        <span class="name">Yachthouse by Pininfarina</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Balneário Camboriú · SC</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Apartamento</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-    <a class="pcard reveal d2" href="#contato">
-      <div class="meta">
-        <span class="name">FG Sky Tower</span>
-        <div class="pspecs">
-          <div class="r"><span class="k">Local</span><span class="v">Balneário Camboriú · SC</span></div>
-          <div class="r"><span class="k">Tipologia</span><span class="v">Cobertura Duplex</span></div>
-          <div class="r"><span class="k">Sistema</span><span class="v">Iluminação · Clima · Multimídia · Cortinas · Segurança</span></div>
-        </div>
-      </div>
-    </a>
-  </div>
+<!-- ===================== AS MARCAS COMPATÍVEIS ===================== -->
+<section class="site-bloco" aria-label="Integração nativa">
+  <p class="eyebrow">Integração nativa</p>
+  <div class="marquee"><ul class="site-marcas" aria-label="Marcas compatíveis">
+    <li>Lutron</li><li>Crestron</li><li>Savant</li><li>Control4</li><li>KNX</li><li>Josh.ai</li><li>Sonos</li><li>Bang &amp; Olufsen</li><li>Bowers &amp; Wilkins</li><li>McIntosh</li><li>Harman Kardon</li><li>Bose</li><li>JBL</li><li>Denon</li><li>Marantz</li><li>Apple HomeKit</li><li>Google Home</li><li>Alexa</li><li>Philips Hue</li><li>WEG</li><li>Somfy</li><li>Hunter Douglas</li><li>Intelbras</li><li>Yale</li><li>Ring</li><li>Arlo</li><li>Ubiquiti</li><li>Starlink</li><li>Samsung SmartThings</li><li>LG ThinQ</li>
+  </ul></div>
+  <p class="texto-3">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
+</section>
+
+<!-- ===================== O PORTFÓLIO: os projetos que já estavam no site, sem construtora ===================== -->
+<section class="site-bloco" id="projetos" aria-labelledby="titulo-projetos">
+  <p class="eyebrow">Portfólio</p>
+  <h2 class="titulo" id="titulo-projetos">Residências entregues.</h2>
+  <p class="texto-2">Cada projeto é único. Uma seleção de ambientes que já transformamos.</p>
+  <ul class="lista site-portfolio">
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Albamar Residence</span><span class="lista__detalhe">Apartamento · Itapema, SC</span></div></li>
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">The One Palace</span><span class="lista__detalhe">Cobertura · Itapema, SC</span></div></li>
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Trevi</span><span class="lista__detalhe">Apartamento · Batel, Curitiba, PR</span></div></li>
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Seas Palace</span><span class="lista__detalhe">Apartamento · Balneário Camboriú, SC</span></div></li>
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Yachthouse by Pininfarina</span><span class="lista__detalhe">Apartamento · Balneário Camboriú, SC</span></div></li>
+    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">FG Sky Tower</span><span class="lista__detalhe">Cobertura Duplex · Balneário Camboriú, SC</span></div></li>
+  </ul>
+  <p class="texto-2">Sistema, em todos: Iluminação, Climatização, Multimídia, Cortinas &amp; Persianas e AI Security.</p>
+  <p class="site-numero">valorização estimada de até 11,3%*</p>
+  <p class="texto-3">* Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina.</p>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="site-bloco" id="como-funciona" aria-labelledby="titulo-como">
+  <p class="eyebrow">Como funciona</p>
+  <h2 class="titulo" id="titulo-como">Do projeto à casa pronta.</h2>
+  <ol class="site-passos">
+    <li class="site-passo"><b>Monte o projeto</b><span>No simulador, ambiente por ambiente, e baixe o resumo, se quiser.</span></li>
+    <li class="site-passo"><b>Peça a proposta</b><span>O resumo vai junto no formulário. A AVX responde pelo e-mail.</span></li>
+    <li class="site-passo"><b>Visita ou planta</b><span>Na casa pronta, uma visita; na casa em obra, a partir da planta.</span></li>
+    <li class="site-passo"><b>A proposta</b><span>Com o projeto da sua casa, para você aprovar.</span></li>
+  </ol>
 </section>
 
 <!-- ===================== PERGUNTAS FREQUENTES (o texto vem do conhecimento da Maria, maria/conhecimento.md deste repositório; não edite à mão: scripts/faq_montar.mjs) ===================== -->
-<section class="faq" id="duvidas" aria-labelledby="duvidas-titulo">
-  <div class="head">
-    <p class="eyebrow reveal">Dúvidas</p>
-    <h2 class="display reveal d1" id="duvidas-titulo">Perguntas frequentes.</h2>
-  </div>
+<section class="site-bloco faq" id="duvidas" aria-labelledby="duvidas-titulo">
+  <p class="eyebrow">Dúvidas</p>
+  <h2 class="titulo" id="duvidas-titulo">Perguntas frequentes.</h2>
   <div class="faq-lista">
     <details class="faq-item" id="faq-r-001">
       <summary>O que é a AVX?</summary>
@@ -1025,14 +415,12 @@ body.menu-open .sheet{opacity:1;visibility:visible}
   <p class="faq-mais">Outra pergunta? Escreva pelo <a href="#contato">formulário</a> ou para <a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a>.</p>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="contact" id="contato">
-  <div class="head">
-    <p class="eyebrow reveal">Sem compromisso</p>
-    <h2 class="display reveal d1">Inicie seu projeto.</h2>
-    <p class="lead reveal d2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
-  </div>
-
+<!-- ===================== A CHAMADA FINAL E O FORMULÁRIO (o formulário fica como está; o visual novo é o PR 4) ===================== -->
+<section class="site-bloco" id="contato" aria-labelledby="titulo-contato">
+  <p class="eyebrow">Sem compromisso</p>
+  <h2 class="titulo" id="titulo-contato">Inicie seu projeto.</h2>
+  <p class="texto-2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
+  <div class="site-acoes"><a class="botao" href="catalogo.html">Montar meu projeto</a></div>
   <form id="contact-form" class="cform reveal d2" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST">
     <div class="field">
       <label for="cf-name">Nome</label>
@@ -1089,128 +477,51 @@ body.menu-open .sheet{opacity:1;visibility:visible}
 
 </main>
 
-<!-- ===================== FOOTER ===================== -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <span class="brand">AVX<span class="dot">.</span></span>
-      <span class="brand-tagline">A casa que age.</span>
-      <p>Automação Residencial Bespoke.<br>Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p>
-    </div>
-    <div>
-      <h4>Produtos</h4>
-      <ul><li><a href="#top">Linha AVX</a></li><li><a href="#projetos">Projetos</a></li><li><a href="catalogo.html">Catálogo</a></li></ul>
-    </div>
-    <div>
-      <h4>Empresa</h4>
-      <ul>
-        <li><a href="#contato">Contato</a></li>
-        <li><a href="#duvidas">Dúvidas</a></li>
+<!-- ===================== O RODAPÉ ===================== -->
+<footer class="miolo site-rodape">
+  <div><a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p><p class="texto-3">Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p></div>
+  <div class="site-rodape__colunas">
+    <div><p class="rotulo">Site</p><ul>
+        <li><a href="catalogo.html">Catálogo e simulador</a></li>
+        <li><a href="#duvidas">Perguntas frequentes</a></li>
         <li data-guias><a href="guias/">Guias</a></li>
-        <li><span style="color:var(--ash)">Instagram</span></li><li><span style="color:var(--ash)">LinkedIn</span></li></ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="privacidade.html">Privacidade</a></li>
-        <li><a href="termos.html">Termos de Uso</a></li>
-        <li><a href="#" id="open-consent-link">Cookies</a></li>
-        <li><a href="#certificacoes">Certificações</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <section class="certs" id="certificacoes" aria-label="Certificações, normas e métodos">
-    <div class="certs-grupo">
-      <h2 class="certs-lbl" id="certs-titulo">Certificações</h2>
+      </ul></div>
+    <div><p class="rotulo">Contato</p><ul><li><a href="#contato">Formulário</a></li><li><span>sac@avxautomacao.com.br</span></li><li><span>privacidade@avxautomacao.com.br</span></li></ul></div>
+    <div><p class="rotulo">Legal</p><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="privacidade.html#cookies" id="open-consent-link">Cookies</a></li></ul></div>
+    <div id="certificacoes"><h2 class="rotulo">Certificações</h2>
       <ul class="certs-lista">
         <li><b>ISO 9001</b> Sistema de gestão da qualidade</li>
         <li><b>ISO 27001</b> Sistema de gestão de segurança da informação</li>
       </ul>
     </div>
-    <div class="certs-grupo" id="normas">
-      <h2 class="certs-lbl" id="normas-titulo">Normas e métodos que seguimos</h2>
-      <ul class="certs-lista">
-        <li><b>Padrão AVX</b> Selo de qualidade próprio da AVX</li>
-        <li><b>NR-10</b> Segurança em instalações e serviços em eletricidade</li>
-        <li><b>NBR 5410</b> Instalações elétricas de baixa tensão</li>
-        <li><b>LGPD</b> Lei Geral de Proteção de Dados Pessoais</li>
-        <li><b>PMI</b> Gestão de projetos pelas práticas do PMI (PMBOK)</li>
-        <li><b>LEED</b> Projetos compatíveis com LEED</li>
-      </ul>
-    </div>
-  </section>
-  <div class="footer-base">
-    <span>© 2026 AVX</span>
   </div>
+  <div id="normas"><h2 class="rotulo">Normas e métodos que seguimos</h2>
+    <ul class="certs-lista site-normas">
+      <li><b>Padrão AVX</b> Selo de qualidade próprio da AVX</li>
+      <li><b>NR-10</b> Segurança em instalações e serviços em eletricidade</li>
+      <li><b>NBR 5410</b> Instalações elétricas de baixa tensão</li>
+      <li><b>LGPD</b> Lei Geral de Proteção de Dados Pessoais</li>
+      <li><b>PMI</b> Gestão de projetos pelas práticas do PMI (PMBOK)</li>
+      <li><b>LEED</b> Projetos compatíveis com LEED</li>
+    </ul>
+  </div>
+  <p class="texto-3">© 2026 AVX</p>
 </footer>
 
+<!-- ===================== O AVISO DE COOKIES: nada do Google Analytics antes do aceite ===================== -->
+<div class="cookie" id="cookie-banner" role="dialog" aria-label="Aviso de cookies" aria-live="polite">
+  <p>Usamos o Google Analytics para medir as visitas, só se você aceitar. Antes disso, nada é carregado. <a href="privacidade.html#cookies">Saiba mais</a>.</p>
+  <div class="site-acoes"><button class="botao" type="button" id="ck-decline">Recusar</button><button class="botao" type="button" id="ck-accept">Aceitar</button></div>
+</div>
+
 <script>
-/* ---------- nav scroll state ---------- */
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
-
-/* ---------- mobile menu ---------- */
-const burger=document.getElementById('burger'),sheet=document.getElementById('sheet');
-burger.addEventListener('click',()=>document.body.classList.toggle('menu-open'));
-sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
-
-/* ---------- hero product slider ---------- */
+/* ---------- o menu do celular: "Menu" abre, "Fechar" fecha, e tocar um destino fecha ---------- */
 (function(){
-  const track=document.getElementById('heroTrack');
-  if(!track) return;
-  const slides=[...track.children];
-  const dots=[...document.querySelectorAll('.hero-dot')];
-  const reduceM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const DUR=5500;
-  let i=0,timer=null;
-
-  function hydrate(k){
-    const bg=slides[(k+slides.length)%slides.length]?.querySelector('.slide-bg[data-bg]');
-    if(bg){ const w=innerWidth<800?1200:innerWidth<1400?1800:2400; bg.style.backgroundImage=`url('${bg.dataset.bg.replace('w=2400','w='+w)}')`; bg.removeAttribute('data-bg'); }
-  }
-  function go(n){
-    i=(n+slides.length)%slides.length;
-    hydrate(i); hydrate(i+1);
-    track.style.transform=`translateX(-${i*100}%)`;
-    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
-    dots.forEach((d,k)=>d.classList.toggle('active',k===i));
-  }
-  addEventListener('load',()=>{
-    if(innerWidth<1024) return;   // no celular, cada foto só quando o slide chega
-    const all=()=>slides.forEach((_,k)=>hydrate(k));
-    'requestIdleCallback' in window ? requestIdleCallback(all,{timeout:4000}) : setTimeout(all,2500);
-  });
-  const next=()=>go(i+1), prev=()=>go(i-1);
-  let pausado=false;
-  function start(){ if(reduceM||pausado) return; stop(); timer=setInterval(next,DUR); }
-  function stop(){ if(timer){clearInterval(timer);timer=null;} }
-
-  dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);start();}));
-  document.getElementById('heroNext')?.addEventListener('click',()=>{next();start();});
-  document.getElementById('heroPrev')?.addEventListener('click',()=>{prev();start();});
-  const pausa=document.getElementById('heroPausa');
-  if(reduceM && pausa) pausa.hidden=true;
-  pausa?.addEventListener('click',()=>{
-    pausado=!pausado; pausa.setAttribute('aria-pressed',String(pausado));
-    pausa.setAttribute('aria-label',pausado?'Retomar o carrossel':'Pausar o carrossel'); pausa.textContent=pausado?'▶':'❚❚';
-    pausado?stop():start();
-  });
-
-  const hero=document.getElementById('top');
-  hero.addEventListener('mouseenter',stop);
-  hero.addEventListener('mouseleave',start);
-
-  let x0=null;
-  hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
-  hero.addEventListener('touchend',e=>{
-    if(x0===null) return;
-    const dx=x0-e.changedTouches[0].clientX;
-    if(Math.abs(dx)>45){ dx>0?next():prev(); start(); }
-    x0=null;
-  });
-
-  go(0); start();
+  const abrir=document.getElementById('menu-abrir'), folha=document.getElementById('menu-folha');
+  if(!abrir||!folha) return;
+  function mudar(aberto){ folha.hidden=!aberto; abrir.setAttribute('aria-expanded',String(aberto)); abrir.textContent=aberto?'Fechar':'Menu'; }
+  abrir.addEventListener('click',()=>mudar(folha.hidden));
+  folha.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mudar(false)));
 })();
 
 /* ---------- contact form (n8n + GA4) ---------- */
@@ -1303,33 +614,6 @@ sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>document.b
     }
   }catch(e){}
 })();
-const io=new IntersectionObserver((entries,obs)=>{
-  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target);}});
-},{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ---------- count-up nos números (stats) ---------- */
-(function(){
-  const specs=document.querySelector('.specs'); if(!specs) return;
-  const nums=specs.querySelectorAll('.spec-val .num');
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  nums.forEach(el=>{ el.dataset.target=String(parseInt(el.textContent,10)||0); });
-  function run(){
-    nums.forEach(el=>{
-      const target=parseInt(el.dataset.target,10)||0;
-      if(reduce){ el.textContent=String(target); return; }
-      const dur=1200, t0=performance.now(); el.textContent='0';
-      (function tick(now){
-        const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
-        el.textContent=String(Math.round(e*target));
-        if(p<1) requestAnimationFrame(tick); else el.textContent=String(target);
-      })(performance.now());
-    });
-  }
-  const so=new IntersectionObserver((ents,ob)=>{ents.forEach(x=>{if(x.isIntersecting){run();ob.disconnect();}});},{threshold:0,rootMargin:'0px 0px -12% 0px'});
-  if(specs.getBoundingClientRect().top<innerHeight*.88){ so.disconnect(); return; }   // já visível ao abrir: fica o número final
-  so.observe(specs);
-})();
 
 /* ---------- cookie consent (LGPD · Consent Mode v2) ---------- */
 function avxConsent(grant){
@@ -1352,16 +636,5 @@ function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(
   else { initCookie(); }
 })();
 </script>
-
-<!-- ===================== COOKIE CONSENT ===================== -->
-<div class="cookie" id="cookie-banner" role="dialog" aria-label="Aviso de cookies" aria-live="polite">
-  <div class="cookie-in">
-    <p>Usamos o Google Analytics para medir as visitas, só se você aceitar. Antes disso, nada é carregado. <a href="privacidade.html#cookies">Saiba mais</a>.</p>
-    <div class="cookie-btns">
-      <button class="ck-decline" id="ck-decline">Recusar</button>
-      <button class="ck-accept" id="ck-accept">Aceitar</button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
