@@ -245,6 +245,33 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const sm = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
   for (const u of sm.match(/<url>[\s\S]*?<\/url>/g) || []) if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u)) erro(`sitemap.xml: ${(u.match(/<loc>([^<]*)/) || [])[1]} sem <lastmod> (AAAA-MM-DD)`);
 }
+// SEO e GEO de toda página pública (sem noindex), o PR 7 do plano do site novo: o canonical no próprio endereço, a
+// prévia do link (og e twitter, com o texto da imagem) e os dados estruturados (JSON-LD) válidos, no schema.org, com
+// a página de cada um. As categorias do catálogo nos dados estruturados são as do padrão de marca.
+{
+  const CATEGORIAS = new Set(['Central de Controle', 'Iluminação', 'Elétrica & Acabamentos', 'Climatização', 'Cortinas & Persianas', 'Multimídia', 'AI Security']);
+  const tipos = (n, acc = []) => { if (Array.isArray(n)) n.forEach(x => tipos(x, acc)); else if (n && typeof n === 'object') { if ('@type' in n) acc.push(n); Object.values(n).forEach(v => tipos(v, acc)); } return acc; };
+  for (const f of htmls) {
+    const s = fs.readFileSync(f, 'utf8'), nome = f.split(path.sep).join('/');
+    if (/<meta name="robots" content="noindex/.test(s) || nome.startsWith('material/') || nome.startsWith('prototipo/')) continue;
+    const url = 'https://avxautomacao.com.br/' + nome.replace(/(^|\/)index\.html$/, '$1');
+    if (!s.includes(`<link rel="canonical" href="${url}">`)) erro(`${f}: falta o <link rel="canonical" href="${url}">`);
+    for (const m of ['property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"', 'property="og:image:alt"', 'property="og:locale"', 'name="twitter:card"', 'name="twitter:image"'])
+      if (!s.includes(`<meta ${m}`)) erro(`${f}: falta a prévia do link <meta ${m}>`);
+    const blocos = [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (!blocos.length) erro(`${f}: página pública sem dados estruturados (JSON-LD)`);
+    for (const b of blocos) {
+      let d; try { d = JSON.parse(b[1]); } catch (e) { erro(`${f}: JSON-LD inválido (${e.message})`); continue; }
+      if (d['@context'] !== 'https://schema.org') erro(`${f}: o JSON-LD usa "@context": "https://schema.org"`);
+      for (const n of tipos(d)) {
+        if (!n['@type']) erro(`${f}: JSON-LD com "@type" vazio`);
+        if (/^(AggregateRating|Review|Rating)$/.test(n['@type'])) erro(`${f}: nota e avaliação não entram nos dados estruturados (não há avaliação publicada)`);
+        if (n['@type'] === 'Product' && !CATEGORIAS.has(n.category)) erro(`${f}: "${n.name}" com a categoria "${n.category}", fora da lista do padrão de marca`);
+        if (n['@type'] === 'ListItem' && (typeof n.position !== 'number' || !(n.name || (n.item && n.item.name)))) erro(`${f}: ListItem sem position ou name`);
+      }
+    }
+  }
+}
 // As perguntas frequentes da página inicial: iguais ao scripts/faq.json (gerado do conhecimento da Maria, DEC-203 do
 // sistema), na página e no FAQPage dos dados estruturados.
 try { if (montarFaq() !== fs.readFileSync('index.html', 'utf8')) erro('index.html: as perguntas frequentes não batem com o scripts/faq.json; rode node scripts/faq_montar.mjs'); }
