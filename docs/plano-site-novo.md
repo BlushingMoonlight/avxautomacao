@@ -48,8 +48,5 @@ primeiro um fluxo e uma prancheta, e só então código, num PR depois do 7.
   (DEC-234, R-024 do conhecimento da Maria).
 - **Q-3. O preço do lote:** fica fora do repositório público, do site e da Maria; o preço do lote é definido pela equipe
   (DEC-232). Quem pergunta o preço é passado à equipe.
-
-## Questões abertas para o Jean
-
-- **Q-4. Páginas além da prancheta:** quer páginas de categoria, de produto ou "sobre"? Sugestão: não por agora; o
-  Início já traz a linha, o portfólio e como funciona.
+- **Q-4. Páginas além da prancheta:** não há páginas de categoria, de produto nem "sobre" por agora; o Início já traz a
+  linha, o portfólio e como funciona. Se o Jean as quiser depois, cada uma segue o caminho do parágrafo acima.

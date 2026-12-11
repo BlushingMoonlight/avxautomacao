@@ -3,7 +3,11 @@
    gerado pelo scripts/material_pdf.mjs. Só tokens (assets/design/tokens.css): os tamanhos andam com a largura da
    página (cqw), e o máximo é o valor no PDF. Só o escuro da marca.
    A grade é fixa (DEC-226): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
-   para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada. */
+   para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada.
+   O visual é o do site novo (a prancheta aprovada, DEC-231; o PR 5 do docs/plano-site-novo.md): o título em duas
+   vozes (a segunda parte, o <em>, em --texto-2), o h2 em peso 500 como o .titulo do site, os passos com o número à
+   esquerda, o número grande com o rótulo em cima (as três frases do Início), a foto dentro da margem, com o raio de
+   2 px e a legenda à esquerda, sem degradê, e a chamada como o botão principal do site. */
 
 @page { size: 1080px 1920px; margin: 0; }
 
@@ -54,7 +58,9 @@ h1, h2 {
   margin: 0; font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: var(--altura-linha-titulo);
 }
 h1 { font-size: var(--letra-material-display); }
-h2 { font-size: var(--letra-material-titulo); }
+h2 { font-size: var(--letra-material-titulo); font-weight: var(--peso-medio); }
+/* O título em duas vozes, como no Início do site: a segunda parte em --texto-2 */
+h1 em, h2 em { font-style: normal; color: var(--texto-2); }
 p { margin: 0; }
 .texto { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); }
 .destaque { font-size: var(--letra-material-destaque); font-weight: var(--peso-leve); line-height: var(--altura-linha-titulo); color: var(--texto); }
@@ -63,30 +69,33 @@ p { margin: 0; }
 /* As listas: passos numerados e itens (o título do item em peso 500; o texto em --texto-2, peso 400) */
 .passos, .itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-material-2); }
 .passos li, .itens li { display: flex; flex-direction: column; gap: var(--espaco-material-1); border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-material-2); }
+/* Os passos como os do site: o número numa coluna à esquerda, o título e o texto ao lado */
+.passos li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--espaco-material-3); align-items: baseline; }
+.passos li > :not(.numero) { grid-column: 2; }
+.passos .numero { grid-row: 1 / span 2; }
 .passos b, .itens b { font-size: var(--letra-material-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); color: var(--texto); }
 .passos span, .itens span { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
-.passos .numero { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); font-feature-settings: var(--numeros-iguais); }
+.passos .numero { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-forte); letter-spacing: var(--ls-texto); font-feature-settings: var(--numeros-iguais); line-height: var(--altura-linha-titulo); }
 .itens--curtos { gap: var(--espaco-material-1); }
 .itens--curtos li { padding-top: var(--espaco-material-1); }
 
 /* O espaço livre embaixo: a foto ou um número grande */
 .livre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
-.numero-grande { display: flex; flex-direction: column; gap: var(--espaco-material-1); padding-bottom: var(--espaco-material-3); }
+.numero-grande { display: flex; flex-direction: column; gap: var(--espaco-material-1); margin-bottom: var(--espaco-material-3); padding-top: var(--espaco-material-2); border-top: var(--espessura-linha) solid var(--linha); }
+.numero-grande .rotulo { font-size: var(--letra-material-rotulo); color: var(--texto-2); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
 .numero-grande b { font-size: var(--letra-material-numero); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: 1; font-feature-settings: var(--numeros-iguais); }
 .numero-grande span { font-size: var(--letra-material-corpo); color: var(--texto-2); }
 
-/* A foto: uma por página, até as bordas, com a legenda discreta embaixo (sem caixa) */
-.foto { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--espaco-material-1); min-height: var(--foto-material-minimo); margin: var(--espaco-material-3) calc(-1 * var(--espaco-material-4)) 0; }
-.foto img { display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; }
-.foto figcaption { padding: 0 var(--espaco-material-4); text-align: right; font-size: var(--letra-material-legenda); color: var(--texto-2); }
-/* Na capa, a foto sobe do preto sólido: o texto fica sempre sobre o preto, nunca sobre a foto */
-.foto--capa { position: relative; }
-.foto--capa::before { content: ''; position: absolute; inset: 0 0 auto; height: 35%; background: linear-gradient(to bottom, var(--fundo), transparent); pointer-events: none; }
+/* A foto: uma por página, como a foto do site: dentro da margem, com o raio de 2 px e a legenda discreta à esquerda,
+   embaixo (sem caixa, sem degradê); o texto fica sempre sobre o preto, nunca sobre a foto */
+.foto { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--espaco-material-1); min-height: var(--foto-material-minimo); margin: var(--espaco-material-3) 0 0; }
+.foto img { display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; border-radius: var(--raio-1); background: var(--superficie); }
+.foto figcaption { text-align: left; font-size: var(--letra-material-legenda); letter-spacing: var(--ls-rotulo); color: var(--texto-2); }
 
 /* A chamada única, a sequência depois do formulário e a assinatura */
 .chamada {
   display: inline-flex; align-items: center; align-self: flex-start;
-  padding: var(--espaco-material-2) var(--espaco-material-3); background: var(--acento); color: var(--texto-sobre-acento);
+  padding: var(--espaco-material-2) var(--espaco-material-3); background: var(--acento); color: var(--texto-sobre-acento); border-radius: var(--raio-1);
   font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-botao); text-transform: uppercase; font-weight: var(--peso-forte);
   text-decoration: none;
 }
