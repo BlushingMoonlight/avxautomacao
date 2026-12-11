@@ -230,7 +230,7 @@
         <li><a href="index.html#duvidas">Perguntas frequentes</a></li>
         <li><a href="guias/">Guias</a></li>
       </ul></div>
-    <div><p class="rotulo">Contato</p><ul><li><a href="index.html#contato">Formulário</a></li><li><span>sac@avxautomacao.com.br</span></li><li><span>privacidade@avxautomacao.com.br</span></li></ul></div>
+    <div><p class="rotulo">Contato</p><ul><li><a href="index.html#contato">Formulário</a></li><li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li><li><a href="mailto:privacidade@avxautomacao.com.br">privacidade@avxautomacao.com.br</a></li></ul></div>
     <div><p class="rotulo">Legal</p><ul><li><a href="privacidade.html" aria-current="page">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="privacidade.html#cookies">Cookies</a></li><li><a href="#certificacoes">Certificações</a></li></ul></div>
     <div id="certificacoes"><h2 class="rotulo">Certificações</h2>
       <ul class="certs-lista">
@@ -253,6 +253,16 @@
 </footer>
 
 <script>
+/* O menu do celular: o details abre e fecha sozinho, sem JavaScript; aqui o script só melhora: tocar um destino fecha,
+   e o Esc fecha e volta ao "Menu" (o mesmo do Início). */
+(function(){
+  var menu = document.querySelector('.site-menu-m');
+  if (!menu) return;
+  var botao = menu.querySelector('summary');
+  menu.querySelectorAll('.site-folha a').forEach(function(a){ a.addEventListener('click', function(){ menu.open = false; }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.open) { menu.open = false; botao.focus(); } });
+})();
+
 /* Escolha da medição de audiência. Esta página não carrega o Google Analytics: a escolha vale a partir da próxima página. */
 (function(){
   var estado = document.getElementById('estado-medicao');

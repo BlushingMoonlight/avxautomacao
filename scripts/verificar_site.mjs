@@ -106,6 +106,14 @@ for (const f of ['index.html', 'catalogo.html']) {
   if (!/<a href="termos\.html">Termos de Uso<\/a>/.test(s)) erro(`${f}: o link "Termos de Uso" do rodapé leva a termos.html`);
   if (/id="cookie-banner"/.test(s) && !/<a href="privacidade\.html#cookies">Saiba mais<\/a>/.test(s)) erro(`${f}: o "Saiba mais" do aviso de cookies leva a privacidade.html#cookies`);
 }
+// O topo e o rodapé do site novo, iguais em todas as páginas (DEC-234): o menu do celular é um details só (abre sem
+// JavaScript; o script, onde houver, só melhora), e os e-mails do rodapé são links mailto.
+for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) {
+  if (!fs.existsSync(f)) continue;
+  const s = fs.readFileSync(f, 'utf8');
+  if (!/<details class="site-menu-m">\s*<summary class="botao site-abrir">/.test(s) || /id="menu-abrir"/.test(s)) erro(`${f}: o menu do celular é o details "site-menu-m" do site novo, o mesmo em todas as páginas`);
+  for (const e of ['sac', 'privacidade']) if (!s.includes(`<a href="mailto:${e}@avxautomacao.com.br">${e}@avxautomacao.com.br</a>`)) erro(`${f}: o ${e}@ do rodapé é um link mailto`);
+}
 // Estilos próprios em assets/ (fora a fonte) seguem a paleta e a escala
 for (const c of todos.filter(f => f.endsWith('.css') && !f.includes('fontes'))) {
   const css = fs.readFileSync(c, 'utf8');

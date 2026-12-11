@@ -566,9 +566,11 @@
     <div class="site-topo__linha">
       <a class="site-logo" href="index.html" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a>
       <nav class="site-menu" aria-label="Site"><a href="index.html">Início</a><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#contato">Contato</a></nav>
-      <button class="botao site-abrir" type="button" id="menu-abrir" aria-expanded="false" aria-controls="menu-folha">Menu</button>
+      <details class="site-menu-m">
+        <summary class="botao site-abrir"><span class="site-menu-m__abrir">Menu</span><span class="site-menu-m__fechar">Fechar</span></summary>
+        <nav class="site-folha" aria-label="Site"><a href="index.html">Início</a><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#contato">Contato</a></nav>
+      </details>
     </div>
-    <nav class="site-folha" id="menu-folha" aria-label="Site" hidden><a href="index.html">Início</a><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#contato">Contato</a></nav>
   </div>
 </header>
 
@@ -856,7 +858,7 @@
         <li><a href="index.html#duvidas">Perguntas frequentes</a></li>
         <li data-guias><a href="guias/">Guias</a></li>
       </ul></div>
-    <div><p class="rotulo">Contato</p><ul><li><a href="index.html#contato">Formulário</a></li><li><span>sac@avxautomacao.com.br</span></li><li><span>privacidade@avxautomacao.com.br</span></li></ul></div>
+    <div><p class="rotulo">Contato</p><ul><li><a href="index.html#contato">Formulário</a></li><li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li><li><a href="mailto:privacidade@avxautomacao.com.br">privacidade@avxautomacao.com.br</a></li></ul></div>
     <div><p class="rotulo">Legal</p><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li><li><a href="privacidade.html#cookies" id="open-consent-link">Cookies</a></li><li><a href="#certificacoes">Certificações</a></li></ul></div>
     <div id="certificacoes"><h2 class="rotulo">Certificações</h2>
       <ul class="certs-lista">
@@ -885,13 +887,14 @@
 </div>
 
 <script>
-/* ---------- o menu do celular: "Menu" abre, "Fechar" fecha, e tocar um destino fecha ---------- */
+/* ---------- o menu do celular: o details abre e fecha sozinho, sem JavaScript; aqui o script só melhora:
+   tocar um destino fecha, e o Esc fecha e volta ao "Menu" (o padrão "Disclosure Navigation" da WAI-ARIA) ---------- */
 (function(){
-  const abrir=document.getElementById('menu-abrir'), folha=document.getElementById('menu-folha');
-  if(!abrir||!folha) return;
-  function mudar(aberto){ folha.hidden=!aberto; abrir.setAttribute('aria-expanded',String(aberto)); abrir.textContent=aberto?'Fechar':'Menu'; }
-  abrir.addEventListener('click',()=>mudar(folha.hidden));
-  folha.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mudar(false)));
+  const menu=document.querySelector('.site-menu-m');
+  if(!menu) return;
+  const botao=menu.querySelector('summary');
+  menu.querySelectorAll('.site-folha a').forEach(a=>a.addEventListener('click',()=>{ menu.open=false; }));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.open){ menu.open=false; botao.focus(); } });
 })();
 
 /* ---------- o simulador ---------- */
