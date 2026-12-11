@@ -11,6 +11,7 @@ on:
       - 'guias/**'
       - 'index.html'
       - 'assets/guias.css'
+      - 'assets/site.css'
       - 'assets/design/**'
       - 'assets/fontes/**'
       - 'scripts/guias_*.mjs'

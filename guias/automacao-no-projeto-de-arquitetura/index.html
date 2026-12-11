@@ -29,35 +29,24 @@
 <link rel="stylesheet" href="/assets/fontes/fontes.css">
 <link rel="stylesheet" href="/assets/design/tokens.css">
 <link rel="stylesheet" href="/assets/design/componentes.css">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/guias.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Em que fase do projeto de arquitetura entra a automação residencial","description":"Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.","datePublished":"2026-12-05","dateModified":"2026-12-05","inLanguage":"pt-BR","image":"https://avxautomacao.com.br/assets/og-avx.png","mainEntityOfPage":"https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/","author":{"@id":"https://avxautomacao.com.br/#organizacao","@type":"Organization","name":"AVX","url":"https://avxautomacao.com.br/"},"publisher":{"@id":"https://avxautomacao.com.br/#organizacao","@type":"Organization","name":"AVX","url":"https://avxautomacao.com.br/","logo":{"@type":"ImageObject","url":"https://avxautomacao.com.br/assets/og-avx.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guias","item":"https://avxautomacao.com.br/guias/"},{"@type":"ListItem","position":2,"name":"Em que fase do projeto de arquitetura entra a automação residencial","item":"https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Em que fase do projeto entra a automação residencial?","acceptedAnswer":{"@type":"Answer","text":"O melhor momento é o projeto executivo, junto com o elétrico e o luminotécnico, antes do forro e da marcenaria. É quando os pontos, os circuitos e os caminhos dos cabos ainda podem mudar sem retrabalho."}},{"@type":"Question","name":"O arquiteto precisa prever automação no projeto?","acceptedAnswer":{"@type":"Answer","text":"Precisa prever a infraestrutura, mesmo que o cliente automatize depois: os pontos de cortina motorizada, o neutro nas caixas, os grupos de luz de cada cena com comando próprio, a rede e o lugar do quadro e da central."}},{"@type":"Question","name":"Que infraestrutura deixar pronta para automação?","acceptedAnswer":{"@type":"Answer","text":"Ponto elétrico nas janelas que podem receber cortina motorizada, neutro nas caixas dos interruptores, caixas fundas, tubulação de rede até o rack, espaço no quadro e um lugar ventilado para a central."}},{"@type":"Question","name":"Precisa de projeto elétrico separado para automação?","acceptedAnswer":{"@type":"Answer","text":"Não precisa ser separado, mas o projeto elétrico precisa trazer a automação. As plantas de circuitos de força, controle, automação e iluminação podem ser pedidas na documentação da instalação."}},{"@type":"Question","name":"Como integrar automação e projeto luminotécnico?","acceptedAnswer":{"@type":"Answer","text":"Defina as cenas junto com o luminotécnico e escolha os LEDs e os drivers junto com o tipo de dímer. A compatibilidade entre LED e dímer se resolve no projeto, não na obra."}}]}]}</script>
 </head>
 <body>
 <a href="#conteudo" class="pular">Pular para o conteúdo</a>
 
-<!-- ===================== topo: os mesmos destinos do menu do site (index.html), sem JavaScript; no celular, o menu abre com details ===================== -->
-<header class="g-topo">
-  <div class="g-topo__faixa">
-    <a href="/" class="g-marca" aria-label="AVX, página inicial">AVX<span class="g-marca__ponto">.</span></a>
-    <nav class="g-menu" aria-label="Navegação principal">
-      <a href="/#top">Produtos</a>
-      <a href="/#projetos">Projetos</a>
-      <a href="/catalogo.html">Catálogo</a>
-      <a href="/#duvidas">Dúvidas</a>
-      <a href="/guias/">Guias</a>
-    </nav>
-    <a href="/#contato" class="botao botao--principal">Iniciar Projeto</a>
-    <details class="g-menu-m">
-      <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><span class="sr">Menu</span></summary>
-      <nav class="g-folha" aria-label="Menu">
-        <a href="/#top">Produtos</a>
-        <a href="/#projetos">Projetos</a>
-        <a href="/catalogo.html">Catálogo</a>
-        <a href="/#duvidas">Dúvidas</a>
-        <a href="/guias/">Guias</a>
-        <a href="/#contato">Iniciar Projeto</a>
-      </nav>
-    </details>
+<!-- ===================== o topo: o mesmo do Início (index.html), sem JavaScript; no celular, o menu abre com details ===================== -->
+<header class="site-topo" id="nav">
+  <div class="miolo">
+    <div class="site-topo__linha">
+      <a class="site-logo" href="/" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a>
+      <nav class="site-menu" aria-label="Site"><a href="/">Início</a><a href="/catalogo.html">Simulador</a><a href="/#contato">Contato</a></nav>
+      <details class="site-menu-m">
+        <summary class="botao site-abrir"><span class="site-menu-m__abrir">Menu</span><span class="site-menu-m__fechar">Fechar</span></summary>
+        <nav class="site-folha" aria-label="Site"><a href="/">Início</a><a href="/catalogo.html">Simulador</a><a href="/#contato">Contato</a></nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -109,34 +98,36 @@
 </div>
 </main>
 
-<!-- ===================== rodapé: a marca e os links do site; os guias não têm Google Analytics nem cookies ===================== -->
-<footer class="g-rodape">
-  <div class="g-rodape__faixa">
-    <div>
-      <a href="/" class="g-marca">AVX<span class="g-marca__ponto">.</span></a>
-      <p>A casa que age.</p>
-      <p>Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p>
-    </div>
-    <div>
-      <h2 class="g-rodape__tit">Navegação</h2>
-      <ul>
-        <li><a href="/#top">Linha AVX</a></li>
-        <li><a href="/catalogo.html">Catálogo</a></li>
-        <li><a href="/#duvidas">Dúvidas</a></li>
+<!-- ===================== o rodapé: o mesmo do Início; os guias não têm Google Analytics nem cookies ===================== -->
+<footer class="miolo site-rodape">
+  <div><a class="site-logo" href="/" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p><p class="texto-3">Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p></div>
+  <div class="site-rodape__colunas">
+    <div><p class="rotulo">Site</p><ul>
+        <li><a href="/catalogo.html">Catálogo e simulador</a></li>
+        <li><a href="/#projetos">Projetos</a></li>
+        <li><a href="/#duvidas">Perguntas frequentes</a></li>
         <li><a href="/guias/">Guias</a></li>
-        <li><a href="/#contato">Contato</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="g-rodape__tit">Contato e legal</h2>
-      <ul>
-        <li><a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a></li>
-        <li><a href="/privacidade.html">Privacidade</a></li>
-        <li><a href="/termos.html">Termos de Uso</a></li>
+      </ul></div>
+    <div><p class="rotulo">Contato</p><ul><li><a href="/#contato">Formulário</a></li><li><span>sac@avxautomacao.com.br</span></li><li><span>privacidade@avxautomacao.com.br</span></li></ul></div>
+    <div><p class="rotulo">Legal</p><ul><li><a href="/privacidade.html">Privacidade</a></li><li><a href="/termos.html">Termos de Uso</a></li><li><a href="/privacidade.html#cookies">Cookies</a></li><li><a href="#certificacoes">Certificações</a></li></ul></div>
+    <div id="certificacoes"><h2 class="rotulo">Certificações</h2>
+      <ul class="certs-lista">
+        <li><b>ISO 9001</b> Sistema de gestão da qualidade</li>
+        <li><b>ISO 27001</b> Sistema de gestão de segurança da informação</li>
       </ul>
     </div>
   </div>
-  <div class="g-rodape__base">© 2026 AVX</div>
+  <div id="normas"><h2 class="rotulo">Normas e métodos que seguimos</h2>
+    <ul class="certs-lista site-normas">
+      <li><b>Padrão AVX</b> Selo de qualidade próprio da AVX</li>
+      <li><b>NR-10</b> Segurança em instalações e serviços em eletricidade</li>
+      <li><b>NBR 5410</b> Instalações elétricas de baixa tensão</li>
+      <li><b>LGPD</b> Lei Geral de Proteção de Dados Pessoais</li>
+      <li><b>PMI</b> Gestão de projetos pelas práticas do PMI (PMBOK)</li>
+      <li><b>LEED</b> Projetos compatíveis com LEED</li>
+    </ul>
+  </div>
+  <p class="texto-3">© 2026 AVX</p>
 </footer>
 </body>
 </html>

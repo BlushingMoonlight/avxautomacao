@@ -95,6 +95,7 @@ for (const doc of ['privacidade.html', 'termos.html']) {
   if (!/Versão \d{4}-\d{2}-v\d+ · Vigente a partir de \d{1,2} de [a-zç]+ de \d{4}/.test(s)) erro(`${doc}: falta "Versão AAAA-MM-vN · Vigente a partir de D de mês de AAAA" no topo`);
   if (!/href="assets\/documento\.css"/.test(s)) erro(`${doc}: falta o estilo dos documentos (assets/documento.css)`);
   if (/googletagmanager/.test(s)) erro(`${doc}: o documento legal não carrega o Google Analytics`);
+  if (!/href="assets\/site\.css"/.test(s) || !/<header class="site-topo"/.test(s) || !/<footer class="miolo site-rodape">/.test(s)) erro(`${doc}: o documento usa o topo e o rodapé do Início (assets/site.css, site-topo e site-rodape, DEC-234)`);
   const abertos = (s.match(/class="confirmar"/g) || []).length;
   if (abertos) aviso(`${doc}: ${abertos} ponto(s) "a confirmar" ainda em aberto (preencha antes do Merge)`);
 }

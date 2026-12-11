@@ -1,7 +1,8 @@
-/* O estilo do que é só do site (o topo, o menu, o rodapé, as seções do Início, as perguntas, o formulário e o aviso
-   de cookies), sobre os tokens (assets/design/tokens.css) e os componentes (assets/design/componentes.css). Vem da
-   prancheta aprovada (prototipo/site/, DEC-231) e do plano do site novo (docs/plano-site-novo.md, DEC-234). Só tokens:
-   nenhum valor solto de cor, letra, letter-spacing ou tempo (scripts/verificar_design.mjs confere esta folha). */
+/* O estilo do que é só do site (o topo, o menu e o rodapé, que valem também nos guias, na Política e nos Termos; as
+   seções do Início, as perguntas, o formulário e o aviso de cookies), sobre os tokens (assets/design/tokens.css) e os
+   componentes (assets/design/componentes.css). Vem da prancheta aprovada (prototipo/site/, DEC-231) e do plano do site
+   novo (docs/plano-site-novo.md, DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
+   (scripts/verificar_design.mjs confere esta folha). */
 
 html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -35,6 +36,14 @@ img { max-width: 100%; display: block; }
   .site-abrir, .site-folha { display: none; }
   .site-folha:not([hidden]) { display: none; }
 }
+/* O menu do celular sem JavaScript (os guias, a Política e os Termos): o mesmo "Menu" do Início, que abre com
+   details e mostra a folha por baixo do topo; aberto, o botão diz "Fechar". */
+.site-menu-m > summary { list-style: none; cursor: pointer; }
+.site-menu-m > summary::-webkit-details-marker { display: none; }
+.site-menu-m__fechar, .site-menu-m[open] .site-menu-m__abrir { display: none; }
+.site-menu-m[open] .site-menu-m__fechar { display: inline; }
+.site-menu-m > .site-folha { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--shell) var(--espaco-5); background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
+@media (min-width: 44rem) { .site-menu-m { display: none; } }
 
 /* O corpo do Início: os blocos, um embaixo do outro, na ordem da página de venda */
 .site-corpo { display: grid; gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
