@@ -249,6 +249,20 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: DEC-102 (o formulário, com a opção "Outro"), a R-014 e a DEC-203, 06/12/2026
 
+### O AVX-CamLift
+- id: R-024
+- resposta: O AVX-CamLift é a câmera de teto retrátil da AVX, um produto da linha AI Security: o corpo fica embutido
+  no forro, e a câmera desce quando a central de alarme arma e sobe, sem energia, quando ela desarma; recolhida, é um
+  spot no teto. O lote 1 é para a câmera Tapo C200, que mantém a homologação Anatel do fabricante, e é vendido com
+  mínimo de 5 unidades, 50% de entrada, entrega em 30 a 45 dias e nota fiscal. A garantia é de 90 dias, própria do
+  produto; os 5 anos de garantia com check-ups anuais inclusos são dos projetos da AVX. O furo, o espaço acima do forro
+  e o curso a equipe da AVX confirma no pedido, e o valor do lote vem da equipe. Uso responsável: nunca em banheiro,
+  quarto de terceiros, vestiário, área de descanso de funcionários nem imóvel do Airbnb. Para reservar, o formulário
+  do site, na opção "Outro".
+- site: não
+- revisar em: 2027-06-11
+- origem: DEC-232, DEC-233 e DEC-234 (o produto só pelo conhecimento, sem página no site), 11/12/2026
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
@@ -267,6 +281,8 @@ resposta R-010.
   condição, porcentagem nem ponto (o material também não fala disso, DEC-179).
 - **Orçamento, renda ou "quanto quer gastar"** como pergunta.
 - **O WhatsApp como canal do site:** no site, o canal é o formulário.
+- **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida que não seja
+  a do fabricante nem câmera compatível além da Tapo C200; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
 
 ## Os modelos de mensagem

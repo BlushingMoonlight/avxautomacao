@@ -12,9 +12,10 @@ O site público da AVX (avxautomacao.com.br), publicado pelo GitHub Pages a part
 | `privacidade.html` e `termos.html` | Política de Privacidade e Termos de Uso (com versão e data no topo) |
 | `assets/` | estilo dos documentos legais (`documento.css`), favicon, imagens de compartilhamento e a fonte Inter (`assets/fontes/`, com a licença) |
 | `assets/design/` | Os tokens e os componentes de design (a única fonte de cor, letra, espaço e tempo) |
-| `prototipo/` | Os protótipos de design em HTML, com noindex e fora do sitemap (a página de componentes) |
+| `prototipo/` | Os protótipos de design em HTML, com noindex e fora do sitemap (a página de componentes e a prancheta do site novo) |
 | `maria/` | o que a assistente virtual (a Maria) pode dizer pela AVX; as perguntas frequentes do site saem daqui |
 | `docs/fluxo/` | o fluxo do site (quem usa, em que ordem, quantos toques), antes da prancheta e do código |
+| `docs/plano-site-novo.md` | a ordem dos PRs que levam a prancheta aprovada ao código do site novo (DEC-234) |
 | `DECISOES.md` | o resumo das decisões que as páginas e os scripts citam |
 | `scripts/` | `verificar_site.mjs`, `verificar_design.mjs` e `maria_conhecimento.mjs` (rodam em todo PR), `faq_montar.mjs` (as perguntas frequentes), `material_pdf.mjs` (o PDF do material, na Action) |
 

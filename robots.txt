@@ -1,6 +1,6 @@
 # AVX: o site público (página inicial, catálogo, guias, Política e Termos) é aberto a buscadores e assistentes de IA,
 # no mesmo padrão do site do RXSync (DEC-203). Ficam fora as páginas de trabalho: os protótipos
-# e o material de vendas, que vai por link.
+# e o material de vendas, que vai em PDF, à parte (DEC-234).
 
 # Buscadores, as buscas dos assistentes de IA e os robôs de treino liberados
 User-agent: Googlebot
