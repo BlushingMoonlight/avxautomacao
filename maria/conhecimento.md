@@ -253,15 +253,17 @@ resposta R-010.
 - id: R-024
 - resposta: O AVX-CamLift é a câmera de teto retrátil da AVX, um produto da linha AI Security: o corpo fica embutido
   no forro, e a câmera desce quando a central de alarme arma e sobe, sem energia, quando ela desarma; recolhida, é um
-  spot no teto. O lote 1 é para a câmera Tapo C200, que mantém a homologação Anatel do fabricante, e é vendido com
-  mínimo de 5 unidades, 50% de entrada, entrega em 30 a 45 dias e nota fiscal. A garantia é de 90 dias, própria do
-  produto; os 5 anos de garantia com check-ups anuais inclusos são dos projetos da AVX. O furo, o espaço acima do forro
-  e o curso a equipe da AVX confirma no pedido, e o valor do lote vem da equipe. Uso responsável: nunca em banheiro,
-  quarto de terceiros, vestiário, área de descanso de funcionários nem imóvel do Airbnb. Para reservar, o formulário
-  do site, na opção "Outro".
+  spot no teto. Ele é para quem quiser comprar, com o foco no instalador de câmera e alarme. O lote 1 é para a câmera
+  Tapo C200, que mantém a homologação Anatel do fabricante, e é vendido com mínimo de 5 unidades, 50% de entrada,
+  entrega em 30 a 45 dias e nota fiscal. A garantia é de 90 dias, própria do produto; os 5 anos de garantia com
+  check-ups anuais inclusos são dos projetos da AVX. O furo, o espaço acima do forro e o curso a equipe da AVX
+  confirma no pedido, e o valor do lote vem da equipe. Uso responsável: nunca em banheiro, quarto de terceiros,
+  vestiário, área de descanso de funcionários nem imóvel do Airbnb. Para reservar, o formulário do site, na opção
+  "Outro".
 - site: não
 - revisar em: 2027-06-11
-- origem: DEC-232, DEC-233 e DEC-234 (o produto só pelo conhecimento, sem página no site), 11/12/2026
+- origem: DEC-232, DEC-233 e DEC-234 (o produto só pelo conhecimento, sem página no site; para quem quiser comprar,
+  com o foco no instalador), 11/12/2026
 
 ## O que ela nunca diz
 

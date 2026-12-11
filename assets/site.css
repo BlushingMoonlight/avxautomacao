@@ -162,3 +162,38 @@ img { max-width: 100%; display: block; }
 .cookie p { margin: 0; max-width: 60rem; }
 .cookie p a { color: var(--texto); text-underline-offset: .2em; }
 .cookie .site-acoes .botao { flex: 1; max-width: 16rem; }
+
+/* O simulador (catalogo.html, a seção C da prancheta): os ambientes, a linha AVX por categoria, a conta embaixo e o
+   resumo. A linha está escrita no HTML; a quantidade em número, com os botões de tirar e somar do mesmo tamanho. */
+.sim { gap: var(--espaco-7); }
+.sim-montagem, .sim-resumo { display: grid; gap: var(--espaco-7); }
+.sim [hidden] { display: none; }
+.sim-ambientes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.sim-ambientes .botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
+.sim-novo { display: grid; justify-items: start; gap: var(--espaco-4); margin: 0; }
+.sim-novo .campo { width: 100%; max-width: 28rem; }
+.sim-novo .campo__entrada { width: 100%; }
+.sim-linha { display: grid; gap: var(--espaco-7); }
+.sim-categoria { display: grid; gap: var(--espaco-4); }
+.sim-categoria__topo { display: grid; gap: var(--espaco-2); max-width: 48rem; }
+.sim-categoria__topo p { margin: 0; }
+.sim-categoria__titulo { margin: 0; font-size: var(--letra-titulo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
+.sim-categoria__topo b { color: var(--texto); font-weight: var(--peso-medio); }
+.sim-item__nome { margin: 0; font-size: var(--letra-corpo); line-height: var(--altura-linha); letter-spacing: var(--ls-texto); }
+.sim-item__texto { margin: 0; }
+.sim-item--tem .sim-item__nome { color: var(--texto); }
+.sim-item--tem { border-left: var(--regua-altura) solid var(--acento); padding-left: var(--espaco-3); }
+.sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); flex: none; }
+.sim-quantidade .botao { min-width: var(--alvo); padding: 0; }
+.sim-quantidade .numero { min-width: 3ch; text-align: center; font-weight: var(--peso-medio); }
+.sim-fim {
+  position: sticky; bottom: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-4);
+  padding: var(--espaco-4) 0 calc(var(--espaco-4) + var(--borda-segura-baixo));
+  border-top: var(--espessura-linha) solid var(--linha); background: var(--fundo);
+}
+.sim-fim p { margin: 0; }
+.sim-resumo .aviso, .sim .aviso { max-width: 48rem; }
+.sim-resumo__ambientes { display: grid; gap: var(--espaco-6); }
+.sim-resumo__ambientes h3 { margin: 0; }
+.sim-resumo > p { margin: 0; }

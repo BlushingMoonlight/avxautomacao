@@ -40,14 +40,16 @@ Os endereços que existem continuam valendo: `/`, `catalogo.html`, `guias/`, `ma
 As páginas de categoria, de produto e "sobre" não estão na prancheta aprovada. Se o Jean as quiser, cada uma vira
 primeiro um fluxo e uma prancheta, e só então código, num PR depois do 7.
 
+## Questões respondidas pelo Jean (11/12/2026)
+
+- **Q-1. O CamLift na linha:** só o nome na linha de AI Security ("AVX-MMWave · AVX-CamLift"), sem frase nem link, no
+  Início e no simulador.
+- **Q-2. A quem o CamLift é vendido:** a quem quiser comprar, com o foco no instalador; não é só para quem instala
+  (DEC-234, R-024 do conhecimento da Maria).
+- **Q-3. O preço do lote:** fica fora do repositório público, do site e da Maria; o preço do lote é definido pela equipe
+  (DEC-232). Quem pergunta o preço é passado à equipe.
+
 ## Questões abertas para o Jean
 
-- **Q-1. O CamLift na linha:** basta o nome na linha de AI Security ("AVX-MMWave · AVX-CamLift"), sem frase nem link?
-  Sugestão: só o nome, como os outros produtos da linha.
-- **Q-2. A quem o CamLift é vendido:** a DEC-232 falava do instalador de câmera e alarme. Sem a área, o lote continua
-  só para o instalador, ou qualquer pessoa pode reservar pelo formulário? Sugestão: o lote, com mínimo de 5, segue para
-  quem instala; a Maria passa os outros casos à equipe.
-- **Q-3. O preço do lote:** sem a área, o preço não aparece em nenhuma página, e a Maria não escreve preço (o
-  conhecimento da AVX não tem valores). Quem pergunta o preço é passado à equipe. Sugestão: manter assim.
 - **Q-4. Páginas além da prancheta:** quer páginas de categoria, de produto ou "sobre"? Sugestão: não por agora; o
   Início já traz a linha, o portfólio e como funciona.
