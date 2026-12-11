@@ -228,18 +228,14 @@ export function sitemapCom(atual, lista) {
   const novos = url(`${SITE}/guias/`, maisNova, 'weekly', '0.6') + lista.map(g => url(`${SITE}/guias/${g.cab.endereco}/`, g.cab['revisado-em'], 'monthly', '0.6')).join('');
   return fora.replace('</urlset>', novos + '</urlset>');
 }
-// O link "Guias" no menu, no menu do celular e no rodapé da página inicial: só com pelo menos um guia publicado. As
-// linhas com data-guias são deste montador (saem e voltam a cada montagem).
+// O link "Guias" no rodapé da página inicial (a coluna "Site" do site novo, DEC-234): só com pelo menos um guia
+// publicado. As linhas com data-guias são deste montador (saem e voltam a cada montagem).
 export function menuSiteCom(html, tem) {
-  // O "Iniciar Projeto" do menu do celular fica sempre por último: 05 sem os guias, 06 com eles.
-  let s = html.replace(/\n[^\n]*data-guias[^\n]*(?=\n)/g, '').replace('<span class="num">06</span>Iniciar Projeto', '<span class="num">05</span>Iniciar Projeto');
+  let s = html.replace(/\n[^\n]*data-guias[^\n]*(?=\n)/g, '');
   if (!tem) return s;
-  s = s.replace('<span class="num">05</span>Iniciar Projeto', '<span class="num">06</span>Iniciar Projeto');
-  const por = (depois, novo) => { if (!s.includes(depois)) throw new Error(`index.html: não achei "${depois.trim()}" para pôr o link "Guias"`); s = s.replace(depois, depois + '\n' + novo); };
-  por('    <a href="#duvidas">Dúvidas</a>', '    <a href="guias/" data-guias>Guias</a>');
-  por('  <a href="#duvidas"><span class="num">04</span>Dúvidas</a>', '  <a href="guias/" data-guias><span class="num">05</span>Guias</a>');
-  por('        <li><a href="#duvidas">Dúvidas</a></li>', '        <li data-guias><a href="guias/">Guias</a></li>');
-  return s;
+  const depois = '        <li><a href="#duvidas">Perguntas frequentes</a></li>';
+  if (!s.includes(depois)) throw new Error(`index.html: não achei "${depois.trim()}" para pôr o link "Guias"`);
+  return s.replace(depois, depois + '\n        <li data-guias><a href="guias/">Guias</a></li>');
 }
 
 // ---------------------------------------------------------------- montar tudo
