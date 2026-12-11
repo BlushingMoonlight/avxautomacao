@@ -55,9 +55,22 @@ img { max-width: 100%; display: block; }
 .site-frase__numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
 @media (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* A linha AVX, por categoria */
-.site-categorias { display: grid; }
+/* A linha AVX, por categoria: o nome, o título, a frase e os produtos de cada uma */
+.site-categorias { display: grid; border-top: var(--espessura-linha) solid var(--linha); }
 @media (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
+.site-categoria { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-5) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
+.site-categoria p { margin: 0; }
+.site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
+.site-categoria__titulo em, .site-principio em { font-style: normal; color: var(--texto-2); }
+
+/* O princípio: o texto que já estava no site */
+.site-principios { display: grid; gap: var(--espaco-3); margin: 0; padding: 0; list-style: none; color: var(--texto-2); }
+.site-principios b { color: var(--texto); font-weight: var(--peso-medio); }
+@media (min-width: 44rem) { .site-principios { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
+
+/* Pular para o conteúdo: aparece só no foco do teclado */
+.pular { position: absolute; left: var(--espaco-2); top: var(--espaco-2); z-index: 30; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); background: var(--acento); color: var(--texto-sobre-acento); }
+.pular:focus { transform: none; }
 
 /* As marcas compatíveis: os nomes em texto, que quebram linha, sem logotipo */
 .site-marcas { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: 0; padding: 0; list-style: none; color: var(--texto-2); font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
@@ -135,6 +148,8 @@ img { max-width: 100%; display: block; }
 .site-rodape h2 { margin: 0 0 var(--espaco-2); }
 .site-rodape .certs-lista li { display: grid; padding: var(--espaco-2) 0; color: var(--texto-2); }
 .site-rodape .certs-lista b { color: var(--texto); font-weight: var(--peso-medio); }
+@media (min-width: 44rem) { .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
+@media (min-width: 64rem) { .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* O aviso de cookies: embaixo da página, com as duas respostas do mesmo peso e da mesma largura */
 .cookie {

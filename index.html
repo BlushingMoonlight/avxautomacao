@@ -232,6 +232,7 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ===================== O TOPO: o logo, o menu e nenhuma ação principal ===================== -->
 <header class="site-topo" id="nav">
@@ -251,7 +252,7 @@
 <section class="site-bloco" id="top" aria-labelledby="titulo-inicio">
   <div class="site-bloco site-promessa">
     <p class="eyebrow">Automação Residencial Bespoke</p>
-    <h1 class="display" id="titulo-inicio">A casa que age.</h1>
+    <h1 class="display" id="titulo-inicio"><span class="sr">AVX · Automação Residencial Bespoke. </span>A casa que age.</h1>
     <hr class="regua">
     <p class="texto-2">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
     <div class="site-acoes"><a class="botao botao--principal" href="catalogo.html">Montar meu projeto</a><a class="link link--alvo" href="#contato">Pedir proposta direto</a></div>
@@ -269,19 +270,33 @@
   <li class="site-frase"><span class="rotulo">Garantia</span><span class="site-frase__numero numero">5 anos</span><span class="texto-2">5 anos de garantia com check-ups anuais inclusos</span></li>
 </ul>
 
+<!-- ===================== O PRINCÍPIO (o texto que já estava no site) ===================== -->
+<section class="site-bloco site-principio" aria-label="Princípio">
+  <p class="eyebrow">Princípio · 01</p>
+  <p class="titulo"><span class="texto-2">Automação convencional conecta dispositivos.</span> A AVX constrói <em>sistemas.</em></p>
+  <ul class="site-principios">
+    <li><b>Projeto exclusivo.</b> Cada sistema é desenhado para a planta baixa e o estilo de vida do usuário.</li>
+    <li><b>Design que desaparece.</b> A tecnologia some na arquitetura — só o resultado permanece visível.</li>
+    <li><b>Integração total.</b> Iluminação, clima, áudio, segurança e cortinas operam como um sistema único.</li>
+  </ul>
+  <p class="titulo">Engenharia <em>Bespoke.</em></p>
+</section>
+
 <!-- ===================== A LINHA AVX, POR CATEGORIA (o AVX-CamLift só com o nome, DEC-234) ===================== -->
 <section class="site-bloco" id="linha" aria-labelledby="titulo-linha">
   <p class="eyebrow">A linha AVX</p>
   <h2 class="titulo" id="titulo-linha">Sete categorias, um sistema.</h2>
-  <ul class="lista site-categorias">
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Central de Controle</span><span class="lista__detalhe">AVX-Pro-Server</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Iluminação</span><span class="lista__detalhe">AVX-Touchpad · AVX-Dimmer</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Elétrica &amp; Acabamentos</span><span class="lista__detalhe">AVX-Socket</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Climatização</span><span class="lista__detalhe">AVX-H&amp;T</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Cortinas &amp; Persianas</span><span class="lista__detalhe">AVX-Curtain</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Multimídia</span><span class="lista__detalhe">AVX-IP</span></div></li>
-    <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">AI Security</span><span class="lista__detalhe">AVX-MMWave · AVX-CamLift</span></div></li>
-  </ul>
+  <div class="site-categorias">
+    <article class="site-categoria"><p class="rotulo">Central de Controle</p><h3 class="site-categoria__titulo">Funciona com ou <em>sem internet.</em></h3><p class="texto-2">Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet.</p><p class="lista__detalhe">AVX-Pro-Server</p></article>
+    <article class="site-categoria"><p class="rotulo">Iluminação</p><h3 class="site-categoria__titulo">A luz que <em>segue o sol.</em></h3><p class="texto-2">Keypads de vidro de cristal e cenas circadianas que afinam sono, foco e humor — sem você tocar em nada.</p><p class="lista__detalhe">AVX-Touchpad · AVX-Dimmer</p></article>
+    <article class="site-categoria"><p class="rotulo">Elétrica &amp; Acabamentos</p><h3 class="site-categoria__titulo">Tomadas em cristal <em>que medem energia.</em></h3><p class="texto-2">Acabamento de joalheria, monitoramento de consumo em tempo real e gestão de energia invisível.</p><p class="lista__detalhe">AVX-Socket</p></article>
+    <article class="site-categoria"><p class="rotulo">Climatização</p><h3 class="site-categoria__titulo">O conforto que <em>antecipa.</em></h3><p class="texto-2">Sensores de temperatura e umidade ajustam o ambiente antes do desconforto existir. A casa age em silêncio.</p><p class="lista__detalhe">AVX-H&amp;T</p></article>
+    <article class="site-categoria"><p class="rotulo">Cortinas &amp; Persianas</p><h3 class="site-categoria__titulo">Sombra e luz, <em>no horário certo.</em></h3><p class="texto-2">Motorização silenciosa que protege seu mobiliário e sua privacidade conforme o movimento do sol.</p><p class="lista__detalhe">AVX-Curtain</p></article>
+    <article class="site-categoria"><p class="rotulo">Multimídia</p><h3 class="site-categoria__titulo">Cinema e som <em>em cada ambiente.</em></h3><p class="texto-2">Integração nativa com Sonos, Bowers &amp; Wilkins, Bang &amp; Olufsen e os maiores nomes do áudio mundial.</p><p class="lista__detalhe">AVX-IP</p></article>
+    <article class="site-categoria"><p class="rotulo">AI Security</p><h3 class="site-categoria__titulo">Sente sua presença. <em>Ignora seus pets.</em></h3><p class="texto-2">Radar de alta precisão que detecta respiração e micro-movimentos. Sem câmeras, sem invasão.</p><p class="lista__detalhe">AVX-MMWave · AVX-CamLift</p></article>
+    <article class="site-categoria"><p class="rotulo">Controle por Voz · Compatibilidade</p><h3 class="site-categoria__titulo">Uma frase liga <em>a casa inteira.</em></h3><p class="texto-2">"Modo cinema", "boa noite", "cheguei" — comande tudo pela voz, pelo app ou por um toque no cristal. Compatível com Amazon Alexa, Google Home e Apple HomeKit.</p></article>
+  </div>
+  <p class="texto-3">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
   <figure class="site-imagem">
     <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Ambiente de casa contemporânea, com marcenaria e iluminação" width="1600" height="900" loading="lazy">
     <figcaption>Imagem ilustrativa</figcaption>
@@ -301,6 +316,7 @@
 <section class="site-bloco" id="projetos" aria-labelledby="titulo-projetos">
   <p class="eyebrow">Portfólio</p>
   <h2 class="titulo" id="titulo-projetos">Residências entregues.</h2>
+  <p class="texto-2">Cada projeto é único. Uma seleção de ambientes que já transformamos.</p>
   <ul class="lista site-portfolio">
     <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Albamar Residence</span><span class="lista__detalhe">Apartamento · Itapema, SC</span></div></li>
     <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">The One Palace</span><span class="lista__detalhe">Cobertura · Itapema, SC</span></div></li>
@@ -309,7 +325,7 @@
     <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">Yachthouse by Pininfarina</span><span class="lista__detalhe">Apartamento · Balneário Camboriú, SC</span></div></li>
     <li class="lista__linha"><div class="lista__texto"><span class="lista__nome">FG Sky Tower</span><span class="lista__detalhe">Cobertura Duplex · Balneário Camboriú, SC</span></div></li>
   </ul>
-  <p class="texto-2">Em todos: Iluminação, Climatização, Multimídia, Cortinas &amp; Persianas e AI Security.</p>
+  <p class="texto-2">Sistema, em todos: Iluminação, Climatização, Multimídia, Cortinas &amp; Persianas e AI Security.</p>
   <p class="site-numero">valorização estimada de até 11,3%*</p>
   <p class="texto-3">* Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina.</p>
 </section>
@@ -403,7 +419,7 @@
 <section class="site-bloco" id="contato" aria-labelledby="titulo-contato">
   <p class="eyebrow">Sem compromisso</p>
   <h2 class="titulo" id="titulo-contato">Inicie seu projeto.</h2>
-  <p class="texto-2">Monte o projeto no simulador, ou conte aqui sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
+  <p class="texto-2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
   <div class="site-acoes"><a class="botao" href="catalogo.html">Montar meu projeto</a></div>
   <form id="contact-form" class="cform reveal d2" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST">
     <div class="field">
@@ -466,7 +482,7 @@
   <div><a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p><p class="texto-3">Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p></div>
   <div class="site-rodape__colunas">
     <div><p class="rotulo">Site</p><ul>
-        <li><a href="catalogo.html">Simulador</a></li>
+        <li><a href="catalogo.html">Catálogo e simulador</a></li>
         <li><a href="#duvidas">Perguntas frequentes</a></li>
         <li data-guias><a href="guias/">Guias</a></li>
       </ul></div>
@@ -479,7 +495,16 @@
       </ul>
     </div>
   </div>
-  <div id="normas"><h2 class="rotulo">Normas e métodos que seguimos</h2><p class="texto-3">Padrão AVX (selo de qualidade próprio) · NR-10 · NBR 5410 · LGPD · práticas do PMI (PMBOK) · projetos compatíveis com LEED</p></div>
+  <div id="normas"><h2 class="rotulo">Normas e métodos que seguimos</h2>
+    <ul class="certs-lista site-normas">
+      <li><b>Padrão AVX</b> Selo de qualidade próprio da AVX</li>
+      <li><b>NR-10</b> Segurança em instalações e serviços em eletricidade</li>
+      <li><b>NBR 5410</b> Instalações elétricas de baixa tensão</li>
+      <li><b>LGPD</b> Lei Geral de Proteção de Dados Pessoais</li>
+      <li><b>PMI</b> Gestão de projetos pelas práticas do PMI (PMBOK)</li>
+      <li><b>LEED</b> Projetos compatíveis com LEED</li>
+    </ul>
+  </div>
   <p class="texto-3">© 2026 AVX</p>
 </footer>
 
