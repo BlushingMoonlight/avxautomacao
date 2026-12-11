@@ -26,6 +26,7 @@ export const MATERIAIS = [
   ['arquiteto', 'avx-para-arquitetos.pdf'],
   ['cliente', 'avx-para-a-sua-casa.pdf'],
   ['ficha', 'avx-ficha-tecnica.pdf'],
+  ['camlift', 'avx-camlift.pdf'],
 ];
 const MB = 1024 * 1024;
 
