@@ -104,35 +104,21 @@ img { max-width: 100%; display: block; }
 .faq-mais { margin: var(--espaco-5) 0 0; color: var(--texto-2); }
 .faq-mais a, .privacy a { color: var(--texto); text-underline-offset: .2em; }
 
-/* O formulário de contato: a marcação e o envio ficam como estão (o visual novo é o PR 4 do plano) */
-.cform { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); max-width: 48rem; }
-@media (min-width: 44rem) { .cform { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field.full, .cform .submit-row { grid-column: 1 / -1; } }
-.field { display: grid; gap: var(--espaco-2); min-width: 0; }
-.field label { font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--texto-2); }
-.field label .opt { text-transform: none; letter-spacing: var(--ls-texto); color: var(--texto-3); }
-.field input, .field select, .field textarea {
-  width: 100%; max-width: 100%; min-height: var(--alvo); padding: 0 var(--espaco-4);
-  border: var(--espessura-linha) solid var(--borda-controle); border-radius: var(--raio-1);
-  background: var(--superficie-2); color: var(--texto); font: inherit; font-size: var(--letra-corpo);
-}
-.field textarea { min-height: calc(var(--alvo) * 3); padding: var(--espaco-3) var(--espaco-4); resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: var(--texto-3); }
-.field select:disabled { opacity: .5; cursor: not-allowed; }
-.cform .submit-row { display: grid; gap: var(--espaco-4); }
-.cform .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
-  min-height: var(--alvo); width: 100%; padding: 0 var(--espaco-5);
-  border: var(--espessura-linha) solid var(--acento); border-radius: var(--raio-1);
-  background: var(--acento); color: var(--texto-sobre-acento); font: inherit;
-  font-size: var(--letra-pequena); font-weight: var(--peso-forte); letter-spacing: var(--ls-botao); text-transform: uppercase; cursor: pointer;
-}
-.cform .btn:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
-.cform .btn[disabled] { opacity: .6; cursor: progress; }
-.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-msg { display: none; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-1); color: var(--texto-sobre-estado); font-weight: var(--peso-medio); }
-.form-msg.show { display: block; }
-.form-msg.ok { background: var(--estado-ok); }
-.form-msg.err { background: var(--estado-alerta); }
+/* O formulário de contato (F da prancheta): uma coluna no estreito e duas no largo, a mensagem na largura toda */
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); max-width: 48rem; }
+@media (min-width: 44rem) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form__toda { grid-column: 1 / -1; } }
+.form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.form .campo .rotulo { margin: 0; }
+.form .campo__entrada { width: 100%; max-width: 100%; }
+.form select.campo__entrada:disabled { opacity: .5; cursor: not-allowed; }
+.form textarea.campo__entrada { min-height: calc(var(--alvo) * 3); padding: var(--espaco-3) var(--espaco-4); resize: vertical; }
+.form__opcional { color: var(--texto-3); text-transform: none; letter-spacing: var(--ls-texto); }
+.form__fim { display: grid; justify-items: start; gap: var(--espaco-4); }
+.form__fim .botao--principal { min-width: 16rem; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-aviso[hidden], .form-estado[hidden], .form[hidden] { display: none; }
+.form-aviso, .form-estado { max-width: 48rem; }
+.form-estado .estado__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
 .privacy { margin: 0; color: var(--texto-3); font-size: var(--letra-pequena); }
 
 /* O rodapé */

@@ -223,7 +223,7 @@
 
 <!-- A base do site novo (DEC-234, o PR 2 do plano em docs/plano-site-novo.md), a partir da prancheta aprovada em
      prototipo/site/ (DEC-231): os tokens, os componentes e o estilo do site (assets/site.css). O simulador
-     (catalogo.html), o formulário e os guias ganham o visual novo nos próximos PRs do plano. -->
+     (catalogo.html, PR 3) e o formulário (PR 4) já estão no visual novo; os guias ganham o dele num PR seguinte do plano. -->
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" fetchpriority="high">
 <link rel="preload" href="assets/fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fontes/fontes.css">
@@ -415,28 +415,31 @@
   <p class="faq-mais">Outra pergunta? Escreva pelo <a href="#contato">formulário</a> ou para <a href="mailto:sac@avxautomacao.com.br">sac@avxautomacao.com.br</a>.</p>
 </section>
 
-<!-- ===================== A CHAMADA FINAL E O FORMULÁRIO (o formulário fica como está; o visual novo é o PR 4) ===================== -->
+<!-- ===================== A CHAMADA FINAL E O FORMULÁRIO (F da prancheta: os mesmos campos, o mesmo envio à Maria) ===================== -->
 <section class="site-bloco" id="contato" aria-labelledby="titulo-contato">
   <p class="eyebrow">Sem compromisso</p>
   <h2 class="titulo" id="titulo-contato">Inicie seu projeto.</h2>
   <p class="texto-2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
   <div class="site-acoes"><a class="botao" href="catalogo.html">Montar meu projeto</a></div>
-  <form id="contact-form" class="cform reveal d2" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST">
-    <div class="field">
-      <label for="cf-name">Nome</label>
-      <input type="text" id="cf-name" name="name" required placeholder="Seu nome completo">
+  <div class="aviso form-aviso" id="form-aviso" role="status" aria-live="polite" hidden><span class="selo" id="form-aviso-selo"></span><p class="aviso__texto" id="form-aviso-texto"></p></div>
+  <form id="contact-form" class="form" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST" novalidate>
+    <div class="campo">
+      <label class="rotulo" for="cf-name">Nome</label>
+      <input class="campo__entrada" type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Seu nome completo" aria-describedby="ajuda-name">
+      <p class="campo__ajuda" id="ajuda-name" hidden></p>
     </div>
-    <div class="field">
-      <label for="cf-email">E-mail</label>
-      <input type="email" id="cf-email" name="email" required placeholder="seu@email.com">
+    <div class="campo">
+      <label class="rotulo" for="cf-email">E-mail</label>
+      <input class="campo__entrada" type="email" id="cf-email" name="email" required autocomplete="email" placeholder="seu@email.com" aria-describedby="ajuda-email">
+      <p class="campo__ajuda" id="ajuda-email" hidden></p>
     </div>
-    <div class="field">
-      <label for="cf-phone">Telefone <span class="opt">(opcional)</span></label>
-      <input type="tel" id="cf-phone" name="phone" placeholder="(47) 9 0000-0000">
+    <div class="campo">
+      <label class="rotulo" for="cf-phone">Telefone <span class="form__opcional">(opcional)</span></label>
+      <input class="campo__entrada" type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="(47) 9 0000-0000">
     </div>
-    <div class="field">
-      <label for="cf-subject">Tipo de projeto</label>
-      <select id="cf-subject" name="subject">
+    <div class="campo">
+      <label class="rotulo" for="cf-subject">Tipo de projeto</label>
+      <select class="campo__entrada" id="cf-subject" name="subject">
         <optgroup label="Residencial">
           <option value="projeto-residencial">Projeto Residencial</option>
           <option value="estudo-viabilidade">Estudo de Viabilidade (a partir da planta)</option>
@@ -446,33 +449,41 @@
         <option value="outro">Outro</option>
       </select>
     </div>
-    <div class="field">
-      <label for="cf-state">Estado</label>
-      <select id="cf-state" name="state">
+    <div class="campo">
+      <label class="rotulo" for="cf-state">Estado</label>
+      <select class="campo__entrada" id="cf-state" name="state">
         <option value="" disabled selected>Selecione o estado</option>
       </select>
     </div>
-    <div class="field">
-      <label for="cf-city">Cidade</label>
-      <select id="cf-city" name="city" disabled>
+    <div class="campo">
+      <label class="rotulo" for="cf-city">Cidade</label>
+      <select class="campo__entrada" id="cf-city" name="city" disabled>
         <option value="" disabled selected>Selecione o estado primeiro</option>
       </select>
     </div>
-    <div class="field full">
-      <label for="cf-message">Mensagem</label>
-      <textarea id="cf-message" name="message" required maxlength="3000" placeholder="Descreva seu projeto, número de ambientes, prazo..."></textarea>
+    <div class="campo form__toda">
+      <label class="rotulo" for="cf-message">Mensagem</label>
+      <textarea class="campo__entrada" id="cf-message" name="message" required maxlength="3000" placeholder="Descreva seu projeto, número de ambientes, prazo..." aria-describedby="ajuda-message"></textarea>
+      <p class="campo__ajuda" id="ajuda-message">Até 3.000 letras.</p>
     </div>
     <div class="hp" aria-hidden="true">
       <label for="cf-website">Deixe em branco</label>
       <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
     </div>
-    <div class="submit-row">
-      <div id="form-ok" class="form-msg ok">✓ Mensagem enviada. Entraremos em contato em breve.</div>
-      <div id="form-err" class="form-msg err">Não foi possível enviar agora. Tente novamente em instantes.</div>
-      <button type="submit" id="form-submit" class="btn"><span id="form-submit-text">Enviar Mensagem</span> <span class="arw">→</span></button>
+    <div class="form__toda form__fim">
+      <div class="estado form-estado" id="form-err" role="alert" hidden>
+        <p class="estado__titulo"><span class="selo selo--alerta" id="form-err-selo">Não enviada</span> <span id="form-err-titulo">Não foi possível enviar agora.</span></p>
+        <p class="estado__texto" id="form-err-texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p>
+      </div>
+      <button type="submit" id="form-submit" class="botao botao--principal">Enviar mensagem</button>
+      <p class="privacy">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto, como diz a <a href="privacidade.html#formulario">Política de Privacidade</a>.</p>
     </div>
   </form>
-  <p class="privacy reveal">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto, como diz a <a href="privacidade.html#formulario">Política de Privacidade</a>.</p>
+  <div class="estado form-estado" id="form-ok" role="status" aria-live="polite" tabindex="-1" hidden>
+    <p class="estado__titulo"><span class="selo selo--ok">Enviada</span> Mensagem enviada.</p>
+    <p class="estado__texto" id="form-ok-texto">Entraremos em contato em breve.</p>
+    <a class="link link--alvo" href="#top">Voltar ao início</a>
+  </div>
 </section>
 
 </main>
@@ -524,20 +535,64 @@
   folha.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mudar(false)));
 })();
 
-/* ---------- contact form (n8n + GA4) ---------- */
+/* ---------- o formulário de contato (vai à Maria; GA4 só depois do aceite) ----------
+   Os estados: o vazio, o erro de campo (no próprio campo, com "Erro:", e um aviso no alto), o enviando (o botão
+   diz "Enviando…" e não aceita outro toque), o enviado (com o e-mail para conferir) e o erro de envio (fora do ar ou
+   sem internet; o que foi escrito continua, e o botão vira "Tentar de novo"). */
 (function(){
   const form=document.getElementById('contact-form');
   if(!form) return;
   const btn=document.getElementById('form-submit');
-  const btnText=document.getElementById('form-submit-text');
-  const ok=document.getElementById('form-ok');
-  const err=document.getElementById('form-err');
-  const errPadrao=err.textContent;
+  const aviso=document.getElementById('form-aviso'), avisoSelo=document.getElementById('form-aviso-selo'), avisoTexto=document.getElementById('form-aviso-texto');
+  const ok=document.getElementById('form-ok'), okTexto=document.getElementById('form-ok-texto');
+  const err=document.getElementById('form-err'), errSelo=document.getElementById('form-err-selo'), errTitulo=document.getElementById('form-err-titulo'), errTexto=document.getElementById('form-err-texto');
+  const msg=document.getElementById('cf-message'), ajudaMsg=document.getElementById('ajuda-message');
+  const MAX=3000, mil=n=>n.toLocaleString('pt-BR');
+  function contar(){ if(!msg||!ajudaMsg||msg.closest('.campo--erro')) return; const n=msg.value.length; ajudaMsg.textContent=n?`${mil(n)} de ${mil(MAX)} letras.`:`Até ${mil(MAX)} letras.`; }
+  msg?.addEventListener('input',contar);
+  window.__avxContar=contar;
+
+  function mostrarAviso(tipo,selo,texto){ aviso.className='aviso form-aviso'+(tipo==='alerta'?' aviso--alerta':''); avisoSelo.className='selo selo--'+(tipo==='alerta'?'alerta':'ok'); avisoSelo.textContent=selo; avisoTexto.textContent=texto; aviso.hidden=false; }
+  window.__avxAviso=mostrarAviso;
+
+  // O que falta: o nome, o e-mail (e o formato dele) e a mensagem, os mesmos obrigatórios de antes.
+  const REGRAS=[
+    ['cf-name','ajuda-name','o nome',v=>v.trim()?'':'Escreva o seu nome.'],
+    ['cf-email','ajuda-email','o e-mail',v=>!v.trim()?'Escreva o seu e-mail. É por ele que a AVX responde.':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'O e-mail está incompleto. Ele precisa do fim, como "nome@exemplo.com".')],
+    ['cf-message','ajuda-message','a mensagem',v=>v.trim()?'':'Conte um pouco sobre o projeto.']
+  ];
+  function limparCampo(id,ajudaId){ const el=document.getElementById(id), aj=document.getElementById(ajudaId); el.closest('.campo').classList.remove('campo--erro'); el.removeAttribute('aria-invalid'); if(id==='cf-message'){ contar(); aj.hidden=false; } else { aj.textContent=''; aj.hidden=true; } }
+  function conferir(){
+    const erros=[];
+    for(const [id,ajudaId,nome,regra] of REGRAS){
+      const el=document.getElementById(id), aj=document.getElementById(ajudaId), problema=regra(el.value);
+      limparCampo(id,ajudaId);
+      if(problema){ el.closest('.campo').classList.add('campo--erro'); el.setAttribute('aria-invalid','true'); aj.textContent=problema; aj.hidden=false; erros.push([el,nome]); }
+    }
+    if(erros.length){
+      mostrarAviso('alerta',erros.length===1?`Confira ${erros[0][1]}`:'Confira os campos',erros.length===1?'Um campo precisa de ajuste, marcado com "Erro". Nada do que você escreveu se perde.':`${erros.length} campos precisam de ajuste, marcados com "Erro". Nada do que você escreveu se perde.`);
+      erros[0][0].focus();
+      return false;
+    }
+    if(!aviso.querySelector('.selo--ok')) aviso.hidden=true;
+    return true;
+  }
+  REGRAS.forEach(([id,ajudaId])=>document.getElementById(id).addEventListener('input',()=>{ if(document.getElementById(id).closest('.campo--erro')) limparCampo(id,ajudaId); }));
+
+  function falhou(semInternet,mensagem){
+    errSelo.textContent=semInternet?'Sem internet':'Não enviada';
+    errTitulo.textContent=semInternet?'Sem internet.':'Não foi possível enviar agora.';
+    errTexto.textContent=mensagem||(semInternet?'O que você escreveu continua aqui. Envie quando a conexão voltar.':'Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.');
+    err.hidden=false; btn.textContent='Tentar de novo';
+  }
 
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    ok.classList.remove('show'); err.classList.remove('show'); err.textContent=errPadrao;
-    btn.disabled=true; btnText.textContent='Enviando...';
+    if(btn.getAttribute('aria-busy')==='true') return;
+    err.hidden=true;
+    if(!conferir()) return;
+    if(navigator.onLine===false){ falhou(true); return; }
+    btn.disabled=true; btn.setAttribute('aria-busy','true'); btn.textContent='Enviando…';
     if(window.gtag) gtag('event','form_submit_contact');
     try{
       const dados=Object.fromEntries(new FormData(form));
@@ -547,16 +602,19 @@
       const res=await fetch(form.action,{method:'POST',body:JSON.stringify(dados),headers:{'Content-Type':'application/json','Accept':'application/json','x-avx-origem':'avx-site-2026'}});
       const resp=await res.json().catch(()=>({}));
       if(res.ok && resp.ok){
-        ok.classList.add('show'); form.reset(); if(window.__avxResetCity) window.__avxResetCity();
+        const email=String(dados.email||'').trim();
+        okTexto.textContent=email?`Entraremos em contato em breve, pelo e-mail ${email}.`:'Entraremos em contato em breve.';
+        form.reset(); if(window.__avxResetCity) window.__avxResetCity(); contar();
+        form.hidden=true; aviso.hidden=true; ok.hidden=false; ok.focus();
         if(window.gtag) gtag('event','form_success_contact');
       }else{
-        if(resp.mensagem) err.textContent=resp.mensagem;
-        err.classList.add('show');
+        falhou(false,resp.mensagem);
       }
     }catch(_){
-      err.classList.add('show');
+      falhou(navigator.onLine===false);
     }finally{
-      btn.disabled=false; btnText.textContent='Enviar Mensagem';
+      btn.disabled=false; btn.removeAttribute('aria-busy');
+      if(err.hidden) btn.textContent='Enviar mensagem';
     }
   });
 })();
@@ -608,6 +666,8 @@
       const subj=document.getElementById('cf-subject');
       if(msg) msg.value=summary;
       if(subj) subj.value='projeto-residencial';
+      if(window.__avxContar) window.__avxContar();
+      if(window.__avxAviso) window.__avxAviso('ok','Resumo incluído','O resumo do seu projeto já está na mensagem. Você pode completar.');
       sessionStorage.removeItem('avxProjectSummary');
       const c=document.getElementById('contato');
       if(c && location.hash==='#contato') setTimeout(()=>c.scrollIntoView({behavior:'smooth'}),200);
