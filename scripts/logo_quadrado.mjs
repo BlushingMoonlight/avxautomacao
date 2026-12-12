@@ -1,7 +1,9 @@
 // Gera o logo quadrado "AVX." para o Google (o "logo" do JSON-LD da página inicial), DEC-237.
 // 512 × 512 px em PNG: o "AVX." do topo do site (Inter servida pelo site, peso e letter-spacing dos tokens),
 // as letras em --bone e o ponto em --avx, sobre o --ink, com margem. As cores vêm de assets/design/tokens.css.
-// Uso: node scripts/logo_quadrado.mjs  (grava assets/logo-avx-quadrado.png)
+// Roda na máquina de quem muda o logo (o PNG entra no repositório; nenhuma Action gera):
+//   npm install --no-save playwright && npx playwright install chromium   (uma vez)
+//   node scripts/logo_quadrado.mjs   (grava assets/logo-avx-quadrado.png)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
