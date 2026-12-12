@@ -1,6 +1,6 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria e nada do produto que saiu (DEC-221); e o GEO (DEC-203 do
+// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria, nada do produto que saiu (DEC-221) e, nos dados estruturados, nada que o site não possa provar; e o GEO (DEC-203 do
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
@@ -270,6 +270,40 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
         if (n['@type'] === 'ListItem' && (typeof n.position !== 'number' || !(n.name || (n.item && n.item.name)))) erro(`${f}: ListItem sem position ou name`);
       }
     }
+  }
+}
+// Nos dados estruturados de toda página, as propriedades que o site não pode inventar ficam de fora: o que vai no
+// JSON-LD sai para os buscadores e as IAs como fato sobre a AVX, sem a ressalva que a página daria.
+{
+  const PROIBIDAS = {
+    telephone: 'o WhatsApp e o telefone nunca vão ao site; o canal de entrada é o formulário',
+    streetAddress: 'a sede é publicada só pela cidade (a Política); rua e número não estão publicados',
+    postalCode: 'a sede é publicada só pela cidade (a Política); o CEP não está publicado',
+    hasCertification: 'certificação é só a ISO 9001 e a ISO 27001, com a prova na página; as normas e os métodos nunca viram certificação',
+    award: 'não há prêmio publicado; nada de inventar',
+    priceRange: 'o preço é do projeto, na reunião com a equipe da AVX; o site não publica faixa de preço',
+    aggregateRating: 'não há avaliação publicada; uma nota inventada é avaliação falsa',
+    review: 'não há avaliação publicada; um depoimento inventado é avaliação falsa',
+  };
+  const chaves = (n, acc = []) => { if (Array.isArray(n)) n.forEach(x => chaves(x, acc)); else if (n && typeof n === 'object') for (const [k, v] of Object.entries(n)) { acc.push(k); chaves(v, acc); } return acc; };
+  for (const f of htmls)
+    for (const b of fs.readFileSync(f, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let d; try { d = JSON.parse(b[1]); } catch { continue; }   // o JSON-LD inválido já é acusado acima
+      for (const k of new Set(chaves(d))) if (PROIBIDAS[k]) erro(`${f}: o JSON-LD não leva "${k}" (${PROIBIDAS[k]})`);
+    }
+  // A Organization do Início tem a razão social e a cidade que a Política publica (seção 1, "Quem somos"): os dados
+  // estruturados nunca dizem da AVX outra coisa que o texto jurídico.
+  const pol = fs.existsSync('privacidade.html') ? fs.readFileSync('privacidade.html', 'utf8') : '';
+  const quem = (pol.match(/<section id="quem-somos"[\s\S]*?<p>([^<]+?), com sede em ([^<(]+?) \(([A-Z]{2})\)/) || []).slice(1).map(x => x.trim());
+  const org = [...fs.readFileSync('index.html', 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(b => { try { const d = JSON.parse(b[1]); return [].concat(d['@graph'] || d); } catch { return []; } })
+    .find(n => n && n['@type'] === 'Organization');
+  if (quem.length !== 3) erro('privacidade.html: não achei na seção 1 ("Quem somos") a razão social e a sede ("<razão social>, com sede em <cidade> (<UF>)")');
+  else if (!org) erro('index.html: falta a Organization nos dados estruturados');
+  else {
+    const [razao, cidade, uf] = quem, end = org.address || {};
+    if (org.legalName !== razao) erro(`index.html: o legalName da Organization ("${org.legalName}") não bate com a razão social da Política ("${razao}")`);
+    if (end.addressLocality !== cidade || end.addressRegion !== uf) erro(`index.html: a cidade da Organization ("${end.addressLocality} (${end.addressRegion})") não bate com a sede da Política ("${cidade} (${uf})")`);
   }
 }
 // As perguntas frequentes da página inicial: iguais ao scripts/faq.json (gerado do conhecimento da Maria, DEC-203 do
