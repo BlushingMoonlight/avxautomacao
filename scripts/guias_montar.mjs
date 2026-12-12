@@ -185,7 +185,7 @@ function paginaGuia(g, ctx) {
     { '@type': 'Article', headline: textoPuro(cab.titulo), description: textoPuro(cab.descricao), datePublished: cab['publicado-em'], dateModified: cab['revisado-em'], inLanguage: 'pt-BR',
       image: `${SITE}/assets/og-avx.png`, mainEntityOfPage: url,
       author: { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/' },
-      publisher: { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-avx.png` } } },
+      publisher: { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo-avx-quadrado.png` } } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Guias', item: `${SITE}/guias/` },
       { '@type': 'ListItem', position: 2, name: textoPuro(cab.titulo), item: url }] },
