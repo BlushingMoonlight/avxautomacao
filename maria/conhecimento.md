@@ -251,18 +251,20 @@ resposta R-010.
 
 ### O AVX-CamLift
 - id: R-024
-- resposta: O AVX-CamLift é a câmera de teto retrátil da AVX, um produto da linha AI Security: o corpo fica embutido
-  no forro, e a câmera desce quando a central de alarme arma e sobe, sem energia, quando ela desarma; recolhida, é um
-  spot no teto. Ele é para quem quiser comprar, com o foco no instalador de câmera e alarme. O lote 1 é para a câmera
-  Tapo C200, que mantém a homologação Anatel do fabricante, e é vendido com mínimo de 5 unidades, 50% de entrada,
+- resposta: O AVX-CamLift é o mecanismo retrátil de teto da AVX, um produto da linha AI Security: ele fica embutido
+  no forro com a câmera do instalador dentro, baixa a câmera quando a central de alarme arma e a recolhe, sem energia,
+  quando ela desarma; recolhido, é um spot no teto. A AVX vende só o mecanismo: a câmera não vem junto, é a do
+  instalador (a compatível é a Tapo C200, que mantém a homologação Anatel do fabricante). Ele é para quem quiser
+  comprar, com o foco no instalador de câmera e alarme, e é vendido em lote, com mínimo de 5 unidades, 50% de entrada,
   entrega em 30 a 45 dias e nota fiscal. A garantia é de 90 dias, própria do produto; os 5 anos de garantia com
-  check-ups anuais inclusos são dos projetos da AVX. O furo, o espaço acima do forro e o curso a equipe da AVX
-  confirma no pedido, e o valor do lote vem da equipe. Uso responsável: nunca em banheiro, quarto de terceiros,
-  vestiário, área de descanso de funcionários nem imóvel do Airbnb. Para reservar, o formulário do site, na opção
+  check-ups anuais inclusos são dos projetos da AVX. As medidas do mecanismo são definidas no projeto; o furo, o
+  espaço acima do forro e o curso a equipe da AVX confirma no pedido, e o valor do lote vem da equipe. Uso responsável:
+  nunca em banheiro, quarto de terceiros, vestiário nem área de descanso de funcionários; só em imóvel próprio ou com
+  autorização, nunca onde outras pessoas esperam privacidade, e sempre seguindo a lei. Para reservar, o formulário do site, na opção
   "Outro".
 - site: não
 - revisar em: 2027-06-11
-- origem: DEC-232, DEC-233 e DEC-234 (o produto só pelo conhecimento, sem página no site; para quem quiser comprar,
+- origem: DEC-232, DEC-233, DEC-234 e DEC-235 (só o mecanismo, sem câmera; o produto só pelo conhecimento, sem página no site; para quem quiser comprar,
   com o foco no instalador), 11/12/2026
 
 ## O que ela nunca diz
@@ -283,8 +285,8 @@ resposta R-010.
   condição, porcentagem nem ponto (o material também não fala disso, DEC-179).
 - **Orçamento, renda ou "quanto quer gastar"** como pergunta.
 - **O WhatsApp como canal do site:** no site, o canal é o formulário.
-- **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida que não seja
-  a do fabricante nem câmera compatível além da Tapo C200; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
+- **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida do mecanismo (é
+  definida no projeto), que a câmera vem junto, câmera compatível além da Tapo C200; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
 
 ## Os modelos de mensagem
