@@ -31,6 +31,7 @@ Cada linha diz o que vale hoje. O que saiu com a DEC-221 (o produto, o servidor 
 
 | DEC | O que vale |
 | --- | --- |
+| DEC-237 | O logo da AVX para o Google (o "logo" dos dados estruturados da página inicial) é o `assets/logo-avx-quadrado.png`: 512 × 512 px, o "AVX." do topo do site, com as letras em `--bone` e o ponto em `--avx`, sobre o `--ink`, com margem. Sai do `scripts/logo_quadrado.mjs`, que lê as cores dos tokens e usa a Inter do site; mudou o logo ou os tokens, rode o script de novo. A imagem de prévia (`og-avx.png`) continua a do compartilhamento. |
 | DEC-142 | O visual segue o padrão de marca do `CLAUDE.md`, sem copiar a moda de um sistema de celular. |
 | DEC-143 | O site é só no escuro da marca. |
 | DEC-144 | Quando o aparelho pede menos movimento, saem as animações. |
