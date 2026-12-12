@@ -261,6 +261,7 @@ resposta R-010.
   entrega em 30 a 45 dias e nota fiscal. A garantia é de 90 dias, própria do produto; os 5 anos de garantia com
   check-ups anuais inclusos são dos projetos da AVX. O espaço livre por dentro do compartimento é de 130 mm de
   diâmetro por 125 mm de altura, o furo no forro é de 135 a 140 mm e o mecanismo leva até 1 kg (câmera, cabo e base);
+  o curso é de 130 mm, para a câmera descer inteira abaixo do forro;
   a câmera e o espaço acima do forro a equipe da AVX confirma no pedido, e o valor do lote vem da equipe. Uso responsável:
   nunca em banheiro, quarto de terceiros, vestiário nem área de descanso de funcionários; só em imóvel próprio ou com
   autorização, nunca onde outras pessoas esperam privacidade, e sempre seguindo a lei. Para reservar, o formulário do site, na opção
@@ -290,7 +291,7 @@ resposta R-010.
 - **O WhatsApp como canal do site:** no site, o canal é o formulário.
 - **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida além das da
   DEC-236 (até 111 mm de diâmetro, 110 mm de altura e 530 g; 130 por 125 mm por dentro; furo de 135 a 140 mm; até
-  1 kg), que a câmera vem junto, parceria com fabricante de câmera; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
+  1 kg; curso de 130 mm), que a câmera vem junto, parceria com fabricante de câmera; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
 
 ## Os modelos de mensagem
