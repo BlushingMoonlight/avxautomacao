@@ -71,6 +71,9 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 :::cartao-de-guia o-que-e-automacao-residencial
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [AWS, Summary of the AWS Service Event in US-EAST-1, 2021](https://aws.amazon.com/message/12721/)
@@ -83,6 +86,3 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Thread Group, Thread Benefits, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)
 - [TechCrunch, Echo e as gravações de voz na nuvem, 2025](https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28)
-
-:::chamada
-:::

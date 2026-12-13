@@ -16,6 +16,14 @@ a { color: inherit; }
 .caminho li + li::before { content: "/"; margin-right: var(--espaco-2); color: var(--texto-3); }
 .caminho a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); }
 .caminho li { display: flex; align-items: center; }
+/* No celular, o caminho é só "‹ Guias" (DEC-238): o título do guia já vem logo abaixo, e a barra não sobra solta no
+   começo da linha. Os dados estruturados (BreadcrumbList) não mudam. */
+.caminho li[aria-current] { display: none; }
+.caminho li:first-child a::before { content: "‹"; margin-right: var(--espaco-2); }
+@media (min-width: 44rem) {
+  .caminho li[aria-current] { display: flex; }
+  .caminho li:first-child a::before { content: none; }
+}
 .faixa-rascunho { margin: var(--espaco-4) 0 0; padding: var(--espaco-3) var(--espaco-4); border-left: var(--regua-altura) solid var(--estado-alerta); background: var(--superficie); color: var(--texto); font-size: var(--letra-pequena); }
 .guia-grade { display: grid; gap: var(--espaco-6); margin-top: var(--espaco-6); }
 .indice { display: none; }
@@ -24,7 +32,12 @@ a { color: inherit; }
 .indice a, .indice-m a { display: flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); border-left: var(--espessura-linha) solid var(--linha); padding-left: var(--espaco-3); }
 .indice a:hover, .indice-m a:hover { color: var(--texto); border-left-color: var(--acento); }
 .indice-m { margin: var(--espaco-5) 0; border-top: var(--espessura-linha) solid var(--linha); border-bottom: var(--espessura-linha) solid var(--linha); }
-.indice-m > summary { display: flex; align-items: center; min-height: var(--alvo); cursor: pointer; font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--texto-2); }
+.indice-m > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); min-height: var(--alvo); cursor: pointer; list-style: none; font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--texto-2); }
+/* O "Neste guia" mostra que abre (DEC-238): a seta para baixo, que vira para cima aberto. Só nele; as perguntas ficam
+   com o "+". */
+.indice-m > summary::-webkit-details-marker { display: none; }
+.indice-m > summary::after { content: ""; flex: none; width: var(--espaco-2); height: var(--espaco-2); margin-right: var(--espaco-1); border-right: var(--espessura-linha) solid currentColor; border-bottom: var(--espessura-linha) solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform var(--tempo-curto) var(--easing); }
+.indice-m[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
 .indice-m ol { padding-bottom: var(--espaco-3); }
 .lateral { display: none; }
 @media (min-width: 1080px) {
@@ -43,7 +56,8 @@ a { color: inherit; }
 .leitura h3 { margin: var(--espaco-6) 0 var(--espaco-3); font-size: var(--letra-corpo); font-weight: var(--peso-forte); }
 .leitura p, .leitura li { color: var(--texto-2); font-weight: var(--peso-leitura); line-height: var(--altura-linha); }
 .leitura strong { color: var(--texto); font-weight: var(--peso-medio); }
-.leitura a { color: var(--texto); text-decoration: underline; text-underline-offset: .2em; }
+/* Os links do texto; o botão (o "Iniciar Projeto" da chamada) fica com a cor e sem o sublinhado dele (DEC-238: 4,9:1). */
+.leitura a:not(.botao) { color: var(--texto); text-decoration: underline; text-underline-offset: .2em; }
 .leitura ul, .leitura ol { padding-left: var(--espaco-5); }
 .leitura li + li { margin-top: var(--espaco-2); }
 

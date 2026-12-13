@@ -72,6 +72,9 @@ Para a casa que fica fechada, a AVX usa o AVX-Flood (vazamentos e inundações),
 :::cartao-de-guia casa-que-funciona-sem-internet
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [BRANZ, Metal corrosion (ISO 9223)](https://www.branz.co.nz/documents/1211/FS_Metal_Corrosion_5_v2.pdf)
@@ -81,6 +84,3 @@ Para a casa que fica fechada, a AVX usa o AVX-Flood (vazamentos e inundações),
 - [US EPA WaterSense, Fix a Leak Week, 2026](https://www.epa.gov/watersense/fix-leak-week)
 - [UDESC, Proteção contra sobretensões (DPS na NBR 5410)](https://udesc.br/arquivos/udesc/id_cpmenu/9731/PROTE__O_CONTRA_SOBRETENS_ES_11_21_17218291520081_9731.pdf)
 - [Idec, direitos em caso de apagões elétricos, 2023](https://idec.org.br/consultas/dicas-e-direitos/saiba-quais-so-os-seus-direitos-em-caso-de-apages-eletricos)
-
-:::chamada
-:::

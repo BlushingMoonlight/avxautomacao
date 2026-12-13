@@ -76,6 +76,9 @@ A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com
 :::cartao-de-guia automacao-sem-obra
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Target Normas, os critérios para a elaboração de projetos arquitetônicos (NBR 16636-1)](https://www.normas.com.br/visualizar/artigo-tecnico/3191/os-criterios-para-a-elaboracao-de-projetos-arquitetonicos)
@@ -83,6 +86,3 @@ A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com
 - [UDESC, material de avaliação de conformidade de instalações elétricas de baixa tensão](https://udesc.br/arquivos/udesc/id_cpmenu/9731/certificacao_IEBT_17218295588555_9731.pdf)
 - [PNNL/DOE Building America Solution Center, Window Attachments](https://basc.pnnl.gov/resource-guides/window-attachments-solar-control-and-energy-efficiency)
 - [DOE/PNNL, Dimming LEDs with Phase-Cut Dimmers, 2013](https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/2013_gateway_dimming.pdf)
-
-:::chamada
-:::

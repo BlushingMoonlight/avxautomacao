@@ -84,6 +84,9 @@ A AVX segue a NBR 5410 e a NR-10, entre as normas e os métodos que ela segue, e
 :::cartao-de-guia automacao-no-projeto-de-arquitetura
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [O Setor Elétrico, revisão da NBR 5410, 2025](https://www.osetoreletrico.com.br/?p=165324)
@@ -96,6 +99,3 @@ A AVX segue a NBR 5410 e a NR-10, entre as normas e os métodos que ela segue, e
 - [Apple, sobre a porta 10 Gigabit Ethernet](https://support.apple.com/en-asia/guide/mac-help/mchlcef4be50/10.13)
 - [Intel, 2,4 GHz, 5 GHz e 6 GHz](https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html)
 - [Teletime, Wi-Fi na banda inferior de 6 GHz, 2026](https://teletime.com.br/13/08/2026/anatel-wi-fi-banda-inferior-6-ghz/)
-
-:::chamada
-:::

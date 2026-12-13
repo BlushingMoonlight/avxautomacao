@@ -40,7 +40,8 @@ chamada-texto: (opcional) o texto da chamada
   funciona com ou sem internet"), a valorização só com o asterisco e a fonte, certificação só ISO 9001 e ISO 27001,
   marca de terceiro só como compatibilidade (com a linha "As marcas citadas pertencem aos seus donos. Compatibilidade,
   sem vínculo oficial.") e nada de número, cliente, projeto ou certificação inventados. Nada de WhatsApp nem telefone.
-- No fim, a seção `## Fontes`, com o link de cada fonte usada no texto (cada item com `[Nome, ano](https://…)`).
+- No fim, a seção `## Fontes`, com o link de cada fonte usada no texto (cada item com `[Nome, ano](https://…)`), e a
+  `:::chamada` logo antes dela (DEC-238; o montador confere).
 
 ## As 10 peças
 

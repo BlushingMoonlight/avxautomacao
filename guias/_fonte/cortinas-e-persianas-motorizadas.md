@@ -72,6 +72,9 @@ Em Cortinas & Persianas, o AVX-Curtain faz a integração silenciosa com trilhos
 :::cartao-de-guia automacao-sem-obra
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [PNNL/DOE Building America Solution Center, Window Attachments](https://basc.pnnl.gov/resource-guides/window-attachments-solar-control-and-energy-efficiency)
@@ -80,6 +83,3 @@ Em Cortinas & Persianas, o AVX-Curtain faz a integração silenciosa com trilhos
 - [Idec, pesquisa do Inmetro sobre cordões de cortina, 2016](https://idec.org.br/em-acao/em-foco/pesquisa-do-inmetro-avalia-riscos-de-cordes-de-cortina-para-criancas-participe)
 - [Connectivity Standards Alliance, Matter Arrives, 2022](https://csa-iot.org/newsroom/matter-arrives/)
 - [Connectivity Standards Alliance, Matter 1.5, 2025](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/)
-
-:::chamada
-:::

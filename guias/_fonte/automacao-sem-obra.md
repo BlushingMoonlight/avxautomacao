@@ -70,6 +70,9 @@ Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciado
 :::cartao-de-guia o-que-e-automacao-residencial
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Intelbras, manual do interruptor EWS 101 I, 2026](https://backend.intelbras.com/sites/default/files/2026-02/Manual_EWS_101I_01-26_site.pdf)
@@ -78,6 +81,3 @@ Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciado
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Ministério do Trabalho e Emprego, NR-10, texto vigente](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10-atualizada-2019-1.pdf)
 - [Teletime, Anatel tira do mercado 1,3 milhão de produtos irregulares, 2026](https://teletime.com.br/27/04/2026/anatel-produtos-irregulares-1-3-milhao/)
-
-:::chamada
-:::

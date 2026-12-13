@@ -70,11 +70,11 @@ Na AVX, a Iluminação usa o AVX-Dimmer para o ajuste de intensidade e o AVX-RGB
 :::cartao-de-guia automacao-no-projeto-de-arquitetura
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [DOE/PNNL, Dimming LEDs with Phase-Cut Dimmers, 2013](https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/2013_gateway_dimming.pdf)
 - [Inmetro, cartilha Lâmpada LED](https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/publicacoes/cartilhas/lampadaled.pdf)
 - [CIE, Position Statement on Non-Visual Effects of Light, 2ª edição, 2019](https://cie.co.at/node/4002)
-
-:::chamada
-:::
