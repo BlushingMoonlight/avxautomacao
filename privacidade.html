@@ -54,7 +54,7 @@
     <p class="eyebrow">Legal<span class="dot">.</span></p>
     <div class="regua" aria-hidden="true"></div>
     <h1>Política de Privacidade</h1>
-    <p class="versao">Versão 2026-12-v9 · Vigente a partir de 9 de dezembro de 2026</p>
+    <p class="versao">Versão 2026-12-v10 · Vigente a partir de 13 de dezembro de 2026</p>
   </div>
 
   <div class="doc-grade">
@@ -110,7 +110,7 @@
       <section id="formulario" aria-labelledby="t3">
         <h2 id="t3">3. O formulário de contato</h2>
         <p>Quando você toca em enviar, o formulário vai <strong>direto à assistente virtual da AVX</strong>, a Maria Luísa (logo abaixo), numa automação (n8n) dela, num servidor da Hostinger, no Brasil. A automação confere os campos e, primeiro, <strong>guarda o seu contato no cadastro dela, para a AVX</strong>: o nome, o e-mail, o telefone, o estado e a cidade, o assunto e a mensagem (com o resumo do catálogo, se houver) e de onde você veio. Depois, manda os seus dados <strong>por e-mail ao encarregado da AVX</strong> (seção 1), pelo Resend (seção 5), com o seu e-mail como endereço de resposta. Se chegarem contatos demais na mesma hora, o seu vai só por e-mail, sem entrar no cadastro. Por quanto tempo o contato fica está na seção 7. Os envios não ficam no histórico do n8n, nem os que dão certo nem os que dão erro. Para barrar abusos, a automação conta os envios da última hora só com o horário e um código (hash) do e-mail, do telefone e do endereço IP de quem enviou, que não mostra o dado e deixa de contar depois de uma hora; o mesmo e-mail, telefone ou endereço pode enviar até 3 vezes por hora.</p>
-        <p>De onde você veio quer dizer só a página do site em que você enviou o formulário, o endereço do site que trouxe você até ela (sem o resto do link) e, quando o link tiver, o nome da campanha.</p>
+        <p>De onde você veio quer dizer só a página do site em que você entrou, o endereço do site que trouxe você até ela (sem o resto do link) e, quando o link tiver, o nome da campanha. O site guarda isso só na aba aberta até você enviar o formulário (seção 8).</p>
         <p>Se uma das duas etapas falhar, a outra segue, e você vê que o contato foi recebido. Só se as duas falharem você vê um aviso de erro no site e pode enviar de novo. A falha é avisada só com o nome da etapa, sem os seus dados.</p>
         <p>Até a versão 2026-12-v8, o formulário ia primeiro a uma automação (n8n) da própria AVX, que guardava o contato no cadastro de clientes da AVX, mandava o e-mail ao sac@avxautomacao.com.br e passava o contato à assistente virtual. Desde a versão 2026-12-v9, nenhum contato novo passa por ela.</p>
         <p>Os contatos enviados antes da versão 2026-12-v3 passavam por uma automação operada pela <strong>RXSync</strong>, que guardava um aviso com os dados (o telefone só com os 4 últimos dígitos) na área de administração do sistema dela, usada só pelo encarregado da AVX. Esses avisos <strong>já foram apagados</strong>, em 1 de dezembro de 2026, e nenhum contato passa mais pela RXSync.</p>
@@ -174,6 +174,7 @@
               <tr><td>E-mails trocados com os endereços @avxautomacao.com.br (enviados e recebidos, como os do sac@ e do privacidade@)</td><td>Até 30 dias no Resend, que os apaga automaticamente depois disso: é o prazo de guarda dos e-mails e dos registros no plano do Resend, conferido na página de preços do Resend em 1 de dezembro de 2026. Nesse prazo, quem os lê é o encarregado da AVX, no painel do Resend. Se você contratar um projeto, o que for necessário para ele passa a seguir o contrato.</td></tr>
               <tr><td>Google Analytics</td><td>Até 2 meses, conforme a configuração de retenção da AVX no Google Analytics. Os relatórios agregados, sem identificar ninguém, podem ser mantidos depois disso.</td></tr>
               <tr><td>Escolhas do catálogo e sua escolha no aviso de cookies</td><td>No seu navegador, até você apagar os dados do site ou recomeçar o projeto.</td></tr>
+              <tr><td>A origem da visita, no seu navegador (seção 8)</td><td>Só na aba aberta: some ao fechar a aba.</td></tr>
             </tbody>
           </table>
         </div>
@@ -187,6 +188,7 @@
           <li><strong>Google Analytics (medição de audiência), só se você tocar em “Aceitar”</strong> no aviso de cookies. Antes disso, o script do Google não é carregado e nada é enviado. Depois do aceite, grava cookies próprios (como <code>_ga</code>) e envia ao Google os dados de navegação da seção 2;</li>
           <li><strong>Sua escolha no aviso de cookies</strong>: o navegador guarda se você aceitou ou recusou a medição, para não perguntar de novo (necessário, sem dado pessoal);</li>
           <li><strong>As escolhas do catálogo</strong>: guardadas no navegador para você continuar o projeto (necessário para o catálogo funcionar). O resumo levado ao formulário fica só na aba aberta e some depois de usado;</li>
+          <li><strong>A origem da visita</strong>: a página em que você entrou, o site que trouxe você e a campanha, guardados só nesta aba, para o pedido de contato (necessário para o formulário dizer de onde você veio, seção 3); sem cookie e sem envio ao Google, e some ao fechar a aba;</li>
           <li><strong>Fontes</strong>: servidas pelo próprio site, sem nenhum serviço de terceiros.</li>
         </ul>
         <p>Não usamos cookies para publicidade nem para criar perfis de comportamento para terceiros. O site funciona normalmente sem o Google Analytics.</p>

@@ -10,6 +10,7 @@ on:
     paths:
       - 'guias/**'
       - 'index.html'
+      - 'catalogo.html'
       - 'assets/guias.css'
       - 'assets/site.css'
       - 'assets/design/**'

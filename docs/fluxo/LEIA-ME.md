@@ -57,5 +57,6 @@ A 2 fecha o acabamento, com os mesmos toques:
 - vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Outro" pelo do AVX-CamLift, "Parceria
   Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;
 - a origem que vai à Maria é a do começo da visita (a página onde a pessoa entrou, o site que a trouxe e a campanha),
-  guardada só na aba do navegador pelo Início e pelo simulador; vindo de um guia, a página é a do guia. Os campos que a
-  Maria recebe não mudam.
+  guardada só na aba do navegador pelo Início e pelo simulador, sem cookie e sem envio ao Google, e some ao fechar a
+  aba; vindo de um guia, a página é a do guia. Os campos que a Maria recebe não mudam; a Política diz isso desde a
+  versão 2026-12-v10.
