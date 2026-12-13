@@ -66,6 +66,9 @@ A AVX tem duas certificações: ISO 9001 e ISO 27001. Entre as normas e os méto
 :::cartao-de-guia casa-que-funciona-sem-internet
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
@@ -76,6 +79,3 @@ A AVX tem duas certificações: ISO 9001 e ISO 27001. Entre as normas e os méto
 - [Ministério do Trabalho e Emprego, NR-10, texto vigente](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-10-atualizada-2019-1.pdf)
 - [UDESC, material de avaliação de conformidade de instalações elétricas de baixa tensão](https://udesc.br/arquivos/udesc/id_cpmenu/9731/certificacao_IEBT_17218295588555_9731.pdf)
 - [Lei nº 13.709/2018 (LGPD), Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
-
-:::chamada
-:::

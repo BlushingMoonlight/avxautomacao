@@ -8,7 +8,8 @@
 //     pergunta) com pelo menos 44 px de altura (os links dentro do texto corrido não contam);
 //   - cada link do índice ("Neste guia") leva a um título que existe; os dados estruturados abrem como JSON;
 //   - nas perguntas da página inicial: tantas perguntas quanto o FAQPage, e a pergunta abre e fecha com um toque;
-//   - nenhum guia roda JavaScript (a regra de segurança da página não deixa) e nada é pedido fora do site.
+//   - nenhum guia roda JavaScript (a regra de segurança da página não deixa) e nada é pedido fora do site;
+//   - a origem do pedido (DEC-238): do guia, do link do PDF e passando pelo simulador até o formulário.
 // Os rascunhos também são testados (eles existem como página, com noindex). As fotos ficam na pasta de saída.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -117,6 +118,63 @@ for (const [w, h] of LARGURAS) {
   await ctx.close();
 }
 ok(`as perguntas frequentes da página inicial: ${LARGURAS.map(l => l[0]).join(', ')} px`);
+
+// A origem do pedido (DEC-238): de um guia, de um PDF ou passando pelo simulador até o formulário, a origem que chega à
+// Maria é a do começo da visita, e o link do PDF já escolhe o tipo. O envio não sai daqui: a página recebe um "ok"
+// falso, e o teste lê o que iria. Dados inventados.
+async function enviar(page) {
+  const enviado = new Promise(ok => page.route(u => !u.toString().startsWith(BASE), r => {
+    const q = r.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' };
+    if (!/\/webhook\//.test(q.url())) return r.abort();
+    if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    ok(JSON.parse(q.postData() || '{}'));
+    return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '{"ok":true}' });
+  }));
+  await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
+  await page.fill('#cf-name', 'Pessoa de Teste');
+  await page.fill('#cf-email', 'teste@exemplo.com');
+  await page.fill('#cf-message', 'Mensagem de teste.');
+  await page.click('#form-submit');
+  return Promise.race([enviado, new Promise(ok => setTimeout(() => ok(null), 8000))]);
+}
+const comparar = (nome, dados, esperado) => {
+  if (!dados) return falha(`${nome}: o formulário não enviou`);
+  for (const [k, v] of Object.entries(esperado)) {
+    const atual = k === 'subject' ? dados.subject : (dados.origem || {})[k];
+    if (atual !== v) falha(`${nome}: ${k} chegou "${atual}", e o esperado é "${v}"`);
+  }
+};
+{
+  const guia = guias.find(g => !fs.readFileSync(path.join(raiz, g, 'index.html'), 'utf8').includes('faixa-rascunho')) || guias[0];
+  // 1. Do guia ao Início, pelo "Iniciar Projeto" da chamada
+  let ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage();
+  await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
+  await page.goto(BASE + guia, { waitUntil: 'load' });
+  await Promise.all([page.waitForURL(/#contato$/), page.click('.p-chamada .botao')]);
+  comparar(`a origem vinda do guia ${guia}`, await enviar(page), { pagina: guia, referrer: '', utm_campaign: '', subject: 'projeto-residencial' });
+  await ctx.close();
+  // 2. O link do PDF do AVX-CamLift: o tipo "Outro" e a campanha
+  ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); page = await ctx.newPage();
+  await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
+  await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-camlift#contato', { waitUntil: 'load' });
+  comparar('o link do PDF do AVX-CamLift', await enviar(page), { pagina: '/', utm_source: 'material', utm_medium: 'pdf', utm_campaign: 'material-camlift', subject: 'outro' });
+  await ctx.close();
+  // 3. O link do PDF dos arquitetos, passando pelo simulador: a campanha fica, e o resumo escolhe o tipo
+  ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); page = await ctx.newPage();
+  await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
+  await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-arquiteto', { waitUntil: 'load' });
+  if (await page.inputValue('#cf-subject') !== 'parceria-arquiteto') falha('o link do PDF dos arquitetos não escolheu "Parceria Arquiteto / Designer"');
+  await page.goto(BASE + '/catalogo.html', { waitUntil: 'load' });
+  await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
+  await page.fill('#new-room-input', 'Sala');
+  await page.click('#create-room-btn');
+  await page.locator('.sim-item [data-acao="somar"]').first().dispatchEvent('click');   // a barra fixa do fim pode cobrir o botão a 390 px
+  await page.click('#open-budget-btn');
+  await Promise.all([page.waitForURL(/index\.html#contato$/), page.click('#proposal-btn')]);
+  comparar('a origem passando pelo simulador', await enviar(page), { pagina: '/', utm_campaign: 'material-arquiteto', subject: 'projeto-residencial' });
+  await ctx.close();
+  ok('a origem do pedido: do guia, do link do PDF e passando pelo simulador');
+}
 
 for (const f of [...new Set(fora)]) falha(`pedido fora do site: ${f}`);
 await browser.close(); servidor.close();

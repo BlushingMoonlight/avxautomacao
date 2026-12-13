@@ -177,6 +177,8 @@ function paginaGuia(g, ctx) {
   soltar();
   if (cab.perguntas.length && !usadas.has('perguntas')) throw new Error(`${g.arquivo}: há perguntas no cabeçalho, mas falta a peça :::perguntas (o Google só aceita as perguntas que aparecem na página)`);
   if (!usadas.has('chamada')) throw new Error(`${g.arquivo}: falta a peça :::chamada`);
+  // A chamada vem antes das Fontes (DEC-238): quem leu até o fim acha o "Iniciar Projeto" sem passar pela lista de links.
+  if (/^## Fontes$/m.test(g.corpo) && g.corpo.search(/^:::chamada$/m) > g.corpo.search(/^## Fontes$/m)) throw new Error(`${g.arquivo}: a peça :::chamada vem antes da seção "## Fontes" (DEC-238)`);
   if (new Set(h2.map(h => h.id)).size !== h2.length) throw new Error(`${g.arquivo}: dois títulos ## iguais (a âncora do índice fica repetida)`);
   const rel = cab.relacionados.filter(ve);
   for (const r of cab.relacionados) if (!ctx.porEndereco.has(r)) throw new Error(`${g.arquivo}: relacionado "${r}" não existe`);

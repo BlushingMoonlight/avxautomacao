@@ -64,12 +64,12 @@ Em AI Security, o AVX-MMWave é um radar de alta precisão que detecta respiraç
 :::cartao-de-guia casa-que-funciona-sem-internet
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Lei nº 13.709/2018 (LGPD), Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
 - [Constituição Federal, Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm)
 - [Código Civil, Lei nº 10.406/2002, Planalto](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm)
 - [Connectivity Standards Alliance, Matter 1.5, 2025](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/)
-
-:::chamada
-:::

@@ -36,7 +36,7 @@ antes da primeira rolagem; a ordem de página de venda (promessa, prova, como fu
 preço); o formulário com 7 campos, 3 obrigatórios; 5 toques do Início, de um guia ou de um PDF até o pedido enviado (8 a
 9 pelo simulador, que é opcional).
 
-As etapas 0 e 1 estão concluídas. A 0 não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o
+As três etapas estão concluídas. A 0 não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o
 Google, o Analytics e o Ads leem em cada página (o Analytics continua só depois do aceite dos cookies) e recusa o que
 mudar sem querer; a Política e os Termos mudam só de acabamento, sem mudar o texto. A 1 deixa o caminho igual e
 ajusta como ele se lê:
@@ -48,5 +48,15 @@ ajusta como ele se lê:
 - com o aviso de cookies aberto ou a barra do fim do simulador na tela, o campo com foco rola para cima deles; o aviso
   e a escolha dos cookies não mudam.
 
-O que a etapa 2 muda no caminho (o tipo do pedido já escolhido pelo link de cada PDF; a origem do pedido mantida quando
-a pessoa vem de um guia ou passa pelo simulador; o pedido sem aparelhos recusado no simulador) entra aqui no PR dela.
+A 2 fecha o acabamento, com os mesmos toques:
+
+- no guia, a chamada ("Iniciar Projeto") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
+  abre, e o caminho é só "‹ Guias", que volta à lista;
+- no simulador, o "Excluir ambiente" fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
+  confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;
+- vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Outro" pelo do AVX-CamLift, "Parceria
+  Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;
+- a origem que vai à Maria é a do começo da visita (a página onde a pessoa entrou, o site que a trouxe e a campanha),
+  guardada só na aba do navegador pelo Início e pelo simulador, sem cookie e sem envio ao Google, e some ao fechar a
+  aba; vindo de um guia, a página é a do guia. Os campos que a Maria recebe não mudam; a Política diz isso desde a
+  versão 2026-12-v10.

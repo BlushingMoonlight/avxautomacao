@@ -64,6 +64,9 @@ Em Climatização, o AVX-RM integra o ar-condicionado por infravermelho, sem mex
 :::cartao-de-guia cortinas-e-persianas-motorizadas
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [EPE, Nota Técnica 030/2018: Uso de Ar Condicionado no Setor Residencial Brasileiro (cópia no ESMAP/Banco Mundial)](https://rise.esmap.org/data/files/library/brazil/Energy%20Efficiency/Brazil_Uso%20de%20Ar%20condicionado%20no%20Setor%20Residencial%20Brasileiro%20-%20contribui%C3%A7%C3%B5es%20para%20o%20avan%C3%A7o%20em%20efici%C3%AAncia%20energ%C3%A9tica.pdf)
@@ -72,6 +75,3 @@ Em Climatização, o AVX-RM integra o ar-condicionado por infravermelho, sem mex
 - [PNNL/DOE Building America Solution Center, Thermostat Controls](https://basc.pnnl.gov/resource-guides/thermostat-controls)
 - [ANEEL, Bandeiras Tarifárias](https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias)
 - [ANEEL, Perguntas frequentes sobre a Tarifa Branca, 2025](https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-branca/perguntas-frequentes-sobre-tarifa-branca)
-
-:::chamada
-:::

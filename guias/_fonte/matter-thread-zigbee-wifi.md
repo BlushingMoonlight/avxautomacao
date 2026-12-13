@@ -70,6 +70,9 @@ Na AVX, a Central de Controle (o AVX-Pro-Server) conversa com os aparelhos dentr
 :::cartao-de-guia casa-que-funciona-sem-internet
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Thread Group, Thread Benefits, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)
@@ -79,6 +82,3 @@ Na AVX, a Central de Controle (o AVX-Pro-Server) conversa com os aparelhos dentr
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [gov.br, Homologar produtos de telecomunicações (Anatel)](https://www.gov.br/pt-br/servicos/homologar-produtos-de-telecomunicacoes-anatel)
 - [Teletime, Wi-Fi na banda inferior de 6 GHz, 2026](https://teletime.com.br/13/08/2026/anatel-wi-fi-banda-inferior-6-ghz/)
-
-:::chamada
-:::

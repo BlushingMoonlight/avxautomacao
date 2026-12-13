@@ -596,7 +596,7 @@
     <div class="grupo" id="sim-ambientes-grupo" hidden>
       <p class="rotulo">Ambientes</p>
       <div class="sim-ambientes" id="sim-ambientes"></div>
-      <div class="site-acoes"><button class="botao" type="button" id="sim-clonar">Clonar ambiente</button><button class="botao botao--perigo" type="button" id="sim-excluir">Excluir ambiente</button></div>
+      <div class="site-acoes"><button class="botao" type="button" id="sim-clonar">Clonar ambiente</button></div>
     </div>
     <form class="sim-novo estado" id="sim-novo" novalidate>
       <div class="grupo" id="sim-vazio">
@@ -610,6 +610,8 @@
       </label>
       <button class="botao botao--principal" type="submit" id="create-room-btn">Criar ambiente</button>
     </form>
+    <!-- O perigoso no fim do grupo e separado (DEC-238): o "Excluir ambiente" depois de criar, longe do "Ver resumo" -->
+    <div class="site-acoes" id="sim-excluir-acoes" hidden><button class="botao botao--perigo" type="button" id="sim-excluir">Excluir ambiente</button></div>
     <div class="aviso aviso--alerta" id="sim-confirmar" role="alertdialog" aria-labelledby="sim-confirmar-titulo" aria-describedby="sim-confirmar-texto" hidden>
       <p class="aviso__texto"><b id="sim-confirmar-titulo"></b> <span id="sim-confirmar-texto"></span></p>
       <div class="site-acoes"><button class="botao botao--perigo" type="button" id="sim-confirmar-sim">Excluir</button><button class="botao" type="button" id="sim-confirmar-nao">Agora não</button></div>
@@ -844,7 +846,7 @@
     <button class="botao" type="button" id="pdf-btn">Baixar o resumo em PDF</button>
     <button class="botao botao--principal" type="button" id="proposal-btn">Solicitar proposta</button>
   </div>
-  <p class="texto-3" id="sim-pdf-erro" role="status"></p>
+  <p class="texto-3" id="sim-resumo-status" role="status"></p>
 </section>
 
 </main>
@@ -898,6 +900,23 @@
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.open){ menu.open=false; botao.focus(); } });
 })();
 
+/* ---------- a origem do pedido (DEC-238): a primeira página da visita, só o domínio do site que trouxe a pessoa e a
+   campanha do link, guardados só nesta aba (sessionStorage) até o envio do formulário. O mesmo bloco no Início e no
+   simulador, para a origem não se perder quando a pessoa passa pelo simulador. Vinda de um guia (que não tem
+   JavaScript), a página é a do guia. Um link novo com campanha passa por cima. ---------- */
+function avxOrigemAgora(){
+  const q=new URLSearchParams(location.search);
+  let pagina=location.pathname, referrer='';
+  try{ if(document.referrer){ const r=new URL(document.referrer); if(r.host===location.host) pagina=r.pathname; else referrer=r.hostname; } }catch(e){}
+  return {pagina,referrer,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
+}
+(function(){
+  try{
+    const o=avxOrigemAgora();
+    if(!sessionStorage.getItem('avxOrigem')||o.utm_source||o.utm_medium||o.utm_campaign) sessionStorage.setItem('avxOrigem',JSON.stringify(o));
+  }catch(e){}
+})();
+
 /* ---------- o simulador ---------- */
 (function(){
   const $=id=>document.getElementById(id);
@@ -932,6 +951,7 @@
     $('sim-vazio').hidden=tem;
     $('sim-novo').classList.toggle('estado',!tem);
     $('sim-ambientes-grupo').hidden=!tem;
+    $('sim-excluir-acoes').hidden=!tem;
     $('budget-float').hidden=!tem;
     // A ação principal: criar o primeiro ambiente; depois, ver o resumo
     $('create-room-btn').classList.toggle('botao--principal',!tem);
@@ -1034,6 +1054,8 @@
   function voltar(e){ if(e) e.preventDefault(); $('resumo').hidden=true; $('montagem').hidden=false; $('montagem').scrollIntoView(); }
 
   function pedirProposta(){
+    // Sem aparelhos, não há o que propor: o pedido não sai e a pessoa vê o porquê (DEC-238)
+    if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de solicitar a proposta.'; return; }
     gtag('event','request_proposal_form',{ 'event_category':'ecommerce', 'event_label':currentRoom||'Geral' });
     try{ sessionStorage.setItem('avxProjectSummary', resumoTexto()); }catch(e){}
     window.location.href='index.html#contato';
@@ -1055,8 +1077,8 @@
     return new Promise((ok,erro)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload=ok; s.onerror=erro; document.head.appendChild(s); });
   }
   function gerarPDF(){
-    const b=$('pdf-btn'); b.setAttribute('aria-busy','true'); b.disabled=true; $('sim-pdf-erro').textContent='';
-    carregarJsPDF().then(gerarPDFAgora).catch(()=>{ $('sim-pdf-erro').textContent='Não foi possível gerar o PDF. Confira a conexão e tente de novo.'; }).finally(()=>{ b.removeAttribute('aria-busy'); b.disabled=false; });
+    const b=$('pdf-btn'); b.setAttribute('aria-busy','true'); b.disabled=true; $('sim-resumo-status').textContent='';
+    carregarJsPDF().then(gerarPDFAgora).catch(()=>{ $('sim-resumo-status').textContent='Não foi possível gerar o PDF. Confira a conexão e tente de novo.'; }).finally(()=>{ b.removeAttribute('aria-busy'); b.disabled=false; });
   }
   function gerarPDFAgora(){
     const { jsPDF }=window.jspdf; const doc=new jsPDF();

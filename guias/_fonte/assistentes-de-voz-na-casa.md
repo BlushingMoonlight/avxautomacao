@@ -70,6 +70,9 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 :::cartao-de-guia matter-thread-zigbee-wifi
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Google, How Google Assistant is designed for your privacy](https://support.google.com/assistant/answer/11091714?hl=en)
@@ -81,6 +84,3 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 - [Amazon Developer, Understand Smart Home Matter Support](https://developer.amazon.com/en-US/docs/alexa/smarthome/matter-support.html)
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Lei nº 13.709/2018 (LGPD), Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
-
-:::chamada
-:::

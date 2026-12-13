@@ -71,6 +71,9 @@ A AVX liga Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI S
 :::perguntas
 :::
 
+:::chamada
+:::
+
 ## Fontes
 
 - [Target Normas, NBR 16264: cabeamento estruturado residencial, 2014](https://www.normas.com.br/visualizar/artigo-tecnico/2181/nbr-16264-cabeamento-estruturado-residencial)
@@ -79,6 +82,3 @@ A AVX liga Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI S
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Home Assistant, Classifying the Internet of Things, 2016](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)
 - [Teletime, internet em 93% dos domicílios (IBGE, PNAD Contínua TIC), 2025](https://teletime.com.br/24/07/2025/internet-chega-a-93-dos-domicilios-mas-51-milhoes-de-lares-seguem-offline/)
-
-:::chamada
-:::
