@@ -65,20 +65,23 @@ export function ler(f) {
     /localStorage\.getItem\('avxConsent'\) === 'granted'\) avxCarregarGA\(\)/.test(tudo) ? 'carrega ao abrir só com o aceite guardado' : 'sem a leitura do aceite guardado',
   ] : [];
   const ids = [...new Set([s, ...scripts.map(a => fs.readFileSync(a, 'utf8'))].join('\n').match(/\b(G-[A-Z0-9]{6,}|AW-\d{6,}|GTM-[A-Z0-9]{4,})\b/g) || [])].sort();
-  const imagens = [...s.matchAll(/<img\b[^>]*>/gi)].map(m => ({ src: attr(m[0], 'src'), largura: attr(m[0], 'width'), altura: attr(m[0], 'height'), alt: attr(m[0], 'alt') }));
+  const imagens = [...s.matchAll(/<img\b[^>]*>/gi)].map(m => ({ src: attr(m[0], 'src'), largura: attr(m[0], 'width'), altura: attr(m[0], 'height'), alt: attr(m[0], 'alt'), versoes: attr(m[0], 'srcset') }));
   // o peso: o HTML e o que ele carrega do próprio site (estilo, script, imagem, ícone e fonte pré-carregada; as fontes
   // do fontes.css contam pelo arquivo de estilo, não pelos .woff2, que o navegador baixa só os usados)
   const carrega = new Set();
   for (const m of s.matchAll(/<(?:link|script|img|source)\b[^>]*>/gi)) {
     const t = m[0], rel = attr(t, 'rel') || '';
     if (/^<link/i.test(t) && !/stylesheet|preload|icon/.test(rel)) continue;
-    for (const u of [attr(t, 'href'), attr(t, 'src'), ...(attr(t, 'srcset') || '').split(',').map(x => x.trim().split(/\s+/)[0])]) { const a = local(u, f); if (a) carrega.add(a); }
+    for (const u of [attr(t, 'href'), attr(t, 'src')]) { const a = local(u, f); if (a) carrega.add(a); }
+    // das versões da mesma imagem por tamanho de tela (srcset), o navegador baixa uma só: conta a mais pesada
+    const versoes = (attr(t, 'srcset') || attr(t, 'imagesrcset') || '').split(',').map(x => local(x.trim().split(/\s+/)[0], f)).filter(Boolean);
+    if (versoes.length) carrega.add(versoes.sort((x, y) => fs.statSync(y).size - fs.statSync(x).size)[0]);
   }
   const pesoKB = Math.round(([...carrega].reduce((n, a) => n + fs.statSync(a).size, 0) + Buffer.byteLength(s)) / 102.4) / 10;
   return {
     seo: { titulo: (s.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]?.trim() ?? null, descricao: meta('description'),
       canonical: canon ? attr(canon, 'href') : null, robots: meta('robots'), og, dados: ld, titulos, marcas, eventos, ids, aceite,
-      imagens: imagens.map(i => `${i.src} ${i.largura}x${i.altura} alt="${i.alt ?? ''}"`) },
+      imagens: imagens.map(i => `${i.src}${i.versoes ? ' versoes="' + i.versoes + '"' : ''} ${i.largura}x${i.altura} alt="${i.alt ?? ''}"`) },
     imagens, pesoKB,
   };
 }

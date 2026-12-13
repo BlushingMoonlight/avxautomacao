@@ -94,7 +94,7 @@ p { margin: 0; }
 
 /* A chamada única, a sequência depois do formulário e a assinatura */
 .chamada {
-  display: inline-flex; align-items: center; align-self: flex-start;
+  display: inline-flex; align-items: center; align-self: flex-start; min-height: var(--alvo); /* 44 px também no celular (DEC-238) */
   padding: var(--espaco-material-2) var(--espaco-material-3); background: var(--acento); color: var(--texto-sobre-acento); border-radius: var(--raio-1);
   font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-botao); text-transform: uppercase; font-weight: var(--peso-forte);
   text-decoration: none;

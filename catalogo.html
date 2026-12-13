@@ -1111,6 +1111,18 @@ function avxConsent(grant){
   document.body.classList.remove('cookie-aberto');
 }
 function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); document.body.classList.add('cookie-aberto'); } }
+/* O foco nunca fica atrás do que está preso embaixo da tela: o aviso de cookies e a barra do fim do simulador
+   (WCAG 2.4.11). Só a rolagem muda; o aviso, o texto e o consentimento ficam iguais. */
+(function(){
+  function cobre(){ let h=0; document.querySelectorAll('.cookie, .sim-fim').forEach(function(el){ const r=el.getBoundingClientRect(); if(r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h=Math.max(h, innerHeight - r.top); }); return h; }
+  document.addEventListener('focusin', function(e){
+    const el=e.target; if(!el.getBoundingClientRect || el.closest('.cookie, .sim-fim')) return;
+    requestAnimationFrame(function(){
+      const h=cobre(), r=el.getBoundingClientRect(), limite=innerHeight - h - 16;
+      if(h && r.bottom > limite) window.scrollBy({ top: r.bottom - limite, behavior: 'instant' });
+    });
+  });
+})();
 (function(){
   document.getElementById('ck-decline')?.addEventListener('click',()=>avxConsent(false));
   document.getElementById('ck-accept')?.addEventListener('click',()=>avxConsent(true));
