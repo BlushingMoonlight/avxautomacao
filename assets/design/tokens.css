@@ -51,6 +51,7 @@
   --peso-normal: 400;
   --peso-medio: 500;
   --peso-forte: 600;
+  --peso-leitura: 400;       /* o texto longo dos guias e dos documentos legais (DEC-238; era 300, o --peso-leve) */
   /* A escala (o menor é 12 px, o piso da conferência) */
   --letra-rotulo: .75rem;    /* 12 px: rótulos e eyebrows, sempre com letter-spacing largo */
   --letra-pequena: .875rem;  /* 14 px */

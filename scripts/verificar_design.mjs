@@ -8,7 +8,11 @@
 // - o material de vendas (material/, DEC-177), a folha e as páginas, também só com tokens;
 // - o estilo do site (assets/site.css, DEC-234), também só com tokens;
 // - os guias (guias/, DEC-203): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
-//   componentes e nenhum estilo dentro da página.
+//   componentes e nenhum estilo dentro da página;
+// - a Política e os Termos (DEC-238): a folha assets/documento.css só com tokens, e as páginas com os tokens, os
+//   componentes e nenhum estilo dentro do documento;
+// - o peso da letra só pelos tokens (--peso-*), e o texto longo dos guias e dos documentos legais em --peso-leitura
+//   (400, DEC-238).
 // Como rodar: node scripts/verificar_design.mjs (a Action "Conferir pull request" roda em todo PR).
 import fs from 'node:fs'; import path from 'node:path';
 let erros = 0;
@@ -61,6 +65,8 @@ for (const [k, v] of Object.entries(raiz).filter(([k]) => k.startsWith('--letra-
 // O letter-spacing só na escala fechada da marca (CLAUDE.md).
 const ESCALA = ['-.025em', '.02em', '.1em', '.2em', '.26em'];
 for (const [k, v] of Object.entries(raiz).filter(([k]) => k.startsWith('--ls-'))) if (!ESCALA.includes(v)) erro(`${TOKENS}: ${k} (${v}) fora da escala ${ESCALA.join(', ')}`);
+// O texto longo (DEC-238): o peso de leitura é 400.
+if (raiz['--peso-leitura'] !== '400') erro(`${TOKENS}: --peso-leitura é o peso do texto longo dos guias e dos documentos legais: 400 (DEC-238)`);
 if (parseFloat(raiz['--alvo']) < 44) erro(`${TOKENS}: --alvo abaixo de 44 px`);
 const movimento = tokens.match(/prefers-reduced-motion: reduce\)\s*\{\s*:root\s*\{([\s\S]*?)\}/);
 const tempos = movimento ? [...movimento[1].matchAll(/(--tempo-[\w-]+)\s*:\s*([^;]+);/g)] : [];
@@ -86,7 +92,20 @@ for (const f of paginasDeGuia) {
   if (/<style|style="/.test(s)) erro(`${f}: estilo dentro da página; o estilo dos guias fica só no ${GUIAS_CSS}`);
   if (!/<html lang="pt-BR" data-superficie="site">/.test(s)) erro(`${f}: o guia é do site, só no escuro (data-superficie="site", DEC-143)`);
 }
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
+// A Política e os Termos (DEC-238): o estilo só pela folha deles, só com tokens; o documento não muda por estilo.
+const DOCUMENTO_CSS = 'assets/documento.css', DOCUMENTOS = ['privacidade.html', 'termos.html'];
+for (const f of DOCUMENTOS.filter(d => fs.existsSync(d))) {
+  const s = fs.readFileSync(f, 'utf8'), folhasDaPagina = [...s.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
+  if (folhasDaPagina.join(' ') !== 'assets/fontes/fontes.css assets/design/tokens.css assets/design/componentes.css assets/site.css assets/documento.css') erro(`${f}: o documento legal carrega, nesta ordem, fontes.css, tokens.css, componentes.css, site.css e documento.css (DEC-238)`);
+  if (/<style|style="/.test(s)) erro(`${f}: estilo dentro do documento; o estilo fica só no ${DOCUMENTO_CSS}`);
+}
+// O texto longo: os parágrafos e as listas dos guias e dos documentos legais em --peso-leitura (DEC-238).
+for (const [f, sel] of [[GUIAS_CSS, /\.leitura p, \.leitura li\s*\{([^}]*)\}/], [DOCUMENTO_CSS, /\.doc p,\s*\.doc li\s*\{([^}]*)\}/]]) {
+  if (!fs.existsSync(f)) continue;
+  const r = fs.readFileSync(f, 'utf8').match(sel);
+  if (!r || !/font-weight:\s*var\(--peso-leitura\)/.test(r[1])) erro(`${f}: o texto longo (parágrafos e listas) usa font-weight: var(--peso-leitura) (DEC-238)`);
+}
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...(fs.existsSync(DOCUMENTO_CSS) ? [[DOCUMENTO_CSS, fs.readFileSync(DOCUMENTO_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];
@@ -95,6 +114,7 @@ for (const [f, css0] of folhas) {
   for (const m of css.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab)\(/gi)) erro(`${f}: cor solta (${m[0]}); use um token de tokens.css`);
   for (const m of css.matchAll(/(?:^|[;{\s])font\s*:\s*([^;}]+)/g)) if (m[1].trim() !== 'inherit') erro(`${f}: o atalho font: com valor solto (${m[1].trim()}); use font: inherit e os tokens`);
   for (const m of css.matchAll(/font-size\s*:\s*([^;}]+)/g)) if (!/^(var\(--letra-[\w-]+\)|inherit)$/.test(m[1].trim())) erro(`${f}: font-size fora dos tokens (${m[1].trim()})`);
+  for (const m of css.matchAll(/font-weight\s*:\s*([^;}]+)/g)) if (!/^(var\(--peso-[\w-]+\)|inherit)(\s*!important)?$/.test(m[1].trim())) erro(`${f}: font-weight fora dos tokens (${m[1].trim()})`);
   for (const m of css.matchAll(/letter-spacing\s*:\s*([^;}]+)/g)) if (!/^var\(--ls-[\w-]+\)$/.test(m[1].trim())) erro(`${f}: letter-spacing fora dos tokens (${m[1].trim()})`);
   for (const m of css.matchAll(/(?:transition|animation)[\w-]*\s*:\s*([^;}]+)/g)) if (/\d+m?s\b/.test(m[1].replace(/var\([^)]*\)/g, ''))) erro(`${f}: tempo de animação fora dos tokens (${m[1].trim()})`);
 }
@@ -112,5 +132,5 @@ for (const f of prototipos) {
   if (sitemap.includes(url.replace(/index\.html$/, ''))) erro(`${f}: protótipo no sitemap.xml`);
   if (!/assets\/design\/tokens\.css"/.test(s) || !/assets\/design\/componentes\.css"/.test(s)) erro(`${f}: o protótipo carrega tokens.css e componentes.css`);
 }
-console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste no escuro, ${prototipos.length} protótipo(s), ${materiais.length} material(is) e ${paginasDeGuia.length} página(s) de guia, só tokens.`);
+console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste no escuro, ${prototipos.length} protótipo(s), ${materiais.length} material(is), ${paginasDeGuia.length} página(s) de guia e os documentos legais, só tokens.`);
 process.exit(erros ? 1 : 0);
