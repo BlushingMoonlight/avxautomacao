@@ -5,6 +5,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
 import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
+import { conferir as conferirSeo } from './seo.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
@@ -333,6 +334,9 @@ try {
     if (new Date(g.cab['revisado-em'] + 'T12:00:00Z') < seisMeses) aviso(`${g.arquivo}: revisado em ${g.cab['revisado-em']}, há mais de 6 meses; confira os números e as fontes e mude revisado-em`);
   }
 } catch (e) { erro(`guias: ${e.message}`); }
+// O conferidor de SEO (DEC-238): o que o Google, o Analytics e o Ads leem e o peso de cada página, iguais à referência
+// (scripts/seo_referencia.json); mudou de propósito, grave de novo (node scripts/seo.mjs --gravar) e diga no PR.
+{ const r = conferirSeo(); for (const m of r.erros) erro('SEO: ' + m); for (const m of r.avisos) aviso('SEO: ' + m); if (!r.erros.length) console.log('SEO: tudo igual à referência.'); }
 if (avisos) console.log(`⚠️ ${avisos} aviso(s) (não bloqueiam).`);
 console.log(erros ? `${erros} problema(s).` : `Tudo certo (${htmls.length} páginas).`);
 process.exit(erros ? 1 : 0);
