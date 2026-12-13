@@ -1,0 +1,3061 @@
+{
+ "sobre": "Gerado por node scripts/seo.mjs --gravar (DEC-238). Nunca edite à mão.",
+ "sitemap": [
+  "https://avxautomacao.com.br/",
+  "https://avxautomacao.com.br/catalogo.html",
+  "https://avxautomacao.com.br/privacidade.html",
+  "https://avxautomacao.com.br/termos.html",
+  "https://avxautomacao.com.br/guias/",
+  "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/",
+  "https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/",
+  "https://avxautomacao.com.br/guias/automacao-sem-obra/",
+  "https://avxautomacao.com.br/guias/cameras-seguranca-e-privacidade/",
+  "https://avxautomacao.com.br/guias/casa-de-praia-e-segunda-residencia/",
+  "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
+  "https://avxautomacao.com.br/guias/climatizacao-e-energia/",
+  "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/",
+  "https://avxautomacao.com.br/guias/cortinas-e-persianas-motorizadas/",
+  "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/",
+  "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
+  "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/",
+  "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/"
+ ],
+ "paginas": {
+  "catalogo.html": {
+   "seo": {
+    "titulo": "AVX | Configure seu Projeto de Automação Bespoke",
+    "descricao": "Simulador de projeto AVX: defina os ambientes, escolha os dispositivos de automação e gere um resumo do seu projeto em PDF ou envie para nossa equipe.",
+    "canonical": "https://avxautomacao.com.br/catalogo.html",
+    "robots": "index, follow, max-image-preview:large",
+    "og": {
+     "og:type": "website",
+     "og:locale": "pt_BR",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/catalogo.html",
+     "og:title": "AVX | Configure seu Projeto de Automação Bespoke",
+     "og:description": "Monte seu projeto de automação por ambiente e receba uma proposta sob medida.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "AVX | Configure seu Projeto de Automação Bespoke",
+     "twitter:description": "Monte seu projeto de automação por ambiente e receba uma proposta sob medida.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "twitter:image:alt": "AVX — Automação Residencial Bespoke"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Catálogo AVX — Linha de Automação Bespoke",
+      "description": "Linha completa de dispositivos de automação residencial AVX: iluminação, elétrica, climatização, cortinas, multimídia e segurança com IA.",
+      "numberOfItems": 33,
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Pro-Server",
+         "description": "O maestro do ecossistema. Processamento dedicado, IA e segurança de dados.",
+         "category": "Central de Controle",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-server"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-RGBW",
+         "description": "Crie atmosferas imersivas, de cenas vibrantes ao relaxamento profundo.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rgbw"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Touchpad 1",
+         "description": "Design em vidro de cristal. Acabamento premium, 1 zona tátil.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-1"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Touchpad 2",
+         "description": "Design em vidro de cristal. Acabamento premium, 2 zonas táteis.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-2"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Touchpad 3",
+         "description": "Design em vidro de cristal. Acabamento premium, 3 zonas táteis.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-3"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Touchpad 4",
+         "description": "Design em vidro de cristal. Acabamento premium, 4 zonas táteis.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-touchpad-4"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Dimmer",
+         "description": "Conforto visual. Ajuste preciso de intensidade para cenas perfeitas.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dimmer"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Plus-1",
+         "description": "Automação invisível. Módulo micro de 1 canal para retrofit.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-1"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Plus-2",
+         "description": "Automação invisível. Módulo micro de 2 canais para retrofit.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-plus-2"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 10,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Pro-4",
+         "description": "Solução profissional. Módulo robusto de 4 canais para trilho DIN.",
+         "category": "Iluminação",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-pro-4"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 11,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Socket & Touch 1",
+         "description": "Design unificado. Tomada inteligente + 1 tecla touch.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-1"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 12,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Socket & Touch 2",
+         "description": "Design unificado. Tomada inteligente + 2 teclas touch.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-touchpad-2"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 13,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Socket 1",
+         "description": "Gestão de energia. Tomada inteligente 10A/20A com monitoramento.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-1"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 14,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Socket 2",
+         "description": "Acabamento em cristal. Duas tomadas inteligentes 10A/20A.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-2"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 15,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Socket 3",
+         "description": "Acabamento em cristal. Três tomadas inteligentes 10A/20A.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-socket-3"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 16,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Dual USB-A",
+         "description": "Carregamento rápido. Duas portas USB-A de alta potência.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-dual-usb-a"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 17,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-USB-A/C",
+         "description": "Carregamento híbrido. Portas USB-A e USB-C integradas.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-usb-a-c"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 18,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Ethernet",
+         "description": "Conectividade estável. Ponto de rede RJ45 gigabit.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ethernet"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 19,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-TV Cabo",
+         "description": "Mídia. Módulo coaxial de alta fidelidade para antena/TV.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-tv-cabo"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 20,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Painel de Vidro",
+         "description": "Acabamento premium. Espelho de vidro temperado, sem funções smart.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-painel-vidro"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 21,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Empty Cover",
+         "description": "Estética limpa. Módulo cego para pontos de reserva.",
+         "category": "Elétrica & Acabamentos",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-empty-cover"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 22,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-H&T",
+         "description": "Monitoramento preciso de temperatura e umidade para conforto térmico.",
+         "category": "Climatização",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ht"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 23,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-RM",
+         "description": "Controle universal. Integração de ar-condicionado e TV via infravermelho.",
+         "category": "Climatização",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-rm"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 24,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-2PM",
+         "description": "Gestão de sombra. Controle de motores de persiana existentes.",
+         "category": "Cortinas & Persianas",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-2pm"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 25,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Curtain",
+         "description": "Gestão de luz natural. Integração silenciosa para trilhos motorizados.",
+         "category": "Cortinas & Persianas",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-curtain"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 26,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-IP",
+         "description": "Entretenimento imersivo. Módulo de integração para som e Home Theater.",
+         "category": "Multimídia",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-ip"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 27,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Door Window",
+         "description": "Perímetro seguro. Sensor instantâneo de abertura de portas e janelas.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-door"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 28,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Flood",
+         "description": "Proteção ativa. Sensor de detecção de vazamentos e inundações.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-flood"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 29,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-GasGLP",
+         "description": "Proteção crítica. Detecção avançada de vazamento de gás.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-gas"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 30,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-MMWave",
+         "description": "AI Security. Radar de presença humana de alta precisão (ignora pets).",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-mmwave"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 31,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Motion",
+         "description": "Segurança essencial. Sensor de movimento infravermelho.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-motion"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 32,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Siren",
+         "description": "Alerta sonoro. Sirene inteligente integrada ao sistema de alarme.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-siren"
+        }
+       },
+       {
+        "@type": "ListItem",
+        "position": 33,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Smoke",
+         "description": "Prevenção. Detector de fumaça inteligente de alta sensibilidade.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-smoke"
+        }
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Configure seu projeto.",
+     "h2: Central de Controle",
+     "h3: AVX-Pro-Server",
+     "h2: Iluminação",
+     "h3: AVX-RGBW",
+     "h3: AVX-Touchpad 1",
+     "h3: AVX-Touchpad 2",
+     "h3: AVX-Touchpad 3",
+     "h3: AVX-Touchpad 4",
+     "h3: AVX-Dimmer",
+     "h3: AVX-Plus-1",
+     "h3: AVX-Plus-2",
+     "h3: AVX-Pro-4",
+     "h2: Elétrica &amp; Acabamentos",
+     "h3: AVX-Socket &amp; Touch 1",
+     "h3: AVX-Socket &amp; Touch 2",
+     "h3: AVX-Socket 1",
+     "h3: AVX-Socket 2",
+     "h3: AVX-Socket 3",
+     "h3: AVX-Dual USB-A",
+     "h3: AVX-USB-A/C",
+     "h3: AVX-Ethernet",
+     "h3: AVX-TV Cabo",
+     "h3: AVX-Painel de Vidro",
+     "h3: AVX-Empty Cover",
+     "h2: Climatização",
+     "h3: AVX-H&amp;T",
+     "h3: AVX-RM",
+     "h2: Cortinas &amp; Persianas",
+     "h3: AVX-2PM",
+     "h3: AVX-Curtain",
+     "h2: Multimídia",
+     "h3: AVX-IP",
+     "h2: AI Security",
+     "h3: AVX-Door Window",
+     "h3: AVX-Flood",
+     "h3: AVX-GasGLP",
+     "h3: AVX-MMWave",
+     "h3: AVX-Motion",
+     "h3: AVX-Siren",
+     "h3: AVX-Smoke",
+     "h2: Resumo do projeto",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [
+     "config:G-PQ6LZPBGHN",
+     "consent:update",
+     "event:request_proposal_form"
+    ],
+    "ids": [
+     "G-PQ6LZPBGHN"
+    ],
+    "aceite": [
+     "gtag só depois do aceite",
+     "Google só pela avxCarregarGA()",
+     "carrega ao abrir só com o aceite guardado"
+    ],
+    "imagens": []
+   },
+   "pesoKB": 164.5
+  },
+  "guias/assistentes-de-voz-na-casa/index.html": {
+   "seo": {
+    "titulo": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam | Guias AVX",
+    "descricao": "Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.",
+    "canonical": "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/",
+     "og:title": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
+     "og:description": "Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
+     "twitter:description": "Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
+        "description": "Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-09",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
+          "item": "https://avxautomacao.com.br/guias/assistentes-de-voz-na-casa/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "O assistente de voz fica ouvindo tudo o que eu falo?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Os fabricantes dizem que o aparelho fica em espera, ouvindo só a palavra de ativação, e que nada é enviado antes dela. Depois da palavra, o pedido vai para a nuvem do fabricante."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como apagar as gravações do assistente de voz?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pelo aplicativo do próprio assistente, na área de privacidade: dá para ver, apagar e, em alguns, escolher não guardar as gravações. Confira o ajuste depois de cada atualização grande."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A Siri grava o que eu falo?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Desde agosto de 2019, a Apple diz que não guarda as gravações de áudio da Siri por padrão. Enviar o áudio para melhorar o serviço é uma opção que a pessoa liga nos ajustes."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O assistente de voz funciona com Matter?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Os três grandes ecossistemas aceitam aparelhos Matter, cada um com a sua central (uma caixa de som, uma tela ou um aparelho de TV). Pelo multi-admin, o mesmo aparelho pode aparecer no assistente e no aplicativo da automação."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O comando de voz funciona sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na maior parte dos pedidos, não: a Alexa, por exemplo, manda todos os pedidos à nuvem desde 2025. Numa casa com central local, o interruptor, o aplicativo na rede da casa e as automações continuam sem internet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam",
+     "h2: O que cada assistente diz que faz com a sua voz",
+     "h2: Como os assistentes se ligam à automação",
+     "h2: A voz é dado pessoal",
+     "h2: Perguntas frequentes",
+     "h3: O assistente de voz fica ouvindo tudo o que eu falo?",
+     "h3: Como apagar as gravações do assistente de voz?",
+     "h3: A Siri grava o que eu falo?",
+     "h3: O assistente de voz funciona com Matter?",
+     "h3: O comando de voz funciona sem internet?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.6
+  },
+  "guias/automacao-no-projeto-de-arquitetura/index.html": {
+   "seo": {
+    "titulo": "Em que fase do projeto de arquitetura entra a automação residencial | Guias AVX",
+    "descricao": "Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.",
+    "canonical": "https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/",
+     "og:title": "Em que fase do projeto de arquitetura entra a automação residencial",
+     "og:description": "Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Em que fase do projeto de arquitetura entra a automação residencial",
+     "twitter:description": "Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Em que fase do projeto de arquitetura entra a automação residencial",
+        "description": "Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Em que fase do projeto de arquitetura entra a automação residencial",
+          "item": "https://avxautomacao.com.br/guias/automacao-no-projeto-de-arquitetura/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Em que fase do projeto entra a automação residencial?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O melhor momento é o projeto executivo, junto com o elétrico e o luminotécnico, antes do forro e da marcenaria. É quando os pontos, os circuitos e os caminhos dos cabos ainda podem mudar sem retrabalho."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O arquiteto precisa prever automação no projeto?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Precisa prever a infraestrutura, mesmo que o cliente automatize depois: os pontos de cortina motorizada, o neutro nas caixas, os grupos de luz de cada cena com comando próprio, a rede e o lugar do quadro e da central."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Que infraestrutura deixar pronta para automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Ponto elétrico nas janelas que podem receber cortina motorizada, neutro nas caixas dos interruptores, caixas fundas, tubulação de rede até o rack, espaço no quadro e um lugar ventilado para a central."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Precisa de projeto elétrico separado para automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Não precisa ser separado, mas o projeto elétrico precisa trazer a automação. As plantas de circuitos de força, controle, automação e iluminação podem ser pedidas na documentação da instalação."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como integrar automação e projeto luminotécnico?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Defina as cenas junto com o luminotécnico e escolha os LEDs e os drivers junto com o tipo de dímer. A compatibilidade entre LED e dímer se resolve no projeto, não na obra."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Em que fase do projeto de arquitetura entra a automação residencial",
+     "h2: Por que a etapa importa",
+     "h2: O que cada projeto complementar precisa trazer",
+     "h2: O caminho com o arquiteto",
+     "h2: Perguntas frequentes",
+     "h3: Em que fase do projeto entra a automação residencial?",
+     "h3: O arquiteto precisa prever automação no projeto?",
+     "h3: Que infraestrutura deixar pronta para automação?",
+     "h3: Precisa de projeto elétrico separado para automação?",
+     "h3: Como integrar automação e projeto luminotécnico?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.6
+  },
+  "guias/automacao-sem-obra/index.html": {
+   "seo": {
+    "titulo": "Automação sem obra: como automatizar a casa pronta sem quebrar parede | Guias AVX",
+    "descricao": "O que dá para automatizar numa casa pronta sem obra, como funcionam os módulos na caixa do interruptor e os sensores sem fio, e o que conferir antes.",
+    "canonical": "https://avxautomacao.com.br/guias/automacao-sem-obra/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/automacao-sem-obra/",
+     "og:title": "Automação sem obra: como automatizar a casa pronta sem quebrar parede",
+     "og:description": "O que dá para automatizar numa casa pronta sem obra, como funcionam os módulos na caixa do interruptor e os sensores sem fio, e o que conferir antes.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Automação sem obra: como automatizar a casa pronta sem quebrar parede",
+     "twitter:description": "O que dá para automatizar numa casa pronta sem obra, como funcionam os módulos na caixa do interruptor e os sensores sem fio, e o que conferir antes.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Automação sem obra: como automatizar a casa pronta sem quebrar parede",
+        "description": "O que dá para automatizar numa casa pronta sem obra, como funcionam os módulos na caixa do interruptor e os sensores sem fio, e o que conferir antes.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/automacao-sem-obra/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Automação sem obra: como automatizar a casa pronta sem quebrar parede",
+          "item": "https://avxautomacao.com.br/guias/automacao-sem-obra/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Dá para automatizar a casa sem quebrar parede?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Dá. Módulos pequenos entram atrás do interruptor ou da tomada, dentro da caixa que já existe, e os sensores sem fio são colados ou parafusados. A fiação da casa é aproveitada."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Interruptor inteligente precisa de fio neutro?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Muitos pedem fase e neutro na caixa do interruptor. Quem confere é a visita técnica, antes da proposta."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Automação sem fio é confiável?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "As redes feitas para a casa, como Thread e Zigbee, funcionam em malha, sem ponto único de falha, e se refazem sozinhas quando um aparelho sai. A confiabilidade depende também de uma central dentro da casa."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Precisa de eletricista para instalar módulo de automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim, recomendamos. Trocar o interruptor ou mexer na caixa é serviço na instalação elétrica, e, quando uma empresa faz o serviço, a NR-10 exige que quem mexe seja qualificado, capacitado ou habilitado, e autorizado."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como saber se o aparelho sem fio é regular no Brasil?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Procure o selo e o número de homologação da Anatel na embalagem ou no manual. Produto de rádio sem homologação não pode ser vendido nem usado."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Automação sem obra: como automatizar a casa pronta sem quebrar parede",
+     "h2: Como a automação entra sem obra",
+     "h2: Por que o sem fio de hoje é confiável",
+     "h2: O que a visita técnica confere",
+     "h2: Perguntas frequentes",
+     "h3: Dá para automatizar a casa sem quebrar parede?",
+     "h3: Interruptor inteligente precisa de fio neutro?",
+     "h3: Automação sem fio é confiável?",
+     "h3: Precisa de eletricista para instalar módulo de automação?",
+     "h3: Como saber se o aparelho sem fio é regular no Brasil?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 83.7
+  },
+  "guias/cameras-seguranca-e-privacidade/index.html": {
+   "seo": {
+    "titulo": "Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber | Guias AVX",
+    "descricao": "Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.",
+    "canonical": "https://avxautomacao.com.br/guias/cameras-seguranca-e-privacidade/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/cameras-seguranca-e-privacidade/",
+     "og:title": "Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber",
+     "og:description": "Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber",
+     "twitter:description": "Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber",
+        "description": "Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/cameras-seguranca-e-privacidade/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber",
+          "item": "https://avxautomacao.com.br/guias/cameras-seguranca-e-privacidade/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "A LGPD vale para câmera em casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A LGPD não se aplica ao tratamento feito por pessoa natural para fins exclusivamente particulares e não econômicos (art. 4º, I). A empresa que acessa, monitora ou guarda as imagens passa a tratar dados e precisa seguir a lei."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Posso colocar câmera virada para a rua?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A Constituição protege a intimidade, a vida privada e a imagem das pessoas, e o Código Civil diz que a vida privada é inviolável. Aponte a câmera para o seu imóvel e evite enquadrar a casa dos vizinhos e a rua além do necessário."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Câmera filmando o vizinho é proibido?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Filmar a casa do vizinho pode violar a intimidade e a vida privada dele, que a Constituição e o Código Civil protegem, com direito a indenização. Na dúvida, ajuste o enquadramento ou use zonas de privacidade."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "É melhor gravar na nuvem ou no aparelho?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Gravar em casa evita passar as imagens a terceiros. Na nuvem, o fornecedor também trata as imagens e precisa protegê-las, e a pessoa depende da segurança e da continuidade dele."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Dá para ter segurança sem câmera dentro de casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Dá. Radar de presença, sensores de abertura e de movimento, sirene e detectores de fumaça, gás e vazamento protegem a casa sem gravar imagem de quem mora nela."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber",
+     "h2: Quando a LGPD vale",
+     "h2: A rua, os vizinhos e quem trabalha na casa",
+     "h2: Nuvem ou casa",
+     "h2: Segurança sem câmera",
+     "h2: Perguntas frequentes",
+     "h3: A LGPD vale para câmera em casa?",
+     "h3: Posso colocar câmera virada para a rua?",
+     "h3: Câmera filmando o vizinho é proibido?",
+     "h3: É melhor gravar na nuvem ou no aparelho?",
+     "h3: Dá para ter segurança sem câmera dentro de casa?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 83.2
+  },
+  "guias/casa-de-praia-e-segunda-residencia/index.html": {
+   "seo": {
+    "titulo": "Casa de praia e segunda residência: o que automatizar para cuidar à distância | Guias AVX",
+    "descricao": "Maresia, umidade e mofo, vazamentos, raios e quedas de energia na casa que fica fechada: o que os sensores e a automação fazem e o que diz a norma e a ANEEL.",
+    "canonical": "https://avxautomacao.com.br/guias/casa-de-praia-e-segunda-residencia/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/casa-de-praia-e-segunda-residencia/",
+     "og:title": "Casa de praia e segunda residência: o que automatizar para cuidar à distância",
+     "og:description": "Maresia, umidade e mofo, vazamentos, raios e quedas de energia na casa que fica fechada: o que os sensores e a automação fazem e o que diz a norma e a ANEEL.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Casa de praia e segunda residência: o que automatizar para cuidar à distância",
+     "twitter:description": "Maresia, umidade e mofo, vazamentos, raios e quedas de energia na casa que fica fechada: o que os sensores e a automação fazem e o que diz a norma e a ANEEL.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Casa de praia e segunda residência: o que automatizar para cuidar à distância",
+        "description": "Maresia, umidade e mofo, vazamentos, raios e quedas de energia na casa que fica fechada: o que os sensores e a automação fazem e o que diz a norma e a ANEEL.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-09",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/casa-de-praia-e-segunda-residencia/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Casa de praia e segunda residência: o que automatizar para cuidar à distância",
+          "item": "https://avxautomacao.com.br/guias/casa-de-praia-e-segunda-residencia/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Como monitorar a casa de praia à distância?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Com sensores de vazamento, de umidade, de abertura e de presença ligados a uma central na casa, que avisa no celular e permite comandar de longe. O acesso de fora depende da internet; as regras locais continuam sem ela."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Maresia estraga aparelho eletrônico?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pode estragar. O sal no ar acelera a corrosão de partes metálicas, e o Inmetro orienta a evitar deixar lâmpadas expostas à umidade e à maresia. O teor de sal no ar cai rápido com a distância do mar."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como evitar mofo na casa de praia fechada?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Mantendo a umidade abaixo de 60%, de preferência entre 30% e 50%, como orienta a agência ambiental dos EUA, e secando o que molhou em 24 a 48 horas. Sensores de umidade avisam e podem ligar a ventilação ou o desumidificador."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Sensor de vazamento de água funciona?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Funciona para avisar cedo: colocado no chão perto da máquina de lavar, das pias e do aquecedor, ele avisa no celular quando detecta água e pode acionar o fechamento do registro, se houver válvula motorizada."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A concessionária paga aparelho queimado por queda de energia?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pela Resolução ANEEL nº 1.000/2021, o consumidor tem até 5 anos para pedir o ressarcimento à distribuidora; pedindo em até 90 dias, ela não pode exigir a nota fiscal. Defeito vindo da instalação interna afasta a responsabilidade dela."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Casa de praia e segunda residência: o que automatizar para cuidar à distância",
+     "h2: A maresia",
+     "h2: Umidade e mofo",
+     "h2: Vazamentos",
+     "h2: Raios, surtos e quedas de energia",
+     "h2: Perguntas frequentes",
+     "h3: Como monitorar a casa de praia à distância?",
+     "h3: Maresia estraga aparelho eletrônico?",
+     "h3: Como evitar mofo na casa de praia fechada?",
+     "h3: Sensor de vazamento de água funciona?",
+     "h3: A concessionária paga aparelho queimado por queda de energia?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.5
+  },
+  "guias/casa-que-funciona-sem-internet/index.html": {
+   "seo": {
+    "titulo": "Casa inteligente funciona se a internet cair? O que muda com o processamento local | Guias AVX",
+    "descricao": "O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.",
+    "canonical": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
+     "og:title": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
+     "og:description": "O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
+     "twitter:description": "O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
+        "description": "O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-09",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
+          "item": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Casa inteligente funciona se a internet cair?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Depende de onde o comando é processado. Aparelhos que dependem da nuvem do fabricante param; os que são comandados por uma central dentro da casa continuam funcionando, inclusive as cenas e os sensores."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que é processamento local na automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É quando a central que executa os comandos e as regras fica dentro da casa e fala direto com os aparelhos, sem passar por um servidor na internet."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que acontece com o assistente de voz sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A Alexa, por exemplo, manda os pedidos para a nuvem desde 2025. Sem internet, o comando por voz desses assistentes para; o interruptor, o aplicativo na rede da casa e as automações locais continuam."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Se a empresa fechar, minha automação para de funcionar?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Se o sistema depende da nuvem da empresa, pode parar, como aconteceu com a Insteon em 2022. Com processamento local e padrões abertos, a casa continua funcionando."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Matter funciona sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. O Matter é uma tecnologia de conexão local, pela rede Wi-Fi ou Thread da casa. O controle local continua; a internet entra para o comando de fora de casa e para os recursos de nuvem."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Casa inteligente funciona se a internet cair? O que muda com o processamento local",
+     "h2: Quando a nuvem cai, a casa cai junto",
+     "h2: Local e nuvem: como saber a diferença",
+     "h2: Os padrões abertos são locais",
+     "h2: Perguntas frequentes",
+     "h3: Casa inteligente funciona se a internet cair?",
+     "h3: O que é processamento local na automação?",
+     "h3: O que acontece com o assistente de voz sem internet?",
+     "h3: Se a empresa fechar, minha automação para de funcionar?",
+     "h3: Matter funciona sem internet?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.6
+  },
+  "guias/climatizacao-e-energia/index.html": {
+   "seo": {
+    "titulo": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas | Guias AVX",
+    "descricao": "Quanto o ar-condicionado pesa nas casas brasileiras, o que dizem a etiqueta do Inmetro e o Selo Procel, quanto recuar a temperatura economiza e como a automação usa as bandeiras e a Tarifa Branca.",
+    "canonical": "https://avxautomacao.com.br/guias/climatizacao-e-energia/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/climatizacao-e-energia/",
+     "og:title": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
+     "og:description": "Quanto o ar-condicionado pesa nas casas brasileiras, o que dizem a etiqueta do Inmetro e o Selo Procel, quanto recuar a temperatura economiza e como a automação usa as bandeiras e a Tarifa Branca.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
+     "twitter:description": "Quanto o ar-condicionado pesa nas casas brasileiras, o que dizem a etiqueta do Inmetro e o Selo Procel, quanto recuar a temperatura economiza e como a automação usa as bandeiras e a Tarifa Branca.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
+        "description": "Quanto o ar-condicionado pesa nas casas brasileiras, o que dizem a etiqueta do Inmetro e o Selo Procel, quanto recuar a temperatura economiza e como a automação usa as bandeiras e a Tarifa Branca.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/climatizacao-e-energia/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
+          "item": "https://avxautomacao.com.br/guias/climatizacao-e-energia/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Quanto o ar-condicionado pesa na conta de luz?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Depende da casa e do uso. No Brasil, o consumo dos aparelhos de ar-condicionado nas residências mais que triplicou em 12 anos e chegou a 18,7 TWh em 2017, segundo a Empresa de Pesquisa Energética."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual a temperatura ideal para economizar com o ar-condicionado?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A economia vem de não climatizar além do necessário e de deixar a temperatura mais perto da de fora quando ninguém está (no calor, subir a do ar). Nos EUA, o Departamento de Energia estima até 10% por ano no aquecimento e na refrigeração com o termostato recuado de 4 a 5,5 °C por oito horas por dia."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Ar-condicionado inverter economiza mesmo?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A etiqueta nova do Inmetro passou a medir os inverter também em carga parcial. Compare pela etiqueta e pelo Selo Procel."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que é bandeira tarifária vermelha?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É o aviso, definido todo mês pela ANEEL, de que a energia vai custar mais por causa das condições de geração. A cor pode ser verde, amarela ou vermelha."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Vale a pena aderir à Tarifa Branca?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Só se a casa consegue tirar o consumo do horário de ponta. A ANEEL não recomenda a Tarifa Branca quando o consumo é maior na ponta e no horário intermediário e não dá para transferir."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas",
+     "h2: O peso do ar-condicionado",
+     "h2: A etiqueta e o selo",
+     "h2: O que a automação faz pela climatização",
+     "h2: Bandeiras e Tarifa Branca",
+     "h2: Perguntas frequentes",
+     "h3: Quanto o ar-condicionado pesa na conta de luz?",
+     "h3: Qual a temperatura ideal para economizar com o ar-condicionado?",
+     "h3: Ar-condicionado inverter economiza mesmo?",
+     "h3: O que é bandeira tarifária vermelha?",
+     "h3: Vale a pena aderir à Tarifa Branca?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.2
+  },
+  "guias/como-escolher-empresa-de-automacao/index.html": {
+   "seo": {
+    "titulo": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar | Guias AVX",
+    "descricao": "As perguntas que separam um bom fornecedor de automação: padrão aberto ou sistema fechado, o que para sem internet, garantia por escrito, responsável técnico, equipe pela NR-10, documentação e dados da casa.",
+    "canonical": "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/",
+     "og:title": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
+     "og:description": "As perguntas que separam um bom fornecedor de automação: padrão aberto ou sistema fechado, o que para sem internet, garantia por escrito, responsável técnico, equipe pela NR-10, documentação e dados da casa.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
+     "twitter:description": "As perguntas que separam um bom fornecedor de automação: padrão aberto ou sistema fechado, o que para sem internet, garantia por escrito, responsável técnico, equipe pela NR-10, documentação e dados da casa.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
+        "description": "As perguntas que separam um bom fornecedor de automação: padrão aberto ou sistema fechado, o que para sem internet, garantia por escrito, responsável técnico, equipe pela NR-10, documentação e dados da casa.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-07",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
+          "item": "https://avxautomacao.com.br/guias/como-escolher-empresa-de-automacao/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "O que perguntar antes de contratar automação residencial?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O que continua funcionando sem internet, se o sistema segue padrão aberto, o que a garantia cobre por escrito, quem é o responsável técnico, quem instala, que documentação você recebe e onde ficam os dados da casa."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual a garantia de um serviço de automação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Há a garantia legal do Código de Defesa do Consumidor, de 90 dias para reclamar de vício em serviço e produto durável, e a garantia contratual, que é complementar e precisa vir por escrito, dizendo o que cobre, o prazo e o lugar."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Automação residencial precisa de ART?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Todo contrato de obra ou serviço de engenharia fica sujeito à ART, que define os responsáveis técnicos. Para técnicos industriais, o documento é o Termo de Responsabilidade Técnica (TRT), quando obrigatório."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que acontece se a empresa de automação fechar?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Se o sistema depende da nuvem da empresa, a casa pode parar, como aconteceu com a Insteon em 2022. Com processamento local, padrão aberto e documentação entregue, outro profissional consegue continuar."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Que documentos recebo no fim da instalação?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A documentação como construída, com o diagrama unifilar e o manual do usuário, que a NBR 5410 pede. Peça também a lista dos aparelhos, das cenas e dos acessos, e o termo de garantia."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Como escolher uma empresa de automação residencial: o que perguntar antes de contratar",
+     "h2: Padrão aberto ou sistema fechado",
+     "h2: A garantia, pelo Código de Defesa do Consumidor",
+     "h2: Responsável técnico e equipe",
+     "h2: A documentação e os dados",
+     "h2: Perguntas frequentes",
+     "h3: O que perguntar antes de contratar automação residencial?",
+     "h3: Qual a garantia de um serviço de automação?",
+     "h3: Automação residencial precisa de ART?",
+     "h3: O que acontece se a empresa de automação fechar?",
+     "h3: Que documentos recebo no fim da instalação?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 85.5
+  },
+  "guias/cortinas-e-persianas-motorizadas/index.html": {
+   "seo": {
+    "titulo": "Cortinas e persianas motorizadas: economia, segurança e o que prever na obra | Guias AVX",
+    "descricao": "Quanto a cortina automatizada ajuda no calor e na conta de energia, como motorizar a cortina que você já tem, o que deixar pronto na obra e por que o cordão é um risco para crianças.",
+    "canonical": "https://avxautomacao.com.br/guias/cortinas-e-persianas-motorizadas/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/cortinas-e-persianas-motorizadas/",
+     "og:title": "Cortinas e persianas motorizadas: economia, segurança e o que prever na obra",
+     "og:description": "Quanto a cortina automatizada ajuda no calor e na conta de energia, como motorizar a cortina que você já tem, o que deixar pronto na obra e por que o cordão é um risco para crianças.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Cortinas e persianas motorizadas: economia, segurança e o que prever na obra",
+     "twitter:description": "Quanto a cortina automatizada ajuda no calor e na conta de energia, como motorizar a cortina que você já tem, o que deixar pronto na obra e por que o cordão é um risco para crianças.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Cortinas e persianas motorizadas: economia, segurança e o que prever na obra",
+        "description": "Quanto a cortina automatizada ajuda no calor e na conta de energia, como motorizar a cortina que você já tem, o que deixar pronto na obra e por que o cordão é um risco para crianças.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/cortinas-e-persianas-motorizadas/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cortinas e persianas motorizadas: economia, segurança e o que prever na obra",
+          "item": "https://avxautomacao.com.br/guias/cortinas-e-persianas-motorizadas/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Cortina automatizada economiza energia?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pode ajudar. Nos EUA, estudos de campo do Departamento de Energia mediram de 15% a 25% de economia na refrigeração de verão com o uso otimizado de persianas e cortinas de alta eficiência. A automação fecha e abre a cortina no horário certo, sem ninguém lembrar."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Dá para motorizar uma cortina que eu já tenho?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Muitas vezes, sim: há motores para trilhos e módulos para persianas que já têm motor. A visita técnica confere o trilho, o peso do tecido e onde está o ponto de energia."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Persiana motorizada precisa de tomada?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Os motores ligados à rede precisam de um ponto elétrico perto da janela. Por isso o ideal é prever esse ponto durante a obra, mesmo que a cortina seja motorizada depois."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Cortina com cordão é perigosa para criança?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É um risco de estrangulamento conhecido. Nos EUA, a norma voluntária desde 2018 pede cortinas de estoque sem cordão ou com cordão inacessível ou curto. A cortina motorizada elimina o cordão."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Cortina automática funciona sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Funciona, se for comandada por uma central dentro da casa: os horários, as cenas e o interruptor continuam. Se depender da nuvem do fabricante, para junto com a internet."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Cortinas e persianas motorizadas: economia, segurança e o que prever na obra",
+     "h2: O que a cortina faz pelo conforto e pela conta",
+     "h2: O que prever na obra",
+     "h2: Cordões e crianças",
+     "h2: O padrão aberto e as cortinas",
+     "h2: Perguntas frequentes",
+     "h3: Cortina automatizada economiza energia?",
+     "h3: Dá para motorizar uma cortina que eu já tenho?",
+     "h3: Persiana motorizada precisa de tomada?",
+     "h3: Cortina com cordão é perigosa para criança?",
+     "h3: Cortina automática funciona sem internet?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 84.3
+  },
+  "guias/iluminacao-cenas-dimerizacao/index.html": {
+   "seo": {
+    "titulo": "Iluminação automatizada: cenas, dimerização de LED e temperatura de cor | Guias AVX",
+    "descricao": "Para arquitetos e para quem vai morar: como montar cenas de luz, por que o LED pisca com o dímer, qual temperatura de cor usar em cada ambiente e o que a luz faz com o sono.",
+    "canonical": "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/",
+     "og:title": "Iluminação automatizada: cenas, dimerização de LED e temperatura de cor",
+     "og:description": "Para arquitetos e para quem vai morar: como montar cenas de luz, por que o LED pisca com o dímer, qual temperatura de cor usar em cada ambiente e o que a luz faz com o sono.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Iluminação automatizada: cenas, dimerização de LED e temperatura de cor",
+     "twitter:description": "Para arquitetos e para quem vai morar: como montar cenas de luz, por que o LED pisca com o dímer, qual temperatura de cor usar em cada ambiente e o que a luz faz com o sono.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Iluminação automatizada: cenas, dimerização de LED e temperatura de cor",
+        "description": "Para arquitetos e para quem vai morar: como montar cenas de luz, por que o LED pisca com o dímer, qual temperatura de cor usar em cada ambiente e o que a luz faz com o sono.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Iluminação automatizada: cenas, dimerização de LED e temperatura de cor",
+          "item": "https://avxautomacao.com.br/guias/iluminacao-cenas-dimerizacao/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "Qual a temperatura de cor ideal para o quarto?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A luz quente, por volta de 2.700 K, é a indicada para descanso, em quartos e salas de TV. A neutra, de 3.800 a 4.200 K, é comum em lugares de trabalho."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Toda lâmpada LED pode ser dimerizada?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Não. Só as que o fabricante declara dimerizáveis, e mesmo assim com o tipo de dímer que ele indica. Não existe uma definição padrão da indústria para \"dimerizável\"."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Por que a lâmpada LED pisca com o dímer?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Quase sempre é incompatibilidade entre o LED (ou o driver) e o dímer de corte de fase, e não defeito do LED. A solução é usar o tipo de controle de fase que o fabricante do LED indica."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que é iluminação circadiana?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É ajustar a luz ao longo do dia para acompanhar o relógio do corpo: mais estímulo de dia e pouco à noite, para facilitar o sono. O que conta é a quantidade de luz que chega aos olhos, não só a cor."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Quanto a lâmpada LED economiza?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Para a mesma luz, um LED de 9 W substitui uma incandescente de 60 W, e o LED pode durar pelo menos 25 vezes mais, segundo o Inmetro."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Iluminação automatizada: cenas, dimerização de LED e temperatura de cor",
+     "h2: Cena: a unidade da iluminação automatizada",
+     "h2: Por que o LED pisca com o dímer",
+     "h2: Temperatura de cor",
+     "h2: A luz e o sono",
+     "h2: Perguntas frequentes",
+     "h3: Qual a temperatura de cor ideal para o quarto?",
+     "h3: Toda lâmpada LED pode ser dimerizada?",
+     "h3: Por que a lâmpada LED pisca com o dímer?",
+     "h3: O que é iluminação circadiana?",
+     "h3: Quanto a lâmpada LED economiza?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 83.3
+  },
+  "guias/index.html": {
+   "seo": {
+    "titulo": "Guias | AVX",
+    "descricao": "O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.",
+    "canonical": "https://avxautomacao.com.br/guias/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "website",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/",
+     "og:title": "Guias da AVX",
+     "og:description": "O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Guias da AVX",
+     "twitter:description": "O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "CollectionPage",
+        "name": "Guias",
+        "url": "https://avxautomacao.com.br/guias/",
+        "inLanguage": "pt-BR",
+        "description": "O que saber antes de automatizar uma casa, para quem vai morar e para quem projeta, em textos curtos e com fonte.",
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao"
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Guias da AVX",
+     "h2: Para a sua casa",
+     "h2: Para arquitetos",
+     "h2: Tecnologia",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 76.9
+  },
+  "guias/infraestrutura-eletrica-e-rede/index.html": {
+   "seo": {
+    "titulo": "A infraestrutura elétrica e de rede que a automação residencial pede | Guias AVX",
+    "descricao": "O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10, qual norma vale para o cabeamento da casa, Cat6 ou Cat6A e o Wi-Fi certo para a automação.",
+    "canonical": "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
+     "og:title": "A infraestrutura elétrica e de rede que a automação residencial pede",
+     "og:description": "O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10, qual norma vale para o cabeamento da casa, Cat6 ou Cat6A e o Wi-Fi certo para a automação.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "A infraestrutura elétrica e de rede que a automação residencial pede",
+     "twitter:description": "O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10, qual norma vale para o cabeamento da casa, Cat6 ou Cat6A e o Wi-Fi certo para a automação.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "A infraestrutura elétrica e de rede que a automação residencial pede",
+        "description": "O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10, qual norma vale para o cabeamento da casa, Cat6 ou Cat6A e o Wi-Fi certo para a automação.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A infraestrutura elétrica e de rede que a automação residencial pede",
+          "item": "https://avxautomacao.com.br/guias/infraestrutura-eletrica-e-rede/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "DR é obrigatório em casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pela NBR 5410 de 2004, o DR de até 30 mA é obrigatório nos circuitos de locais com chuveiro ou banheira, nas tomadas externas e, nas casas, nos pontos de cozinhas, copas, lavanderias, áreas de serviço e garagens."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Para que serve o DPS e quando ele é obrigatório?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O DPS protege a instalação contra surtos, como os de raios. A NBR 5410 o torna obrigatório quando a alimentação é aérea em região com mais de 25 dias de trovoada por ano e quando há partes da instalação do lado de fora, e pede DPS também nas linhas de sinal."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual norma vale para o cabeamento de rede de uma casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A ABNT NBR 16264, de cabeamento estruturado residencial, que atende às telecomunicações, à TV e à automação residencial. A NBR 14565 é para edifícios comerciais."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Cabo Cat6 ou Cat6A para casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O Cat6 leva 10 Gbit/s só até 55 metros; o Cat6A chega aos 100 metros. Para os trechos longos até o rack, o Cat6A deixa a casa pronta para mais velocidade."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Roteador em 2,4 GHz ou 5 GHz para casa inteligente?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Os dois. O 2,4 GHz tem mais alcance e atravessa melhor as paredes, e é a faixa de muitos aparelhos de automação; o 5 GHz é mais rápido e fica para celulares, TVs e computadores."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: A infraestrutura elétrica e de rede que a automação residencial pede",
+     "h2: A NBR 5410: a edição de 2004 vale até sair a nova",
+     "h3: DR: proteção contra choque",
+     "h3: DPS: proteção contra surtos",
+     "h2: A NR-10: quem pode mexer na instalação",
+     "h2: A rede: a norma da casa e os cabos",
+     "h2: O Wi-Fi: duas faixas, papéis diferentes",
+     "h2: Perguntas frequentes",
+     "h3: DR é obrigatório em casa?",
+     "h3: Para que serve o DPS e quando ele é obrigatório?",
+     "h3: Qual norma vale para o cabeamento de rede de uma casa?",
+     "h3: Cabo Cat6 ou Cat6A para casa?",
+     "h3: Roteador em 2,4 GHz ou 5 GHz para casa inteligente?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 86.5
+  },
+  "guias/matter-thread-zigbee-wifi/index.html": {
+   "seo": {
+    "titulo": "Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa | Guias AVX",
+    "descricao": "As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.",
+    "canonical": "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/",
+     "og:title": "Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa",
+     "og:description": "As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa",
+     "twitter:description": "As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa",
+        "description": "As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa",
+          "item": "https://avxautomacao.com.br/guias/matter-thread-zigbee-wifi/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "O que é Matter na casa inteligente?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É um padrão aberto, da Connectivity Standards Alliance, para os aparelhos de marcas diferentes conversarem entre si dentro da casa. Funciona pela rede Ethernet, Wi-Fi e Thread, e um mesmo aparelho pode ser usado por vários aplicativos."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual a diferença entre Zigbee e Wi-Fi?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O Zigbee é uma rede em malha de baixo consumo, feita para sensores a pilha e interruptores. O Wi-Fi tem mais banda e serve para câmeras, TVs e aparelhos que gastam mais energia."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que é Thread e preciso de um roteador Thread?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O Thread é uma rede em malha de baixo consumo, baseada em IPv6, usada pelo Matter. Ela precisa de um roteador de borda Thread na casa, que costuma vir dentro da central ou de uma caixa de som inteligente."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Z-Wave funciona no Brasil?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Existe uma faixa de frequência de Z-Wave usada no Brasil, mas cada aparelho precisa ser da versão certa para a região e ter a homologação da Anatel. Confira os dois antes de comprar."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como saber se um aparelho é homologado pela Anatel?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Procure o selo e o número de homologação na embalagem, no manual ou no próprio aparelho. Sem a homologação, o produto de telecomunicação não pode ser vendido nem usado no Brasil."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa",
+     "h2: As redes, uma por uma",
+     "h2: O Matter: a língua comum",
+     "h2: O selo da Anatel",
+     "h2: Perguntas frequentes",
+     "h3: O que é Matter na casa inteligente?",
+     "h3: Qual a diferença entre Zigbee e Wi-Fi?",
+     "h3: O que é Thread e preciso de um roteador Thread?",
+     "h3: Z-Wave funciona no Brasil?",
+     "h3: Como saber se um aparelho é homologado pela Anatel?",
+     "h2: Fontes",
+     "h2: Leia também",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 83.8
+  },
+  "guias/o-que-e-automacao-residencial/index.html": {
+   "seo": {
+    "titulo": "O que é automação residencial e o que ela faz no dia a dia | Guias AVX",
+    "descricao": "O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.",
+    "canonical": "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "article",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/",
+     "og:title": "O que é automação residencial e o que ela faz no dia a dia",
+     "og:description": "O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "og:locale": "pt_BR",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "O que é automação residencial e o que ela faz no dia a dia",
+     "twitter:description": "O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Article",
+        "headline": "O que é automação residencial e o que ela faz no dia a dia",
+        "description": "O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-09",
+        "inLanguage": "pt-BR",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "mainEntityOfPage": "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/",
+        "author": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao",
+         "@type": "Organization",
+         "name": "AVX",
+         "url": "https://avxautomacao.com.br/",
+         "logo": {
+          "@type": "ImageObject",
+          "url": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png"
+         }
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Guias",
+          "item": "https://avxautomacao.com.br/guias/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "O que é automação residencial e o que ela faz no dia a dia",
+          "item": "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/"
+         }
+        ]
+       },
+       {
+        "@type": "FAQPage",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "O que é automação residencial?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "É ligar a iluminação, as cortinas, a climatização, o som, os sensores e a parte elétrica da casa a uma central, para que tudo seja comandado num lugar só (pelo celular, pela voz, pelo interruptor ou sozinho, por horário e presença)."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual a diferença entre casa inteligente e automação residencial?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na prática, os dois nomes falam da mesma coisa. Costuma-se chamar de casa inteligente o conjunto de aparelhos conectados, e de automação o projeto que faz esses aparelhos trabalharem juntos, com cenas e regras."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que dá para automatizar numa casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Iluminação, cortinas e persianas, climatização, som e TV, tomadas, sensores de presença, de abertura, de vazamento, de gás e de fumaça, e o alarme. Os padrões abertos do setor cobrem a maior parte delas."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Casa inteligente funciona sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Depende de onde o comando é processado. Aparelho que depende da nuvem do fabricante para quando a internet cai; o que é comandado por uma central dentro da casa continua funcionando."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Automação residencial vale a pena?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Vale quando resolve uma rotina real da casa (acordar, sair, chegar, dormir, viajar) e quando o sistema continua funcionando sem a internet e sem depender de um único fabricante."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: O que é automação residencial e o que ela faz no dia a dia",
+     "h2: O que a automação controla",
+     "h2: Como as partes conversam",
+     "h2: Local ou nuvem: a diferença que mais importa",
+     "h2: Por onde começar",
+     "h2: Perguntas frequentes",
+     "h3: O que é automação residencial?",
+     "h3: Qual a diferença entre casa inteligente e automação residencial?",
+     "h3: O que dá para automatizar numa casa?",
+     "h3: Casa inteligente funciona sem internet?",
+     "h3: Automação residencial vale a pena?",
+     "h2: Fontes",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 83
+  },
+  "index.html": {
+   "seo": {
+    "titulo": "AVX | Automação Residencial Bespoke de Alto Padrão",
+    "descricao": "Automação residencial de alto padrão. Keypads de cristal, segurança com IA e instalação sem obras, em média 7 dias úteis.",
+    "canonical": "https://avxautomacao.com.br/",
+    "robots": "index, follow, max-image-preview:large",
+    "og": {
+     "og:type": "website",
+     "og:locale": "pt_BR",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/",
+     "og:title": "AVX | Automação Residencial Bespoke",
+     "og:description": "Keypads de cristal e segurança com IA. A tecnologia desaparece — você apenas vive.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "AVX | Automação Residencial Bespoke",
+     "twitter:description": "Keypads de cristal e segurança com IA. Você apenas vive.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "twitter:image:alt": "AVX — Automação Residencial Bespoke"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "Organization",
+        "@id": "https://avxautomacao.com.br/#organizacao",
+        "name": "AVX",
+        "legalName": "AVX Tecnologia e Automação",
+        "url": "https://avxautomacao.com.br/",
+        "logo": "https://avxautomacao.com.br/assets/logo-avx-quadrado.png",
+        "slogan": "A casa que age.",
+        "description": "Automação Residencial Bespoke.",
+        "email": "sac@avxautomacao.com.br",
+        "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Florianópolis",
+         "addressRegion": "SC",
+         "addressCountry": "BR"
+        },
+        "contactPoint": [
+         {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "sac@avxautomacao.com.br",
+          "availableLanguage": "pt-BR"
+         },
+         {
+          "@type": "ContactPoint",
+          "contactType": "privacy",
+          "email": "privacidade@avxautomacao.com.br",
+          "availableLanguage": "pt-BR"
+         }
+        ]
+       },
+       {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://avxautomacao.com.br/#empresa",
+        "name": "AVX",
+        "url": "https://avxautomacao.com.br/",
+        "image": "https://avxautomacao.com.br/assets/og-avx.png",
+        "description": "Automação Residencial Bespoke: iluminação, climatização, cortinas, multimídia e segurança, com instalação sem obras, em média 7 dias úteis.",
+        "email": "sac@avxautomacao.com.br",
+        "parentOrganization": {
+         "@id": "https://avxautomacao.com.br/#organizacao"
+        },
+        "address": {
+         "@type": "PostalAddress",
+         "addressLocality": "Florianópolis",
+         "addressRegion": "SC",
+         "addressCountry": "BR"
+        },
+        "areaServed": [
+         {
+          "@type": "State",
+          "name": "Santa Catarina"
+         },
+         {
+          "@type": "State",
+          "name": "Paraná"
+         },
+         {
+          "@type": "State",
+          "name": "Rio Grande do Sul"
+         }
+        ],
+        "makesOffer": {
+         "@type": "Offer",
+         "itemOffered": {
+          "@type": "Service",
+          "name": "Automação residencial",
+          "serviceType": "Automação Residencial Bespoke"
+         }
+        }
+       },
+       {
+        "@type": "WebSite",
+        "@id": "https://avxautomacao.com.br/#site",
+        "url": "https://avxautomacao.com.br/",
+        "name": "AVX",
+        "inLanguage": "pt-BR",
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao"
+        }
+       },
+       {
+        "@type": "FAQPage",
+        "@id": "https://avxautomacao.com.br/#duvidas",
+        "mainEntity": [
+         {
+          "@type": "Question",
+          "name": "O que é a AVX?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A AVX faz automação residencial Bespoke: um sistema desenhado para a planta e o jeito de viver de cada casa, que une iluminação, cortinas e persianas, climatização, multimídia e segurança, num só sistema. A tecnologia some na arquitetura; fica o resultado."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Onde a AVX atende?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A AVX é sediada em Florianópolis (SC) e está presente na maioria das cidades do Sul do Brasil. Para uma cidade mais longe, a equipe explica na reunião como chega até lá."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A instalação precisa de obra?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual é a garantia?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito nos Termos."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A casa funciona sem internet?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na Central de Controle, processamento 100% local — a casa funciona com ou sem internet. Sem internet, para só o acesso de fora de casa; o interruptor da parede funciona sempre. Os assistentes de voz de terceiros dependem da internet deles."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Onde ficam os dados da casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Os dados da casa ficam na própria casa, na Central, sem cópia fora dela. Sai só o necessário para o acesso de fora de casa, e quem mora decide. As dúvidas de privacidade vão ao privacidade@avxautomacao.com.br."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como se comanda a casa?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A casa responde pelo app no celular, pela voz e por um toque no interruptor. Os assistentes de voz e os sistemas de som entram como compatibilidade, sem vínculo oficial com as marcas."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Qual é o melhor momento para começar?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O melhor momento é o projeto executivo, com o elétrico e o luminotécnico, antes do forro e da marcenaria. Com a casa pronta também é possível: por isso há uma visita técnica antes da proposta."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Tem mensalidade?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "O projeto e a instalação são pagos uma vez, e a AVX não cobra mensalidade. O acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. 5 anos de garantia com check-ups anuais inclusos."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A AVX atende incorporadoras?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Na incorporadora, a AVX faz uma proposta por empreendimento, e cada unidade é uma casa, entregue ao morador final. A equipe da AVX trata do empreendimento na reunião."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Quais são as certificações da AVX?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A AVX tem as certificações ISO 9001 e ISO 27001. NR-10, NBR 5410, LGPD, as práticas do PMI (PMBOK), os projetos compatíveis com LEED e o Padrão AVX, o selo de qualidade próprio, são normas e métodos que a AVX segue, não certificações."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Quanto custa a automação da AVX?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na casa pronta) ou do estudo da planta (na obra). A conversa começa pelo formulário do site."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A AVX trabalha com o meu arquiteto?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Sim. A AVX trabalha junto do arquiteto ou do decorador desde o projeto executivo, com um ponto único de contato e as mudanças por escrito."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "O que a automação da AVX controla?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI Security e Elétrica & Acabamentos, ligados à Central de Controle."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "Como pedir uma proposta?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "Pelo formulário do site, com o tipo de projeto e a cidade. A AVX responde e combina a conversa sobre o projeto; depois vêm a visita técnica (na casa pronta) ou o estudo da planta (na obra) e a proposta em PDF, com validade de 15 dias."
+          }
+         },
+         {
+          "@type": "Question",
+          "name": "A AVX faz automação comercial?",
+          "acceptedAnswer": {
+           "@type": "Answer",
+           "text": "A AVX faz automação residencial: casas e apartamentos, prontos, em obra ou na planta. Para outro tipo de projeto, escreva pelo formulário do site, na opção \"Outro\"."
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: AVX · Automação Residencial Bespoke. A casa que age.",
+     "h2: Sete categorias, um sistema.",
+     "h3: Funciona com ou sem internet.",
+     "h3: A luz que segue o sol.",
+     "h3: Tomadas em cristal que medem energia.",
+     "h3: O conforto que antecipa.",
+     "h3: Sombra e luz, no horário certo.",
+     "h3: Cinema e som em cada ambiente.",
+     "h3: Sente sua presença. Ignora seus pets.",
+     "h3: Uma frase liga a casa inteira.",
+     "h2: Residências entregues.",
+     "h2: Do projeto à casa pronta.",
+     "h2: Perguntas frequentes.",
+     "h2: Inicie seu projeto.",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [
+     "config:G-PQ6LZPBGHN",
+     "consent:update",
+     "event:form_submit_contact",
+     "event:form_success_contact"
+    ],
+    "ids": [
+     "G-PQ6LZPBGHN"
+    ],
+    "aceite": [
+     "gtag só depois do aceite",
+     "Google só pela avxCarregarGA()",
+     "carrega ao abrir só com o aceite guardado"
+    ],
+    "imagens": [
+     "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Sala de estar ampla, com luz natural e iluminação embutida\"",
+     "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
+    ]
+   },
+   "pesoKB": 147.7
+  },
+  "material/arquiteto/index.html": {
+   "seo": {
+    "titulo": "AVX para arquitetos",
+    "descricao": "A automação residencial Bespoke da AVX, para arquitetos e designers de interiores.",
+    "canonical": null,
+    "robots": "noindex, nofollow",
+    "og": {},
+    "dados": [],
+    "titulos": [
+     "h1: A automação que não muda o seu projeto.",
+     "h2: Você desenha cada parede. A automação não deveria desenhar por cima.",
+     "h2: Da planta à casa entregue, em 3 passos.",
+     "h2: Na parede, só o que se toca.",
+     "h2: Sete categorias, um sistema.",
+     "h2: A AVX cuida da casa. Você cuida do projeto.",
+     "h2: Certificações e normas.",
+     "h2: Uma reunião com a equipe da AVX."
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": [
+     "../../assets/material/arquiteto-capa.jpg 1080x1080 alt=\"Casa contemporânea ao anoitecer, com as luzes de dentro acesas\"",
+     "../../assets/material/arquiteto-sala.jpg 1080x1080 alt=\"Sala de estar com lareira, sofá curvo e luz baixa\"",
+     "../../assets/material/arquiteto-touchpad.jpg 1080x1080 alt=\"Teclas de toque na parede, ao lado da porta\"",
+     "../../assets/material/arquiteto-casa.jpg 1080x1080 alt=\"Casa contemporânea ao entardecer, com jardim na frente\""
+    ]
+   },
+   "pesoKB": 426.9
+  },
+  "material/camlift/index.html": {
+   "seo": {
+    "titulo": "AVX-CamLift: o mecanismo retrátil de teto para câmera",
+    "descricao": "O AVX-CamLift, o mecanismo retrátil de teto da AVX para a câmera do instalador, comandado pela central de alarme: o lote, a câmera compatível, a garantia e o uso responsável.",
+    "canonical": null,
+    "robots": "noindex, nofollow",
+    "og": {},
+    "dados": [],
+    "titulos": [
+     "h1: Esconde a sua câmera. Baixa no alarme.",
+     "h2: Some no forro. Aparece quando precisa.",
+     "h2: A câmera é sua. Uma domo interna comum.",
+     "h2: A venda é em lote.",
+     "h2: Uma garantia só do produto.",
+     "h2: Onde ele nunca vai.",
+     "h2: A reserva, pelo formulário do site."
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 54.4
+  },
+  "material/cliente/index.html": {
+   "seo": {
+    "titulo": "AVX para a sua casa",
+    "descricao": "A automação residencial Bespoke da AVX, para quem vai morar na casa.",
+    "canonical": null,
+    "robots": "noindex, nofollow",
+    "og": {},
+    "dados": [],
+    "titulos": [
+     "h1: A casa que age.",
+     "h2: Dezenas de interruptores, controles e apps. Nenhum fala com os outros.",
+     "h2: Do projeto à casa entregue, em 3 passos.",
+     "h2: Um toque, ou uma frase.",
+     "h2: Tudo responde ao mesmo toque e à mesma frase.",
+     "h2: A sua casa não depende da nuvem.",
+     "h2: 5 anos de garantia com check-ups anuais inclusos.",
+     "h2: Uma reunião com a equipe da AVX."
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": [
+     "../../assets/material/cliente-capa.jpg 1080x1080 alt=\"Sala de estar ao entardecer, com a luz quente acesa\"",
+     "../../assets/material/cliente-jantar.jpg 1080x1080 alt=\"Mesa de jantar com pendentes acesos, ao anoitecer\"",
+     "../../assets/material/cliente-quarto.jpg 1080x1080 alt=\"Quarto à noite, com o abajur aceso e as cortinas\"",
+     "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
+    ]
+   },
+   "pesoKB": 675.6
+  },
+  "material/ficha/index.html": {
+   "seo": {
+    "titulo": "AVX: ficha técnica",
+    "descricao": "O que deixar previsto na obra para cada família de produto da AVX, para arquitetos e designers de interiores.",
+    "canonical": null,
+    "robots": "noindex, nofollow",
+    "og": {},
+    "dados": [],
+    "titulos": [
+     "h1: O que deixar previsto na obra.",
+     "h2: A família, e o que ela pede da obra.",
+     "h2: Uma reunião com a equipe da AVX."
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": [
+     "../../assets/material/ficha-capa.jpg 1080x1080 alt=\"Forro com spots embutidos de luz quente\""
+    ]
+   },
+   "pesoKB": 115.4
+  },
+  "privacidade.html": {
+   "seo": {
+    "titulo": "Política de Privacidade | AVX",
+    "descricao": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+    "canonical": "https://avxautomacao.com.br/privacidade.html",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "website",
+     "og:locale": "pt_BR",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/privacidade.html",
+     "og:title": "Política de Privacidade | AVX",
+     "og:description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Política de Privacidade | AVX",
+     "twitter:description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "twitter:image:alt": "AVX — Automação Residencial Bespoke"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "WebPage",
+        "@id": "https://avxautomacao.com.br/privacidade.html#pagina",
+        "url": "https://avxautomacao.com.br/privacidade.html",
+        "name": "Política de Privacidade",
+        "description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+         "@id": "https://avxautomacao.com.br/#site"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao"
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://avxautomacao.com.br/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Política de Privacidade",
+          "item": "https://avxautomacao.com.br/privacidade.html"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Política de Privacidade",
+     "h2: Sumário",
+     "h2: 1. Quem somos e como falar conosco",
+     "h2: 2. Que dados tratamos e para quê",
+     "h2: 3. O formulário de contato",
+     "h3: A assistente virtual",
+     "h3: Os contatos guardados antes da versão 2026-12-v9",
+     "h2: 4. Catálogo de projeto",
+     "h2: 5. Com quem compartilhamos",
+     "h2: 6. Transferência internacional de dados",
+     "h2: 7. Por quanto tempo guardamos",
+     "h2: 8. Cookies e armazenamento no aparelho",
+     "h2: 9. Segurança",
+     "h2: 10. Seus direitos",
+     "h2: 11. Crianças e adolescentes",
+     "h2: 12. Alterações desta política",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 139.9
+  },
+  "termos.html": {
+   "seo": {
+    "titulo": "Termos de Uso | AVX",
+    "descricao": "Regras de uso do site da AVX e do catálogo de projeto.",
+    "canonical": "https://avxautomacao.com.br/termos.html",
+    "robots": "index, follow",
+    "og": {
+     "og:type": "website",
+     "og:locale": "pt_BR",
+     "og:site_name": "AVX",
+     "og:url": "https://avxautomacao.com.br/termos.html",
+     "og:title": "Termos de Uso | AVX",
+     "og:description": "Regras de uso do site da AVX e do catálogo de projeto.",
+     "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "og:image:alt": "AVX — Automação Residencial Bespoke",
+     "twitter:card": "summary_large_image",
+     "twitter:title": "Termos de Uso | AVX",
+     "twitter:description": "Regras de uso do site da AVX e do catálogo de projeto.",
+     "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
+     "twitter:image:alt": "AVX — Automação Residencial Bespoke"
+    },
+    "dados": [
+     {
+      "@context": "https://schema.org",
+      "@graph": [
+       {
+        "@type": "WebPage",
+        "@id": "https://avxautomacao.com.br/termos.html#pagina",
+        "url": "https://avxautomacao.com.br/termos.html",
+        "name": "Termos de Uso",
+        "description": "Regras de uso do site da AVX e do catálogo de projeto.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+         "@id": "https://avxautomacao.com.br/#site"
+        },
+        "publisher": {
+         "@id": "https://avxautomacao.com.br/#organizacao"
+        }
+       },
+       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+         {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://avxautomacao.com.br/"
+         },
+         {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Termos de Uso",
+          "item": "https://avxautomacao.com.br/termos.html"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "titulos": [
+     "h1: Termos de Uso",
+     "h2: Sumário",
+     "h2: 1. Quem somos e aceitação",
+     "h2: 2. O que é o site",
+     "h2: 3. Catálogo de projeto",
+     "h2: 4. Imagens e portfólio",
+     "h2: 5. Marcas de terceiros",
+     "h2: 6. Formulário de contato",
+     "h2: 7. Uso permitido",
+     "h2: 8. Propriedade intelectual",
+     "h2: 9. Disponibilidade e responsabilidade",
+     "h2: 10. Privacidade",
+     "h2: 11. Alterações",
+     "h2: 12. Lei aplicável e foro",
+     "h2: Certificações",
+     "h2: Normas e métodos que seguimos"
+    ],
+    "marcas": [],
+    "eventos": [],
+    "ids": [],
+    "aceite": [],
+    "imagens": []
+   },
+   "pesoKB": 120
+  }
+ }
+}
