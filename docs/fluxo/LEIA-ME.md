@@ -36,9 +36,17 @@ antes da primeira rolagem; a ordem de página de venda (promessa, prova, como fu
 preço); o formulário com 7 campos, 3 obrigatórios; 5 toques do Início, de um guia ou de um PDF até o pedido enviado (8 a
 9 pelo simulador, que é opcional).
 
-A etapa 0 está concluída e não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o Google, o
-Analytics e o Ads leem em cada página (o Analytics continua só depois do aceite dos cookies) e recusa o que mudar sem
-querer; a Política e os Termos mudam só de acabamento, sem mudar o texto. O que as próximas etapas mudam no
-caminho (o segundo botão da seção do formulário vira link, com o mesmo texto e no mesmo lugar; o tipo do pedido já
-escolhido pelo link de cada PDF; a origem do pedido mantida quando a pessoa vem de um guia ou passa pelo simulador; o
-pedido sem aparelhos recusado no simulador) entra aqui no PR de cada uma.
+As etapas 0 e 1 estão concluídas. A 0 não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o
+Google, o Analytics e o Ads leem em cada página (o Analytics continua só depois do aceite dos cookies) e recusa o que
+mudar sem querer; a Política e os Termos mudam só de acabamento, sem mudar o texto. A 1 deixa o caminho igual e
+ajusta como ele se lê:
+
+- na seção do formulário, o "Montar meu projeto" é um link, com o mesmo texto e no mesmo lugar, e o "Enviar mensagem"
+  é a única ação principal dela;
+- o formulário é uma coluna, na ordem: nome, e-mail, telefone (opcional), tipo de projeto, estado e cidade (opcionais,
+  lado a lado), mensagem; continuam 7 campos, 3 obrigatórios;
+- com o aviso de cookies aberto ou a barra do fim do simulador na tela, o campo com foco rola para cima deles; o aviso
+  e a escolha dos cookies não mudam.
+
+O que a etapa 2 muda no caminho (o tipo do pedido já escolhido pelo link de cada PDF; a origem do pedido mantida quando
+a pessoa vem de um guia ou passa pelo simulador; o pedido sem aparelhos recusado no simulador) entra aqui no PR dela.

@@ -230,7 +230,7 @@
 <!-- A base do site novo (DEC-234, o PR 2 do plano em docs/plano-site-novo.md), a partir da prancheta aprovada em
      prototipo/site/ (DEC-231): os tokens, os componentes e o estilo do site (assets/site.css). O simulador
      (catalogo.html, PR 3) e o formulário (PR 4) já estão no visual novo; os guias ganham o dele num PR seguinte do plano. -->
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" imagesrcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" imagesizes="(min-width: 1320px) 1112px, 90vw" fetchpriority="high">
 <link rel="preload" href="assets/fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fontes/fontes.css">
 <link rel="stylesheet" href="assets/design/tokens.css">
@@ -266,7 +266,7 @@
     <div class="site-acoes"><a class="botao botao--principal" href="catalogo.html">Montar meu projeto</a><a class="link link--alvo" href="#contato">Pedir proposta direto</a></div>
   </div>
   <figure class="site-imagem">
-    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" alt="Sala de estar ampla, com luz natural e iluminação embutida" width="1600" height="900" fetchpriority="high">
+    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" srcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" sizes="(min-width: 1320px) 1112px, 90vw" alt="Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade" width="1600" height="900" fetchpriority="high">
     <figcaption>Imagem ilustrativa</figcaption>
   </figure>
 </section>
@@ -428,7 +428,7 @@
   <p class="eyebrow">Sem compromisso</p>
   <h2 class="titulo" id="titulo-contato">Inicie seu projeto.</h2>
   <p class="texto-2">Conte um pouco sobre sua casa e seu projeto. Retornamos para agendar a consultoria.</p>
-  <div class="site-acoes"><a class="botao" href="catalogo.html">Montar meu projeto</a></div>
+  <div class="site-acoes"><a class="link link--alvo" href="catalogo.html">Montar meu projeto</a></div>
   <div class="aviso form-aviso" id="form-aviso" role="status" aria-live="polite" hidden><span class="selo" id="form-aviso-selo"></span><p class="aviso__texto" id="form-aviso-texto"></p></div>
   <form id="contact-form" class="form" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST" novalidate>
     <div class="campo">
@@ -457,19 +457,19 @@
         <option value="outro">Outro</option>
       </select>
     </div>
-    <div class="campo">
-      <label class="rotulo" for="cf-state">Estado</label>
+    <div class="campo form__metade">
+      <label class="rotulo" for="cf-state">Estado <span class="form__opcional">(opcional)</span></label>
       <select class="campo__entrada" id="cf-state" name="state">
         <option value="" disabled selected>Selecione o estado</option>
       </select>
     </div>
-    <div class="campo">
-      <label class="rotulo" for="cf-city">Cidade</label>
+    <div class="campo form__metade">
+      <label class="rotulo" for="cf-city">Cidade <span class="form__opcional">(opcional)</span></label>
       <select class="campo__entrada" id="cf-city" name="city" disabled>
         <option value="" disabled selected>Selecione o estado primeiro</option>
       </select>
     </div>
-    <div class="campo form__toda">
+    <div class="campo">
       <label class="rotulo" for="cf-message">Mensagem</label>
       <textarea class="campo__entrada" id="cf-message" name="message" required maxlength="3000" placeholder="Descreva seu projeto, número de ambientes, prazo..." aria-describedby="ajuda-message"></textarea>
       <p class="campo__ajuda" id="ajuda-message">Até 3.000 letras.</p>
@@ -478,7 +478,7 @@
       <label for="cf-website">Deixe em branco</label>
       <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
     </div>
-    <div class="form__toda form__fim">
+    <div class="form__fim">
       <div class="estado form-estado" id="form-err" role="alert" hidden>
         <p class="estado__titulo"><span class="selo selo--alerta" id="form-err-selo">Não enviada</span> <span id="form-err-titulo">Não foi possível enviar agora.</span></p>
         <p class="estado__texto" id="form-err-texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p>
@@ -693,6 +693,18 @@ function avxConsent(grant){
   document.body.classList.remove('cookie-aberto');
 }
 function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); document.body.classList.add('cookie-aberto'); } }
+/* O foco nunca fica atrás do que está preso embaixo da tela: o aviso de cookies e a barra do fim do simulador
+   (WCAG 2.4.11). Só a rolagem muda; o aviso, o texto e o consentimento ficam iguais. */
+(function(){
+  function cobre(){ let h=0; document.querySelectorAll('.cookie, .sim-fim').forEach(function(el){ const r=el.getBoundingClientRect(); if(r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h=Math.max(h, innerHeight - r.top); }); return h; }
+  document.addEventListener('focusin', function(e){
+    const el=e.target; if(!el.getBoundingClientRect || el.closest('.cookie, .sim-fim')) return;
+    requestAnimationFrame(function(){
+      const h=cobre(), r=el.getBoundingClientRect(), limite=innerHeight - h - 16;
+      if(h && r.bottom > limite) window.scrollBy({ top: r.bottom - limite, behavior: 'instant' });
+    });
+  });
+})();
 (function(){
   function initCookie(){
     document.getElementById('ck-decline')?.addEventListener('click',()=>avxConsent(false));

@@ -23,6 +23,8 @@ img { max-width: 100%; display: block; }
   color: var(--texto); text-decoration: none;
 }
 .site-logo__ponto { color: var(--acento); }
+/* O logo do rodapé na mesma cor do topo (os links do rodapé são mais apagados) */
+.site-rodape a.site-logo, .site-rodape a.site-logo:hover { color: var(--texto); }
 .site-menu { display: none; gap: var(--espaco-5); }
 .site-menu a, .site-folha a { color: var(--texto-2); text-decoration: none; letter-spacing: var(--ls-texto); }
 .site-menu a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo); min-width: var(--alvo); font-size: var(--letra-pequena); }
@@ -85,13 +87,14 @@ img { max-width: 100%; display: block; }
 
 /* O portfólio: os projetos entregues, sem construtora */
 .site-portfolio { display: grid; }
+.site-portfolio .lista__linha { align-items: flex-start; }
 @media (min-width: 44rem) { .site-portfolio { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 @media (min-width: 64rem) { .site-portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .site-numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
 
 /* Como funciona: os passos, em ordem */
 .site-passos { display: grid; gap: var(--espaco-4); margin: 0; padding: 0; list-style: none; counter-reset: passo; }
-.site-passo { display: grid; grid-template-columns: auto 1fr; gap: var(--espaco-1) var(--espaco-4); counter-increment: passo; }
+.site-passo { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: var(--espaco-1) var(--espaco-4); counter-increment: passo; }
 .site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
 .site-passo > b { font-weight: var(--peso-medio); }
 .site-passo > span { color: var(--texto-2); }
@@ -112,9 +115,11 @@ img { max-width: 100%; display: block; }
 .faq-mais { margin: var(--espaco-5) 0 0; color: var(--texto-2); }
 .faq-mais a, .privacy a { color: var(--texto); text-underline-offset: .2em; }
 
-/* O formulário de contato (F da prancheta): uma coluna no estreito e duas no largo, a mensagem na largura toda */
-.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); max-width: 48rem; }
-@media (min-width: 44rem) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form__toda { grid-column: 1 / -1; } }
+/* O formulário de contato (F da prancheta): uma coluna só, na ordem da leitura; só o Estado e a Cidade lado a lado
+   (DEC-238) */
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-4); max-width: 36rem; }
+.form > * { grid-column: 1 / -1; }
+@media (min-width: 30rem) { .form > .form__metade { grid-column: auto; } }
 .form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .form .campo .rotulo { margin: 0; }
 .form .campo__entrada { width: 100%; max-width: 100%; }
@@ -140,7 +145,7 @@ img { max-width: 100%; display: block; }
 @media (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .site-rodape h2 { margin: 0 0 var(--espaco-2); }
-.site-rodape .certs-lista li { display: grid; padding: var(--espaco-2) 0; color: var(--texto-2); }
+.site-rodape .certs-lista li { display: grid; align-content: start; padding: var(--espaco-2) 0; color: var(--texto-2); }
 .site-rodape .certs-lista b { color: var(--texto); font-weight: var(--peso-medio); }
 @media (min-width: 44rem) { .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 @media (min-width: 64rem) { .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
