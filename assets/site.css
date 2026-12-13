@@ -119,7 +119,7 @@ img { max-width: 100%; display: block; }
    (DEC-238) */
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-4); max-width: 36rem; }
 .form > * { grid-column: 1 / -1; }
-.form > .form__metade { grid-column: auto; }
+@media (min-width: 30rem) { .form > .form__metade { grid-column: auto; } }
 .form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .form .campo .rotulo { margin: 0; }
 .form .campo__entrada { width: 100%; max-width: 100%; }
