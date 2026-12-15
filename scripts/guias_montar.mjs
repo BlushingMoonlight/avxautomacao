@@ -19,6 +19,8 @@ export const PASTA = path.join(RAIZ, 'guias');
 export const FONTE = path.join(PASTA, '_fonte');
 export const MOLDE = path.join(FONTE, 'molde.html');
 export const SITE = 'https://avxautomacao.com.br';
+// O publicador dos guias e da página Guias: a organização, com o logo quadrado "AVX." para o Google (DEC-237).
+const PUBLICADOR = { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo-avx-quadrado.png` } };
 // Os temas da página Guias, na ordem em que aparecem (o id vira a âncora: /guias/#para-a-sua-casa).
 export const TEMAS = { casa: ['para-a-sua-casa', 'Para a sua casa'], arquitetos: ['para-arquitetos', 'Para arquitetos'], tecnologia: ['tecnologia', 'Tecnologia'] };
 const CAMPOS = ['titulo', 'descricao', 'endereco', 'tema', 'pesquisa-alvo', 'publicado-em', 'revisado-em', 'rascunho'];
@@ -187,7 +189,7 @@ function paginaGuia(g, ctx) {
     { '@type': 'Article', headline: textoPuro(cab.titulo), description: textoPuro(cab.descricao), datePublished: cab['publicado-em'], dateModified: cab['revisado-em'], inLanguage: 'pt-BR',
       image: `${SITE}/assets/og-avx.png`, mainEntityOfPage: url,
       author: { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/' },
-      publisher: { '@id': `${SITE}/#organizacao`, '@type': 'Organization', name: 'AVX', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo-avx-quadrado.png` } } },
+      publisher: PUBLICADOR },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Guias', item: `${SITE}/guias/` },
       { '@type': 'ListItem', position: 2, name: textoPuro(cab.titulo), item: url }] },
@@ -215,7 +217,7 @@ function paginaGuias(ctx) {
     CHAMADA: preencher(pecas.chamada, { TITULO: CHAMADA[0], TEXTO: CHAMADA[1] }) });
   const url = `${SITE}/guias/`;
   const dados = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'CollectionPage', name: 'Guias', url, inLanguage: 'pt-BR', description: DESCRICAO_GUIAS, publisher: { '@id': `${SITE}/#organizacao` } },
+    { '@type': 'CollectionPage', name: 'Guias', url, inLanguage: 'pt-BR', description: DESCRICAO_GUIAS, publisher: PUBLICADOR },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Guias', item: url }] }] };
   return pagina(ctx, { TITULO_PAGINA: 'Guias | AVX', TITULO: 'Guias da AVX', DESCRICAO: DESCRICAO_GUIAS,
     ROBOTS: 'index, follow', URL: url, OG_TIPO: 'website', DADOS: dados, CONTEUDO: conteudo });
