@@ -1,0 +1,34 @@
+# AVX
+
+> Automação Residencial Bespoke. A casa que age. Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa. Instalação sem obras, em média 7 dias úteis; 5 anos de garantia com check-ups anuais inclusos; processamento 100% local — a casa funciona com ou sem internet. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.
+
+## Site
+
+- [Página inicial](https://avxautomacao.com.br/): o que é a AVX, a linha de produtos, o portfólio, como funciona e as perguntas frequentes.
+- [Catálogo e simulador](https://avxautomacao.com.br/catalogo.html): defina os ambientes, escolha os dispositivos de automação e gere um resumo do seu projeto em PDF ou envie para a equipe da AVX.
+- [Guias](https://avxautomacao.com.br/guias/): textos para entender a automação residencial antes de começar o projeto.
+
+## A linha AVX
+
+Sete categorias, um sistema (a lista completa está na página inicial):
+
+- [Central de Controle](https://avxautomacao.com.br/#linha): processamento 100% local — a casa funciona com ou sem internet.
+- [Iluminação](https://avxautomacao.com.br/#linha): keypads de vidro de cristal e cenas circadianas.
+- [Elétrica & Acabamentos](https://avxautomacao.com.br/#linha): tomadas em cristal que medem energia.
+- [Climatização](https://avxautomacao.com.br/#linha): sensores de temperatura e umidade que ajustam o ambiente.
+- [Cortinas & Persianas](https://avxautomacao.com.br/#linha): motorização silenciosa.
+- [Multimídia](https://avxautomacao.com.br/#linha): cinema e som em cada ambiente.
+- [AI Security](https://avxautomacao.com.br/#linha): radar de alta precisão, sem câmeras, sem invasão.
+
+## Portfólio
+
+- [Residências entregues](https://avxautomacao.com.br/#projetos): uma seleção de ambientes já entregues em Santa Catarina e no Paraná.
+
+## Contato
+
+- [Formulário de contato](https://avxautomacao.com.br/#contato): pelo formulário do site, com o tipo de projeto e a cidade, a equipe da AVX responde e combina a conversa sobre o projeto.
+
+## Legal
+
+- [Política de Privacidade](https://avxautomacao.com.br/privacidade.html)
+- [Termos de Uso](https://avxautomacao.com.br/termos.html)
