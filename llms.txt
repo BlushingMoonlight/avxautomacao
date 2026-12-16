@@ -22,7 +22,7 @@ Sete categorias, um sistema (a lista completa está na página inicial):
 
 ## Portfólio
 
-- [Residências entregues](https://avxautomacao.com.br/#projetos): uma seleção de ambientes já entregues em Santa Catarina e no Paraná.
+- [Residências entregues](https://avxautomacao.com.br/#projetos): uma seleção de projetos da AVX, na página inicial.
 
 ## Contato
 
