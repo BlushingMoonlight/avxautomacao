@@ -10,21 +10,35 @@ export function iniciarApp(raiz) {
   'use strict';
   const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- A unidade (planta ilustrativa: 24 × 13 m, 10 unidades por metro; o mar a leste, no alto) ---------- */
+  /* ---------- A unidade (planta ilustrativa, inspirada na planta de divulgação da unidade tipo; sem medida exata) ----------
+     A distribuição segue a de divulgação: as suítes no alto e à esquerda, a master com closet e banho no canto de cima,
+     o núcleo de escada, elevadores e hall no meio, o living de três ambientes (lareira, TV e lounge, na fachada curva)
+     com o jantar, a sacada gourmet com a piscina embaixo, e a cozinha, a copa, a dependência e o serviço à esquerda.
+     Cada ambiente: o retângulo principal (x, y, w, h; o nome, a informação e os moradores ficam nele), o contorno
+     próprio quando não é retângulo (d) e as partes que abrem o mesmo ambiente (partes: [x, y, w, h, rótulo]). */
   const SALAS = [
-    { id: 'sacada', nome: 'Sacada gourmet', de: 'da sacada', x: 0, y: 0, w: 240, h: 25, luz: true, musica: true, piscina: true },
-    { id: 'master', nome: 'Suíte master', de: 'da suíte master', x: 0, y: 25, w: 75, h: 50, janela: [2, 25, 73, 25], luz: true, clima: true, musica: true },
-    { id: 'living', nome: 'Living', de: 'do living', x: 75, y: 25, w: 100, h: 50, janela: [77, 25, 173, 25], luz: true, clima: true, musica: true, lareira: true },
-    { id: 'tv', nome: 'Sala de TV', de: 'da sala de TV', x: 175, y: 25, w: 65, h: 50, janela: [177, 25, 238, 25], luz: true, clima: true, musica: true },
-    { id: 'suite2', nome: 'Suíte 2', de: 'da suíte 2', x: 0, y: 85, w: 33, h: 45, janela: [2, 130, 31, 130], luz: true, clima: true },
-    { id: 'suite3', nome: 'Suíte 3', de: 'da suíte 3', x: 33, y: 85, w: 34, h: 45, janela: [35, 130, 65, 130], luz: true, clima: true },
-    { id: 'suite4', nome: 'Suíte 4', de: 'da suíte 4', x: 67, y: 85, w: 33, h: 45, janela: [69, 130, 98, 130], luz: true, clima: true },
-    { id: 'hall', nome: 'Hall social', de: 'do hall', x: 100, y: 75, w: 35, h: 25, luz: true },
-    { id: 'lavabo', nome: 'Lavabo', de: 'do lavabo', x: 135, y: 75, w: 20, h: 25, luz: true },
-    { id: 'escritorio', nome: 'Escritório', de: 'do escritório', x: 155, y: 75, w: 85, h: 25, janela: [240, 77, 240, 98], luz: true, clima: true, musica: true },
-    { id: 'cozinha', nome: 'Cozinha e copa', de: 'da cozinha', x: 100, y: 100, w: 70, h: 30, luz: true, musica: true },
-    { id: 'servico', nome: 'Serviço', de: 'da área de serviço', x: 170, y: 100, w: 30, h: 30, luz: true },
-    { id: 'dependencia', nome: 'Dependência', de: 'da dependência', x: 200, y: 100, w: 40, h: 30, luz: true, clima: true }
+    { id: 'sacada', nome: 'Sacada gourmet', de: 'da sacada', x: 78, y: 210, w: 154, h: 64, luz: true, musica: true, piscina: { x: 152, y: 234, w: 76, h: 34 }, churrasqueira: [104, 252, 30, 6] },
+    { id: 'living', nome: 'Living', de: 'do living', x: 138, y: 96, w: 74, h: 72, luz: true, clima: true, musica: true, lareira: [174, 98, 28, 5] },
+    { id: 'lounge', nome: 'Lounge', de: 'do lounge', x: 212, y: 96, w: 36, h: 112, d: 'M212 96H246Q258 152 248 208H212Z', janela: [246, 106, 246, 198], luz: true, clima: true, musica: true },
+    { id: 'jantar', nome: 'Jantar', de: 'do jantar', x: 156, y: 168, w: 56, h: 40, janela: [158, 208, 210, 208], luz: true, clima: true },
+    { id: 'tv', nome: 'Sala de TV', de: 'da sala de TV', x: 96, y: 168, w: 60, h: 40, janela: [108, 208, 154, 208], luz: true, clima: true, musica: true },
+    { id: 'master', nome: 'Suíte master', de: 'da suíte master', x: 152, y: 52, w: 72, h: 44, janela: [224, 54, 224, 94], partes: [[152, 0, 72, 52, 'Banho'], [120, 16, 32, 48, 'Closet']], luz: true, clima: true, musica: true },
+    { id: 'suite2', nome: 'Suíte 2', de: 'da suíte 2', x: 12, y: 10, w: 44, h: 51, janela: [14, 10, 54, 10], luz: true, clima: true },
+    { id: 'suite3', nome: 'Suíte 3', de: 'da suíte 3', x: 78, y: 10, w: 42, h: 54, janela: [80, 10, 118, 10], luz: true, clima: true },
+    { id: 'suite4', nome: 'Suíte 4', de: 'da suíte 4', x: 12, y: 110, w: 46, h: 36, janela: [12, 112, 12, 144], luz: true, clima: true },
+    { id: 'hall', nome: 'Hall social', de: 'do hall', x: 110, y: 110, w: 28, h: 28, luz: true },
+    { id: 'lavabo', nome: 'Lavabo', de: 'do lavabo', x: 78, y: 168, w: 18, h: 18, luz: true },
+    { id: 'cozinha', nome: 'Cozinha e copa', de: 'da cozinha', x: 24, y: 222, w: 54, h: 52, partes: [[24, 166, 26, 56, '']], luz: true, musica: true },
+    { id: 'dependencia', nome: 'Dependência', de: 'da dependência', x: 50, y: 166, w: 28, h: 36, partes: [[50, 202, 28, 20, 'Banho']], luz: true, clima: true },
+    { id: 'servico', nome: 'Serviço', de: 'da área de serviço', x: 0, y: 146, w: 24, h: 86, luz: true }
+  ];
+  /* O que não se comanda: os banhos das suítes, a circulação, a escada e os elevadores (só desenho) */
+  const ESTRUTURA = [
+    { tipo: 'banho', x: 56, y: 22, w: 22, h: 42 }, { tipo: 'banho', x: 0, y: 62, w: 42, h: 23 }, { tipo: 'banho', x: 0, y: 85, w: 42, h: 23 },
+    { tipo: 'banho', x: 78, y: 188, w: 18, h: 20 },
+    { tipo: 'circulacao', x: 42, y: 64, w: 110, h: 16 }, { tipo: 'circulacao', x: 42, y: 80, w: 16, h: 30 }, { tipo: 'circulacao', x: 24, y: 146, w: 54, h: 20 },
+    { tipo: 'escada', x: 58, y: 82, w: 52, h: 56 },
+    { tipo: 'elevador', x: 110, y: 83, w: 26, h: 25 }, { tipo: 'elevador', x: 78, y: 139, w: 32, h: 27 }, { tipo: 'elevador', x: 110, y: 139, w: 26, h: 27 }
   ];
   const SALA = Object.fromEntries(SALAS.map(s => [s.id, s]));
   const FAIXAS = ['Bossa da manhã', 'Bossa ao entardecer', 'Jazz de domingo', 'Piano calmo', 'Clássicos brasileiros', 'Lo-fi para trabalhar'];
@@ -37,16 +51,16 @@ export function iniciarApp(raiz) {
   ];
   const ROTINA = {
     rafael: {
-      util: [['06:30', 'master', 'acordado', 15], ['06:55', 'cozinha', 'acordado', 10], ['07:35', 'fora', '', 10], ['18:40', 'living', 'acordado', 30], ['20:00', 'cozinha', 'acordado', 15], ['20:45', 'tv', 'acordado', 20], ['23:00', 'master', 'acordado', 20], ['23:20', 'master', 'dormindo', 20]],
-      fim: [['08:10', 'master', 'acordado', 40], ['08:40', 'cozinha', 'acordado', 20], ['10:00', 'sacada', 'acordado', 30], ['12:30', 'living', 'acordado', 20], ['15:30', 'escritorio', 'acordado', 30], ['17:30', 'sacada', 'acordado', 20], ['19:30', 'living', 'acordado', 20], ['20:30', 'tv', 'acordado', 20], ['23:40', 'master', 'dormindo', 30]]
+      util: [['06:30', 'master', 'acordado', 15], ['06:55', 'cozinha', 'acordado', 10], ['07:35', 'fora', '', 10], ['18:40', 'living', 'acordado', 30], ['20:00', 'jantar', 'acordado', 15], ['20:45', 'tv', 'acordado', 20], ['23:00', 'master', 'acordado', 20], ['23:20', 'master', 'dormindo', 20]],
+      fim: [['08:10', 'master', 'acordado', 40], ['08:40', 'cozinha', 'acordado', 20], ['10:00', 'sacada', 'acordado', 30], ['12:30', 'living', 'acordado', 20], ['15:30', 'lounge', 'acordado', 30], ['17:30', 'sacada', 'acordado', 20], ['19:30', 'living', 'acordado', 20], ['20:30', 'tv', 'acordado', 20], ['23:40', 'master', 'dormindo', 30]]
     },
     carolina: {
-      util: [['06:45', 'master', 'acordado', 15], ['07:05', 'cozinha', 'acordado', 10], ['08:10', 'fora', '', 15], ['17:40', 'living', 'acordado', 30], ['19:00', 'sacada', 'acordado', 20], ['20:00', 'cozinha', 'acordado', 15], ['20:45', 'living', 'acordado', 20], ['22:50', 'master', 'acordado', 20], ['23:15', 'master', 'dormindo', 20]],
+      util: [['06:45', 'master', 'acordado', 15], ['07:05', 'cozinha', 'acordado', 10], ['08:10', 'fora', '', 15], ['17:40', 'living', 'acordado', 30], ['19:00', 'sacada', 'acordado', 20], ['20:00', 'jantar', 'acordado', 15], ['20:45', 'living', 'acordado', 20], ['22:50', 'master', 'acordado', 20], ['23:15', 'master', 'dormindo', 20]],
       fim: [['08:30', 'master', 'acordado', 40], ['08:50', 'cozinha', 'acordado', 20], ['10:00', 'sacada', 'acordado', 30], ['12:30', 'cozinha', 'acordado', 20], ['14:00', 'living', 'acordado', 30], ['17:30', 'sacada', 'acordado', 20], ['20:30', 'tv', 'acordado', 20], ['23:30', 'master', 'dormindo', 30]]
     },
     theo: {
-      util: [['06:50', 'suite2', 'acordado', 10], ['07:05', 'cozinha', 'acordado', 10], ['07:35', 'fora', '', 10], ['12:40', 'cozinha', 'acordado', 15], ['13:20', 'suite2', 'acordado', 20], ['16:00', 'sacada', 'acordado', 30], ['17:30', 'tv', 'acordado', 20], ['20:00', 'cozinha', 'acordado', 15], ['20:45', 'suite2', 'acordado', 20], ['21:30', 'suite2', 'dormindo', 20]],
-      fim: [['08:40', 'suite2', 'acordado', 40], ['09:10', 'cozinha', 'acordado', 20], ['10:00', 'sacada', 'acordado', 30], ['12:30', 'cozinha', 'acordado', 20], ['13:30', 'tv', 'acordado', 30], ['16:00', 'sacada', 'acordado', 30], ['20:30', 'tv', 'acordado', 20], ['22:15', 'suite2', 'dormindo', 30]]
+      util: [['06:50', 'suite2', 'acordado', 10], ['07:05', 'cozinha', 'acordado', 10], ['07:35', 'fora', '', 10], ['12:40', 'cozinha', 'acordado', 15], ['13:20', 'suite2', 'acordado', 20], ['16:00', 'sacada', 'acordado', 30], ['17:30', 'tv', 'acordado', 20], ['20:00', 'jantar', 'acordado', 15], ['20:45', 'suite2', 'acordado', 20], ['21:30', 'suite2', 'dormindo', 20]],
+      fim: [['08:40', 'suite2', 'acordado', 40], ['09:10', 'cozinha', 'acordado', 20], ['10:00', 'sacada', 'acordado', 30], ['12:30', 'jantar', 'acordado', 20], ['13:30', 'tv', 'acordado', 30], ['16:00', 'sacada', 'acordado', 30], ['20:30', 'tv', 'acordado', 20], ['22:15', 'suite2', 'dormindo', 30]]
     }
   };
   const VARIACOES = { homeOffice: .45, cinemaUtil: .25, cinemaSabado: 1, piscinaTheo: .6, visitaJantar: .2 };
@@ -109,18 +123,19 @@ export function iniciarApp(raiz) {
       </section>
       <section class="app-avx__bloco" aria-label="A casa agora">
         <div class="app-avx__planta-cabeca"><p class="eyebrow">A casa agora</p><span class="selo">Planta ilustrativa</span></div>
-        <svg class="app-avx__planta" data-ref="planta" viewBox="-4 -14 248 158" role="group" aria-label="Planta ilustrativa da unidade, com o mar a leste no alto. Toque num ambiente para abrir os controles."></svg>
+        <svg class="app-avx__planta" data-ref="planta" viewBox="-2 -2 258 278" role="group" aria-label="Planta ilustrativa da unidade, inspirada na planta de divulgação da unidade tipo. Toque num ambiente para abrir os controles."></svg>
         <ul class="app-avx__legenda" aria-label="Legenda da planta">
           <li><i class="app-l-luz"></i>Luz acesa</li><li><i class="app-l-cortina"></i>Cortina fechada</li>
           <li><i class="app-l-morador"></i>Morador acordado</li><li><i class="app-l-dormindo"></i>Dormindo</li>
         </ul>
+        <p class="app-avx__nota app-avx__planta-fonte">Inspirada na planta de divulgação da unidade tipo, sem medidas exatas.</p>
       </section>
       <section class="app-avx__grupo" aria-label="Ambientes">
         <p class="eyebrow">Ambientes</p>
         <ul class="app-avx__ambientes" data-ref="ambientes"></ul>
       </section>
       <div class="app-avx__rodape">
-        <p>Demonstração com moradores, rotina e dados inventados. Planta ilustrativa, que não é a planta oficial da unidade. Relógio acelerado: 1 segundo aqui é 1 minuto na casa.</p>
+        <p>Demonstração com moradores, rotina e dados inventados. Planta ilustrativa, inspirada na planta de divulgação da unidade tipo, que não é a planta oficial. Relógio acelerado: 1 segundo aqui é 1 minuto na casa.</p>
         <p data-ref="cenario">&nbsp;</p>
         <div class="app-avx__acoes">
           <button class="botao" data-ref="pausar" type="button" aria-pressed="false">Pausar a demonstração</button>
@@ -186,7 +201,7 @@ export function iniciarApp(raiz) {
       let linhas = ROTINA[m.id][fimDeSemana ? 'fim' : 'util'].map(l => l.slice());
       if (m.id === 'carolina' && plano.homeOffice) {
         linhas = linhas.filter(l => l[1] !== 'fora');
-        linhas.splice(2, 0, ['08:30', 'escritorio', 'acordado', 15], ['12:30', 'cozinha', 'acordado', 15], ['13:30', 'escritorio', 'acordado', 20]);
+        linhas.splice(2, 0, ['08:30', 'lounge', 'acordado', 15], ['12:30', 'cozinha', 'acordado', 15], ['13:30', 'lounge', 'acordado', 20]);
         linhas.sort((a, b) => paraMin(a[0]) - paraMin(b[0]));
       }
       if (m.id === 'theo' && semPiscina) linhas = linhas.map(l => (l[1] === 'sacada' && l[0] === '16:00') ? ['16:00', 'suite2', 'acordado', 30] : l);
@@ -270,14 +285,14 @@ export function iniciarApp(raiz) {
   function aplicarCena(id, origem) {
     const minDia = estado.minuto % 1440, escuro = escuroDentro(minDia), S = estado.salas;
     if (id === 'manha') {
-      for (const sid of ['master', 'living', 'tv', 'escritorio']) mudarCortina(sid, 100);
+      for (const sid of ['master', 'lounge', 'jantar', 'tv']) mudarCortina(sid, 100);
       if (S.suite2.ocupantes.length === 0 || origem !== 'rotina') mudarCortina('suite2', 100);
       if (escuro) { mudarLuz('master', 40); mudarLuz('cozinha', 80); mudarLuz('hall', 30); }
       mudarMusica('cozinha', true, null, 'Bossa da manhã'); S.cozinha.musica.volume = 25;
     } else if (id === 'saindo') {
       for (const s of SALAS) { mudarLuz(s.id, 0); mudarClima(s.id, false); mudarMusica(s.id, false); }
       S.living.lareira = false;
-      for (const sid of ['living', 'tv', 'master']) mudarCortina(sid, 60);
+      for (const sid of ['lounge', 'jantar', 'tv', 'master']) mudarCortina(sid, 60);
     } else if (id === 'cinema') {
       mudarLuz('tv', 8); mudarCortina('tv', 0); mudarClima('tv', true, 22); mudarMusica('tv', false);
       if (S.living.luz > 20) mudarLuz('living', 15);
@@ -287,7 +302,7 @@ export function iniciarApp(raiz) {
       S.living.lareira = false;
       for (const s of SALAS) if (S[s.id].cortina != null) mudarCortina(s.id, 0);
       for (const sid of ['master', 'suite2']) mudarClima(sid, true, 23);
-      for (const sid of ['living', 'tv', 'escritorio', 'cozinha']) mudarClima(sid, false);
+      for (const sid of ['living', 'lounge', 'jantar', 'tv', 'cozinha']) mudarClima(sid, false);
     }
     estado.cena = { id, origem };
     if (origem !== 'rotina') for (const s of SALAS) marcarManual(s.id);
@@ -323,7 +338,7 @@ export function iniciarApp(raiz) {
     }
     const v = estado.dia.visita;
     if (v && minDia >= v[0] && minDia < v[1]) {
-      S[minDia < v[0] + 40 ? 'sacada' : 'living'].ocupantes.push({ letra: 'V', nome: 'Visita', dormindo: false });
+      S[minDia < v[0] + 40 ? 'sacada' : 'jantar'].ocupantes.push({ letra: 'V', nome: 'Visita', dormindo: false });
       if (comEventos && minDia === v[0]) registrar('Visita chegou para o jantar');
     }
     if (!comEventos) { anterior = { emCasa, acordados }; return; }
@@ -354,7 +369,7 @@ export function iniciarApp(raiz) {
       }
       if (st.musica && st.musica.tocando && !ocupado && vazioHa >= 15) mudarMusica(s.id, false, 'rotina');
     }
-    if (minDia === POR) for (const sid of ['living', 'tv']) if (S[sid].manualAte < estado.minuto && S[sid].cortina > 50) mudarCortina(sid, 50, 'rotina');
+    if (minDia === POR) for (const sid of ['lounge', 'jantar', 'tv']) if (S[sid].manualAte < estado.minuto && S[sid].cortina > 50) mudarCortina(sid, 50, 'rotina');
     if (S.cozinha.manualAte < estado.minuto && S.cozinha.ocupantes.some(o => !o.dormindo) && !S.cozinha.musica.tocando && (minDia < paraMin('09:30') || (minDia > paraMin('19:30') && minDia < paraMin('21:30')))) mudarMusica('cozinha', true, 'rotina', minDia < paraMin('09:30') ? 'Bossa da manhã' : 'Jazz de domingo');
     const p = S.sacada.piscina;
     if (minDia === paraMin('00:30') && p.aquecendo) { p.aquecendo = false; registrar('Aquecimento da piscina em pausa até de manhã'); }
@@ -427,28 +442,43 @@ export function iniciarApp(raiz) {
   const el = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e; };
   const refs = {};
   const svg = $('planta');
+  const VB = { x: -2, y: -2, w: 258, h: 278 };
   function montarPlanta() {
-    el('text', { x: 120, y: -5, 'text-anchor': 'middle', class: 'app-rumo' }, svg).textContent = 'MAR · LESTE';
-    el('text', { x: 120, y: 140, 'text-anchor': 'middle', class: 'app-rumo' }, svg).textContent = 'OESTE · CIDADE';
-    el('rect', { x: 0, y: 75, width: 100, height: 10, class: 'app-circulacao' }, svg);
+    for (const e of ESTRUTURA) {
+      const g = el('g', { class: 'app-estrutura app-estrutura--' + e.tipo, 'aria-hidden': 'true' }, svg);
+      el('rect', { x: e.x, y: e.y, width: e.w, height: e.h }, g);
+      if (e.tipo === 'elevador') {
+        el('line', { x1: e.x + 3, y1: e.y + 3, x2: e.x + e.w - 3, y2: e.y + e.h - 3 }, g);
+        el('line', { x1: e.x + e.w - 3, y1: e.y + 3, x2: e.x + 3, y2: e.y + e.h - 3 }, g);
+      }
+      if (e.tipo === 'escada') for (let y = e.y + 6; y < e.y + e.h - 2; y += 6) el('line', { x1: e.x + 4, y1: y, x2: e.x + e.w / 2 - 2, y2: y }, g), el('line', { x1: e.x + e.w / 2 + 2, y1: y, x2: e.x + e.w - 4, y2: y }, g);
+    }
     for (const s of SALAS) {
       const g = el('g', { class: 'app-sala', tabindex: '0', role: 'button', 'data-id': s.id }, svg);
-      el('rect', { x: s.x, y: s.y, width: s.w, height: s.h, class: 'app-sala__piso' }, g);
-      const luz = el('rect', { x: s.x + .5, y: s.y + .5, width: s.w - 1, height: s.h - 1, class: 'app-sala__luz', opacity: 0 }, g);
-      let cortina = null, piscina = null, piscinaTxt = null;
+      const formas = [s.d ? ['path', { d: s.d }] : ['rect', { x: s.x, y: s.y, width: s.w, height: s.h }], ...(s.partes || []).map(([x, y, w, h]) => ['rect', { x, y, width: w, height: h }])];
+      for (const [tag, at] of formas) el(tag, { ...at, class: 'app-sala__piso' }, g);
+      const luzes = formas.map(([tag, at]) => el(tag, { ...at, class: 'app-sala__luz', opacity: 0 }, g));
+      const partes = (s.partes || []).filter(p => p[4]).map(([x, y, w, h, rotulo]) => {
+        const t = el('text', { x: x + 3, y: y + 3, class: 'app-sala__parte', 'dominant-baseline': 'hanging' }, g); t.textContent = rotulo;
+        return { t, w, h };
+      });
+      let cortina = null, piscina = null, piscinaTxt = null, lareira = null;
       if (s.janela) {
         const [x1, y1, x2, y2] = s.janela;
         el('line', { x1, y1, x2, y2, class: 'app-janela' }, g);
         cortina = el('line', { x1, y1, x2: x1, y2: y1, class: 'app-cortina' }, g);
       }
+      if (s.lareira) { const [x, y, w, h] = s.lareira; lareira = el('rect', { x, y, width: w, height: h, class: 'app-lareira' }, g); }
+      if (s.churrasqueira) { const [x, y, w, h] = s.churrasqueira; el('rect', { x, y, width: w, height: h, class: 'app-detalhe' }, g); }
       if (s.piscina) {
-        piscina = el('rect', { x: 160, y: 4, width: 70, height: 16, rx: 1.5, class: 'app-piscina' }, g);
-        piscinaTxt = el('text', { x: 195, y: 12, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+        const p = s.piscina;
+        piscina = el('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 1.5, class: 'app-piscina' }, g);
+        piscinaTxt = el('text', { x: p.x + p.w / 2, y: p.y + p.h / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
       }
       const nome = el('text', { x: s.x + 3, y: s.y + 3, class: 'app-sala__nome', 'dominant-baseline': 'hanging' }, g); nome.textContent = s.nome;
       const info = el('text', { x: s.x + 3, y: s.y + s.h - 3 }, g);
       const moradores = el('g', {}, g);
-      refs[s.id] = { g, luz, cortina, nome, info, moradores, piscina, piscinaTxt };
+      refs[s.id] = { g, luzes, partes, cortina, nome, info, moradores, piscina, piscinaTxt, lareira };
       const abrir = () => abrirPainel(s.id, g);
       g.addEventListener('click', abrir);
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
@@ -459,7 +489,7 @@ export function iniciarApp(raiz) {
   function ajustarLetraDaPlanta() {
     const largura = svg.getBoundingClientRect().width;
     if (!largura) return;
-    escalaPlanta = largura / 248;
+    escalaPlanta = largura / VB.w;
     const fs = 12.5 / escalaPlanta;
     svg.style.fontSize = fs + 'px';
     for (const s of SALAS) {
@@ -467,17 +497,20 @@ export function iniciarApp(raiz) {
       r.nome.removeAttribute('display');
       const cabe = r.nome.getBBox().width <= s.w - 5 && fs * 2.4 <= s.h;
       r.nome.setAttribute('display', cabe ? 'inline' : 'none');
-      r.info.setAttribute('display', fs * 3.6 <= s.h && s.w > fs * 3.2 ? 'inline' : 'none');
+      r.infoCabe = fs * 3.6 <= s.h && s.w > fs * 3.2;
+      for (const p of r.partes) { p.t.removeAttribute('display'); p.t.setAttribute('display', p.t.getBBox().width <= p.w - 5 && fs * 1.4 <= p.h ? 'inline' : 'none'); }
     }
-    refs.sacada.piscinaTxt.setAttribute('display', 16 >= fs * 1.1 ? 'inline' : 'none');
+    const pis = refs.sacada.piscinaTxt; pis.removeAttribute('display');
+    pis.setAttribute('display', SALA.sacada.piscina.h >= fs * 1.4 && pis.getBBox().width <= SALA.sacada.piscina.w - 4 ? 'inline' : 'none');
     desenharPlanta();
   }
   function desenharPlanta() {
     if (!estado.salas.sacada) return;
-    const fs = 12.5 / escalaPlanta, raio = Math.max(3.2, 10 / escalaPlanta);
+    const fs = 12.5 / escalaPlanta, raio = Math.max(3.2, 10 / escalaPlanta), visivel = svg.getBoundingClientRect().width > 0;
     for (const s of SALAS) {
       const st = estado.salas[s.id], r = refs[s.id];
-      r.luz.setAttribute('opacity', (st.luz / 100 * .55 + (st.lareira ? .08 : 0)).toFixed(3));
+      for (const l of r.luzes) l.setAttribute('opacity', (st.luz / 100 * .55 + (st.lareira ? .08 : 0)).toFixed(3));
+      if (r.lareira) r.lareira.classList.toggle('app-lareira--acesa', !!st.lareira);
       r.g.classList.toggle('app-sala--acesa', st.luz >= 55);
       r.g.classList.toggle('app-sala--aberta', estado.aberta === s.id);
       r.g.setAttribute('aria-label', `${s.nome}: ${resumoSala(s.id)}`);
@@ -498,6 +531,11 @@ export function iniciarApp(raiz) {
         el('circle', { cx, cy, r: raio, class: 'app-morador' + (o.dormindo ? ' app-morador--dormindo' : '') }, r.moradores);
         el('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'app-morador__letra', 'font-size': fs }, r.moradores).textContent = o.letra;
       });
+      /* A informação só aparece se couber ao lado dos moradores, sem passar por cima deles */
+      if (!visivel) continue;
+      r.info.setAttribute('display', 'inline');
+      const livre = s.w - 5 - st.ocupantes.length * (raio * 2 + 1);
+      r.info.setAttribute('display', r.infoCabe && r.info.textContent && r.info.getBBox().width <= livre ? 'inline' : 'none');
     }
   }
 
