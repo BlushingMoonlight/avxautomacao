@@ -1,42 +1,102 @@
-/* O mordomo da demonstração do app AVX (o Início, a seção "A casa viva"; DEC-239, docs/fluxo/inicio.md).
+/* O mordomo da demonstração do app AVX (o Início, a seção "A casa viva"; DEC-239, DEC-242, docs/fluxo/inicio.md).
    Quem responde é a Maria, assistente da AVX, no papel de mordomo da casa de demonstração. Ela só muda a casa
    simulada da página; nada sai daqui para uma casa de verdade.
 
-   Duas formas, com o mesmo contrato de resposta { conversa, fala, acoes[] }:
-   - o intérprete local (hoje): entende pedidos simples, sem rede;
-   - o workflow 98 da Maria, no modo "mordomo" (depois): liga quando ENDERECO deixar de ser vazio. O pedido é um POST
-     com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", contexto: { hora: "HH:MM",
-     comodos: [{ id, luz, cortina, clima, musica }], cenas: [...] }, politica_versao }.
-   Toda ação que volta, da IA ou do intérprete, passa pelo validarAcao do app (o vocabulário fechado) antes de mudar a
-   casa. */
+   Duas formas, com o mesmo contrato de resposta { fala, acoes[] }:
+   - o workflow 98 da Maria, no modo "mordomo": o endereço, a origem e a versão da Política vêm de um lugar só, o
+     assets/chat/chat.js (que os publica em window.avxMaria, congelados, antes de qualquer outra coisa). O pedido é um
+     POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", contexto: { hora: "HH:MM",
+     comodos: [{ id, luz, cortina, clima, musica }], cenas: [...] }, politica_versao };
+   - o intérprete local: entende pedidos simples, sem rede. Vale com o endereço vazio, com a resposta "desligado" (pelo
+     resto da aba), com o limite da conversa ou do dia (também pelo resto da aba), com erro, demora ou sem rede, sem a
+     pessoa perceber a troca.
+   Das ações que voltam do 98, só as da lista fechada que esta casa conhece seguem (traduzidas para o vocabulário do
+   app); depois, toda ação passa ainda pelo validarAcao do app antes de mudar a casa. A fala entra só por textContent
+   (no app). A conversa fica só nesta aba (sessionStorage): só o id que o 98 devolveu e se o 98 parou de responder. Nada
+   vai ao Google Analytics. */
 
-export const ENDERECO = '';                 // vazio = modo local; o endereço do workflow 98 entra por PR, quando ligar
-export const ORIGEM = 'avx-site-2026';
-export const POLITICA_VERSAO = '2026-12-v10';
-const LIMITE = 500;                          // o tamanho máximo de uma mensagem
+const LIMITE = 500;                          // o tamanho máximo de uma mensagem, como o workflow 98 aceita
+const ESPERA = 15000;                        // depois disso, responde o intérprete local
+const GUARDA = 'avxMordomo';
+const TIPOS = ['luz', 'cortina', 'clima', 'musica', 'cena'];   // a lista fechada do 98 (trava 137 da Maria)
+// Os códigos de 429 que valem pelo resto da conversa ou do dia: dali em diante, só o local nesta aba
+const PARADO = ['conversa', 'pessoa', 'dia', 'verba'];
 
-let conversa = null;                         // o número da conversa que o servidor devolver; só na memória da aba
+// O endereço do 98, a origem e a versão da Política: só do assets/chat/chat.js (um lugar só). Sem ele, o local.
+function maria() {
+  const m = typeof window !== 'undefined' && window.avxMaria;
+  if (!m || typeof m.endereco !== 'string' || !m.endereco || !/^https:\/\//.test(m.endereco)) return null;
+  return m;
+}
 
+function ler() {
+  try { const e = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); if (e && typeof e === 'object') return e; } catch (e) {}
+  return { conversa: '', parado: false };
+}
+function gravar(e) { try { sessionStorage.setItem(GUARDA, JSON.stringify({ conversa: e.conversa || '', parado: !!e.parado })); } catch (x) {} }
+
+// A chave curta que o 98 aceita (letras minúsculas, números e "_"): a cena "boa-noite" vai como "boa_noite".
+const paraChave = v => String(v).replace(/-/g, '_');
+const deChave = v => String(v).replace(/_/g, '-');
+const inteiro = (v, a, z) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= a && n <= z ? n : null; };
+
+// O retrato da casa que vai no contexto, só com as chaves e as faixas que o 98 aceita.
 export function contextoDaCasa(casa) {
   return {
-    hora: casa.hora,
-    comodos: casa.salas.map(s => ({ id: s.id, luz: s.luz, cortina: s.cortina, clima: s.clima, musica: s.musica })),
-    cenas: casa.cenas
+    hora: /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(casa.hora) ? casa.hora : undefined,
+    comodos: casa.salas.slice(0, 20).map(s => {
+      const c = { id: paraChave(s.id) };
+      const luz = s.luz == null ? null : inteiro(s.luz, 0, 100); if (luz != null) c.luz = luz;
+      const cortina = s.cortina == null ? null : inteiro(s.cortina, 0, 100); if (cortina != null) c.cortina = cortina;
+      if (s.clima === 'desligado') c.clima = 'desligado'; else if (s.clima != null) { const n = inteiro(s.clima, 18, 28); if (n != null) c.clima = n; }
+      if (s.musica === 'desligado') c.musica = 'desligado'; else if (s.musica != null) { const n = inteiro(s.musica, 0, 100); if (n != null) c.musica = n; }
+      return c;
+    }),
+    cenas: casa.cenas.slice(0, 20).map(paraChave)
   };
+}
+
+// Uma ação do 98 no vocabulário do app (o validarAcao do app confere de novo). Fora da lista fechada: null.
+export function traduzirAcao(a, casa) {
+  if (!a || typeof a !== 'object' || Array.isArray(a) || !TIPOS.includes(a.tipo)) return null;
+  if (a.tipo === 'cena') { const v = typeof a.valor === 'string' ? deChave(a.valor) : ''; return casa.cenas.includes(v) ? { tipo: 'cena', valor: v } : null; }
+  const comodo = typeof a.comodo === 'string' ? deChave(a.comodo) : '';
+  if (!casa.salas.some(s => s.id === comodo)) return null;
+  if (a.tipo === 'luz' || a.tipo === 'cortina') { const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: a.tipo, comodo, valor: n }; }
+  if (a.tipo === 'clima') { if (a.valor === 'desligado') return { tipo: 'clima', comodo, valor: 'desligar' }; const n = inteiro(a.valor, 18, 28); return n == null ? null : { tipo: 'clima', comodo, valor: n }; }
+  if (a.tipo === 'musica') { if (a.valor === 'desligado') return { tipo: 'musica', comodo, valor: 'parar' }; const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: 'musica', comodo, valor: n > 0 ? 'tocar' : 'parar' }; }
+  return null;
+}
+
+// Pergunta ao 98. Devolve { fala, acoes } quando ele respondeu de verdade; null para o local responder.
+async function perguntarAoServidor(m, mensagem, casa) {
+  const e = ler();
+  if (e.parado) return null;
+  const corpo = { mensagem, modo: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: m.politica };
+  if (e.conversa) corpo.conversa = e.conversa;
+  const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), ESPERA);
+  let status = 0, r = {};
+  try {
+    const res = await fetch(m.endereco, { method: 'POST', body: JSON.stringify(corpo), signal: parar.signal, credentials: 'omit',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-avx-origem': m.origem } });
+    status = res.status;
+    r = await res.json().catch(() => ({}));
+    if (!r || typeof r !== 'object' || Array.isArray(r)) r = {};
+  } catch (x) { return null; }
+  finally { clearTimeout(relogio); }
+  if (typeof r.conversa === 'string' && /^[0-9a-f-]{36}$/.test(r.conversa)) e.conversa = r.conversa;
+  if ((status === 200 && r.codigo === 'desligado') || (status === 429 && PARADO.includes(r.codigo))) { e.parado = true; gravar(e); return null; }
+  gravar(e);
+  if (status !== 200 || typeof r.fala !== 'string' || !r.fala.trim()) return null;
+  const acoes = (Array.isArray(r.acoes) ? r.acoes.slice(0, 10) : []).map(a => traduzirAcao(a, casa)).filter(Boolean);
+  return { fala: r.fala.slice(0, 1000), acoes };
 }
 
 export async function perguntarAoMordomo(texto, casa) {
   const mensagem = String(texto || '').slice(0, LIMITE);
-  if (!ENDERECO) return { conversa: null, ...(await interpretarLocal(mensagem, casa)) };
-  const r = await fetch(ENDERECO, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-avx-origem': ORIGEM },
-    body: JSON.stringify({ ...(conversa ? { conversa } : {}), mensagem, modo: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: POLITICA_VERSAO })
-  });
-  if (!r.ok) throw new Error('mordomo ' + r.status);
-  const d = await r.json();
-  if (d && d.conversa) conversa = d.conversa;
-  return { conversa: d && d.conversa || null, fala: String(d && d.fala || ''), acoes: Array.isArray(d && d.acoes) ? d.acoes : [] };
+  const m = maria();
+  if (m) { const r = await perguntarAoServidor(m, mensagem, casa); if (r) return r; }
+  return interpretarLocal(mensagem, casa);
 }
 
 /* ---------- O intérprete local (o do protótipo aprovado) ---------- */

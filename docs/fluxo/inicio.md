@@ -100,6 +100,11 @@ flowchart TD
   que está ligado?"). Quem responde é a Maria, uma IA de verdade, no papel de mordomo da casa de demonstração: ela muda
   a casa simulada e explica o que fez. Toques: **1** para abrir a conversa, e cada mensagem é escrita.
 - **O que ela pode mudar:** só a casa simulada da página. Nada sai dali para uma casa de verdade.
+- **Quando a Maria não responde (DEC-242):** o mordomo fala com o workflow 98 da Maria, no modo mordomo, só quando o
+  endereço da conversa do site estiver preenchido (um lugar só, o mesmo da conversa). Sem o endereço, com a conversa
+  desligada, no limite da conversa ou do dia, com erro, demora ou sem rede, responde o intérprete da própria página,
+  sem aviso de quebra; desligada ou no limite, ele não chama a Maria de novo naquela aba. Das ações que voltam, só as
+  da lista fechada da casa de demonstração mudam a casa (luz, cortina, ar, música e cena); o resto é ignorado.
 - **Ela não nega ser IA:** perguntada a sério, diz que é a Maria, assistente da AVX, uma IA.
 - **Do mordomo à venda:** se a pessoa perguntar como ter isso em casa, a Maria segue como no simulador (ajuda a montar
   o projeto e pede o contato; o detalhe em [`simulador.md`](simulador.md)). A conversa é a mesma nas duas páginas.

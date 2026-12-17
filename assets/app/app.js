@@ -418,7 +418,7 @@ export function iniciarApp(raiz) {
     const S = estado.salas;
     return {
       hora: hhmm(estado.minuto % 1440),
-      salas: SALAS.map(s => ({ id: s.id, luz: S[s.id].luz, cortina: S[s.id].cortina, clima: S[s.id].clima && S[s.id].clima.ligado ? S[s.id].clima.alvo : null, musica: S[s.id].musica ? S[s.id].musica.tocando : null })),
+      salas: SALAS.map(s => ({ id: s.id, luz: S[s.id].luz, cortina: S[s.id].cortina, clima: S[s.id].clima ? (S[s.id].clima.ligado ? S[s.id].clima.alvo : 'desligado') : null, musica: S[s.id].musica ? (S[s.id].musica.tocando ? S[s.id].musica.volume : 'desligado') : null })),
       cenas: CENAS.map(c => c.id),
       nome: id => SALA[id].nome,
       temSom: id => !!SALA[id].musica,

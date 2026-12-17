@@ -19,6 +19,9 @@
   const POLITICA = '2026-12-v11';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
+  // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
+  // versão da Política, congelados; vazio, ele responde pelo intérprete local.
+  try { Object.defineProperty(window, 'avxMaria', { value: Object.freeze({ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA }) }); } catch (e) {}
   if (!ENDERECO) return;
 
   // O estado da conversa, só nesta aba
