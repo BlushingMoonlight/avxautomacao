@@ -22,7 +22,13 @@ fim de cada documento, nunca para o texto como se estivesse decidido.
 
 ## Os documentos
 
-Nenhum fluxo aberto. O caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
+Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/2026, com todas as sugestões aceitas:
+
+- [`inicio.md`](inicio.md): o Início com menos texto, o objeto 3D que se forma na rolagem, um aparelho em 3D por
+  categoria e a casa viva (o app AVX numa unidade tipo do Millennium Palace, com o mordomo);
+- [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
+
+Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
 direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-CamLift
 saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. A ordem do código está no
 [plano do site novo](../plano-site-novo.md). Uma página que a prancheta não tem passa por um fluxo aqui antes da

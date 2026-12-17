@@ -180,12 +180,13 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   }
 }
 // A AVX fica só com o site (DEC-221): o App AVX, o mordomo e a mensalidade saíram. Nenhuma página, guia,
-// material ou o FAQ cita esses nomes; a demonstração (app.html) não volta.
+// material ou o FAQ cita esses nomes; a demonstração (app.html) não volta. A DEC-239 traz o app e o mordomo de volta
+// só como demonstração: até o PR de código, ficam de fora só os documentos que não viram página (docs/ e DECISOES.md).
 {
   if (fs.existsSync('app.html')) erro('app.html: a demonstração do App AVX saiu com o produto (DEC-221)');
   const SAIU = /App AVX|mordomo|mensalidade opcional/i;
-  const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo')
-    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY)\.md$/.test(f) && !f.endsWith('LEIA-ME.md'));
+  const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
+    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md'));
   for (const f of onde) { const m = fs.readFileSync(f, 'utf8').match(SAIU); if (m) erro(`${f}: cita "${m[0]}", que saiu com o produto (DEC-221)`); }
 }
 // O material de vendas (DEC-177): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
