@@ -6,7 +6,7 @@
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
 // - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
 // - o material de vendas (material/, DEC-177), a folha e as páginas, também só com tokens;
-// - o estilo do site (assets/site.css, DEC-234), também só com tokens;
+// - o estilo do site (assets/site.css, DEC-234) e o da demonstração do app (assets/app/app.css, DEC-239), também só com tokens;
 // - os guias (guias/, DEC-203): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
 //   componentes e nenhum estilo dentro da página;
 // - a Política e os Termos (DEC-238): a folha assets/documento.css só com tokens, e as páginas com os tokens, os
@@ -84,6 +84,8 @@ for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileS
 const GUIAS_CSS = 'assets/guias.css';
 // O estilo do site (o topo, o rodapé e as seções do Início, DEC-234): também só com tokens
 const SITE_CSS = 'assets/site.css';
+// A demonstração do app AVX no Início (DEC-239): também só com tokens
+const APP_CSS = 'assets/app/app.css';
 const paginasDeGuia = andar('guias').filter(f => f.endsWith('.html') && !f.split(path.sep).includes('_fonte'));
 for (const f of paginasDeGuia) {
   const s = fs.readFileSync(f, 'utf8');
@@ -105,7 +107,7 @@ for (const [f, sel] of [[GUIAS_CSS, /\.leitura p, \.leitura li\s*\{([^}]*)\}/], 
   const r = fs.readFileSync(f, 'utf8').match(sel);
   if (!r || !/font-weight:\s*var\(--peso-leitura\)/.test(r[1])) erro(`${f}: o texto longo (parágrafos e listas) usa font-weight: var(--peso-leitura) (DEC-238)`);
 }
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...(fs.existsSync(DOCUMENTO_CSS) ? [[DOCUMENTO_CSS, fs.readFileSync(DOCUMENTO_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...(fs.existsSync(APP_CSS) ? [[APP_CSS, fs.readFileSync(APP_CSS, 'utf8')]] : []), ...(fs.existsSync(DOCUMENTO_CSS) ? [[DOCUMENTO_CSS, fs.readFileSync(DOCUMENTO_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];

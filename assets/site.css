@@ -78,6 +78,11 @@ img { max-width: 100%; display: block; }
 .site-principios b { color: var(--texto); font-weight: var(--peso-medio); }
 @media (min-width: 44rem) { .site-principios { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 
+/* A casa viva (DEC-239): a moldura do app AVX, já com a altura final, para a página não pular quando a demonstração
+   carrega (o app e o estilo dele ficam em assets/app/, carregados só quando a seção chega perto) */
+.site-app { height: min(calc(var(--alvo) * 16), calc(100svh - var(--navh) - var(--espaco-6))); min-height: calc(var(--alvo) * 12); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); background: var(--fundo); }
+.site-app__espera { display: grid; place-content: center; height: 100%; padding: var(--espaco-5); text-align: center; color: var(--texto-3); font-size: var(--letra-pequena); }
+
 /* Pular para o conteúdo: aparece só no foco do teclado */
 .pular { position: absolute; left: var(--espaco-2); top: var(--espaco-2); z-index: 30; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); background: var(--acento); color: var(--texto-sobre-acento); }
 .pular:focus { transform: none; }

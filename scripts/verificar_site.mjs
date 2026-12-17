@@ -179,15 +179,25 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (ferramenta.test(fs.readFileSync(f, 'latin1'))) erro(`${f}: cita a ferramenta de design de terceiros; o design é em HTML (ADR 0004)`);
   }
 }
-// A AVX fica só com o site (DEC-221): o App AVX, o mordomo e a mensalidade saíram. Nenhuma página, guia,
-// material ou o FAQ cita esses nomes; a demonstração (app.html) não volta. A DEC-239 traz o app e o mordomo de volta
-// só como demonstração: até o PR de código, ficam de fora só os documentos que não viram página (docs/ e DECISOES.md).
+// A AVX fica só com o site (DEC-221): o painel técnico e a mensalidade saíram e não voltam; a demonstração antiga
+// (app.html) também não. A DEC-239 traz o app AVX e o mordomo de volta só como a demonstração da seção "A casa viva"
+// do Início (<section id="casa-viva" data-demonstracao-app>, com o código em assets/app/): fora dela, nenhuma página,
+// guia, material ou o FAQ cita esses nomes. Dentro dela e no código do app, nada de mensalidade nem da plataforma por
+// trás do app. Ficam de fora só os documentos que não viram página (docs/, DECISOES.md e os LEIA-ME).
 {
-  if (fs.existsSync('app.html')) erro('app.html: a demonstração do App AVX saiu com o produto (DEC-221)');
-  const SAIU = /App AVX|mordomo|mensalidade opcional/i;
+  if (fs.existsSync('app.html')) erro('app.html: a demonstração antiga do app saiu com o produto (DEC-221); o app fica só na seção "A casa viva" do Início (DEC-239)');
+  const SAIU = /App AVX|mordomo|mensalidade opcional|painel t[ée]cnico/i;
+  const NA_DEMO = /mensalidade|painel t[ée]cnico|Home Assistant/i;
+  const DEMO = /<section[^>]*\bid="casa-viva"[^>]*\bdata-demonstracao-app[^>]*>[\s\S]*?<\/section>/;
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
-    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md'));
-  for (const f of onde) { const m = fs.readFileSync(f, 'utf8').match(SAIU); if (m) erro(`${f}: cita "${m[0]}", que saiu com o produto (DEC-221)`); }
+    .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'seo_referencia.json'));
+  for (const f of onde) {
+    let s = fs.readFileSync(f, 'utf8');
+    const demo = f === 'index.html' ? s.match(DEMO) : null;
+    if (demo) { const m = demo[0].match(NA_DEMO); if (m) erro(`${f}: a demonstração do app cita "${m[0]}" (DEC-221, DEC-239)`); s = s.replace(demo[0], ' '); }
+    const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da seção "A casa viva" do Início (DEC-221, DEC-239)`);
+  }
+  if (fs.existsSync('assets/app')) for (const f of andar('assets/app', () => false)) { const m = fs.readFileSync(f, 'utf8').match(NA_DEMO); if (m) erro(`${f}: o app da demonstração cita "${m[0]}" (DEC-221, DEC-239)`); }
 }
 // O material de vendas (DEC-177): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
 // só com a redação fechada; nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
