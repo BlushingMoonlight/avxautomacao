@@ -99,7 +99,7 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
 3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa confirma com
    1 toque; ela nunca muda o projeto sem a confirmação.
 4. **Como ela diz que a equipe chama depois:** "a equipe da AVX entra em contato pelo telefone que você deixar".
-5. **O limite:** 30 mensagens por conversa e 2 conversas por dia vindas do mesmo aparelho, somando o mordomo do Início.
+5. **O limite:** 20 mensagens por conversa, somando a Maria do simulador e o mordomo do Início, e um número pequeno de conversas por dia vindas do mesmo aparelho; o número exato fica com a Maria, que confere do lado dela.
 6. **Quando ela pede o contato:** depois da primeira resposta útil (na segunda ou na terceira mensagem), e de novo uma
    única vez, como na regra acima.
 7. **A primeira mensagem:** ela cumprimenta quando a pessoa abre a conversa, com uma pergunta simples ("É para uma casa
