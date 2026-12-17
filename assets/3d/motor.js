@@ -120,6 +120,15 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   // O AVX-CamLift: abre (1) ou fecha (0) a câmera, devagar; com menos movimento, de uma vez. Devolve se há o que abrir.
   const abrir = (v, alvo) => { if (!v.modelo.abrir) return false; v.alvoAbertura = alvo ? 1 : 0; v.sujo = true; pedir(); return true; };
   const voltarAoInicio = (v) => { Object.assign(v, v.inicial); v.sujo = true; pedir(); };
+  /* A central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2): p = 0 em peças, 1 montada. A câmera recua e
+     gira um pouco enquanto as peças estão soltas, para caber tudo, e volta ao ângulo da imagem fixa quando monta. */
+  const montar = (v, p) => {
+    if (!v.modelo.explodir) return false;
+    const solta = 1 - Math.min(1, Math.max(0, p));
+    v.modelo.explodir(solta);
+    v.theta = v.inicial.theta + solta * 0.9; v.dist = v.inicial.dist + solta * 1.6;
+    v.sujo = true; pedir(); return true;
+  };
 
   /* Gestos: o arrasto para os lados gira (o vertical fica com a rolagem, pelo touch-action: pan-y); dois dedos
      aproximam; a roda do mouse só aproxima depois que a pessoa tocou no visor (para não prender a rolagem). No teclado:
@@ -216,7 +225,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   });
 
   return {
-    visor, trocar, remover, girar, aproximar, abrir, voltarAoInicio,
+    visor, trocar, remover, girar, aproximar, abrir, montar, voltarAoInicio,
     desenharAgora: (v) => desenharVisor(v),
     redesenhar: () => { for (const v of visores) v.sujo = true; pedir(); },
     estado: () => ({ visores: visores.size, visiveis: [...visores].filter((v) => v.visivel).length }),

@@ -63,6 +63,10 @@ img { max-width: 100%; display: block; }
 .site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
 .site-frase { display: grid; gap: var(--espaco-2); align-content: start; padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
 @media (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* O princípio: a central que se monta (assets/3d/) ao lado das três frases, uma embaixo da outra */
+.site-principio__corpo { display: grid; gap: var(--espaco-5); align-items: center; }
+@media (min-width: 44rem) { .site-principio__corpo { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); }
+  .site-principio__corpo .site-frases { grid-template-columns: minmax(0, 1fr); } }
 
 /* A linha AVX, por categoria: o nome, uma linha e os produtos de cada uma */
 .site-categorias { display: grid; border-top: var(--espessura-linha) solid var(--linha); }
