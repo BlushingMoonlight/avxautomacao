@@ -5,7 +5,7 @@ endereco: o-que-e-automacao-residencial
 tema: casa
 pesquisa-alvo: o que é automação residencial
 publicado-em: 2026-12-05
-revisado-em: 2026-12-09
+revisado-em: 2026-12-17
 rascunho: não
 perguntas:
   - pergunta: O que é automação residencial?
@@ -46,7 +46,7 @@ Toda automação tem três peças: os aparelhos (interruptores, motores, sensore
 
 ## Local ou nuvem: a diferença que mais importa
 
-O Home Assistant, uma plataforma aberta de automação, separa as integrações em dois grupos: as de nuvem, que exigem "an active internet connection", e as locais, com "direct communication with device" ([fonte: Home Assistant, 2016](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)). Na primeira, cada comando sai da casa, vai ao servidor do fabricante e volta. Na segunda, o comando fica dentro de casa.
+A automação funciona de dois jeitos: pela nuvem ou no local. Na nuvem, cada comando sai da casa, vai ao servidor do fabricante e volta. No local, o comando fica dentro de casa.
 
 A internet chega a quase todas as casas, mas não para sempre nem sem falhas: era usada em 93,6% dos domicílios em 2024 ([fonte: Teletime, citando o IBGE, 2025](https://teletime.com.br/24/07/2025/internet-chega-a-93-dos-domicilios-mas-51-milhoes-de-lares-seguem-offline/)). Os padrões abertos novos nasceram locais: "Matter is a local connectivity technology", e só o comando de fora de casa pede um controlador na casa ligado à internet ([fonte: CSA, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)).
 
@@ -80,5 +80,4 @@ A AVX liga Iluminação, Cortinas & Persianas, Climatização, Multimídia, AI S
 - [Connectivity Standards Alliance, Matter Arrives, 2022](https://csa-iot.org/newsroom/matter-arrives/)
 - [Connectivity Standards Alliance, Matter 1.5, 2025](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/)
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
-- [Home Assistant, Classifying the Internet of Things, 2016](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)
 - [Teletime, internet em 93% dos domicílios (IBGE, PNAD Contínua TIC), 2025](https://teletime.com.br/24/07/2025/internet-chega-a-93-dos-domicilios-mas-51-milhoes-de-lares-seguem-offline/)

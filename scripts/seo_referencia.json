@@ -1374,7 +1374,7 @@
         "headline": "Casa inteligente funciona se a internet cair? O que muda com o processamento local",
         "description": "O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-17",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/casa-que-funciona-sem-internet/",
@@ -1482,7 +1482,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.8
+   "pesoKB": 85.9
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -2425,7 +2425,7 @@
         "headline": "O que é automação residencial e o que ela faz no dia a dia",
         "description": "O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-17",
         "inLanguage": "pt-BR",
         "image": "https://avxautomacao.com.br/assets/og-avx.png",
         "mainEntityOfPage": "https://avxautomacao.com.br/guias/o-que-e-automacao-residencial/",
@@ -2533,7 +2533,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 85.2
+   "pesoKB": 84.8
   },
   "index.html": {
    "seo": {
@@ -2913,7 +2913,7 @@
      "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
     ]
    },
-   "pesoKB": 675.7
+   "pesoKB": 675.6
   },
   "material/ficha/index.html": {
    "seo": {

@@ -5,7 +5,7 @@ endereco: casa-que-funciona-sem-internet
 tema: tecnologia
 pesquisa-alvo: casa inteligente funciona sem internet
 publicado-em: 2026-12-05
-revisado-em: 2026-12-09
+revisado-em: 2026-12-17
 rascunho: não
 relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade
 perguntas:
@@ -43,11 +43,9 @@ Quando a empresa some, o problema é permanente. Em abril de 2022, a Insteon des
 | De fora de casa | Funciona com internet | Funciona com internet, por um acesso seguro |
 :::
 
-Uma plataforma aberta como o Home Assistant separa as integrações de nuvem, que exigem "an active internet connection", das locais, com "direct communication with device" ([fonte: Home Assistant, 2016](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)).
-
 ## Os padrões abertos são locais
 
-O Matter foi feito para funcionar dentro da casa: "Matter is a local connectivity technology" ([fonte: CSA, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)). A integração Matter do Home Assistant controla os aparelhos "on your local Wi-Fi or Thread network", e "There is no requirement to have an IPv6-enabled internet connection" ([fonte: Home Assistant, Matter](https://www.home-assistant.io/integrations/matter/)). O Thread, a rede de baixo consumo que o Matter usa, não tem ponto único de falha e se refaz sozinho ([fonte: Thread Group, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)).
+O Matter foi feito para funcionar dentro da casa: "Matter is a local connectivity technology" ([fonte: CSA, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)). O Thread, a rede de baixo consumo que o Matter usa, não tem ponto único de falha e se refaz sozinho ([fonte: Thread Group, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)).
 
 A voz é a exceção. Desde 28/03/2025, a Amazon deixou de oferecer a opção que processava a voz no próprio Echo, e os pedidos à Alexa passaram a ir para a nuvem ([fonte: TechCrunch, 2025](https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28)).
 
@@ -81,8 +79,6 @@ As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficia
 - [AWS, post-event summary, 2025](https://aws.amazon.com/message/101925)
 - [Engadget, a queda da AWS, 2025](https://www.engadget.com/big-tech/aws-fell-on-its-face-knocking-many-apps-websites-and-games-offline-142935040.html)
 - [The Register, o desligamento da nuvem da Insteon, 2022](https://www.theregister.com/2022/04/19/insteon_cloud_shutdown/)
-- [Home Assistant, Classifying the Internet of Things, 2016](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/)
-- [Home Assistant, integração Matter](https://www.home-assistant.io/integrations/matter/)
 - [Connectivity Standards Alliance, Matter FAQ, 2026](https://csa-iot.org/all-solutions/matter/matter-faq/)
 - [Thread Group, Thread Benefits, 2026](https://www.threadgroup.org/What-is-Thread/Thread-Benefits)
 - [TechCrunch, Echo e as gravações de voz na nuvem, 2025](https://techcrunch.com/2025/03/15/amazons-echo-will-send-all-voice-recordings-to-the-cloud-starting-march-28)
