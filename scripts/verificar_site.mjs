@@ -201,6 +201,27 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
       if (fs.existsSync(p) && !fs.readFileSync(p, 'utf8').includes('<script src="assets/chat/chat.js" defer></script>')) erro(`${p}: falta a conversa com a Maria (<script src="assets/chat/chat.js" defer></script>)`);
   }
 }
+// O mordomo da demonstração do app (DEC-242): o mesmo workflow 98, no modo "mordomo", com o endereço, a origem e a versão
+// da Política lidos de um lugar só (o window.avxMaria que o assets/chat/chat.js publica, congelado, antes de parar com o
+// endereço vazio); sem endereço, "desligado", erro ou sem rede, o intérprete local. A fala entra só por textContent (no
+// app), a mensagem tem até 500 letras, a conversa fica só na aba e nada vai ao Google Analytics.
+{
+  const MORDOMO = 'assets/app/mordomo.js', CHAT = 'assets/chat/chat.js';
+  if (!fs.existsSync(MORDOMO)) erro(`${MORDOMO}: não existe`);
+  else {
+    const m = fs.readFileSync(MORDOMO, 'utf8'), c = fs.existsSync(CHAT) ? fs.readFileSync(CHAT, 'utf8') : '';
+    if (/ENDERECO\s*=|https?:\/\//.test(m)) erro(`${MORDOMO}: o endereço do 98 mora só no ${CHAT}; o mordomo o lê do window.avxMaria`);
+    if (!/window\.avxMaria/.test(m) || !/'x-avx-origem': m\.origem/.test(m) || !/politica_versao: m\.politica/.test(m)) erro(`${MORDOMO}: o endereço, a origem e a versão da Política vêm do window.avxMaria (o ${CHAT})`);
+    const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
+    if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
+    if (!/modo: 'mordomo'/.test(m)) erro(`${MORDOMO}: o mordomo vai no modo "mordomo"`);
+    if (!/const LIMITE = 500;/.test(m)) erro(`${MORDOMO}: a mensagem tem até 500 letras (const LIMITE = 500;)`);
+    if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(m)) erro(`${MORDOMO}: nada entra como HTML`);
+    if (/gtag|googletagmanager|dataLayer/.test(m)) erro(`${MORDOMO}: o mordomo não manda nada ao Google Analytics`);
+    if (/localStorage|document\.cookie/.test(m)) erro(`${MORDOMO}: a conversa fica só na aba (sessionStorage), sem cookie`);
+    if (/whatsapp|wa\.me|\btel:/i.test(m)) erro(`${MORDOMO}: WhatsApp ou telefone não pode aparecer no site`);
+  }
+}
 // O design é em HTML (ADR 0004): nenhum arquivo cita a ferramenta de design de terceiros, nem nos metadados das imagens.
 {
   const ferramenta = new RegExp('fig' + 'ma', 'i');   // montado em pedaços para este arquivo não se acusar
