@@ -70,6 +70,7 @@ function fechar(mini) {
   motor.then((m) => { m.remover(mini._v); mini._v = null; });
   mini.setAttribute('aria-pressed', 'false');
   mini.setAttribute('aria-label', `Ver o ${mini.dataset.nome} em 3D`);
+  if (mini._abrir) marcarCamera(mini._abrir, false);
   if (aberta === mini) aberta = null;
 }
 async function abrir(mini) {
@@ -86,6 +87,24 @@ async function abrir(mini) {
     console.warn('3D indisponível:', erro.message); aberta = null;
   } finally { mini.removeAttribute('aria-busy'); }
 }
+/* O AVX-CamLift (DEC-240): o botão "Abrir a câmera" ao lado da imagem abre o 3D (se ainda for a imagem), abre a tampa
+   e baixa a câmera; tocado de novo, recolhe. 1 toque para ver abrindo, 1 para fechar. */
+function marcarCamera(b, aberta) {
+  b.setAttribute('aria-pressed', String(aberta));
+  b.textContent = aberta ? 'Fechar a câmera' : 'Abrir a câmera';
+}
+document.querySelectorAll('[data-avx3d-abrir]').forEach((b) => {
+  const mini = document.querySelector(`.avx3d-mini[data-avx3d="${b.dataset.avx3dAbrir}"]`);
+  if (!mini) return;
+  mini._abrir = b;
+  b.addEventListener('click', async () => {
+    const abrirAgora = b.getAttribute('aria-pressed') !== 'true';
+    if (!mini._v) await abrir(mini);
+    if (!mini._v) return; // sem 3D nesta máquina: a imagem fica
+    const m = await motor;
+    if (m.abrir(mini._v, abrirAgora)) marcarCamera(b, abrirAgora);
+  });
+});
 minis.forEach((mini) => {
   mini.dataset.nome = mini.dataset.nome || mini.closest('.sim-item')?.querySelector('.sim-item__nome')?.textContent || '';
   mini.setAttribute('aria-pressed', 'false');

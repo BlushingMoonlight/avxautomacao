@@ -61,8 +61,10 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     const a = APARELHOS[id]; if (!a) throw new Error('Aparelho sem modelo: ' + id);
     const m = M.criar(a.familia, a.params || {});
     if (m.explodir) m.explodir(0);
+    if (m.abrir) m.abrir(1); // o AVX-CamLift cabe aberto também (a câmera embaixo do forro)
     const caixa = new THREE.Box3().setFromObject(m.grupo);
     const esfera = caixa.getBoundingSphere(new THREE.Sphere());
+    if (m.abrir) m.abrir(0);
     const escala = 1 / esfera.radius;
     const pivo = new THREE.Group();
     m.grupo.position.copy(esfera.center).multiplyScalar(-1);
@@ -72,9 +74,11 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     cena.add(pivo);
     const recorte = new THREE.DirectionalLight(0xffd9b0, 1.6); recorte.position.set(-3, 2, -4); cena.add(recorte);
     const chave = new THREE.DirectionalLight(0xffffff, 0.5); chave.position.set(3, 4, 3); cena.add(chave);
-    const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), sombraMat);
-    sombra.rotation.x = -Math.PI / 2; sombra.position.y = (caixa.min.y - esfera.center.y) * escala - 0.02; sombra.renderOrder = -1;
-    cena.add(sombra);
+    if (!m.abrir) { // o que fica no teto não tem sombra no chão
+      const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), sombraMat);
+      sombra.rotation.x = -Math.PI / 2; sombra.position.y = (caixa.min.y - esfera.center.y) * escala - 0.02; sombra.renderOrder = -1;
+      cena.add(sombra);
+    }
     return { cena, modelo: m };
   }
   const liberar = (cena) => cena.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); // os materiais ficam (divididos)
@@ -94,7 +98,8 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     palco.appendChild(c2d);
     const v = { palco, c2d, ctx: c2d.getContext('2d'), cena, modelo, id, camera: new THREE.PerspectiveCamera(30, 1, 0.1, 50),
       theta: modelo.vista.theta, phi: modelo.vista.phi, dist: opcoes.dist || 4.1, distMin: 2.4, distMax: 6,
-      giroSozinho: !!opcoes.giroSozinho, ativo: false, visivel: true, sujo: true, aoSair: opcoes.aoSair || null };
+      giroSozinho: !!opcoes.giroSozinho, ativo: false, visivel: true, sujo: true, aoSair: opcoes.aoSair || null,
+      abertura: 0, alvoAbertura: 0 };
     v.inicial = { theta: v.theta, phi: v.phi, dist: v.dist };
     visores.add(v); observar.observe(palco);
     if (opcoes.gestos !== false) ligarGestos(v);
@@ -103,7 +108,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   }
   function trocar(v, id) {
     const { cena, modelo } = montarCena(id);
-    liberar(v.cena); Object.assign(v, { cena, modelo, id, sujo: true }); pedir();
+    liberar(v.cena); Object.assign(v, { cena, modelo, id, sujo: true, abertura: 0, alvoAbertura: 0 }); pedir();
   }
   function remover(v) {
     visores.delete(v); observar.unobserve(v.palco); liberar(v.cena); v.c2d.remove(); if (v.soltarGestos) v.soltarGestos();
@@ -112,6 +117,8 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   const girar = (v, d) => { v.giroSozinho = false; v.theta += d; v.sujo = true; pedir(); };
   const aproximar = (v, f) => { v.dist = Math.min(v.distMax, Math.max(v.distMin, v.dist * f)); v.sujo = true; pedir(); };
   const inclinar = (v, d) => { v.phi = Math.min(2.6, Math.max(0.35, v.phi + d)); v.sujo = true; pedir(); };
+  // O AVX-CamLift: abre (1) ou fecha (0) a câmera, devagar; com menos movimento, de uma vez. Devolve se há o que abrir.
+  const abrir = (v, alvo) => { if (!v.modelo.abrir) return false; v.alvoAbertura = alvo ? 1 : 0; v.sujo = true; pedir(); return true; };
   const voltarAoInicio = (v) => { Object.assign(v, v.inicial); v.sujo = true; pedir(); };
 
   /* Gestos: o arrasto para os lados gira (o vertical fica com a rolagem, pelo touch-action: pan-y); dois dedos
@@ -191,6 +198,12 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     for (const v of visores) {
       if (!v.visivel) continue;
       if (v.giroSozinho && !reduzido()) { v.theta += 0.004; v.sujo = true; animando = true; }
+      if (v.modelo.abrir && v.abertura !== v.alvoAbertura) {
+        const passo = reduzido() ? 1 : 0.025, falta = v.alvoAbertura - v.abertura;
+        v.abertura += Math.sign(falta) * Math.min(passo, Math.abs(falta));
+        v.modelo.abrir(v.abertura); v.sujo = true;
+        if (v.abertura !== v.alvoAbertura) animando = true;
+      }
       if (v.sujo) desenharVisor(v);
     }
     if (animando) pedir();
@@ -203,7 +216,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   });
 
   return {
-    visor, trocar, remover, girar, aproximar, voltarAoInicio,
+    visor, trocar, remover, girar, aproximar, abrir, voltarAoInicio,
     desenharAgora: (v) => desenharVisor(v),
     redesenhar: () => { for (const v of visores) v.sujo = true; pedir(); },
     estado: () => ({ visores: visores.size, visiveis: [...visores].filter((v) => v.visivel).length }),

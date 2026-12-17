@@ -6,7 +6,8 @@
 
    Uso: const M = criarModelos(THREE); const m = M.criar('avx-touchpad', { teclas: 3 });
    m.grupo é o Object3D; m.explodir(p) (só a central) separa as peças (p = 0 montada, 1 separada);
-   o AVX-CamLift não tem modelo no site (DEC-232 e DEC-234). Medidas em unidades livres:
+   m.abrir(t) (só o AVX-CamLift, DEC-240) abre a tampa e baixa a câmera (t = 0 fechado, 1 aberto); ele é desenho,
+   nunca foto do produto (DEC-232). Medidas em unidades livres (o AVX-CamLift, em escala):
    o visor normaliza o tamanho de cada modelo. */
 
 export function criarModelos(THREE) {
@@ -258,6 +259,55 @@ export function criarModelos(THREE) {
     return { grupo: g, vista: { theta: 0.55, phi: 1.3 } };
   }
 
+  /* ---------- AVX-CamLift (o mecanismo retrátil de teto, DEC-236 e DEC-240) ----------
+     Em escala: 1 unidade = 100 mm. y = 0 é o forro; o compartimento fica acima e a câmera desce para -y.
+     O compartimento tem 130 mm de diâmetro livre por 125 mm de altura (o corpo, de 134 mm, passa no furo de 135 a
+     140 mm); o aro cobre o furo, e a tampa fica rente a ele. A câmera é a domo do instalador (até 111 mm por 110 mm),
+     desenhada só para mostrar o movimento: o produto é só o mecanismo (DEC-235). O curso é de 130 mm.
+     abrir(t): t = 0 fechado (a tampa rente ao forro), 1 aberto (a câmera inteira abaixo do forro). */
+  function camlift() {
+    const g = new THREE.Group();
+    const dentro = mat.anodizado.clone(); dentro.side = THREE.DoubleSide;
+    // o aro no forro (cobre o furo) e o pescoço que entra nele
+    const aro = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.85, 72).rotateX(Math.PI / 2), mat.fosco); aro.position.y = -0.03; g.add(aro);
+    const borda = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.03, 72, 1, true), mat.fosco); borda.position.y = -0.015; g.add(borda);
+    const lg = logo(0.18); lg.rotation.x = Math.PI / 2; lg.position.set(0, -0.031, 0.735); g.add(lg);
+    // o corpo acima do forro: 125 mm livres por dentro, o tampo e o acionamento em cima
+    const corpo = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 1.33, 64, 1, true), dentro); corpo.position.y = 0.635; g.add(corpo);
+    const tampo = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 0.03, 64), mat.anodizado); tampo.position.y = 1.315; g.add(tampo);
+    g.add(malha(rboxDeitada(0.5, 0.2, 0.36, 0.05), mat.grafite, 0, 1.43, 0));
+    g.add(malha(new THREE.BoxGeometry(0.012, 0.21, 0.37), mat.preto, 0.18, 1.43, 0));
+    const cabo = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.5, 16).rotateZ(Math.PI / 2), mat.preto); cabo.position.set(0.5, 1.43, 0); g.add(cabo);
+    g.add(malha(new THREE.CircleGeometry(0.012, 16), mat.ledVermelho, -0.12, 1.43, 0.1815));
+    // a tampa: fecha o furo rente ao forro e gira para baixo numa dobradiça na borda
+    const dobradica = new THREE.Group(); dobradica.position.set(0.615, -0.03, 0); g.add(dobradica);
+    const tampa = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.025, 64), mat.fosco); tampa.position.set(-0.6, 0.0125, 0); dobradica.add(tampa);
+    // a haste: sai do acionamento e acompanha a câmera (o comprimento muda com o curso)
+    const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 24).translate(0, -0.5, 0), mat.aluminio); haste.position.y = 1.3; g.add(haste);
+    // a domo do instalador no suporte da haste (só para mostrar o movimento)
+    const elevador = new THREE.Group(); g.add(elevador);
+    elevador.add(malha(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 48), mat.anodizado, 0, -0.02, 0));
+    elevador.add(malha(new THREE.CylinderGeometry(0.555, 0.555, 0.06, 64), mat.fosco, 0, -0.07, 0));
+    elevador.add(malha(new THREE.CylinderGeometry(0.555, 0.52, 0.5, 64, 1, true), mat.fosco, 0, -0.35, 0));
+    const domo = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat.vidro); domo.position.y = -0.6; elevador.add(domo);
+    const cabeca = new THREE.Group(); cabeca.position.y = -0.72; cabeca.rotation.x = 0.6; elevador.add(cabeca);
+    const lenteAro = cilindroZ(0.12, 0.06, mat.aluminio); lenteAro.position.z = 0.24; cabeca.add(lenteAro);
+    const lente = cilindroZ(0.09, 0.062, mat.vidro); lente.position.z = 0.245; cabeca.add(lente);
+    const led = malha(new THREE.CircleGeometry(0.014, 16), mat.ledVermelho, 0.17, 0, 0.27); cabeca.add(led);
+    const FECHADO = 1.2, CURSO = 1.3; // em cima, a domo inteira dentro do corpo; aberto, 130 mm abaixo
+    function abrir(t) {
+      t = Math.min(1, Math.max(0, t));
+      const a = Math.min(1, t / 0.35), ea = a * a * (3 - 2 * a);
+      dobradica.rotation.z = ea * Math.PI / 2;
+      const b = Math.min(1, Math.max(0, (t - 0.3) / 0.7)), s = b * b * (3 - 2 * b);
+      elevador.position.y = FECHADO - CURSO * s;
+      haste.scale.y = Math.max(0.02, 1.3 - elevador.position.y);
+      led.visible = t > 0.95;
+    }
+    abrir(0);
+    return { grupo: g, abrir, vista: { theta: 0.4, phi: 1.95 } };
+  }
+
   /* ---------- os outros aparelhos da lista, em famílias simples ---------- */
   function modulo(bornes = 3) { // AVX-Plus, Dimmer, RGBW, 2PM: o módulo que fica atrás do interruptor
     const g = new THREE.Group();
@@ -321,6 +371,7 @@ export function criarModelos(THREE) {
     'avx-curtain': () => curtain(),
     'avx-ip': () => ip(),
     'avx-mmwave': () => mmwave(),
+    'avx-camlift': () => camlift(),
     'avx-modulo': (p) => modulo(p.bornes),
     'avx-din': () => din(),
     'avx-rm': () => disco(0.5, 0.2, mat.grafite),
@@ -341,7 +392,7 @@ export function criarModelos(THREE) {
 
 /* Cada aparelho do simulador (o data-id da lista do catalogo.html) aponta para a sua família, com a variação certa:
    o AVX-Touchpad 1 a 4, o AVX-Socket & Touch 1 e 2 e o AVX-Plus-1 e 2 são um modelo só (simulador.md, item 1).
-   O AVX-CamLift fica de fora (sem imagem e sem 3D, DEC-232 e DEC-234). */
+   O AVX-CamLift tem 3D desde a DEC-240 (desenho, sem foto do produto), fora do projeto do simulador. */
 export const APARELHOS = {
   'avx-pro-server': { familia: 'avx-pro-server', nome: 'AVX-Pro-Server' },
   'avx-rgbw': { familia: 'avx-modulo', params: { bornes: 5 }, nome: 'AVX-RGBW' },
@@ -373,6 +424,7 @@ export const APARELHOS = {
   'avx-flood': { familia: 'avx-flood', nome: 'AVX-Flood' },
   'avx-gas': { familia: 'avx-gas', nome: 'AVX-GasGLP' },
   'avx-mmwave': { familia: 'avx-mmwave', nome: 'AVX-MMWave' },
+  'avx-camlift': { familia: 'avx-camlift', nome: 'AVX-CamLift' },
   'avx-motion': { familia: 'avx-motion', nome: 'AVX-Motion' },
   'avx-siren': { familia: 'avx-siren', nome: 'AVX-Siren' },
   'avx-smoke': { familia: 'avx-smoke', nome: 'AVX-Smoke' },
