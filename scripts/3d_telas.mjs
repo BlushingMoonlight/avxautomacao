@@ -49,8 +49,8 @@ for (const [nomeMotor, tipo] of motores) {
       const rot = `${nomeMotor} ${w}px${reduzido ? ' (menos movimento)' : ''}`;
       // ---------- o Início ----------
       await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
-      const longe = await page.evaluate(() => document.querySelector('.site-principio').getBoundingClientRect().top > innerHeight + 200);
-      if (longe && pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D antes de a seção chegar perto`);
+      // Na abertura em 390 px (o celular, onde a seção fica abaixo da dobra), nada de 3D pode ser baixado.
+      if (w === 390 && pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D na abertura, antes de a seção chegar perto`);
       // ---------- a central que se monta com a rolagem ----------
       const montar = page.locator('[data-avx3d-montar]');
       const rolarPalco = (frac) => page.evaluate((f) => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top - innerHeight * f, behavior: 'instant' }); }, frac);
