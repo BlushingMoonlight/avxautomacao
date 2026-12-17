@@ -22,7 +22,7 @@ fim de cada documento, nunca para o texto como se estivesse decidido.
 
 ## Os documentos
 
-Os fluxos das mudanças de 17/12/2026 (DEC-239), para o Jean aprovar antes da prancheta:
+Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/2026, com todas as sugestões aceitas:
 
 - [`inicio.md`](inicio.md): o Início com menos texto, o objeto 3D que se forma na rolagem, um aparelho em 3D por
   categoria e a casa viva (o app AVX numa unidade tipo do Millennium Palace, com o mordomo);

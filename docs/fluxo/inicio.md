@@ -1,7 +1,8 @@
 # Fluxo: o Início com menos texto, o 3D e a casa viva
 
-O que muda no Início (`/`) e como a pessoa o usa, sem visual (o passo 1 do método). É para o Jean aprovar antes da
-prancheta e para as sessões do Claude e o revisor seguirem. A decisão é a DEC-239; o que continua valendo é o da
+O que muda no Início (`/`) e como a pessoa o usa, sem visual (o passo 1 do método). **Aprovado pelo Jean em
+17/12/2026**, com todas as sugestões aceitas (o fim do documento); é a base da prancheta e o que as sessões do Claude e
+o revisor seguem. A decisão é a DEC-239; o que continua valendo é o da
 prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 
 ## Quem usa e o que precisa resolver
@@ -39,7 +40,7 @@ Os claims que ficarem seguem a redação fechada do `CLAUDE.md`; nenhum texto no
 
 ## 2. O objeto 3D que se forma
 
-- O que a pessoa vê: um objeto da AVX (a sugestão é a Central de Controle, o AVX-Pro-Server) que começa em partes e se
+- O que a pessoa vê: a Central de Controle (o AVX-Pro-Server) que começa em partes e se
   monta conforme ela rola; cada parte que encaixa acompanha uma frase curta (a promessa, o "100% local", a garantia).
 - Toques: **0**. Só a rolagem. Voltar a rolagem desfaz a montagem.
 - Com o pedido de menos movimento no aparelho (DEC-144), o objeto aparece já montado, parado, com as frases em
@@ -111,18 +112,19 @@ flowchart TD
 Continuam **5** do Início até o pedido enviado pelo formulário (DEC-238): nada do 3D nem da casa viva entra no caminho.
 Pela conversa com a Maria, o pedido é o contato deixado no chat (o caminho em [`simulador.md`](simulador.md)).
 
-## Questões abertas para o Jean
+## Decidido em 17/12/2026
 
-1. **O objeto que se forma no topo:** qual aparelho? Sugestão: a Central de Controle (AVX-Pro-Server), que é o
-   "coração" da casa e já abre a lista das categorias.
-2. **Os modelos 3D:** de onde vêm as medidas e o acabamento de cada aparelho? Sugestão: o Claude modela cada um, leve,
-   a partir das fotos e das medidas públicas do fabricante, e o Jean confere nas capturas do PR; se a AVX tiver o
-   arquivo 3D de algum, ele substitui.
-3. **A planta do Millennium Palace:** o Jean manda a planta de divulgação pública da unidade tipo (ele já disse que
-   pega). Sugestão: os ambientes e os nomes saem dela, sem medida exata nem número de unidade.
-4. **O ritmo do relógio:** sugestão: 1 minuto da casa a cada segundo da página, para a pessoa ver a casa mudar em
-   menos de um minuto de visita.
-5. **Os cenários:** sugestão: 6 cenários (manhã de semana, tarde de home office, fim de tarde, jantar, cinema, noite
-   e casa dormindo), sorteados a cada visita.
-6. **O nome do mordomo para fora:** a Maria se apresenta como "Maria, assistente da AVX", também na casa de
-   demonstração? Sugestão: sim, o mesmo nome nas duas páginas, para a pessoa entender que é a mesma conversa.
+O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
+
+1. **O objeto que se forma no topo:** a Central de Controle (AVX-Pro-Server), que é o "coração" da casa e já abre a
+   lista das categorias.
+2. **Os modelos 3D:** o Claude modela cada aparelho, leve, a partir das fotos e das medidas públicas do fabricante, e
+   o Jean confere nas capturas do PR; se a AVX tiver o arquivo 3D de algum, ele substitui.
+3. **A planta do Millennium Palace:** o Jean manda a planta de divulgação pública da unidade tipo; os ambientes e os
+   nomes saem dela, sem medida exata nem número de unidade.
+4. **O ritmo do relógio:** 1 minuto da casa a cada segundo da página, para a pessoa ver a casa mudar em menos de um
+   minuto de visita.
+5. **Os cenários:** 6 cenários (manhã de semana, tarde de home office, fim de tarde, jantar, cinema, noite e casa
+   dormindo), sorteados a cada visita.
+6. **O nome do mordomo para fora:** "Maria, assistente da AVX", o mesmo nome no Início e no simulador, para a pessoa
+   entender que é a mesma conversa.

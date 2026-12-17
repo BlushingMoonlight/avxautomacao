@@ -1,7 +1,8 @@
 # Fluxo: o 3D dos aparelhos e a Maria no simulador
 
-O que muda no simulador (`catalogo.html`) e em todas as páginas do site, sem visual (o passo 1 do método). É para o
-Jean aprovar antes da prancheta e para as sessões do Claude e o revisor seguirem. A decisão é a DEC-239; o simulador
+O que muda no simulador (`catalogo.html`) e em todas as páginas do site, sem visual (o passo 1 do método). **Aprovado
+pelo Jean em 17/12/2026**, com todas as sugestões aceitas (o fim do documento); é a base da prancheta e o que as
+sessões do Claude e o revisor seguem. A decisão é a DEC-239; o simulador
 continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 
 ## Quem usa e o que precisa resolver
@@ -20,12 +21,12 @@ continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 - Toques: **1** para ver em 3D, **1** para voltar; o giro e a aproximação são gestos. Somar o aparelho ao ambiente
   continua igual, e ver o 3D não soma nada.
 - **O AVX-Touchpad 1 a 4** é um modelo só, com o número certo de teclas em cada um (1, 2, 3 ou 4). O mesmo vale para
-  as famílias com variação parecida (o AVX-Socket & Touch 1 e 2, o AVX-Plus-1 e 2), se o Jean aprovar (questão 1).
+  as famílias com variação parecida (o AVX-Socket & Touch 1 e 2, o AVX-Plus-1 e 2), como decidido (item 1 do fim).
 - A página abre sem esperar nenhum 3D: cada modelo só carrega quando a pessoa toca na imagem.
 - Com o pedido de menos movimento (DEC-144), o 3D aparece parado, e só gira pelo gesto.
 - No teclado, a imagem recebe o foco, abre com a tecla Enter e gira pelas setas.
-- O AVX-CamLift fica só com a imagem, sem 3D próprio (DEC-232: o site não leva foto nem vídeo do produto). Ver a
-  questão 2.
+- O AVX-CamLift fica só com a imagem, sem 3D próprio (DEC-232: o site não leva foto nem vídeo do produto). Decidido:
+  sem imagem e sem 3D, só com o nome (item 2 do fim).
 
 ## Parte 2: a Maria dentro do site
 
@@ -52,7 +53,7 @@ flowchart TD
 
 - **No simulador:** a conversa vem junto do projeto. A Maria vê o que a pessoa já somou (os ambientes e os aparelhos)
   e pode sugerir o que falta; a pessoa continua somando pela lista. A Maria não soma nem tira aparelho sozinha: ela
-  sugere, e a pessoa decide (ver a questão 3).
+  sugere, e a pessoa decide (item 3 do fim).
 - **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
   principal nem o formulário, e não abre sozinho.
 - **No Início:** a mesma conversa é a do mordomo da casa viva ([`inicio.md`](inicio.md)).
@@ -65,15 +66,14 @@ flowchart TD
   ela continua ajudando e pede de novo uma vez, quando o projeto já tiver aparelhos ou antes do fim do limite. O
   contato vai à Maria pelo mesmo caminho protegido do formulário (o cabeçalho de origem, a armadilha contra robô e o
   limite), com a origem da visita (DEC-238) e o resumo do projeto montado. A equipe da AVX chama a pessoa depois.
-- **Sem WhatsApp no site:** nem link, nem número, nem a palavra na tela, também nas respostas da Maria (ver a questão
-  4). O canal de entrada continua o formulário, e agora também a conversa.
+- **Sem WhatsApp no site:** nem link, nem número, nem a palavra na tela, também nas respostas da Maria (item 4 do fim). O canal de entrada continua o formulário, e agora também a conversa.
 - **O que ela diz:** só o que está em `maria/conhecimento.md`. Preço, desconto, prazo de obra e fechamento são sempre
   da reunião com a equipe da AVX. Os claims seguem a redação fechada. Ela nunca diz o nome da plataforma
   de automação por trás do app.
 - **Reclamação e imprensa:** vão direto à equipe da AVX, sem a Maria responder ao mérito (DEC-189, DEC-191).
 - **Entre as páginas:** a conversa continua quando a pessoa troca de página. Ela fica guardada só na aba do
   navegador, sem cookie, e recomeça do zero ao fechar a aba.
-- **O limite:** cada pessoa tem um limite de mensagens, como o que já existe no atendimento da Maria. Chegou ao limite,
+- **O limite:** cada pessoa tem um limite de mensagens (item 5 do fim), como o que já existe no atendimento da Maria. Chegou ao limite,
   a Maria encerra com gentileza: se já tem o contato, diz que a equipe continua por ele; se não tem, pede uma última
   vez ou indica o formulário. O limite é conferido do lado da Maria, nunca só no navegador. Sem conta e sem cadastro.
 - **A Política:** a conversa e o serviço de IA que responde entram na Política no PR de código que liga a conversa;
@@ -89,19 +89,18 @@ flowchart TD
 | Do Início ao pedido pelo formulário | 5, como hoje (DEC-238) |
 | Pelo simulador até o pedido | 8 a 9, como hoje; a conversa é opcional e não soma toque ao caminho |
 
-## Questões abertas para o Jean
+## Decidido em 17/12/2026
 
-1. **Modelo só para as famílias com variação:** além do AVX-Touchpad 1 a 4, o AVX-Socket & Touch 1 e 2 e o
-   AVX-Plus-1 e 2 também viram um modelo só, com a variação certa? Sugestão: sim, para o site ficar leve.
-2. **O AVX-CamLift:** a DEC-232 diz que o site não leva foto nem vídeo do produto. Sugestão: ele fica sem imagem e
-   sem 3D, só com o nome, até o Jean decidir o contrário.
-3. **A Maria mexe no projeto?** Sugestão: ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa
-   confirma com 1 toque; ela nunca muda o projeto sem a confirmação.
-4. **Como ela diz que a equipe chama depois:** a palavra "WhatsApp" não aparece no site. Sugestão: "a equipe da AVX
-   entra em contato pelo telefone que você deixar".
-5. **O limite:** quantas mensagens por pessoa? Sugestão: 30 mensagens por conversa e 2 conversas por dia vindas do
-   mesmo aparelho, somando o mordomo do Início, dentro do mesmo teto de gasto de IA que já existe.
-6. **Quando ela pede o contato:** sugestão: depois da primeira resposta útil (na segunda ou na terceira mensagem), e de
-   novo uma única vez, como na regra acima.
-7. **A primeira mensagem:** a conversa espera a pessoa escrever, ou a Maria diz "oi" quando a pessoa abre? Sugestão:
-   ela cumprimenta ao abrir, com uma pergunta simples ("É para uma casa pronta ou em obra?"), e nunca abre sozinha.
+O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
+
+1. **Modelo só para as famílias com variação:** sim. Além do AVX-Touchpad 1 a 4, o AVX-Socket & Touch 1 e 2 e o
+   AVX-Plus-1 e 2 também viram um modelo só, com a variação certa, para o site ficar leve.
+2. **O AVX-CamLift:** fica sem imagem e sem 3D, só com o nome (DEC-232), até o Jean decidir o contrário.
+3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa confirma com
+   1 toque; ela nunca muda o projeto sem a confirmação.
+4. **Como ela diz que a equipe chama depois:** "a equipe da AVX entra em contato pelo telefone que você deixar".
+5. **O limite:** 30 mensagens por conversa e 2 conversas por dia vindas do mesmo aparelho, somando o mordomo do Início.
+6. **Quando ela pede o contato:** depois da primeira resposta útil (na segunda ou na terceira mensagem), e de novo uma
+   única vez, como na regra acima.
+7. **A primeira mensagem:** ela cumprimenta quando a pessoa abre a conversa, com uma pergunta simples ("É para uma casa
+   pronta ou em obra?"), e nunca abre sozinha.
