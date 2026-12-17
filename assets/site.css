@@ -62,21 +62,15 @@ img { max-width: 100%; display: block; }
 /* As três frases da marca, em fila no largo e uma embaixo da outra no estreito */
 .site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
 .site-frase { display: grid; gap: var(--espaco-2); align-content: start; padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
-.site-frase__numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
 @media (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* A linha AVX, por categoria: o nome, o título, a frase e os produtos de cada uma */
+/* A linha AVX, por categoria: o nome, uma linha e os produtos de cada uma */
 .site-categorias { display: grid; border-top: var(--espessura-linha) solid var(--linha); }
 @media (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 .site-categoria { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-5) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
 .site-categoria p { margin: 0; }
 .site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
 .site-categoria__titulo em, .site-principio em { font-style: normal; color: var(--texto-2); }
-
-/* O princípio: o texto que já estava no site */
-.site-principios { display: grid; gap: var(--espaco-3); margin: 0; padding: 0; list-style: none; color: var(--texto-2); }
-.site-principios b { color: var(--texto); font-weight: var(--peso-medio); }
-@media (min-width: 44rem) { .site-principios { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 
 /* A casa viva (DEC-239): a moldura do app AVX, já com a altura final, para a página não pular quando a demonstração
    carrega (o app e o estilo dele ficam em assets/app/, carregados só quando a seção chega perto) */
