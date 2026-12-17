@@ -258,8 +258,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
       if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226)`);
   }
-  // O conhecimento da Maria vai para fora (as respostas e o FAQ): sem o nome do Jean e sem citar um repositório de sistema (`-sistema`)
-  for (const f of ['maria/conhecimento.md', 'maria/perguntas.json'].filter(f => fs.existsSync(f))) {
+  // O conhecimento da Maria e a conversa do site (assets/chat/chat.js) vão para fora (as respostas, o FAQ e o chat): sem o nome do Jean e sem citar um repositório de sistema (`-sistema`)
+  for (const f of ['maria/conhecimento.md', 'maria/perguntas.json', 'assets/chat/chat.js'].filter(f => fs.existsSync(f))) {
     const s = fs.readFileSync(f, 'utf8');
     if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     const priv = s.match(/[a-z]+-sistema\b/);
