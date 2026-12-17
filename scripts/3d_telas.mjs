@@ -44,8 +44,9 @@ for (const [nomeMotor, tipo] of motores) {
       const page = await ctx.newPage();
       const erros = [], pedidos = [];
       page.on('pageerror', e => erros.push(e.message));
-      // No WebKit, a captura do Playwright põe um <style> na página, que a CSP da página recusa: esse aviso é do teste.
-      page.on('console', m => { if (m.type() === 'error' && /3d|three|WebGL|Content Security/i.test(m.text()) && !/Refused to apply a stylesheet/.test(m.text())) erros.push(m.text()); });
+      // No WebKit, a captura do Playwright põe um <style> na página, que a CSP da página recusa: esse aviso é do teste
+      // (ignorado só no WebKit).
+      page.on('console', m => { if (m.type() === 'error' && /3d|three|WebGL|Content Security/i.test(m.text()) && !(nomeMotor === 'webkit' && /Refused to apply a stylesheet/.test(m.text()))) erros.push(m.text()); });
       page.on('request', q => pedidos.push(q.url()));
       const rot = `${nomeMotor} ${w}px${reduzido ? ' (menos movimento)' : ''}`;
       // ---------- o Início ----------

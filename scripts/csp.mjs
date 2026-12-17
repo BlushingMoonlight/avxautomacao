@@ -4,7 +4,8 @@
 //   node scripts/csp.mjs --gravar   grava a regra esperada em cada página (fora os guias, que saem do molde)
 // A regra sai do que a página tem, nunca escrita à mão:
 //   - script: 'self' e o hash de cada <script> escrito na página (nunca 'unsafe-inline' nem 'unsafe-eval'); o Google
-//     Analytics só onde ele existe (carregado só depois do aceite); o jsPDF (o endereço exato) só no simulador;
+//     Analytics (só o www.googletagmanager.com) só onde ele existe (carregado só depois do aceite); o jsPDF (o
+//     endereço exato, e o catálogo o carrega com o integrity, SRI sha512, e o crossOrigin anonymous) só no simulador;
 //   - style: 'self' e o hash de cada <style> da página (só os protótipos têm); font: 'self';
 //   - img: 'self', o banco de imagens só onde a página usa, e o Google Analytics onde ele existe;
 //   - connect: o n8n da Maria onde o formulário, a conversa (assets/chat/) ou o mordomo (assets/app/) chamam; o IBGE
@@ -14,7 +15,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
-const GA = { script: ['https://*.googletagmanager.com'], img: ['https://*.google-analytics.com', 'https://*.googletagmanager.com'],
+const GA = { script: ['https://www.googletagmanager.com'], img: ['https://*.google-analytics.com', 'https://*.googletagmanager.com'],
   connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'] };
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const IBGE = 'https://servicodados.ibge.gov.br';
@@ -69,6 +70,7 @@ export function conferir() {
     if (!m) { problemas.push(`${f}: sem a regra de segurança (CSP); rode node scripts/csp.mjs --gravar`); continue; }
     if (m[1] !== esperada) problemas.push(`${f}: a regra de segurança (CSP) não bate com o que a página tem; rode node scripts/csp.mjs --gravar (esperada: ${esperada})`);
     if (/unsafe-eval|'unsafe-inline'/.test(m[1])) problemas.push(`${f}: a CSP tem 'unsafe-eval' ou 'unsafe-inline'`);
+    if (s.includes(JSPDF) && !/integrity='sha512-[A-Za-z0-9+\/=]+'/.test(s)) problemas.push(`${f}: o jsPDF precisa do integrity (SRI sha512) e do crossOrigin anonymous`);
     const pos = s.indexOf(m[0]), primeiroScript = s.search(/<script[\s>]/);
     if (primeiroScript >= 0 && primeiroScript < pos) problemas.push(`${f}: a CSP precisa vir antes do primeiro <script>`);
   }

@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-cYTMcig08A/Lq9slcbjxQ8Xq5lj9UHHVUxTKrM3UuRI=' https://*.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-9PNocx8NOnc+lutGcDgYzrgqce/zUis0ap7BPlzZPjU=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -1079,7 +1079,7 @@ function avxOrigemAgora(){
   // O PDF é gerado no próprio aparelho; o jsPDF (356 KB) só carrega quando a pessoa pede
   function carregarJsPDF(){
     if(window.jspdf) return Promise.resolve();
-    return new Promise((ok,erro)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload=ok; s.onerror=erro; document.head.appendChild(s); });
+    return new Promise((ok,erro)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.integrity='sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=='; s.crossOrigin='anonymous'; s.onload=ok; s.onerror=erro; document.head.appendChild(s); });
   }
   function gerarPDF(){
     const b=$('pdf-btn'); b.setAttribute('aria-busy','true'); b.disabled=true; $('sim-resumo-status').textContent='';
