@@ -43,11 +43,13 @@ export async function perguntarAoMordomo(texto, casa) {
 const SINONIMOS = [
   ['sala de tv', 'tv'], ['sala de cinema', 'tv'], ['cinema da casa', 'tv'], ['\\btv\\b', 'tv'], ['televisao', 'tv'],
   ['quarto do theo', 'suite2'], ['suite do theo', 'suite2'], ['suite 2', 'suite2'], ['suite 3', 'suite3'], ['suite 4', 'suite4'], ['hospedes', 'suite3'],
-  ['suite master', 'master'], ['nosso quarto', 'master'], ['quarto principal', 'master'], ['master', 'master'], ['\\bquarto\\b', 'master'],
-  ['escritorio', 'escritorio'], ['home office', 'escritorio'], ['cozinha', 'cozinha'], ['copa', 'cozinha'],
+  ['suite master', 'master'], ['nosso quarto', 'master'], ['quarto principal', 'master'], ['master', 'master'], ['closet', 'master'], ['banheira', 'master'], ['\\bquarto\\b', 'master'],
+  ['lounge', 'lounge'], ['escritorio', 'lounge'], ['home office', 'lounge'], ['jogos', 'lounge'], ['\\bbar\\b', 'lounge'],
+  ['sala de jantar', 'jantar'], ['jantar', 'jantar'], ['\\bmesa\\b', 'jantar'],
+  ['cozinha', 'cozinha'], ['copa', 'cozinha'],
   ['sacada', 'sacada'], ['varanda', 'sacada'], ['piscina', 'sacada'], ['gourmet', 'sacada'], ['churrasqueira', 'sacada'],
-  ['lavabo', 'lavabo'], ['\\bhall\\b', 'hall'], ['entrada', 'hall'], ['servico', 'servico'], ['lavanderia', 'servico'], ['dependencia', 'dependencia'],
-  ['living', 'living'], ['\\bsala\\b', 'living'], ['estar', 'living'], ['jantar', 'living'],
+  ['lavabo', 'lavabo'], ['\\bhall\\b', 'hall'], ['entrada', 'hall'], ['elevador', 'hall'], ['servico', 'servico'], ['lavanderia', 'servico'], ['dependencia', 'dependencia'],
+  ['living', 'living'], ['\\bsala\\b', 'living'], ['estar', 'living'], ['lareira', 'living'],
   ['casa toda', 'todos'], ['casa inteira', 'todos'], ['\\btudo\\b', 'todos'], ['todas', 'todos'], ['todos', 'todos']
 ];
 const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
@@ -92,7 +94,7 @@ function interpretarLocal(texto, casa) {
     fala = v === 0 ? `Fechando as cortinas: ${nome(alvo)}.` : v === 100 ? `Abrindo as cortinas: ${nome(alvo)}.` : `Cortinas em ${v}%: ${nome(alvo)}.`;
   } else if (/musica|toca|tocar|\bsom\b|playlist/.test(t)) {
     const alvo = comodo || 'living';
-    if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente no living, na sala de TV, na sacada ou na cozinha.`;
+    if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente no living, no lounge, na sala de TV, na suíte master, na sacada ou na cozinha.`;
     else if (negar) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
     else { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'tocar' }); fala = `Música tocando: ${nome(alvo)}.`; }
   } else if (/apaga|desliga|acende|liga|luz|luzes|ilumina|diminui|aumenta|escurece|clareia/.test(t)) {

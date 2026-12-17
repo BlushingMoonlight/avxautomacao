@@ -122,6 +122,12 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
    o Jean confere nas capturas do PR; se a AVX tiver o arquivo 3D de algum, ele substitui.
 3. **A planta do Millennium Palace:** o Jean manda a planta de divulgação pública da unidade tipo; os ambientes e os
    nomes saem dela, sem medida exata nem número de unidade.
+   A planta chegou em 17/12/2026 (a unidade tipo de 313 m²), e o esquema da demonstração foi redesenhado por ela, sem
+   copiar a imagem: as quatro suítes (a master com closet e banho, e as suítes 2, 3 e 4), o núcleo de escada,
+   elevadores e hall social, o living de três ambientes (o living da lareira, a sala de TV e o lounge, na fachada
+   curva) com o jantar, a sacada gourmet com a piscina, a cozinha e copa, a dependência, o serviço e o lavabo. A
+   unidade não tem escritório: o home office da rotina acontece no lounge. O aviso da seção diz "inspirada na planta de
+   divulgação da unidade tipo".
 4. **O ritmo do relógio:** 1 minuto da casa a cada segundo da página, para a pessoa ver a casa mudar em menos de um
    minuto de visita.
 5. **Os cenários:** 6 cenários (manhã de semana, tarde de home office, fim de tarde, jantar, cinema, noite e casa

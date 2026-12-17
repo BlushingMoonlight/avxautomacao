@@ -56,9 +56,9 @@
 /* A planta */
 .app-avx__bloco { background: var(--superficie); border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); padding: var(--espaco-4); }
 .app-avx__planta-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
-.app-avx__planta { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.app-avx__planta { display: block; width: 100%; max-width: calc(var(--alvo) * 10); margin-inline: auto; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .app-avx__planta text { fill: var(--texto-2); font-family: var(--fonte); pointer-events: none; }
-.app-avx__planta .app-rumo { fill: var(--texto-3); letter-spacing: var(--ls-rotulo); }
+.app-avx__planta .app-sala__parte { fill: var(--texto-3); }
 .app-sala { cursor: pointer; }
 .app-sala__piso { fill: var(--superficie-2); stroke: var(--linha); stroke-width: .6; transition: stroke var(--tempo-curto) var(--easing); }
 .app-sala__luz { fill: var(--paper); transition: opacity var(--tempo-medio) var(--easing); pointer-events: none; }
@@ -76,7 +76,13 @@
 .app-avx__planta .app-morador__letra { fill: var(--ink); font-weight: var(--peso-forte); }
 .app-piscina { fill: var(--superficie); stroke: var(--texto-3); stroke-width: .6; }
 .app-piscina--quente { stroke: var(--acento); }
-.app-circulacao { fill: none; stroke: var(--linha-suave); stroke-width: .4; }
+.app-estrutura rect { fill: var(--superficie); stroke: var(--linha-suave); stroke-width: .4; }
+.app-estrutura line { stroke: var(--linha); stroke-width: .4; }
+.app-estrutura--circulacao rect { fill: none; }
+.app-lareira { fill: var(--superficie); stroke: var(--texto-3); stroke-width: .5; pointer-events: none; }
+.app-lareira--acesa { fill: var(--acento); stroke: var(--acento); }
+.app-detalhe { fill: var(--superficie); stroke: var(--texto-3); stroke-width: .5; pointer-events: none; }
+.app-avx__planta-fonte { margin-top: var(--espaco-2); }
 .app-avx__legenda { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: var(--espaco-3) 0 0; padding: 0; list-style: none; font-size: var(--letra-rotulo); color: var(--texto-2); }
 .app-avx__legenda li { display: inline-flex; align-items: center; gap: var(--espaco-2); }
 .app-avx__legenda i { display: inline-block; width: var(--espaco-4); height: var(--espaco-3); border-radius: var(--raio-1); }
