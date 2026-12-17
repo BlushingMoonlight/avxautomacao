@@ -610,7 +610,7 @@
     ],
     "imagens": []
    },
-   "pesoKB": 167.8
+   "pesoKB": 179.4
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -2781,7 +2781,7 @@
      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
     ]
    },
-   "pesoKB": 250.1
+   "pesoKB": 261.6
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2957,8 +2957,10 @@
      "h2: Sumário",
      "h2: 1. Quem somos e como falar conosco",
      "h2: 2. Que dados tratamos e para quê",
-     "h2: 3. O formulário de contato",
+     "h2: 3. O formulário de contato, a conversa no site e a prospecção",
      "h3: A assistente virtual",
+     "h3: A prospecção de empresas",
+     "h3: A conversa com a assistente virtual no site",
      "h3: Os contatos guardados antes da versão 2026-12-v9",
      "h2: 4. Catálogo de projeto",
      "h2: 5. Com quem compartilhamos",
@@ -2978,7 +2980,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 141.9
+   "pesoKB": 162.9
   },
   "termos.html": {
    "seo": {
@@ -3063,7 +3065,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 121.5
+   "pesoKB": 133
   }
  }
 }
