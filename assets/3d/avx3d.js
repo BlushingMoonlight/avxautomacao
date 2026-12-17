@@ -1,6 +1,7 @@
 /* O 3D dos aparelhos nas páginas do site (DEC-239; docs/fluxo/inicio.md, seção 3, e docs/fluxo/simulador.md, parte 1).
    Este arquivo é pequeno e não carrega nada de 3D sozinho: o three.js e o motor (assets/3d/motor.js) só entram
-   - no Início, quando a lista das categorias chega perto da tela (antes disso, a imagem fixa do mesmo modelo);
+   - no Início, quando a lista das categorias chega perto da tela (antes disso, a imagem fixa do mesmo modelo), e
+     quando o princípio chega perto, para a central que se monta com a rolagem;
    - no simulador, quando a pessoa toca na imagem de um aparelho (a imagem vira o 3D no mesmo lugar e do mesmo tamanho).
    Com o pedido de menos movimento, nada gira sozinho: só pelo gesto, pelas setas ou pelos botões.
    Se o 3D não abrir (sem WebGL), a imagem fixa continua e a página fica igual. */
@@ -17,8 +18,47 @@ const botao = (texto, rotulo, extra = {}) => {
   return b;
 };
 
+/* ---------- o Início: a central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2) ----------
+   As peças se juntam conforme a pessoa rola até a seção; voltar a rolagem desfaz. Cada frase da marca acende quando
+   a peça dela encaixa. Toques: 0 (sem gesto, para nunca prender a rolagem). Com menos movimento, a central fica
+   montada e parada, com as frases todas acesas. Antes do 3D (e sem ele), a imagem fixa da central montada. */
+const montagem = document.querySelector('.avx3d[data-avx3d-montar]');
+if (montagem) {
+  const secao = montagem.closest('section') || montagem;
+  const frases = [...secao.querySelectorAll('[data-encaixe]')];
+  const perto = new IntersectionObserver((entradas) => {
+    if (!entradas.some((e) => e.isIntersecting)) return;
+    perto.disconnect();
+    carregarMotor().then((m) => ligarMontagem(m, montagem, frases)).catch((erro) => console.warn('3D indisponível:', erro.message));
+  }, { rootMargin: '200px' });
+  perto.observe(secao);
+}
+function ligarMontagem(m, lugar, frases) {
+  const palco = lugar.querySelector('.avx3d__palco');
+  const v = m.visor(palco, lugar.dataset.avx3d, { gestos: false });
+  // O quanto já montou: começa quando o alto do palco entra por baixo da tela e termina quando o meio dele chega a
+  // 45% da altura da tela.
+  const progresso = () => {
+    const r = palco.getBoundingClientRect(), h = innerHeight;
+    const inicio = h, fim = h * 0.45 - r.height / 2;
+    return Math.min(1, Math.max(0, (inicio - r.top) / (inicio - fim)));
+  };
+  let pedido = false;
+  const atualizar = () => {
+    pedido = false;
+    const p = menosMovimento.matches ? 1 : progresso();
+    m.montar(v, p);
+    lugar.dataset.montagem = p >= 1 ? 'montada' : 'montando';
+    frases.forEach((f) => f.classList.toggle('site-frase--apagada', p < +f.dataset.encaixe));
+  };
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+  menosMovimento.addEventListener?.('change', pedir);
+  atualizar();
+}
+
 /* ---------- o Início: as sete categorias ---------- */
-const lugares = [...document.querySelectorAll('.avx3d[data-avx3d]')];
+const lugares = [...document.querySelectorAll('.avx3d[data-avx3d]:not([data-avx3d-montar])')];
 if (lugares.length) {
   const secao = lugares[0].closest('section') || lugares[0];
   const perto = new IntersectionObserver((entradas) => {

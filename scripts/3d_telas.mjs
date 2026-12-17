@@ -2,6 +2,8 @@
 //   node scripts/3d_telas.mjs [--saida=pasta]   (padrão: ./telas-3d, no .gitignore; precisa do Playwright)
 // O que confere, em 390, 820 e 1024 px:
 //   - antes de a seção chegar perto, nenhum arquivo de 3D é baixado (só as imagens fixas, sem pular nada: CLS zero);
+//   - no Início, a central do princípio se monta com a rolagem (em peças antes, montada no meio da tela, desfaz ao
+//     voltar; as frases acendem conforme as peças encaixam) e, com menos movimento, fica montada direto;
 //   - no Início, as sete categorias viram 3D ao chegar perto; o seletor da Iluminação troca de 1 a 4 teclas;
 //     os botões têm 44 px; nada rola para o lado;
 //   - no simulador, nada de 3D até o toque; o toque vira 3D no mesmo lugar e do mesmo tamanho, outro toque volta;
@@ -47,11 +49,33 @@ for (const [nomeMotor, tipo] of motores) {
       const rot = `${nomeMotor} ${w}px${reduzido ? ' (menos movimento)' : ''}`;
       // ---------- o Início ----------
       await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
-      if (pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D antes de a seção chegar perto`);
+      // Na abertura em 390 px (o celular, onde a seção fica abaixo da dobra), nada de 3D pode ser baixado.
+      if (w === 390 && pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D na abertura, antes de a seção chegar perto`);
+      // ---------- a central que se monta com a rolagem ----------
+      const montar = page.locator('[data-avx3d-montar]');
+      const rolarPalco = (frac) => page.evaluate((f) => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top - innerHeight * f, behavior: 'instant' }); }, frac);
+      await rolarPalco(0.95);
+      try { await page.waitForFunction(() => document.querySelector('[data-avx3d-montar] .avx3d__palco').classList.contains('avx3d--pronto'), null, { timeout: 20000 }); }
+      catch { falha(`${rot}: a central do princípio não virou 3D`); }
+      await page.waitForTimeout(150);
+      const estado = async () => page.evaluate(() => ({ m: document.querySelector('[data-avx3d-montar]').dataset.montagem, apagadas: document.querySelectorAll('.site-frase--apagada').length }));
+      const emPecas = await estado();
+      if (reduzido && (emPecas.m !== 'montada' || emPecas.apagadas)) falha(`${rot}: com menos movimento, a central não ficou montada direto (${JSON.stringify(emPecas)})`);
+      if (!reduzido && (emPecas.m !== 'montando' || emPecas.apagadas !== 3)) falha(`${rot}: antes da rolagem, a central não está em peças com as frases apagadas (${JSON.stringify(emPecas)})`);
+      await montar.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-central-pecas.png`) });
+      await page.evaluate(() => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight * 0.4, behavior: 'instant' }); });
+      await page.waitForTimeout(200);
+      const montada = await estado();
+      if (montada.m !== 'montada' || montada.apagadas) falha(`${rot}: no meio da tela, a central não montou (${JSON.stringify(montada)})`);
+      await page.locator('.site-principio').screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-central-montada.png`) });
+      if (!reduzido) {
+        await rolarPalco(0.95); await page.waitForTimeout(200);
+        if ((await estado()).m !== 'montando') falha(`${rot}: voltar a rolagem não desfez a montagem`);
+      }
       await page.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: false }); }).catch(() => {});
       await page.locator('#linha').scrollIntoViewIfNeeded();
-      try { await page.waitForFunction(() => document.querySelectorAll('.avx3d__palco.avx3d--pronto').length === 7, null, { timeout: 20000 }); }
-      catch { falha(`${rot}: as sete categorias não viraram 3D (${await page.locator('.avx3d--pronto').count()} de 7)`); }
+      try { await page.waitForFunction(() => document.querySelectorAll('#linha .avx3d__palco.avx3d--pronto').length === 7, null, { timeout: 20000 }); }
+      catch { falha(`${rot}: as sete categorias não viraram 3D (${await page.locator('#linha .avx3d--pronto').count()} de 7)`); }
       const cls = await page.evaluate(() => window.__cls || 0);
       if (cls > 0.01) falha(`${rot}: a página pulou quando o 3D chegou (CLS ${cls.toFixed(3)})`);
       const pequenos = await page.$$eval('.avx3d__botao', bs => bs.filter(b => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().width < 44).length);
@@ -68,7 +92,7 @@ for (const [nomeMotor, tipo] of motores) {
       if (!reduzido && a === b) falha(`${rot}: o aparelho não gira (nem sozinho)`);
       await page.waitForTimeout(150);
       await ilum.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-iluminacao.png`) });
-      await page.locator('.avx3d').first().scrollIntoViewIfNeeded();
+      await page.locator('#linha .avx3d').first().scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-categorias.png`) });
       // ---------- o simulador ----------
       pedidos.length = 0;
