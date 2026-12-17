@@ -1,0 +1,105 @@
+// Teste de tela do 3D dos aparelhos (DEC-239), no Chromium e, se houver, no WebKit (o motor do Safari):
+//   node scripts/3d_telas.mjs [--saida=pasta]   (padrão: ./telas-3d, no .gitignore; precisa do Playwright)
+// O que confere, em 390, 820 e 1024 px:
+//   - antes de a seção chegar perto, nenhum arquivo de 3D é baixado (só as imagens fixas, sem pular nada: CLS zero);
+//   - no Início, as sete categorias viram 3D ao chegar perto; o seletor da Iluminação troca de 1 a 4 teclas;
+//     os botões têm 44 px; nada rola para o lado;
+//   - no simulador, nada de 3D até o toque; o toque vira 3D no mesmo lugar e do mesmo tamanho, outro toque volta;
+//     o AVX-CamLift fica sem imagem e sem 3D (DEC-234);
+//   - com menos movimento, nada gira sozinho;
+//   - com uma regra de segurança (CSP) que só deixa o 'self' no script (sem eval, sem WebAssembly, sem Worker, sem
+//     blob), o 3D abre igual; e nada é pedido fora do site pelo 3D.
+// As capturas ficam na pasta de saída.
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let pw;
+try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
+const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const saida = path.resolve((process.argv.find(a => a.startsWith('--saida=')) || '--saida=telas-3d').slice(8));
+fs.mkdirSync(saida, { recursive: true });
+// A regra de segurança do teste: o 3D precisa só disto (o 'unsafe-inline' é dos scripts que a página já tem).
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https:; worker-src 'none'; object-src 'none'";
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const servidor = http.createServer((q, r) => {
+  let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0]));
+  if (f.startsWith(raiz) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'content-security-policy': CSP }); fs.createReadStream(f).pipe(r);
+}).listen(0, '127.0.0.1');
+await new Promise(ok => servidor.on('listening', ok));
+const BASE = `http://127.0.0.1:${servidor.address().port}`;
+let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); };
+const LARGURAS = [[390, 844], [820, 1180], [1024, 768]];
+const motores = [['chromium', pw.chromium], ['webkit', pw.webkit]];
+for (const [nomeMotor, tipo] of motores) {
+  let browser;
+  try { browser = await tipo.launch(nomeMotor === 'chromium' && process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}); }
+  catch { console.log(`(sem ${nomeMotor} nesta máquina; pulei)`); continue; }
+  for (const [w, h] of LARGURAS) {
+    for (const reduzido of [false, true]) {
+      if (reduzido && w !== 390) continue;
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: reduzido ? 'reduce' : 'no-preference', hasTouch: w < 1024 });
+      const page = await ctx.newPage();
+      const erros = [], pedidos = [];
+      page.on('pageerror', e => erros.push(e.message));
+      page.on('console', m => { if (m.type() === 'error' && /3d|three|WebGL|Content Security/i.test(m.text())) erros.push(m.text()); });
+      page.on('request', q => pedidos.push(q.url()));
+      const rot = `${nomeMotor} ${w}px${reduzido ? ' (menos movimento)' : ''}`;
+      // ---------- o Início ----------
+      await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
+      if (pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D antes de a seção chegar perto`);
+      await page.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: false }); }).catch(() => {});
+      await page.locator('#linha').scrollIntoViewIfNeeded();
+      try { await page.waitForFunction(() => document.querySelectorAll('.avx3d__palco.avx3d--pronto').length === 7, null, { timeout: 20000 }); }
+      catch { falha(`${rot}: as sete categorias não viraram 3D (${await page.locator('.avx3d--pronto').count()} de 7)`); }
+      const cls = await page.evaluate(() => window.__cls || 0);
+      if (cls > 0.01) falha(`${rot}: a página pulou quando o 3D chegou (CLS ${cls.toFixed(3)})`);
+      const pequenos = await page.$$eval('.avx3d__botao', bs => bs.filter(b => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().width < 44).length);
+      if (pequenos) falha(`${rot}: ${pequenos} botões do 3D com menos de 44 px`);
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o Início rola para o lado`);
+      const ilum = page.locator('.avx3d--teclas');
+      await ilum.scrollIntoViewIfNeeded();
+      await ilum.locator('button[aria-label="2 teclas"]').click();
+      if ((await ilum.locator('.avx3d__palco').getAttribute('aria-label')).indexOf('AVX-Touchpad 2') !== 0) falha(`${rot}: o seletor de teclas não trocou o aparelho`);
+      // o giro sozinho: com menos movimento, o quadro não muda sem toque
+      const quadro = () => ilum.locator('canvas').evaluate(c => c.toDataURL().length + ':' + c.toDataURL().slice(-200));
+      const a = await quadro(); await page.waitForTimeout(600); const b = await quadro();
+      if (reduzido && a !== b) falha(`${rot}: com menos movimento, o aparelho girou sozinho`);
+      if (!reduzido && a === b) falha(`${rot}: o aparelho não gira (nem sozinho)`);
+      await page.waitForTimeout(150);
+      await ilum.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-iluminacao.png`) });
+      await page.locator('.avx3d').first().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-categorias.png`) });
+      // ---------- o simulador ----------
+      pedidos.length = 0;
+      await page.goto(BASE + '/catalogo.html'); await page.waitForLoadState('load');
+      if (await page.locator('.avx3d-mini').count() !== 33) falha(`${rot}: o simulador não tem as 33 imagens`);
+      if (await page.locator('[data-avx3d*="camlift"]').count()) falha(`${rot}: o AVX-CamLift ganhou imagem ou 3D (DEC-234)`);
+      if (pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o simulador baixou o 3D antes do toque`);
+      const mini = page.locator('.avx3d-mini[data-avx3d="avx-touchpad-3"]');
+      await mini.scrollIntoViewIfNeeded();
+      const antes = await mini.boundingBox();
+      await mini.click();
+      try { await page.waitForFunction(() => document.querySelector('.avx3d-mini[data-avx3d="avx-touchpad-3"]').classList.contains('avx3d--pronto'), null, { timeout: 20000 }); }
+      catch { falha(`${rot}: o toque na imagem não virou 3D`); }
+      const depois = await mini.boundingBox();
+      if (Math.abs(antes.width - depois.width) > 0.5 || Math.abs(antes.y - depois.y) > 0.5) falha(`${rot}: o 3D não ficou no mesmo lugar e do mesmo tamanho da imagem`);
+      if (await mini.getAttribute('aria-pressed') !== 'true') falha(`${rot}: a imagem aberta não diz que está em 3D`);
+      await page.keyboard.press('ArrowLeft').catch(() => {});
+      await mini.locator('..').screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-simulador-3d.png`) });
+      await mini.click();
+      await page.waitForTimeout(100);
+      if (await mini.getAttribute('aria-pressed') !== 'false' || await mini.locator('canvas').count()) falha(`${rot}: o segundo toque não voltou à imagem`);
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o simulador rola para o lado`);
+      const fora = pedidos.filter(u => /assets\/3d/.test(u) && !u.startsWith(BASE));
+      if (fora.length) falha(`${rot}: o 3D pediu algo fora do site: ${fora[0]}`);
+      if (erros.length) falha(`${rot}: erro na página: ${erros[0]}`);
+      console.log(`✓ ${rot}`);
+      await ctx.close();
+    }
+  }
+  await browser.close();
+}
+servidor.close();
+if (falhas) { console.log(`${falhas} falha(s).`); process.exit(1); }
+console.log('O 3D passou em tudo.');

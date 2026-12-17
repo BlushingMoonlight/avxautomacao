@@ -1,0 +1,32 @@
+/* O lugar do 3D dos aparelhos (DEC-239), só com os tokens. Para quem: o Início (as sete categorias) e o simulador
+   (a imagem de cada aparelho). A imagem fixa e o 3D ocupam o mesmo espaço, já reservado no HTML: nada pula quando o
+   3D chega (CLS zero). Os controles ficam no espaço reservado embaixo do aparelho. */
+
+/* O Início: o aparelho da categoria */
+.avx3d { position: relative; width: 100%; max-width: 22.5rem; margin-top: var(--espaco-3);
+  padding-bottom: calc(var(--alvo) + var(--espaco-3)); }
+.avx3d--teclas { padding-bottom: calc(2 * var(--alvo) + 2 * var(--espaco-3)); }
+.avx3d__palco { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: var(--raio-2);
+  background: radial-gradient(closest-side, var(--superficie-2), transparent); touch-action: pan-y; cursor: grab; }
+.avx3d__palco:active { cursor: grabbing; }
+.avx3d__palco img, .avx3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.avx3d__palco img { object-fit: contain; }
+.avx3d__canvas { opacity: 0; pointer-events: none; }
+.avx3d--pronto > .avx3d__canvas { opacity: 1; }
+.avx3d--pronto > img { visibility: hidden; }
+.avx3d__palco:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: 2px; }
+.avx3d__controles { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: var(--espaco-3); }
+.avx3d__grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+.avx3d__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.avx3d__botao { min-width: var(--alvo); padding: 0 var(--espaco-3); font-size: var(--letra-destaque); letter-spacing: var(--ls-texto); text-transform: none; }
+.avx3d__botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
+
+/* O simulador: a imagem do aparelho ao lado do nome, que vira 3D ao tocar (o mesmo lugar e o mesmo tamanho) */
+.avx3d-mini { position: relative; flex: none; width: 72px; height: 72px; padding: 0; overflow: hidden;
+  border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); background: var(--superficie);
+  cursor: zoom-in; touch-action: pan-y; color: inherit; font: inherit; }
+.avx3d-mini img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.avx3d-mini[aria-pressed="true"] { cursor: grab; border-color: var(--texto); }
+.avx3d-mini:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .avx3d__canvas { transition: none; } }
