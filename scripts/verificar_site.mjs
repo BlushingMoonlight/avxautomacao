@@ -216,6 +216,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   if (fs.existsSync('app.html')) erro('app.html: a demonstração antiga do app saiu com o produto (DEC-221); o app fica só na seção "A casa viva" do Início (DEC-239)');
   const SAIU = /App AVX|mordomo|mensalidade opcional|painel t[ée]cnico/i;
   const NA_DEMO = /mensalidade|painel t[ée]cnico|Home Assistant/i;
+  const PLATAFORMA = /Home[\s-]?Assistant|Nabu Casa|home-assistant\.io/i;
   const DEMO = /<section[^>]*\bid="casa-viva"[^>]*\bdata-demonstracao-app[^>]*>[\s\S]*?<\/section>/;
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
     .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'seo_referencia.json'));
@@ -224,6 +225,9 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const demo = f === 'index.html' ? s.match(DEMO) : null;
     if (demo) { const m = demo[0].match(NA_DEMO); if (m) erro(`${f}: a demonstração do app cita "${m[0]}" (DEC-221, DEC-239)`); s = s.replace(demo[0], ' '); }
     const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da seção "A casa viva" do Início (DEC-221, DEC-239)`);
+    // O site nunca cita a plataforma de automação por trás do app (regra do Jean): nem nos guias (e nas fontes deles),
+    // nem no material, nem no conhecimento da Maria.
+    const pl = s.match(PLATAFORMA); if (pl) erro(`${f}: cita a plataforma por trás do app ("${pl[0]}"); o site nunca a cita`);
   }
   if (fs.existsSync('assets/app')) for (const f of andar('assets/app', () => false)) { const m = fs.readFileSync(f, 'utf8').match(NA_DEMO); if (m) erro(`${f}: o app da demonstração cita "${m[0]}" (DEC-221, DEC-239)`); }
 }
