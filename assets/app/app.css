@@ -1,0 +1,187 @@
+/* A demonstração do app AVX no Início (a seção "A casa viva"; DEC-239). Só tokens (assets/design/tokens.css), e
+   tudo dentro de .app-avx, para não tocar no resto do site. Vem do protótipo aprovado. Carregada pelo
+   assets/app/carregar.js, só quando a seção chega perto da tela. A moldura (a altura) fica no assets/site.css, para a
+   página não pular quando o app carrega. Reaproveita do componentes.css: .botao, .interruptor, .selo, .eyebrow,
+   .regua, .passo, .numero e .sr. */
+
+.app-avx { container: app-avx / inline-size; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; position: relative; overflow: hidden; text-align: left; }
+.app-avx [hidden] { display: none; }
+
+/* O topo do app */
+.app-avx__topo { display: flex; align-items: center; gap: var(--espaco-3); min-height: var(--alvo-confortavel); padding: var(--espaco-2) var(--espaco-4); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
+.app-avx__logo { font-size: var(--letra-destaque); font-weight: var(--peso-forte); letter-spacing: var(--ls-botao); }
+.app-avx__logo b { color: var(--acento); font-weight: inherit; }
+.app-avx__casa { flex: 1; min-width: 0; display: grid; line-height: var(--altura-linha-titulo); }
+.app-avx__nome { font-size: var(--letra-pequena); font-weight: var(--peso-medio); }
+.app-avx__sub { font-size: var(--letra-rotulo); color: var(--texto-3); }
+
+/* O corpo: rola dentro da moldura */
+.app-avx__corpo { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.app-avx__vista { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); align-content: start; min-width: 0; padding: var(--espaco-4); }
+.app-avx__vista[hidden] { display: none; }
+.app-avx p { margin: 0; }
+
+/* A abertura: a hora, o dia, o clima e a cena */
+.app-avx__abertura { display: grid; gap: var(--espaco-3); }
+.app-avx__linha { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--espaco-3) var(--espaco-5); }
+.app-avx__hora { font-size: var(--letra-display); font-weight: var(--peso-leve); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
+.app-avx__dia { color: var(--texto-2); font-size: var(--letra-pequena); }
+.app-avx__tempo { display: grid; justify-items: start; gap: var(--espaco-1); }
+.app-avx__graus { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: var(--altura-linha-titulo); }
+.app-avx__ceu { font-size: var(--letra-pequena); color: var(--texto-2); }
+.app-avx__cena-atual { font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
+.app-avx__cena-atual span { color: var(--texto-2); font-weight: var(--peso-normal); }
+.app-avx__grupo { display: grid; gap: var(--espaco-3); }
+
+/* As cenas */
+.app-avx__cenas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-2); }
+.app-avx__cena {
+  display: grid; justify-items: start; align-content: center; gap: var(--espaco-1);
+  min-height: var(--alvo-confortavel); padding: var(--espaco-3) var(--espaco-4);
+  border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2);
+  background: var(--superficie); color: var(--texto); text-align: left; cursor: pointer; font: inherit;
+  transition: border-color var(--tempo-curto) var(--easing);
+}
+.app-avx__cena:hover { border-color: var(--borda-controle); }
+.app-avx__cena-nome { font-weight: var(--peso-medio); }
+.app-avx__cena-estado { font-size: var(--letra-rotulo); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--texto-3); }
+.app-avx__cena[aria-pressed="true"] { border-color: var(--acento); }
+.app-avx__cena[aria-pressed="true"] .app-avx__cena-estado { color: var(--texto); }
+
+/* O que acabou de acontecer */
+.app-avx__agora { display: grid; gap: var(--espaco-1); padding: var(--espaco-3) var(--espaco-4); border-left: var(--regua-altura) solid var(--acento); background: var(--superficie); }
+.app-avx__agora-texto { font-size: var(--letra-pequena); }
+.app-avx__antes { margin: 0; padding: 0; list-style: none; font-size: var(--letra-rotulo); color: var(--texto-3); display: grid; gap: var(--espaco-1); }
+
+/* A planta */
+.app-avx__bloco { background: var(--superficie); border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); padding: var(--espaco-4); }
+.app-avx__planta-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+.app-avx__planta { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.app-avx__planta text { fill: var(--texto-2); font-family: var(--fonte); pointer-events: none; }
+.app-avx__planta .app-rumo { fill: var(--texto-3); letter-spacing: var(--ls-rotulo); }
+.app-sala { cursor: pointer; }
+.app-sala__piso { fill: var(--superficie-2); stroke: var(--linha); stroke-width: .6; transition: stroke var(--tempo-curto) var(--easing); }
+.app-sala__luz { fill: var(--paper); transition: opacity var(--tempo-medio) var(--easing); pointer-events: none; }
+.app-avx__planta .app-sala__nome { fill: var(--texto); }
+.app-sala:hover .app-sala__piso, .app-sala:focus-visible .app-sala__piso { stroke: var(--borda-controle); }
+.app-sala:focus { outline: none; }
+.app-sala:focus-visible .app-sala__piso { stroke: var(--foco); stroke-width: 1.2; }
+.app-sala--aberta .app-sala__piso { stroke: var(--acento); stroke-width: 1.2; }
+.app-avx__planta .app-sala--acesa .app-sala__nome { fill: var(--ink); }
+.app-avx__planta .app-sala--acesa text { fill: var(--ink-soft); }
+.app-janela { stroke: var(--texto-3); stroke-width: 1.4; stroke-dasharray: 2 1.2; }
+.app-cortina { stroke: var(--bone-dim); stroke-width: 2.2; stroke-linecap: butt; transition: opacity var(--tempo-medio) var(--easing); }
+.app-morador { fill: var(--bone); stroke: var(--ink); stroke-width: .5; }
+.app-morador--dormindo { fill: var(--ash); }
+.app-avx__planta .app-morador__letra { fill: var(--ink); font-weight: var(--peso-forte); }
+.app-piscina { fill: var(--superficie); stroke: var(--texto-3); stroke-width: .6; }
+.app-piscina--quente { stroke: var(--acento); }
+.app-circulacao { fill: none; stroke: var(--linha-suave); stroke-width: .4; }
+.app-avx__legenda { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: var(--espaco-3) 0 0; padding: 0; list-style: none; font-size: var(--letra-rotulo); color: var(--texto-2); }
+.app-avx__legenda li { display: inline-flex; align-items: center; gap: var(--espaco-2); }
+.app-avx__legenda i { display: inline-block; width: var(--espaco-4); height: var(--espaco-3); border-radius: var(--raio-1); }
+.app-avx__legenda .app-l-luz { background: var(--paper); }
+.app-avx__legenda .app-l-cortina { height: var(--espessura-foco); background: var(--bone-dim); }
+.app-avx__legenda .app-l-morador { width: var(--espaco-3); border-radius: var(--raio-total); background: var(--bone); }
+.app-avx__legenda .app-l-dormindo { width: var(--espaco-3); border-radius: var(--raio-total); background: var(--ash); }
+
+/* Os ambientes */
+.app-avx__ambientes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-2); margin: 0; padding: 0; list-style: none; }
+.app-avx__ambiente {
+  width: 100%; display: grid; gap: var(--espaco-1); min-height: var(--alvo-confortavel); padding: var(--espaco-3) var(--espaco-4);
+  border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2);
+  background: var(--superficie); color: var(--texto); text-align: left; cursor: pointer; font: inherit;
+}
+.app-avx__ambiente:hover { border-color: var(--borda-controle); }
+.app-avx__ambiente-nome { font-weight: var(--peso-medio); }
+.app-avx__ambiente-detalhe { font-size: var(--letra-pequena); color: var(--texto-2); }
+.app-avx__ambiente-quem { font-size: var(--letra-rotulo); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--texto-3); }
+.app-avx__ambiente--ocupado .app-avx__ambiente-quem { color: var(--texto); }
+
+.app-avx__rodape { display: grid; gap: var(--espaco-3); font-size: var(--letra-rotulo); color: var(--texto-3); border-top: var(--espessura-linha) solid var(--linha-suave); padding-top: var(--espaco-4); }
+.app-avx__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+
+/* O mordomo */
+.app-avx__vista--mordomo { height: 100%; grid-template-rows: minmax(0, 1fr); }
+.app-avx__mordomo { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; background: var(--superficie); border: var(--espessura-linha) solid var(--linha-suave); border-radius: var(--raio-2); }
+.app-avx__mordomo-cabeca { display: grid; gap: var(--espaco-1); padding: var(--espaco-4); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
+.app-avx__mordomo-titulo { font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
+.app-avx__nota { font-size: var(--letra-rotulo); color: var(--texto-3); }
+.app-avx__conversa { overflow-y: auto; padding: var(--espaco-4); display: flex; flex-direction: column; gap: var(--espaco-3); min-height: calc(var(--alvo) * 4); overscroll-behavior: contain; }
+.app-avx__msg { max-width: 88%; padding: var(--espaco-3) var(--espaco-4); border-radius: var(--raio-2); font-size: var(--letra-pequena); overflow-wrap: anywhere; white-space: pre-line; }
+.app-avx__msg--mordomo { align-self: flex-start; background: var(--superficie-2); border: var(--espessura-linha) solid var(--linha-suave); }
+.app-avx__msg--pessoa { align-self: flex-end; background: var(--bone); color: var(--ink); }
+.app-avx__msg--digitando { color: var(--texto-3); }
+.app-avx__feito { display: block; margin-top: var(--espaco-2); font-size: var(--letra-rotulo); color: var(--texto-2); }
+.app-avx__pe { border-top: var(--espessura-linha) solid var(--linha-suave); }
+.app-avx__sugestoes { display: flex; gap: var(--espaco-2); overflow-x: auto; padding: var(--espaco-3) var(--espaco-4) 0; scrollbar-width: none; }
+.app-avx__sugestoes::-webkit-scrollbar { display: none; }
+.app-avx .app-avx__sugestao { flex: none; text-transform: none; letter-spacing: var(--ls-texto); font-weight: var(--peso-medio); font-size: var(--letra-pequena); border-color: var(--linha); border-radius: var(--raio-total); }
+.app-avx__envio { display: flex; gap: var(--espaco-2); padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
+.app-avx__entrada {
+  flex: 1; min-width: 0; min-height: var(--alvo); padding: 0 var(--espaco-4);
+  border: var(--espessura-linha) solid var(--borda-controle); border-radius: var(--raio-1);
+  background: var(--superficie-2); color: var(--texto); font: inherit; font-size: var(--letra-corpo);
+}
+.app-avx__entrada::placeholder { color: var(--texto-3); }
+
+/* As abas, no pé da moldura */
+.app-avx__abas { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); background: var(--fundo); }
+.app-avx__aba {
+  position: relative; min-height: var(--alvo-confortavel); border: 0; background: transparent; color: var(--texto-2); cursor: pointer;
+  font: inherit; font-size: var(--letra-rotulo); font-weight: var(--peso-forte); letter-spacing: var(--ls-botao); text-transform: uppercase;
+}
+.app-avx__aba[aria-selected="true"] { color: var(--texto); }
+.app-avx__aba[aria-selected="true"]::before { content: ""; position: absolute; top: 0; left: 50%; width: var(--regua-largura); height: var(--regua-altura); background: var(--acento); transform: translateX(-50%); }
+
+/* O painel do ambiente, por cima do app, dentro da moldura */
+.app-avx__veu { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--fundo) 80%, transparent); }
+.app-avx__veu[hidden] { display: none; }
+.app-avx__painel {
+  width: 100%; max-height: 92%; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--superficie); border-top: var(--espessura-linha) solid var(--linha);
+  padding: var(--espaco-4) var(--espaco-4) var(--espaco-5); display: grid; gap: var(--espaco-4);
+  animation: app-avx-subir var(--tempo-medio) var(--easing);
+}
+@keyframes app-avx-subir { from { transform: translateY(var(--espaco-6)); opacity: 0; } to { transform: none; opacity: 1; } }
+.app-avx__painel-cabeca { display: flex; align-items: flex-start; gap: var(--espaco-3); }
+.app-avx__painel-titulos { flex: 1; min-width: 0; display: grid; gap: var(--espaco-1); }
+.app-avx__painel-titulo { font-size: var(--letra-titulo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
+.app-avx__painel-estado { font-size: var(--letra-pequena); color: var(--texto-2); }
+.app-avx__controle { display: grid; gap: var(--espaco-3); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha-suave); }
+.app-avx__controle-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2) var(--espaco-3); }
+.app-avx__controle-nome { font-weight: var(--peso-medio); }
+.app-avx__controle-valor { font-size: var(--letra-pequena); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
+.app-avx__segmentos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-2); }
+.app-avx .botao[aria-pressed="true"] { border-color: var(--bone); background: var(--bone); color: var(--ink); }
+
+.app-faixa { width: 100%; height: var(--alvo); margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: pan-y; }
+.app-faixa::-webkit-slider-runnable-track { height: var(--espaco-1); border-radius: var(--raio-total); background: linear-gradient(to right, var(--bone) var(--p, 50%), var(--linha) var(--p, 50%)); }
+.app-faixa::-moz-range-track { height: var(--espaco-1); border-radius: var(--raio-total); background: var(--linha); }
+.app-faixa::-moz-range-progress { height: var(--espaco-1); border-radius: var(--raio-total); background: var(--bone); }
+.app-faixa::-webkit-slider-thumb { -webkit-appearance: none; width: var(--espaco-6); height: var(--espaco-6); margin-top: calc((var(--espaco-1) - var(--espaco-6)) / 2); border-radius: var(--raio-total); background: var(--bone); border: var(--espessura-foco) solid var(--ink); }
+.app-faixa::-moz-range-thumb { width: var(--espaco-6); height: var(--espaco-6); border-radius: var(--raio-total); background: var(--bone); border: var(--espessura-foco) solid var(--ink); }
+
+/* A moldura estreita (celular): o nome do prédio no lugar do logo */
+@container app-avx (max-width: 420px) { .app-avx__logo { display: none; } }
+
+/* A moldura média (iPad): mais colunas */
+@container app-avx (min-width: 560px) {
+  .app-avx__cenas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-avx__ambientes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-avx__vista { padding: var(--espaco-5); }
+  .app-avx__veu { align-items: center; padding: var(--espaco-5); }
+  .app-avx__painel { max-width: calc(var(--alvo) * 11); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); }
+}
+/* A moldura larga (iPad deitado e computador): a casa à esquerda e o mordomo sempre à direita, sem abas */
+@container app-avx (min-width: 860px) {
+  .app-avx__corpo { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--alvo) * 8); overflow: hidden; }
+  .app-avx__vista { overflow-y: auto; overscroll-behavior: contain; }
+  .app-avx__vista[hidden] { display: grid; }
+  .app-avx__vista--mordomo { padding-left: 0; }
+  .app-avx__abas { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-avx__painel { animation: none; }
+}
