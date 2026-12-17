@@ -1,11 +1,12 @@
 // Conferência do site em todo pull request: <title>, links e imagens internos, nada de localhost, nenhum WhatsApp nem
 // telefone, o padrão de marca (claims, valorização, aviso das marcas, paleta, escala tipográfica, Inter do próprio site),
-// o Google Analytics só depois do aceite, o sitemap, o formulário na Maria, nada do produto que saiu (DEC-221) e, nos dados estruturados, nada que o site não possa provar; e o GEO (DEC-203 do
+// o Google Analytics só depois do aceite, a regra de segurança (CSP) de cada página, o sitemap, o formulário na Maria, nada do produto que saiu (DEC-221) e, nos dados estruturados, nada que o site não possa provar; e o GEO (DEC-203 do
 // sistema): o robots.txt com os robôs de IA nomeados, as perguntas frequentes iguais ao scripts/faq.json e os guias.
 import fs from 'node:fs'; import path from 'node:path';
 import { montar as montarFaq } from './faq_montar.mjs';
 import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
 import { conferir as conferirSeo } from './seo.mjs';
+import { conferir as conferirCsp } from './csp.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
@@ -375,6 +376,8 @@ try {
 } catch (e) { erro(`guias: ${e.message}`); }
 // O conferidor de SEO (DEC-238): o que o Google, o Analytics e o Ads leem e o peso de cada página, iguais à referência
 // (scripts/seo_referencia.json); mudou de propósito, grave de novo (node scripts/seo.mjs --gravar) e diga no PR.
+// A regra de segurança (CSP) de cada página publicada: só o necessário, sem 'unsafe-eval' nem 'unsafe-inline' (scripts/csp.mjs).
+{ const r = conferirCsp(); for (const m of r) erro('CSP: ' + m); if (!r.length) console.log('CSP: tudo certo.'); }
 { const r = conferirSeo(); for (const m of r.erros) erro('SEO: ' + m); for (const m of r.avisos) aviso('SEO: ' + m); if (!r.erros.length) console.log('SEO: tudo igual à referência.'); }
 if (avisos) console.log(`⚠️ ${avisos} aviso(s) (não bloqueiam).`);
 console.log(erros ? `${erros} problema(s).` : `Tudo certo (${htmls.length} páginas).`);
