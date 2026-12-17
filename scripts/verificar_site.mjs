@@ -172,6 +172,34 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (antigo.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: cita o serviço de formulário antigo; o formulário vai ao n8n`);
   }
 }
+// A conversa com a Maria no site (DEC-239): um componente só (assets/chat/chat.js), no mesmo n8n do formulário (o
+// workflow 98 dela), com o cabeçalho de origem do site. O endereço fica vazio até o PR que liga a conversa; vazio, o
+// componente não desenha nada nem chama nada. Todo texto entra por textContent; a versão da Política que ele manda é a
+// do topo da privacidade.html; nada de WhatsApp nem de Google Analytics; as páginas públicas com JavaScript o carregam.
+{
+  const CHAT = 'assets/chat/chat.js';
+  if (!fs.existsSync(CHAT)) erro(`${CHAT}: não existe`);
+  else {
+    const c = fs.readFileSync(CHAT, 'utf8');
+    const end = c.match(/const ENDERECO = '([^']*)';/);
+    if (!end) erro(`${CHAT}: falta a constante ENDERECO (o endereço do workflow 98, num lugar só)`);
+    else if (end[1] && !end[1].startsWith(N8N + '/webhook/')) erro(`${CHAT}: o ENDERECO aponta para fora do n8n da Maria (${N8N}/webhook/...)`);
+    if ((c.match(/https?:\/\/[^'"\s)]+/g) || []).some(u => !u.startsWith(N8N))) erro(`${CHAT}: só o endereço do n8n da Maria pode aparecer no chat`);
+    if (!/if \(!ENDERECO\) return;/.test(c)) erro(`${CHAT}: com o ENDERECO vazio, o chat para antes de desenhar ou chamar qualquer coisa ("if (!ENDERECO) return;")`);
+    if (!c.includes(`const ORIGEM = '${ORIGEM}';`) || !c.includes(`'x-avx-origem': ORIGEM`)) erro(`${CHAT}: o envio precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
+    if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(c)) erro(`${CHAT}: o texto entra só por textContent, nunca como HTML`);
+    if (!/const LIMITE = 500;/.test(c)) erro(`${CHAT}: a mensagem tem até 500 letras (const LIMITE = 500;), como o workflow 98 aceita`);
+    if (!/modo: 'maria'/.test(c)) erro(`${CHAT}: a conversa do site vai no modo "maria"`);
+    if (/wa\.me|api\.whatsapp|whatsapp|\btel:/i.test(c)) erro(`${CHAT}: WhatsApp ou telefone não pode aparecer no site; o canal é o formulário e a conversa`);
+    if (/gtag|googletagmanager|dataLayer/.test(c)) erro(`${CHAT}: a conversa não manda nada ao Google Analytics`);
+    if (/localStorage\.setItem|document\.cookie/.test(c)) erro(`${CHAT}: a conversa fica só na aba (sessionStorage), sem cookie`);
+    const pol = (fs.existsSync('privacidade.html') ? fs.readFileSync('privacidade.html', 'utf8') : '').match(/Versão (\d{4}-\d{2}-v\d+) ·/);
+    const versao = c.match(/const POLITICA = '([^']*)';/);
+    if (!versao || !pol || versao[1] !== pol[1]) erro(`${CHAT}: a POLITICA (${versao ? versao[1] : 'sem'}) precisa ser a versão do topo da privacidade.html (${pol ? pol[1] : 'sem'})`);
+    for (const p of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html'])
+      if (fs.existsSync(p) && !fs.readFileSync(p, 'utf8').includes('<script src="assets/chat/chat.js" defer></script>')) erro(`${p}: falta a conversa com a Maria (<script src="assets/chat/chat.js" defer></script>)`);
+  }
+}
 // O design é em HTML (ADR 0004): nenhum arquivo cita a ferramenta de design de terceiros, nem nos metadados das imagens.
 {
   const ferramenta = new RegExp('fig' + 'ma', 'i');   // montado em pedaços para este arquivo não se acusar
@@ -230,8 +258,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
       if (/\bJean\b/.test(m[1])) erro(`${f}: o JSON-LD cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     if (/NR-12/.test(visivel(s))) erro(`${f}: a NR-12 saiu das normas (DEC-226)`);
   }
-  // O conhecimento da Maria vai para fora (as respostas e o FAQ): sem o nome do Jean e sem citar um repositório de sistema (`-sistema`)
-  for (const f of ['maria/conhecimento.md', 'maria/perguntas.json'].filter(f => fs.existsSync(f))) {
+  // O conhecimento da Maria e a conversa do site (assets/chat/chat.js) vão para fora (as respostas, o FAQ e o chat): sem o nome do Jean e sem citar um repositório de sistema (`-sistema`)
+  for (const f of ['maria/conhecimento.md', 'maria/perguntas.json', 'assets/chat/chat.js'].filter(f => fs.existsSync(f))) {
     const s = fs.readFileSync(f, 'utf8');
     if (/\bJean\b/.test(s)) erro(`${f}: cita o Jean; para fora, "a equipe da AVX" (DEC-226)`);
     const priv = s.match(/[a-z]+-sistema\b/);

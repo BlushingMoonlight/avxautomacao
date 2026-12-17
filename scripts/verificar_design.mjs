@@ -86,6 +86,8 @@ const GUIAS_CSS = 'assets/guias.css';
 const SITE_CSS = 'assets/site.css';
 // A demonstração do app AVX no Início (DEC-239): também só com tokens
 const APP_CSS = 'assets/app/app.css';
+// A conversa com a Maria no site (assets/chat/, DEC-239): também só com tokens
+const CHAT_CSS = 'assets/chat/chat.css';
 const paginasDeGuia = andar('guias').filter(f => f.endsWith('.html') && !f.split(path.sep).includes('_fonte'));
 for (const f of paginasDeGuia) {
   const s = fs.readFileSync(f, 'utf8');
@@ -107,7 +109,7 @@ for (const [f, sel] of [[GUIAS_CSS, /\.leitura p, \.leitura li\s*\{([^}]*)\}/], 
   const r = fs.readFileSync(f, 'utf8').match(sel);
   if (!r || !/font-weight:\s*var\(--peso-leitura\)/.test(r[1])) erro(`${f}: o texto longo (parágrafos e listas) usa font-weight: var(--peso-leitura) (DEC-238)`);
 }
-const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...(fs.existsSync(APP_CSS) ? [[APP_CSS, fs.readFileSync(APP_CSS, 'utf8')]] : []), ...(fs.existsSync(DOCUMENTO_CSS) ? [[DOCUMENTO_CSS, fs.readFileSync(DOCUMENTO_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
+const folhas = [[COMPONENTES, fs.readFileSync(COMPONENTES, 'utf8')], ...folhasDeProtótipo.map(f => [f, fs.readFileSync(f, 'utf8')]), ...folhasDoMaterial.map(f => [f, fs.readFileSync(f, 'utf8')]), ...(fs.existsSync(GUIAS_CSS) ? [[GUIAS_CSS, fs.readFileSync(GUIAS_CSS, 'utf8')]] : []), ...(fs.existsSync(SITE_CSS) ? [[SITE_CSS, fs.readFileSync(SITE_CSS, 'utf8')]] : []), ...(fs.existsSync(APP_CSS) ? [[APP_CSS, fs.readFileSync(APP_CSS, 'utf8')]] : []), ...(fs.existsSync(CHAT_CSS) ? [[CHAT_CSS, fs.readFileSync(CHAT_CSS, 'utf8')]] : []), ...(fs.existsSync(DOCUMENTO_CSS) ? [[DOCUMENTO_CSS, fs.readFileSync(DOCUMENTO_CSS, 'utf8')]] : []), ...[...prototipos, ...materiais].map(f => {
   const s = fs.readFileSync(f, 'utf8');
   return [f, [...s.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n') + [...s.matchAll(/style="([^"]*)"/g)].map(m => m[1]).join(';')];
 })];
