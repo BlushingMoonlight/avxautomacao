@@ -1,0 +1,50 @@
+/* A conversa com a Maria no site (assets/chat/chat.js, DEC-239): o atalho no canto e o painel da conversa. Só tokens
+   (assets/design/tokens.css); carregada pelo próprio chat.js, e só quando a conversa está ligada. */
+.chat-atalho {
+  position: fixed; z-index: 15;
+  right: calc(var(--espaco-4) + var(--borda-segura-direita));
+  bottom: calc(var(--espaco-4) + var(--borda-segura-baixo) + var(--chat-acima, 0px));
+  background: var(--superficie);
+}
+.chat-atalho[hidden], .chat-painel[hidden], .chat-fim[hidden], .chat-form[hidden] { display: none; }
+.cookie-aberto .chat-atalho { display: none; }
+
+.chat-painel {
+  position: fixed; z-index: 30;
+  left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; gap: var(--espaco-3);
+  max-height: 85vh; max-height: 85dvh;
+  padding: var(--espaco-4) var(--espaco-4) calc(var(--espaco-4) + var(--borda-segura-baixo));
+  border-top: var(--espessura-linha) solid var(--linha);
+  background: var(--superficie); color: var(--texto);
+  font-size: var(--letra-corpo); line-height: var(--altura-linha); letter-spacing: var(--ls-texto);
+}
+@media (min-width: 44rem) {
+  .chat-painel {
+    left: auto; right: calc(var(--espaco-5) + var(--borda-segura-direita)); bottom: var(--espaco-5);
+    width: 26rem; max-height: 75vh;
+    border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2);
+  }
+}
+.chat-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaco-3); }
+.chat-topo .rotulo { margin: 0; }
+.chat-titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
+
+.chat-lista {
+  flex: 1 1 auto; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; align-content: start; gap: var(--espaco-3);
+  margin: 0; padding: 0; list-style: none;
+}
+.chat-msg { display: grid; gap: var(--espaco-1); max-width: 90%; padding: var(--espaco-3); border-radius: var(--raio-2); }
+.chat-msg .rotulo { margin: 0; }
+.chat-msg--maria { justify-self: start; background: var(--superficie-2); }
+.chat-msg--pessoa { justify-self: end; border: var(--espessura-linha) solid var(--linha); }
+.chat-texto { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.chat-status:empty { display: none; }
+.chat-status, .chat-nota { margin: 0; }
+.chat-nota a { color: var(--texto); text-underline-offset: .2em; }
+.chat-fim { display: grid; gap: var(--espaco-3); }
+.chat-form { display: grid; gap: var(--espaco-3); margin: 0; }
+.chat-form .campo__entrada { width: 100%; min-height: var(--alvo-confortavel); resize: vertical; }
+.chat-form .botao { justify-self: end; }
