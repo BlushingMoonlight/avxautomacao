@@ -270,9 +270,11 @@ export function iniciarApp(raiz) {
     if (origem === 'rotina') registrar(ligado ? `Ar ${SALA[id].de} ligado, ${novoAlvo} °C` : `Ar ${SALA[id].de} desligado`);
     return true;
   }
-  function mudarMusica(id, tocando, origem, faixa) {
+  function mudarMusica(id, tocando, origem, faixa, volume) {
     const s = estado.salas[id]; if (!s.musica) return false;
-    if (s.musica.tocando === tocando && !faixa) return false;
+    const novoVolume = volume != null && volume !== s.musica.volume;
+    if (novoVolume) s.musica.volume = volume;
+    if (s.musica.tocando === tocando && !faixa) return novoVolume;
     s.musica.tocando = tocando; if (faixa) s.musica.faixa = faixa;
     if (origem === 'rotina') registrar(tocando ? `Música ${SALA[id].de}: ${s.musica.faixa}` : `Música ${SALA[id].de} parada`);
     return true;
@@ -390,7 +392,8 @@ export function iniciarApp(raiz) {
     if (!(a.comodo === 'todos' || SALA[a.comodo])) return null;
     if (a.tipo === 'luz' || a.tipo === 'cortina') { const n = Number(a.valor); return Number.isFinite(n) && n >= 0 && n <= 100 ? { tipo: a.tipo, comodo: a.comodo, valor: Math.round(n) } : null; }
     if (a.tipo === 'clima') { if (a.valor === 'desligar') return { tipo: 'clima', comodo: a.comodo, valor: 'desligar' }; const n = Number(a.valor); return Number.isFinite(n) && n >= 17 && n <= 28 ? { tipo: 'clima', comodo: a.comodo, valor: Math.round(n) } : null; }
-    if (a.tipo === 'musica') return ['tocar', 'parar'].includes(a.valor) ? { tipo: 'musica', comodo: a.comodo, valor: a.valor } : null;
+    // A música: tocar, parar ou o volume (1 a 100), que deixa tocando nele (DEC-243)
+    if (a.tipo === 'musica') { if (['tocar', 'parar'].includes(a.valor)) return { tipo: 'musica', comodo: a.comodo, valor: a.valor }; const n = Number(a.valor); return typeof a.valor === 'number' && Number.isFinite(n) && n >= 1 && n <= 100 ? { tipo: 'musica', comodo: a.comodo, valor: Math.round(n) } : null; }
     if (a.tipo === 'lareira') return ['ligar', 'desligar'].includes(a.valor) && a.comodo === 'living' ? { tipo: 'lareira', comodo: 'living', valor: a.valor } : null;
     return null;
   }
@@ -403,13 +406,13 @@ export function iniciarApp(raiz) {
       if (a.tipo === 'luz') mudarLuz(id, a.valor, origem);
       if (a.tipo === 'cortina') mudarCortina(id, a.valor, origem);
       if (a.tipo === 'clima') a.valor === 'desligar' ? mudarClima(id, false, null, origem) : mudarClima(id, true, a.valor, origem);
-      if (a.tipo === 'musica') mudarMusica(id, a.valor === 'tocar', origem);
+      if (a.tipo === 'musica') typeof a.valor === 'number' ? mudarMusica(id, true, origem, null, a.valor) : mudarMusica(id, a.valor === 'tocar', origem);
       if (a.tipo === 'lareira') estado.salas.living.lareira = a.valor === 'ligar';
     }
     if (a.tipo === 'luz') return `Luz, ${nomeAlvo}: ${a.valor ? a.valor + '%' : 'apagada'}`;
     if (a.tipo === 'cortina') return `Cortinas, ${nomeAlvo}: ${a.valor === 100 ? 'abertas' : a.valor === 0 ? 'fechadas' : a.valor + '%'}`;
     if (a.tipo === 'clima') return `Ar, ${nomeAlvo}: ${a.valor === 'desligar' ? 'desligado' : a.valor + ' °C'}`;
-    if (a.tipo === 'musica') return `Música, ${nomeAlvo}: ${a.valor === 'tocar' ? 'tocando' : 'parada'}`;
+    if (a.tipo === 'musica') return `Música, ${nomeAlvo}: ${typeof a.valor === 'number' ? 'volume ' + a.valor : a.valor === 'tocar' ? 'tocando' : 'parada'}`;
     return `Lareira: ${a.valor === 'ligar' ? 'acesa' : 'apagada'}`;
   }
 
@@ -689,7 +692,8 @@ export function iniciarApp(raiz) {
       const trocar = botao('Próxima');
       trocar.addEventListener('click', () => toque(id, () => { const i = FAIXAS.indexOf(st.musica.faixa); mudarMusica(id, true, 'app', FAIXAS[(i + 1) % FAIXAS.length]); }));
       const l2 = document.createElement('div'); l2.className = 'app-avx__controle-linha'; l2.append(ctl.musNome, trocar);
-      d.append(l2, faixa('Volume', st.musica.volume, v => { st.musica.volume = v; marcarManual(id); }));
+      ctl.musVol = faixa('Volume', st.musica.volume, v => { st.musica.volume = v; marcarManual(id); });
+      d.append(l2, ctl.musVol);
     }
     if (st.lareira != null) {
       const { linha } = bloco('Lareira');
@@ -728,7 +732,10 @@ export function iniciarApp(raiz) {
       c.arAlvo.textContent = `${st.clima.alvo} °C`;
       c.arAmb.textContent = st.clima.ligado ? `Alvo ${st.clima.alvo} °C · ambiente ${graus(st.temp)} °C` : `Desligado · ambiente ${graus(st.temp)} °C`;
     }
-    if (c.musInt) { c.musInt.atualizar(st.musica.tocando); c.musNome.textContent = st.musica.faixa; }
+    if (c.musInt) {
+      c.musInt.atualizar(st.musica.tocando); c.musNome.textContent = st.musica.faixa;
+      if (document.activeElement !== c.musVol) { c.musVol.value = st.musica.volume; c.musVol.pintar(); }
+    }
     if (c.lar) c.lar.atualizar(st.lareira);
     if (c.pis) { c.pis.atualizar(st.piscina.aquecendo); c.pisAgua.textContent = `Água a ${graus(st.piscina.agua)} °C`; }
   }

@@ -12,12 +12,13 @@
      pessoa perceber a troca.
    Das ações que voltam do 98, só as da lista fechada que esta casa conhece seguem (traduzidas para o vocabulário do
    app); depois, toda ação passa ainda pelo validarAcao do app antes de mudar a casa. A fala entra só por textContent
-   (no app). A conversa fica só nesta aba (sessionStorage): só o id que o 98 devolveu e se o 98 parou de responder. Nada
-   vai ao Google Analytics. */
+   (no app). Uma conversa só (DEC-243): o mordomo e o chat do site usam a mesma conversa, guardada só nesta aba
+   (sessionStorage) na chave do chat (avxChat): o id que o 98 devolveu vale para os dois e conta como 1 das conversas por
+   endereço. Do mordomo, ali fica só se o 98 parou de responder ao modo mordomo. Nada vai ao Google Analytics. */
 
 const LIMITE = 500;                          // o tamanho máximo de uma mensagem, como o workflow 98 aceita
 const ESPERA = 15000;                        // depois disso, responde o intérprete local
-const GUARDA = 'avxMordomo';
+const GUARDA = 'avxChat';                   // a mesma chave do assets/chat/chat.js: uma conversa só (DEC-243)
 const TIPOS = ['luz', 'cortina', 'clima', 'musica', 'cena'];   // a lista fechada do 98 (trava 137 da Maria)
 // Os códigos de 429 que valem pelo resto da conversa ou do dia: dali em diante, só o local nesta aba
 const PARADO = ['conversa', 'pessoa', 'dia', 'verba'];
@@ -29,16 +30,33 @@ function maria() {
   return m;
 }
 
-function ler() {
-  try { const e = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); if (e && typeof e === 'object') return e; } catch (e) {}
-  return { conversa: '', parado: false };
+// A conversa da aba, a mesma do chat: o id, o fim que o chat já viu e o "parado" do mordomo.
+function guardado() {
+  try { const e = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); if (e && typeof e === 'object' && !Array.isArray(e)) return e; } catch (e) {}
+  return {};
 }
-function gravar(e) { try { sessionStorage.setItem(GUARDA, JSON.stringify({ conversa: e.conversa || '', parado: !!e.parado })); } catch (x) {} }
+function ler() {
+  const g = guardado();
+  const fim = typeof g.fim === 'string' && PARADO.includes(g.fim);
+  // O "desligado" que o chat viu também vale aqui: o mordomo só liga com a conversa do site ligada.
+  return { conversa: typeof g.conversa === 'string' ? g.conversa : '', parado: !!g.mordomoParado || !!g.desligado || fim };
+}
+// Grava só o que é do mordomo, sem apagar o que o chat guardou (as mensagens, o fim, o "desligado" dele).
+function gravar(e) {
+  try {
+    const g = guardado();
+    if (e.conversa) g.conversa = e.conversa;
+    if (!Array.isArray(g.msgs)) g.msgs = [];
+    g.mordomoParado = !!e.parado;
+    sessionStorage.setItem(GUARDA, JSON.stringify(g));
+  } catch (x) {}
+}
 
 // A chave curta que o 98 aceita (letras minúsculas, números e "_"): a cena "boa-noite" vai como "boa_noite".
 const paraChave = v => String(v).replace(/-/g, '_');
 const deChave = v => String(v).replace(/_/g, '-');
-const inteiro = (v, a, z) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= a && n <= z ? n : null; };
+// Só número de verdade: null, "", true ou [] nunca viram 0 (o 0 da música para).
+const inteiro = (v, a, z) => { if (typeof v !== 'number') return null; const n = Math.round(v); return Number.isFinite(n) && n >= a && n <= z ? n : null; };
 
 // O retrato da casa que vai no contexto, só com as chaves e as faixas que o 98 aceita.
 export function contextoDaCasa(casa) {
@@ -64,7 +82,8 @@ export function traduzirAcao(a, casa) {
   if (!casa.salas.some(s => s.id === comodo)) return null;
   if (a.tipo === 'luz' || a.tipo === 'cortina') { const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: a.tipo, comodo, valor: n }; }
   if (a.tipo === 'clima') { if (a.valor === 'desligado') return { tipo: 'clima', comodo, valor: 'desligar' }; const n = inteiro(a.valor, 18, 28); return n == null ? null : { tipo: 'clima', comodo, valor: n }; }
-  if (a.tipo === 'musica') { if (a.valor === 'desligado') return { tipo: 'musica', comodo, valor: 'parar' }; const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: 'musica', comodo, valor: n > 0 ? 'tocar' : 'parar' }; }
+  // A música: "desligado" para; o número é o volume (0 a 100) e deixa tocando nele; 0 para (DEC-243).
+  if (a.tipo === 'musica') { if (a.valor === 'desligado') return { tipo: 'musica', comodo, valor: 'parar' }; const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: 'musica', comodo, valor: n > 0 ? n : 'parar' }; }
   return null;
 }
 
@@ -152,10 +171,25 @@ function interpretarLocal(texto, casa) {
     const v = Math.min(100, /meio|metade/.test(t) ? 50 : (pct ? Number(pct) : (/\b(fecha|fechar|fechem)\b/.test(t) ? 0 : 100)));
     acoes.push({ tipo: 'cortina', comodo: alvo, valor: v });
     fala = v === 0 ? `Fechando as cortinas: ${nome(alvo)}.` : v === 100 ? `Abrindo as cortinas: ${nome(alvo)}.` : `Cortinas em ${v}%: ${nome(alvo)}.`;
-  } else if (/musica|toca|tocar|\bsom\b|playlist/.test(t)) {
+  } else if (/musica|toca|tocar|\bsom\b|playlist|volume/.test(t)) {
     const alvo = comodo || 'living';
+    // Só o número do volume, nunca o do cômodo (DEC-243): tira "suite 2", "suite 3"... do texto e aceita o número logo
+    // depois de "volume" ("volume 40", "volume em 40", "volume para 40") ou com "%".
+    const semComodo = t.replace(/\bsuite\s*\d+\b/g, ' ');
+    const volume = (semComodo.match(/\bvolume\s+(?:(?:em|para|pra|no|na|a|de)\s+)?(\d{1,3})\b/) || [])[1]
+      ?? (semComodo.match(/(\d{1,3})\s*(%|por cento)/) || [])[1];
+    const subir = /aumenta|sobe|mais alto|\balto\b/.test(t), descer = /abaixa|diminui|\bbaixa\b|mais baixo|\bbaixo\b/.test(t);
+    const parar = /\b(desliga|desligar|desligue|tira|tirar|zera|zerar)\b.*\b(volume|som|musica)\b/.test(t) || /\bsem som\b/.test(t) || (negar && !/\bvolume\b/.test(t));
     if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente no living, no lounge, na sala de TV, na suíte master, na sacada ou na cozinha.`;
-    else if (negar) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
+    else if (volume != null || ((subir || descer) && !parar)) {
+      // O volume: o número pedido ou 20 a mais ou a menos que o de agora (30, se estiver parada), de 5 a 100.
+      const agora = (casa.salas.find(s => s.id === (alvo === 'todos' ? 'living' : alvo)) || {}).musica;
+      const base = typeof agora === 'number' ? agora : 30;
+      const v = volume != null ? Math.min(100, Number(volume)) : Math.max(5, Math.min(100, base + (subir ? 20 : -20)));
+      if (v === 0) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
+      else { acoes.push({ tipo: 'musica', comodo: alvo, valor: v }); fala = `Música no volume ${v}: ${nome(alvo)}.`; }
+    }
+    else if (parar) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
     else { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'tocar' }); fala = `Música tocando: ${nome(alvo)}.`; }
   } else if (/apaga|desliga|acende|liga|luz|luzes|ilumina|diminui|aumenta|escurece|clareia/.test(t)) {
     const alvo = comodo || 'living';

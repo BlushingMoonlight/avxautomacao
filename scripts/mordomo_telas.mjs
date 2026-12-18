@@ -8,7 +8,11 @@
 //     da casa que o 98 aceita; a fala aparece como texto e a casa muda pelas ações da lista fechada (o resto é
 //     ignorado); a segunda mensagem leva o id da conversa;
 //   - com "desligado", com erro (503) e sem rede, volta o intérprete local, sem aviso de quebra; depois do "desligado",
-//     nada mais é pedido ao 98 nesta aba.
+//     nada mais é pedido ao 98 nesta aba;
+//   - uma conversa só (DEC-243): o chat do site e o mordomo levam o mesmo id, guardado na mesma chave da aba (avxChat),
+//     sem a chave antiga do mordomo, e o mordomo não apaga as mensagens do chat;
+//   - o volume da música (DEC-243): o número que o 98 manda vira o volume (e deixa tocando), o 0 para; o intérprete
+//     local entende "volume 70" e "abaixa a música".
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let pw;
@@ -129,8 +133,9 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   await t.falar('boa noite');
   if (t.pedidos[1] && t.pedidos[1].corpo.conversa !== ID) falha('servidor: a segunda mensagem não levou o id da conversa');
   if ((await t.page.evaluate(() => window.avxApp.estado.cena.id)) !== 'boa-noite') falha('servidor: a cena "boa_noite" do 98 não virou a "boa-noite" da casa');
-  const guardado = await t.page.evaluate(() => ({ s: sessionStorage.getItem('avxMordomo'), l: Object.keys(localStorage).filter(k => /mordomo/i.test(k)).length, c: document.cookie }));
-  if (!guardado.s || !guardado.s.includes(ID)) falha('servidor: a conversa não ficou na aba (sessionStorage)');
+  const guardado = await t.page.evaluate(() => ({ s: sessionStorage.getItem('avxChat'), velha: sessionStorage.getItem('avxMordomo'), l: Object.keys(localStorage).filter(k => /mordomo/i.test(k)).length, c: document.cookie }));
+  if (!guardado.s || !guardado.s.includes(ID)) falha('servidor: a conversa não ficou na aba (sessionStorage, na chave avxChat)');
+  if (guardado.velha) falha('servidor: o mordomo ainda grava uma conversa separada (avxMordomo)');
   if (guardado.l || /mordomo/i.test(guardado.c)) falha('servidor: a conversa saiu da aba (localStorage ou cookie)');
   if (t.erros.length) falha('servidor: erro na página: ' + t.erros.join(' | '));
   if (falhas === antes) ok('servidor falso: a fala como texto, a casa reage só à lista fechada, o id da conversa na aba');
@@ -150,6 +155,83 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (t.erros.length) falha(`${nome}: erro na página: ` + t.erros.join(' | '));
   if (falhas === antes) ok(`${nome}: volta o intérprete local, sem quebra`);
   await t.ctx.close();
+}
+
+// ---------- 4. Uma conversa só: o chat do site e o mordomo levam o mesmo id (DEC-243) ----------
+{
+  const antes = falhas;
+  const ID = '7d2e4a10-5b3c-4f6e-8a90-abcdef012345';
+  const t = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: p.corpo.modo === 'maria' ? 'Olá, é para uma casa pronta?' : 'Pronto.', acoes: [] } }));
+  const peloChat = async texto => {
+    const n = await t.page.locator('.chat-msg--maria').count();
+    await t.page.evaluate(x => { const e = document.getElementById('chat-entrada'); e.value = x; e.closest('form').requestSubmit(); }, texto);
+    await t.page.waitForFunction(m => document.querySelectorAll('.chat-msg--maria').length > Math.max(m, 1), n, { timeout: 25000 });
+  };
+  await peloChat('Quero automatizar a minha casa');
+  await t.falar('apaga a sala');
+  await peloChat('É uma casa pronta');
+  const [p1, p2, p3] = t.pedidos;
+  if (!p1 || p1.corpo.modo !== 'maria' || 'conversa' in p1.corpo) falha('conversa única: a primeira mensagem do chat não abriu a conversa');
+  if (!p2 || p2.corpo.modo !== 'mordomo' || p2.corpo.conversa !== ID) falha('conversa única: o mordomo não levou o id da conversa do chat (abriria outra conversa)');
+  if (!p3 || p3.corpo.conversa !== ID) falha('conversa única: o chat perdeu o id depois do mordomo');
+  if (t.pedidos.some(p => p.cab['x-avx-origem'] !== 'avx-site-2026')) falha('conversa única: um pedido saiu sem o x-avx-origem do site');
+  const g = await t.page.evaluate(() => ({ c: JSON.parse(sessionStorage.getItem('avxChat') || '{}'), velha: sessionStorage.getItem('avxMordomo') }));
+  if (g.c.conversa !== ID) falha('conversa única: o id na aba não é o da conversa');
+  if (!Array.isArray(g.c.msgs) || g.c.msgs.length !== 4) falha(`conversa única: o mordomo mexeu nas mensagens do chat (${JSON.stringify(g.c.msgs)})`);
+  if (g.velha) falha('conversa única: ainda existe a chave avxMordomo');
+  // Na ordem contrária: o mordomo abre a conversa e o chat segue nela
+  const t2 = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: 'Certo.', acoes: [] } }));
+  await t2.falar('apaga a sala');
+  await t2.page.evaluate(() => { const e = document.getElementById('chat-entrada'); e.value = 'E quanto custa?'; e.closest('form').requestSubmit(); });
+  await t2.page.waitForFunction(() => document.querySelectorAll('.chat-msg--maria').length >= 2, null, { timeout: 25000 });
+  if (!t2.pedidos[1] || t2.pedidos[1].corpo.modo !== 'maria' || t2.pedidos[1].corpo.conversa !== ID) falha('conversa única: o chat não seguiu na conversa que o mordomo abriu');
+  if (t.erros.length || t2.erros.length) falha('conversa única: erro na página: ' + [...t.erros, ...t2.erros].join(' | '));
+  if (falhas === antes) ok('conversa única: o chat e o mordomo levam o mesmo id, nos dois sentidos, numa chave só da aba');
+  await t.ctx.close(); await t2.ctx.close();
+}
+
+// ---------- 5. O volume da música: o número do 98 e o intérprete local (DEC-243) ----------
+{
+  const antes = falhas;
+  const t = await abrir(FALSO, (p, n) => ({ status: 200, corpo: { fala: 'Feito.', acoes: n === 1
+    ? [{ tipo: 'musica', comodo: 'living', valor: 55 }, { tipo: 'musica', comodo: 'lounge', valor: 'desligado' }, { tipo: 'musica', comodo: 'living', valor: null }, { tipo: 'musica', comodo: 'living', valor: '' }]
+    : [{ tipo: 'musica', comodo: 'living', valor: 0 }] } }));
+  await t.falar('música no living no volume 55');
+  let s = await t.sala('living');
+  if (!s.musica.tocando || s.musica.volume !== 55) falha(`volume (98): o living não ficou tocando no 55, ou o valor vazio virou "parar" (${JSON.stringify(s.musica)})`);
+  if ((await t.sala('lounge')).musica.tocando) falha('volume (98): o "desligado" não parou a música do lounge');
+  await t.falar('para a música do living');
+  s = await t.sala('living');
+  if (s.musica.tocando) falha('volume (98): o volume 0 não parou a música');
+  await t.ctx.close();
+
+  const l = await abrir('', null);
+  const musica = async () => (await l.sala('living')).musica;
+  // A suíte 2 não tem som: o número dela nunca vira volume, e nada muda na música
+  const lounge0 = JSON.stringify((await l.sala('lounge')).musica), living0 = JSON.stringify(await musica());
+  for (const frase of ['volume da suite 2', 'volume da suite 2 em 40', 'suite 2 volume 40']) {
+    const f = await l.falar(frase);
+    if (/volume 2\b/.test(f) || !/não tem som/.test(f)) falha(`volume (local): "${frase}" respondeu "${f}"`);
+  }
+  if (JSON.stringify(await musica()) !== living0 || JSON.stringify((await l.sala('lounge')).musica) !== lounge0) falha('volume (local): a música mudou com o número da suíte');
+  const f1 = await l.falar('volume 70 na sala');
+  s = await musica();
+  if (!s.tocando || s.volume !== 70) falha(`volume (local): "volume 70 na sala" não deixou o living tocando no 70 (${JSON.stringify(s)}; "${f1}")`);
+  await l.falar('aumenta o som da sala');
+  s = await musica();
+  if (!s.tocando || s.volume !== 90) falha(`volume (local): "aumenta o som" não subiu de 70 para 90 (${s.volume})`);
+  await l.falar('abaixa a música da sala');
+  s = await musica();
+  if (s.volume !== 70) falha(`volume (local): "abaixa a música" não baixou de 90 para 70 (${s.volume})`);
+  await l.falar('volume para 40 na sala');
+  if ((await musica()).volume !== 40) falha('volume (local): "volume para 40" não foi a 40');
+  await l.falar('desliga o volume da sala');
+  if ((await musica()).tocando) falha('volume (local): "desliga o volume" não parou a música');
+  await l.falar('volume 30 na sala'); await l.falar('sem som na sala');
+  if ((await musica()).tocando) falha('volume (local): "sem som" não parou a música');
+  if (l.erros.length) falha('volume (local): erro na página: ' + l.erros.join(' | '));
+  if (falhas === antes) ok('volume: o número do 98 vira o volume, o 0 para, e o intérprete local entende o volume');
+  await l.ctx.close();
 }
 
 await browser.close(); servidor.close();
