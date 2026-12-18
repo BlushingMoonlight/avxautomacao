@@ -225,6 +225,13 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (s.volume !== 70) falha(`volume (local): "abaixa a música" não baixou de 90 para 70 (${s.volume})`);
   await l.falar('volume para 40 na sala');
   if ((await musica()).volume !== 40) falha('volume (local): "volume para 40" não foi a 40');
+  await l.falar('volume da sala em 40');
+  if ((await musica()).volume !== 40) falha('volume (local): "volume da sala em 40" não foi a 40');
+  await l.falar('volume da sala em 55');
+  await l.falar('volume da master para 30');
+  if ((await l.sala('master')).musica.volume !== 30 || !(await l.sala('master')).musica.tocando) falha('volume (local): "volume da master para 30" não deixou a master tocando no 30');
+  if ((await musica()).volume !== 55) falha('volume (local): o volume da master mexeu no do living');
+  await l.falar('volume para 40 na sala');
   await l.falar('desliga o volume da sala');
   if ((await musica()).tocando) falha('volume (local): "desliga o volume" não parou a música');
   await l.falar('volume 30 na sala'); await l.falar('sem som na sala');

@@ -174,9 +174,10 @@ function interpretarLocal(texto, casa) {
   } else if (/musica|toca|tocar|\bsom\b|playlist|volume/.test(t)) {
     const alvo = comodo || 'living';
     // Só o número do volume, nunca o do cômodo (DEC-243): tira "suite 2", "suite 3"... do texto e aceita o número logo
-    // depois de "volume" ("volume 40", "volume em 40", "volume para 40") ou com "%".
+    // depois de "volume" ("volume 40", "volume em 40", "volume para 40"), depois do cômodo ("volume da sala em 40") ou com "%".
     const semComodo = t.replace(/\bsuite\s*\d+\b/g, ' ');
     const volume = (semComodo.match(/\bvolume\s+(?:(?:em|para|pra|no|na|a|de)\s+)?(\d{1,3})\b/) || [])[1]
+      ?? (semComodo.match(/\bvolume\s+(?:d[ao]|n[ao])\s+(?:[a-z]+\s+){1,3}?(?:em|para|pra)\s+(\d{1,3})\b/) || [])[1]
       ?? (semComodo.match(/(\d{1,3})\s*(%|por cento)/) || [])[1];
     const subir = /aumenta|sobe|mais alto|\balto\b/.test(t), descer = /abaixa|diminui|\bbaixa\b|mais baixo|\bbaixo\b/.test(t);
     const parar = /\b(desliga|desligar|desligue|tira|tirar|zera|zerar)\b.*\b(volume|som|musica)\b/.test(t) || /\bsem som\b/.test(t) || (negar && !/\bvolume\b/.test(t));
