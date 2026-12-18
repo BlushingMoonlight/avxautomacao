@@ -106,7 +106,7 @@ flowchart TD
   sem aviso de quebra; desligada ou no limite, ele não chama a Maria de novo naquela aba. Das ações que voltam, só as
   da lista fechada da casa de demonstração mudam a casa (luz, cortina, ar, música e cena); o resto é ignorado. Na
   música, o número que volta é o volume: a música fica tocando nele, e o 0 para (DEC-243). O intérprete da página
-  também entende o volume ("volume 70 na sala", "abaixa a música").
+  também entende o volume ("volume 70 na sala", "volume da sala em 40", "abaixa a música").
 - **Uma conversa só (DEC-243):** o mordomo e o atalho da conversa do site são a mesma conversa, com o mesmo
   identificador, guardado só na aba: quem começa (o mordomo ou o atalho) abre a conversa, e o outro segue nela. Por
   isso, a pessoa que fala com os dois gasta uma conversa só do limite por pessoa.
