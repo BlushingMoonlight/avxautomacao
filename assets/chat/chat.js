@@ -8,6 +8,8 @@
    - o endereço é o do workflow 98 da Maria, no mesmo n8n do formulário, com o cabeçalho de origem do site;
    - a conversa fica só nesta aba (sessionStorage), sem cookie, e some ao fechar a aba; o site nunca manda o
      histórico, só o id da conversa que a Maria devolveu;
+   - uma conversa só (DEC-243): o mordomo da demonstração do app (assets/app/mordomo.js) usa a mesma chave (avxChat) e
+     o mesmo id, e os dois contam como 1 das conversas por endereço; cada lado grava só o que é seu;
    - todo texto entra por textContent, nunca como HTML; a mensagem tem até 500 letras;
    - nenhum envio ao Google Analytics; nenhum canal de mensagem de celular no site;
    - a versão da Política que a pessoa vê na conversa vai junto (POLITICA, a mesma do topo da privacidade.html). */
@@ -25,11 +27,20 @@
   if (!ENDERECO) return;
 
   // O estado da conversa, só nesta aba
-  let estado;
-  try { estado = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); } catch (e) { estado = null; }
-  if (!estado || typeof estado !== 'object' || !Array.isArray(estado.msgs)) estado = { conversa: '', msgs: [], fim: '', desligado: false };
+  // A mesma conversa do mordomo da demonstração do app (DEC-243): lê sempre o que está guardado e grava só o que é do chat.
+  const guardado = () => { try { const g = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); if (g && typeof g === 'object' && !Array.isArray(g)) return g; } catch (e) {} return {}; };
+  const inicial = guardado();
+  const estado = { conversa: typeof inicial.conversa === 'string' ? inicial.conversa : '', msgs: Array.isArray(inicial.msgs) ? inicial.msgs : [],
+    fim: typeof inicial.fim === 'string' ? inicial.fim : '', desligado: !!inicial.desligado };
   if (estado.desligado) return;
-  const salvar = () => { try { estado.msgs = estado.msgs.slice(-40); sessionStorage.setItem(GUARDA, JSON.stringify(estado)); } catch (e) {} };
+  const daAba = () => { if (!estado.conversa) { const g = guardado(); if (typeof g.conversa === 'string') estado.conversa = g.conversa; } };
+  const salvar = () => {
+    try {
+      daAba(); estado.msgs = estado.msgs.slice(-40);
+      const g = guardado();
+      sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(g, { conversa: estado.conversa, msgs: estado.msgs, fim: estado.fim, desligado: estado.desligado })));
+    } catch (e) {}
+  };
 
   // O estilo só entra quando a conversa está ligada
   const daqui = document.currentScript && document.currentScript.src;
@@ -127,6 +138,7 @@
   }
 
   async function mandar(texto) {
+    daAba();
     const corpo = { mensagem: texto, modo: 'maria', politica_versao: POLITICA };
     if (estado.conversa) corpo.conversa = estado.conversa;
     const c = contexto(); if (c) corpo.contexto = c;

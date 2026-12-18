@@ -104,7 +104,12 @@ flowchart TD
   endereço da conversa do site estiver preenchido (um lugar só, o mesmo da conversa). Sem o endereço, com a conversa
   desligada, no limite da conversa ou do dia, com erro, demora ou sem rede, responde o intérprete da própria página,
   sem aviso de quebra; desligada ou no limite, ele não chama a Maria de novo naquela aba. Das ações que voltam, só as
-  da lista fechada da casa de demonstração mudam a casa (luz, cortina, ar, música e cena); o resto é ignorado.
+  da lista fechada da casa de demonstração mudam a casa (luz, cortina, ar, música e cena); o resto é ignorado. Na
+  música, o número que volta é o volume: a música fica tocando nele, e o 0 para (DEC-243). O intérprete da página
+  também entende o volume ("volume 70 na sala", "abaixa a música").
+- **Uma conversa só (DEC-243):** o mordomo e o atalho da conversa do site são a mesma conversa, com o mesmo
+  identificador, guardado só na aba: quem começa (o mordomo ou o atalho) abre a conversa, e o outro segue nela. Por
+  isso, a pessoa que fala com os dois gasta uma conversa só do limite por pessoa.
 - **Ela não nega ser IA:** perguntada a sério, diz que é a Maria, assistente da AVX, uma IA.
 - **Do mordomo à venda:** se a pessoa perguntar como ter isso em casa, a Maria segue como no simulador (ajuda a montar
   o projeto e pede o contato; o detalhe em [`simulador.md`](simulador.md)). A conversa é a mesma nas duas páginas.

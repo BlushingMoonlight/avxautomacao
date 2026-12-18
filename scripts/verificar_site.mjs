@@ -220,6 +220,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (/gtag|googletagmanager|dataLayer/.test(m)) erro(`${MORDOMO}: o mordomo não manda nada ao Google Analytics`);
     if (/localStorage|document\.cookie/.test(m)) erro(`${MORDOMO}: a conversa fica só na aba (sessionStorage), sem cookie`);
     if (/whatsapp|wa\.me|\btel:/i.test(m)) erro(`${MORDOMO}: WhatsApp ou telefone não pode aparecer no site`);
+    // Uma conversa só (DEC-243): o mordomo e o chat guardam a conversa na mesma chave da aba
+    if (!/const GUARDA = 'avxChat';/.test(m) || !/const GUARDA = 'avxChat';/.test(c)) erro(`${MORDOMO} e ${CHAT}: uma conversa só, na mesma chave da aba (const GUARDA = 'avxChat';)`);
   }
 }
 // O design é em HTML (ADR 0004): nenhum arquivo cita a ferramenta de design de terceiros, nem nos metadados das imagens.
