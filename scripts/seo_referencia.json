@@ -646,7 +646,7 @@
      "assets/3d/imagens/avx-camlift.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 292.6
+   "pesoKB": 294.5
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -2826,7 +2826,7 @@
      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
     ]
    },
-   "pesoKB": 386.4
+   "pesoKB": 388.3
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2837,13 +2837,13 @@
     "og": {},
     "dados": [],
     "titulos": [
-     "h1: A automação que não muda o seu projeto.",
-     "h2: Você desenha cada parede. A automação não deveria desenhar por cima.",
-     "h2: Da planta à casa entregue, em 3 passos.",
-     "h2: Na parede, só o que se toca.",
-     "h2: Sete categorias, um sistema.",
-     "h2: A AVX cuida da casa. Você cuida do projeto.",
-     "h2: Certificações e normas.",
+     "h1: O que a automação pede do projeto, e em que fase da obra.",
+     "h2: No projeto executivo, antes do forro e da marcenaria.",
+     "h2: Onde a AVX entra em cada fase.",
+     "h2: Em cada ponto, o que deixar previsto.",
+     "h2: A base elétrica e de rede, pela norma.",
+     "h2: Entregas e responsabilidades.",
+     "h2: Quatro perguntas para qualquer proposta.",
      "h2: Uma reunião com a equipe da AVX."
     ],
     "marcas": [],
@@ -2857,7 +2857,7 @@
      "../../assets/material/arquiteto-casa.jpg 1080x1080 alt=\"Casa contemporânea ao entardecer, com jardim na frente\""
     ]
    },
-   "pesoKB": 427.1
+   "pesoKB": 428.1
   },
   "material/camlift/index.html": {
    "seo": {
@@ -2868,11 +2868,11 @@
     "og": {},
     "dados": [],
     "titulos": [
-     "h1: Esconde a sua câmera. Baixa no alarme.",
-     "h2: Some no forro. Aparece quando precisa.",
-     "h2: A câmera é sua. Uma domo interna comum.",
-     "h2: A venda é em lote.",
-     "h2: Uma garantia só do produto.",
+     "h1: AVX-CamLift. Ficha do instalador.",
+     "h2: Dois estados, um comando por fio.",
+     "h2: As medidas de projeto.",
+     "h2: Condições do lote 1.",
+     "h2: Confira no local.",
      "h2: Onde ele nunca vai.",
      "h2: A reserva, pelo formulário do site."
     ],
@@ -2882,7 +2882,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 54.6
+   "pesoKB": 55.5
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2894,11 +2894,11 @@
     "dados": [],
     "titulos": [
      "h1: A casa que age.",
-     "h2: Dezenas de interruptores, controles e apps. Nenhum fala com os outros.",
-     "h2: Do projeto à casa entregue, em 3 passos.",
-     "h2: Um toque, ou uma frase.",
-     "h2: Tudo responde ao mesmo toque e à mesma frase.",
-     "h2: A sua casa não depende da nuvem.",
+     "h2: Três momentos de um dia comum.",
+     "h2: O que fica pronto, e quando.",
+     "h2: Uma tecla, uma cena ou uma frase.",
+     "h2: O que os estudos medem.",
+     "h2: O que continua e o que para.",
      "h2: 5 anos de garantia com check-ups anuais inclusos.",
      "h2: Uma reunião com a equipe da AVX."
     ],
@@ -2913,7 +2913,7 @@
      "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
     ]
    },
-   "pesoKB": 675.6
+   "pesoKB": 676.2
   },
   "material/ficha/index.html": {
    "seo": {
@@ -2925,7 +2925,7 @@
     "dados": [],
     "titulos": [
      "h1: O que deixar previsto na obra.",
-     "h2: A família, e o que ela pede da obra.",
+     "h2: O que vale para todas as famílias.",
      "h2: Uma reunião com a equipe da AVX."
     ],
     "marcas": [],
@@ -2936,7 +2936,7 @@
      "../../assets/material/ficha-capa.jpg 1080x1080 alt=\"Forro com spots embutidos de luz quente\""
     ]
    },
-   "pesoKB": 115.6
+   "pesoKB": 116
   },
   "privacidade.html": {
    "seo": {
@@ -3025,7 +3025,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 162.8
+   "pesoKB": 164.3
   },
   "termos.html": {
    "seo": {
@@ -3110,7 +3110,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 132.9
+   "pesoKB": 134.4
   }
  }
 }
