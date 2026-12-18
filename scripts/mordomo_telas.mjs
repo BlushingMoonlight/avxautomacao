@@ -194,11 +194,11 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
 {
   const antes = falhas;
   const t = await abrir(FALSO, (p, n) => ({ status: 200, corpo: { fala: 'Feito.', acoes: n === 1
-    ? [{ tipo: 'musica', comodo: 'living', valor: 55 }, { tipo: 'musica', comodo: 'lounge', valor: 'desligado' }]
+    ? [{ tipo: 'musica', comodo: 'living', valor: 55 }, { tipo: 'musica', comodo: 'lounge', valor: 'desligado' }, { tipo: 'musica', comodo: 'living', valor: null }, { tipo: 'musica', comodo: 'living', valor: '' }]
     : [{ tipo: 'musica', comodo: 'living', valor: 0 }] } }));
   await t.falar('música no living no volume 55');
   let s = await t.sala('living');
-  if (!s.musica.tocando || s.musica.volume !== 55) falha(`volume (98): o living não ficou tocando no 55 (${JSON.stringify(s.musica)})`);
+  if (!s.musica.tocando || s.musica.volume !== 55) falha(`volume (98): o living não ficou tocando no 55, ou o valor vazio virou "parar" (${JSON.stringify(s.musica)})`);
   if ((await t.sala('lounge')).musica.tocando) falha('volume (98): o "desligado" não parou a música do lounge');
   await t.falar('para a música do living');
   s = await t.sala('living');
@@ -206,13 +206,29 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   await t.ctx.close();
 
   const l = await abrir('', null);
+  const musica = async () => (await l.sala('living')).musica;
+  // A suíte 2 não tem som: o número dela nunca vira volume, e nada muda na música
+  const lounge0 = JSON.stringify((await l.sala('lounge')).musica), living0 = JSON.stringify(await musica());
+  for (const frase of ['volume da suite 2', 'volume da suite 2 em 40', 'suite 2 volume 40']) {
+    const f = await l.falar(frase);
+    if (/volume 2\b/.test(f) || !/não tem som/.test(f)) falha(`volume (local): "${frase}" respondeu "${f}"`);
+  }
+  if (JSON.stringify(await musica()) !== living0 || JSON.stringify((await l.sala('lounge')).musica) !== lounge0) falha('volume (local): a música mudou com o número da suíte');
   const f1 = await l.falar('volume 70 na sala');
-  s = await l.sala('living');
-  if (!s.musica.tocando || s.musica.volume !== 70) falha(`volume (local): "volume 70 na sala" não deixou o living tocando no 70 (${JSON.stringify(s.musica)}; "${f1}")`);
+  s = await musica();
+  if (!s.tocando || s.volume !== 70) falha(`volume (local): "volume 70 na sala" não deixou o living tocando no 70 (${JSON.stringify(s)}; "${f1}")`);
+  await l.falar('aumenta o som da sala');
+  s = await musica();
+  if (!s.tocando || s.volume !== 90) falha(`volume (local): "aumenta o som" não subiu de 70 para 90 (${s.volume})`);
   await l.falar('abaixa a música da sala');
-  s = await l.sala('living');
-  if (s.musica.volume !== 50) falha(`volume (local): "abaixa a música" não baixou de 70 para 50 (${s.musica.volume})`);
-  await l.falar('toca música na suíte 2');
+  s = await musica();
+  if (s.volume !== 70) falha(`volume (local): "abaixa a música" não baixou de 90 para 70 (${s.volume})`);
+  await l.falar('volume para 40 na sala');
+  if ((await musica()).volume !== 40) falha('volume (local): "volume para 40" não foi a 40');
+  await l.falar('desliga o volume da sala');
+  if ((await musica()).tocando) falha('volume (local): "desliga o volume" não parou a música');
+  await l.falar('volume 30 na sala'); await l.falar('sem som na sala');
+  if ((await musica()).tocando) falha('volume (local): "sem som" não parou a música');
   if (l.erros.length) falha('volume (local): erro na página: ' + l.erros.join(' | '));
   if (falhas === antes) ok('volume: o número do 98 vira o volume, o 0 para, e o intérprete local entende o volume');
   await l.ctx.close();

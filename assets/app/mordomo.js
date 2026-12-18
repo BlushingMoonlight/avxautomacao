@@ -55,7 +55,8 @@ function gravar(e) {
 // A chave curta que o 98 aceita (letras minúsculas, números e "_"): a cena "boa-noite" vai como "boa_noite".
 const paraChave = v => String(v).replace(/-/g, '_');
 const deChave = v => String(v).replace(/_/g, '-');
-const inteiro = (v, a, z) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= a && n <= z ? n : null; };
+// Só número de verdade: null, "", true ou [] nunca viram 0 (o 0 da música para).
+const inteiro = (v, a, z) => { if (typeof v !== 'number') return null; const n = Math.round(v); return Number.isFinite(n) && n >= a && n <= z ? n : null; };
 
 // O retrato da casa que vai no contexto, só com as chaves e as faixas que o 98 aceita.
 export function contextoDaCasa(casa) {
@@ -172,19 +173,23 @@ function interpretarLocal(texto, casa) {
     fala = v === 0 ? `Fechando as cortinas: ${nome(alvo)}.` : v === 100 ? `Abrindo as cortinas: ${nome(alvo)}.` : `Cortinas em ${v}%: ${nome(alvo)}.`;
   } else if (/musica|toca|tocar|\bsom\b|playlist|volume/.test(t)) {
     const alvo = comodo || 'living';
-    // Só o número do volume (não o da "suíte 2"): depois da palavra "volume" ou com "%"
-    const volume = (t.match(/volume\D{0,12}?(\d{1,3})/) || [])[1] ?? pct;
+    // Só o número do volume, nunca o do cômodo (DEC-243): tira "suite 2", "suite 3"... do texto e aceita o número logo
+    // depois de "volume" ("volume 40", "volume em 40", "volume para 40") ou com "%".
+    const semComodo = t.replace(/\bsuite\s*\d+\b/g, ' ');
+    const volume = (semComodo.match(/\bvolume\s+(?:(?:em|para|pra|no|na|a|de)\s+)?(\d{1,3})\b/) || [])[1]
+      ?? (semComodo.match(/(\d{1,3})\s*(%|por cento)/) || [])[1];
     const subir = /aumenta|sobe|mais alto|\balto\b/.test(t), descer = /abaixa|diminui|\bbaixa\b|mais baixo|\bbaixo\b/.test(t);
+    const parar = /\b(desliga|desligar|desligue|tira|tirar|zera|zerar)\b.*\b(volume|som|musica)\b/.test(t) || /\bsem som\b/.test(t) || (negar && !/\bvolume\b/.test(t));
     if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente no living, no lounge, na sala de TV, na suíte master, na sacada ou na cozinha.`;
-    else if (negar && !/volume/.test(t)) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
-    else if (volume != null || subir || descer) {
-      // O volume (DEC-243): o número pedido ou 20 a mais ou a menos que o de agora (30, se estiver parada), de 5 a 100.
+    else if (volume != null || ((subir || descer) && !parar)) {
+      // O volume: o número pedido ou 20 a mais ou a menos que o de agora (30, se estiver parada), de 5 a 100.
       const agora = (casa.salas.find(s => s.id === (alvo === 'todos' ? 'living' : alvo)) || {}).musica;
       const base = typeof agora === 'number' ? agora : 30;
       const v = volume != null ? Math.min(100, Number(volume)) : Math.max(5, Math.min(100, base + (subir ? 20 : -20)));
       if (v === 0) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
       else { acoes.push({ tipo: 'musica', comodo: alvo, valor: v }); fala = `Música no volume ${v}: ${nome(alvo)}.`; }
     }
+    else if (parar) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
     else { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'tocar' }); fala = `Música tocando: ${nome(alvo)}.`; }
   } else if (/apaga|desliga|acende|liga|luz|luzes|ilumina|diminui|aumenta|escurece|clareia/.test(t)) {
     const alvo = comodo || 'living';
