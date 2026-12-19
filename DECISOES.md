@@ -69,3 +69,4 @@ continua, e a linha aponta para a que vale no resto.
 | DEC-222 | Tudo o que chega pelo site da AVX vai à Maria. |
 | DEC-229 | Este é o único repositório da AVX. Ficam o domínio, o e-mail (`sac@` e `privacidade@`), o Search Console, o Analytics e a Maria. |
 | DEC-230 | O formulário do site vai direto à Maria, com o cabeçalho de origem do site. |
+| DEC-244 | Como a pessoa conheceu a AVX (19/12/2026), na Política 2026-12-v12: a Maria pergunta, uma vez, como a pessoa conheceu a AVX só na conversa pela mensagem no celular, como já valia, ligada pelo `avx.como_chegou` na Maria; responder é opcional, e ela guarda só a fonte, de uma lista fechada. A conversa do site (o workflow 98) não faz essa pergunta, e as tabelas da conversa do site não guardam a resposta; se um dia fizer, entra por decisão nova. A Política usa uma frase só, "como você conheceu a AVX". A versão 2026-12-v12 e a da conversa do site (`POLITICA` do `assets/chat/chat.js`) passam juntas. |
