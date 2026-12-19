@@ -10,6 +10,7 @@ on:
     paths:
       - 'assets/3d/**'
       - 'catalogo.html'
+      - 'index.html'
       - 'scripts/3d_telas.mjs'
       - '.github/workflows/3d-telas.yml'
   workflow_dispatch:
