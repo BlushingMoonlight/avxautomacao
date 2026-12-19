@@ -135,11 +135,12 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const t = fs.readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/\s+/g, ' ');
     if (/\+?\s*2\.?500\s*\+?\s*dispositivos|mais de 2\.?500/i.test(t)) erro(`${f}: ainda promete "2.500+ dispositivos compatíveis", que saiu do site`);
   }
-  // O llms.txt (o resumo do site para as IAs, avxautomacao#83) segue as mesmas regras: nada do "2.500" que saiu, nada
-  // de WhatsApp (o canal é o formulário) e nada do nome do Jean (para fora, "a equipe da AVX", DEC-226).
+  // O llms.txt (o resumo do site para as IAs, avxautomacao#83) segue as mesmas regras: nada do "2.500" que saiu (só o número
+  // solto, "2.500" ou "2500" sem dígito colado antes ou depois: "12500" e "12.500" não contam), nada de WhatsApp (o canal
+  // é o formulário) e nada do nome do Jean (para fora, "a equipe da AVX", DEC-226).
   if (fs.existsSync('llms.txt')) {
     const l = fs.readFileSync('llms.txt', 'utf8');
-    for (const [re, porque] of [[/2\.?500/, 'o "2.500" (os dispositivos saíram do site)'], [/whats\s*app|wa\.me/i, 'WhatsApp (o canal do site é o formulário)'], [/\bJean\b/i, 'o nome do Jean (para fora, "a equipe da AVX", DEC-226)']])
+    for (const [re, porque] of [[/(?<!\d[.,]?)2\.?500(?![.,]?\d)/, 'o "2.500" (os dispositivos saíram do site)'], [/whats\s*app|wa\.me/i, 'WhatsApp (o canal do site é o formulário)'], [/\bJean\b/i, 'o nome do Jean (para fora, "a equipe da AVX", DEC-226)']])
       if (re.test(l)) erro(`llms.txt: cita ${porque}`);
   }
   for (const velho of ['Cobertura total de hardware', '% privado', 'Servidor privado', 'sem quebrar paredes', 'Cor-assinatura']) if (ix.includes(velho)) erro(`index.html: ainda tem o texto antigo "${velho}"`);
