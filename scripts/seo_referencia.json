@@ -2826,7 +2826,7 @@
      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
     ]
    },
-   "pesoKB": 388.3
+   "pesoKB": 388.2
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2857,32 +2857,7 @@
      "../../assets/material/arquiteto-casa.jpg 1080x1080 alt=\"Casa contemporânea ao entardecer, com jardim na frente\""
     ]
    },
-   "pesoKB": 428.1
-  },
-  "material/camlift/index.html": {
-   "seo": {
-    "titulo": "AVX-CamLift: o mecanismo retrátil de teto para câmera",
-    "descricao": "O AVX-CamLift, o mecanismo retrátil de teto da AVX para a câmera do instalador, comandado pela central de alarme: o lote, a câmera compatível, a garantia e o uso responsável.",
-    "canonical": null,
-    "robots": "noindex, nofollow",
-    "og": {},
-    "dados": [],
-    "titulos": [
-     "h1: AVX-CamLift. Ficha do instalador.",
-     "h2: Dois estados, um comando por fio.",
-     "h2: As medidas de projeto.",
-     "h2: Condições do lote 1.",
-     "h2: Confira no local.",
-     "h2: Onde ele nunca vai.",
-     "h2: A reserva, pelo formulário do site."
-    ],
-    "marcas": [],
-    "eventos": [],
-    "ids": [],
-    "aceite": [],
-    "imagens": []
-   },
-   "pesoKB": 55.5
+   "pesoKB": 426.5
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2913,7 +2888,7 @@
      "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
     ]
    },
-   "pesoKB": 676.2
+   "pesoKB": 674.7
   },
   "material/ficha/index.html": {
    "seo": {
@@ -2936,7 +2911,7 @@
      "../../assets/material/ficha-capa.jpg 1080x1080 alt=\"Forro com spots embutidos de luz quente\""
     ]
    },
-   "pesoKB": 116
+   "pesoKB": 114.5
   },
   "privacidade.html": {
    "seo": {

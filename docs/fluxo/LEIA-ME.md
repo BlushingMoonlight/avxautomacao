@@ -60,7 +60,7 @@ A 2 fecha o acabamento, com os mesmos toques:
   abre, e o caminho é só "‹ Guias", que volta à lista;
 - no simulador, o "Excluir ambiente" fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
   confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;
-- vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Outro" pelo do AVX-CamLift, "Parceria
+- vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Parceria
   Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;
 - a origem que vai à Maria é a do começo da visita (a página onde a pessoa entrou, o site que a trouxe e a campanha),
   guardada só na aba do navegador pelo Início e pelo simulador, sem cookie e sem envio ao Google, e some ao fechar a

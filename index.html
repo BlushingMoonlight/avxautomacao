@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-l2dlCHeHerOLI27alcGNC+u8Hb3gkqmvq8zgLQlunk8=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://images.unsplash.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://servicodados.ibge.gov.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-TrOvh9hZDz/97xefqdpm4Mv0C7aQiw8gTo6iAtWqpNQ=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://images.unsplash.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://servicodados.ibge.gov.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -694,11 +694,11 @@ function avxOrigemAgora(){
   window.__avxResetCity=()=>{ if(!fallback) setCity('Selecione o estado primeiro',true); };
 })();
 
-/* ---------- o tipo do pedido pelo link de cada PDF (DEC-238): o material do AVX-CamLift chega com "Outro" e o dos
-   arquitetos com "Parceria Arquiteto / Designer", pela campanha do link; a pessoa pode trocar. O resumo do simulador,
+/* ---------- o tipo do pedido pelo link de cada PDF (DEC-238): o material dos
+   arquitetos chega com "Parceria Arquiteto / Designer", pela campanha do link; a pessoa pode trocar. O resumo do simulador,
    logo abaixo, passa por cima. ---------- */
 (function(){
-  const TIPO={'material-camlift':'outro','material-arquiteto':'parceria-arquiteto'};
+  const TIPO={'material-arquiteto':'parceria-arquiteto'};
   let o=null; try{ o=JSON.parse(sessionStorage.getItem('avxOrigem')||'null'); }catch(e){}
   const tipo=TIPO[(o||avxOrigemAgora()).utm_campaign], subj=document.getElementById('cf-subject');
   if(tipo&&subj) subj.value=tipo;
