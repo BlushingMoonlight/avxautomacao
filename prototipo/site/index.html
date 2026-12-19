@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self' 'sha256-WKD+QFpOk0TkBNZkWpo8NlUJnlW3sKNpztXDau59DsA='; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-hashes' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; style-src 'self' 'sha256-hETgz4K9dR663pFfYa1yfq4PlTCp9U1MGU4CilN4VbI='; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Site novo · Prancheta · AVX</title>
@@ -54,10 +54,10 @@
   .site-imagem { display: grid; align-content: end; min-height: calc(var(--alvo) * 6); padding: var(--espaco-3); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
   .site-imagem__legenda { font-size: var(--letra-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); }
 
-  /* As três frases da marca, em fila no largo e uma embaixo da outra no estreito */
+  /* O princípio: uma frase e as três frases da marca (redação fechada), sem os números grandes (avxautomacao#91),
+     em fila no largo e uma embaixo da outra no estreito */
   .site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
   .site-frase { display: grid; gap: var(--espaco-2); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
-  .site-frase__numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
   @container (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, 1fr); } }
 
   /* As categorias da linha AVX */
@@ -140,11 +140,15 @@
               <div class="site-imagem"><span class="site-imagem__legenda">Imagem ilustrativa</span></div>
             </div>
 
-            <ul class="site-frases" aria-label="O que a AVX entrega">
-              <li class="site-frase"><span class="rotulo">Entrega</span><span class="site-frase__numero numero">7 dias úteis</span><span class="texto-2">instalação sem obras, em média 7 dias úteis</span></li>
-              <li class="site-frase"><span class="rotulo">Processamento</span><span class="site-frase__numero numero">100% local</span><span class="texto-2">processamento 100% local — a casa funciona com ou sem internet</span></li>
-              <li class="site-frase"><span class="rotulo">Garantia</span><span class="site-frase__numero numero">5 anos</span><span class="texto-2">5 anos de garantia com check-ups anuais inclusos</span></li>
-            </ul>
+            <div class="site-bloco">
+              <p class="eyebrow">Engenharia Bespoke</p>
+              <h2 class="titulo">A AVX não conecta aparelhos. Constrói sistemas.</h2>
+              <ul class="site-frases" aria-label="O que a AVX entrega">
+                <li class="site-frase"><span class="rotulo">Processamento</span><span class="texto-2">processamento 100% local — a casa funciona com ou sem internet</span></li>
+                <li class="site-frase"><span class="rotulo">Entrega</span><span class="texto-2">instalação sem obras, em média 7 dias úteis</span></li>
+                <li class="site-frase"><span class="rotulo">Garantia</span><span class="texto-2">5 anos de garantia com check-ups anuais inclusos</span></li>
+              </ul>
+            </div>
 
             <div class="site-bloco">
               <p class="eyebrow">A linha AVX</p>

@@ -1,0 +1,68 @@
+name: Telas do 3D
+
+# O teste de tela do 3D dos aparelhos (scripts/3d_telas.mjs, DEC-239), no Chromium e no WebKit (o motor do Safari):
+# nada de 3D antes de a seção chegar perto, a central que se monta com a rolagem, o toque do simulador, o AVX-CamLift
+# fora do projeto, menos movimento, a regra de segurança só com o 'self' e nada pedido fora do site, em 390, 820 e
+# 1024 px. Roda só quando o PR mexe no 3D, no simulador ou no próprio script (ADR 0016, item 2), e só depois de a
+# conferência leve passar (item 3). As capturas ficam no artefato "telas-3d" do PR, por 7 dias.
+on:
+  pull_request:
+    paths:
+      - 'assets/3d/**'
+      - 'catalogo.html'
+      - 'index.html'
+      - 'scripts/3d_telas.mjs'
+      - '.github/workflows/3d-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
+concurrency:
+  group: 3d-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/verificar_site.mjs
+      - run: node scripts/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # A chave tem o "3d" porque aqui entram o Chromium e o WebKit (a dos guias e a do material guardam só o Chromium).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-3d-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/3d_telas.mjs --saida=telas-3d
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-3d
+          path: telas-3d/
+          retention-days: 7

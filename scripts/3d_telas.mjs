@@ -41,6 +41,8 @@ for (const [nomeMotor, tipo] of motores) {
     for (const reduzido of [false, true]) {
       if (reduzido && w !== 390) continue;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: reduzido ? 'reduce' : 'no-preference', hasTouch: w < 1024 });
+      // O aviso de cookies fica de fora: o consentimento já vem gravado (recusado, para o Analytics nem carregar).
+      await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
       const page = await ctx.newPage();
       const erros = [], pedidos = [];
       page.on('pageerror', e => erros.push(e.message));
@@ -84,9 +86,14 @@ for (const [nomeMotor, tipo] of motores) {
       if (pequenos) falha(`${rot}: ${pequenos} botões do 3D com menos de 44 px`);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o Início rola para o lado`);
       const ilum = page.locator('.avx3d--teclas');
-      await ilum.scrollIntoViewIfNeeded();
-      await ilum.locator('button[aria-label="2 teclas"]').click();
+      // a central (sticky) fica acima da Iluminação: rola a Iluminação para o meio da tela, longe do palco e do aviso
+      await ilum.evaluate(el => { const r = el.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+      await page.waitForTimeout(200);
+      await ilum.locator('button[aria-label="2 teclas"]').click({ timeout: 10000 });
       if ((await ilum.locator('.avx3d__palco').getAttribute('aria-label')).indexOf('AVX-Touchpad 2') !== 0) falha(`${rot}: o seletor de teclas não trocou o aparelho`);
+      // espera o aparelho novo carregar e desenhar o primeiro quadro antes de comparar
+      try { await page.waitForFunction(() => { const p = document.querySelector('.avx3d--teclas .avx3d__palco'); return p && p.classList.contains('avx3d--pronto') && p.querySelector('canvas'); }, null, { timeout: 20000 }); } catch { falha(`${rot}: o aparelho novo não carregou`); }
+      await page.waitForTimeout(800);
       // o giro sozinho: com menos movimento, o quadro não muda sem toque
       const quadro = () => ilum.locator('canvas').evaluate(c => c.toDataURL().length + ':' + c.toDataURL().slice(-200));
       const a = await quadro(); await page.waitForTimeout(600); const b = await quadro();
