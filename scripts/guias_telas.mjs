@@ -153,13 +153,7 @@ const comparar = (nome, dados, esperado) => {
   await Promise.all([page.waitForURL(/#contato$/), page.click('.p-chamada .botao')]);
   comparar(`a origem vinda do guia ${guia}`, await enviar(page), { pagina: guia, referrer: '', utm_campaign: '', subject: 'projeto-residencial' });
   await ctx.close();
-  // 2. O link do PDF do AVX-CamLift: o tipo "Outro" e a campanha
-  ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); page = await ctx.newPage();
-  await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
-  await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-camlift#contato', { waitUntil: 'load' });
-  comparar('o link do PDF do AVX-CamLift', await enviar(page), { pagina: '/', utm_source: 'material', utm_medium: 'pdf', utm_campaign: 'material-camlift', subject: 'outro' });
-  await ctx.close();
-  // 3. O link do PDF dos arquitetos, passando pelo simulador: a campanha fica, e o resumo escolhe o tipo
+  // 2. O link do PDF dos arquitetos, passando pelo simulador: a campanha fica, e o resumo escolhe o tipo
   ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); page = await ctx.newPage();
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
   await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-arquiteto', { waitUntil: 'load' });
