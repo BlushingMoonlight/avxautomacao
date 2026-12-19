@@ -136,5 +136,5 @@ p { margin: 0; }
 .matriz caption { caption-side: bottom; text-align: left; padding-top: var(--espaco-material-2); }
 .nota { font-size: var(--letra-material-corpo); color: var(--texto-2); line-height: var(--altura-linha-titulo); }
 
-/* A fonte dos números (DEC-244): todo número de fora leva a fonte na mesma página, no tamanho do rótulo */
+/* A fonte dos números (DEC-246): todo número de fora leva a fonte na mesma página, no tamanho do rótulo */
 .fonte { font-size: var(--letra-material-rotulo); color: var(--texto-2); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-texto); }
