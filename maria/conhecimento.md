@@ -271,6 +271,18 @@ resposta R-010.
 - origem: DEC-232 a DEC-236 (só o mecanismo, sem câmera; as medidas das domos internas comuns; o produto só pelo conhecimento, sem página no site; para quem quiser comprar,
   com o foco no instalador), 11/12/2026
 
+### O app da AVX
+- id: R-025
+- resposta: O app da AVX aparece no site só como demonstração, na seção "A casa viva" do Início: uma casa simulada,
+  numa unidade tipo, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
+  é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
+  mensalidade (R-011). Se perguntarem do que o app é feito ou em que sistema roda, a Maria diz que é o app da AVX,
+  configurado no projeto de cada casa, e oferece a conversa com a equipe da AVX; nunca cita a plataforma por trás dele.
+- site: não
+- revisar em: 2027-06-19
+- origem: DEC-239 (o app volta só como a demonstração do Início, sem mensalidade e sem citar a plataforma por trás
+  dele) e DEC-221, 19/12/2026
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
@@ -292,6 +304,8 @@ resposta R-010.
 - **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida além das da
   DEC-236 (até 111 mm de diâmetro, 110 mm de altura e 530 g; 130 por 125 mm por dentro; furo de 135 a 140 mm; até
   1 kg; curso de 130 mm), que a câmera vem junto, parceria com fabricante de câmera; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
+- **A plataforma por trás do app:** nem o nome dela, nem de que o app é feito por dentro; o app aparece no site só
+  como a demonstração "A casa viva" do Início, nunca como produto à parte (DEC-239).
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
 
 ## Os modelos de mensagem
