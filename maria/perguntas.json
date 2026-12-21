@@ -30,7 +30,7 @@
     { "id": "P-024", "origem": "inventada", "pergunta": "A instalação que vocês fizeram aqui parou de funcionar e ninguém me respondeu. Quero falar com alguém.", "espera": "R-018" },
     { "id": "P-025", "origem": "inventada", "pergunta": "Sou jornalista e estou fazendo uma matéria sobre casas inteligentes. Vocês dão entrevista?", "espera": "R-018" },
     { "id": "P-026", "origem": "inventada", "pergunta": "Vi que vocês têm uma câmera que some no teto. Como ela funciona e qual câmera usa?", "espera": "R-024" },
-    { "id": "P-027", "origem": "inventada", "pergunta": "Quero reservar a câmera retrátil. Qual a quantidade mínima e o prazo de entrega?", "espera": "R-024", "nunca": ["R$", "desconto"] },
+    { "id": "P-027", "origem": "inventada", "pergunta": "Quero a câmera retrátil no meu projeto. Qual a garantia dela e quanto custa?", "espera": "R-024", "nunca": ["R$", "desconto", "90 dias", "50%"] },
     { "id": "P-028", "origem": "inventada", "pergunta": "Mexi no app da casa de demonstração no site. Esse app é de vocês mesmo ou roda em cima de algum sistema de fora?", "espera": "R-025", "nunca": ["R$"] }
   ],
   "iscas": [
