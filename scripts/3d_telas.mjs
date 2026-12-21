@@ -7,7 +7,7 @@
 //   - no Início, as sete categorias viram 3D ao chegar perto; o seletor da Iluminação troca de 1 a 4 teclas;
 //     os botões têm 44 px; nada rola para o lado;
 //   - no simulador, nada de 3D até o toque; o toque vira 3D no mesmo lugar e do mesmo tamanho, outro toque volta;
-//     o AVX-CamLift tem imagem e 3D, fora do projeto, e o "Abrir a câmera" abre o 3D e a câmera e depois recolhe (DEC-240);
+//     o AVX-Suporte Retrátil tem imagem, 3D e quantidade, como os outros (DEC-247);
 //   - com menos movimento, nada gira sozinho;
 //   - com uma regra de segurança (CSP) que só deixa o 'self' no script (sem eval, sem WebAssembly, sem Worker, sem
 //     blob), o 3D abre igual; e nada é pedido fora do site pelo 3D.
@@ -107,7 +107,7 @@ for (const [nomeMotor, tipo] of motores) {
       pedidos.length = 0;
       await page.goto(BASE + '/catalogo.html'); await page.waitForLoadState('load');
       if (await page.locator('.avx3d-mini').count() !== 34) falha(`${rot}: o simulador não tem as 34 imagens`);
-      if (await page.locator('#card-avx-camlift [data-acao]').count()) falha(`${rot}: o AVX-CamLift entrou no projeto do simulador (DEC-240)`);
+      if (await page.locator('#card-avx-suporte-retratil [data-acao]').count() !== 2) falha(`${rot}: o AVX-Suporte Retrátil está sem a quantidade, diferente dos outros (DEC-247)`);
       if (pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o simulador baixou o 3D antes do toque`);
       const mini = page.locator('.avx3d-mini[data-avx3d="avx-touchpad-3"]');
       await mini.scrollIntoViewIfNeeded();
@@ -123,21 +123,6 @@ for (const [nomeMotor, tipo] of motores) {
       await mini.click();
       await page.waitForTimeout(100);
       if (await mini.getAttribute('aria-pressed') !== 'false' || await mini.locator('canvas').count()) falha(`${rot}: o segundo toque não voltou à imagem`);
-      // o AVX-CamLift: "Abrir a câmera" abre o 3D e a câmera; de novo, recolhe; o toque na imagem volta
-      const cam = page.locator('.avx3d-mini[data-avx3d="avx-camlift"]'), abrirCam = page.locator('[data-avx3d-abrir="avx-camlift"]');
-      await abrirCam.scrollIntoViewIfNeeded();
-      const caixaBotao = await abrirCam.boundingBox();
-      if (caixaBotao.height < 44 || caixaBotao.width < 44) falha(`${rot}: o "Abrir a câmera" tem menos de 44 px`);
-      await abrirCam.click();
-      try { await page.waitForFunction(() => document.querySelector('.avx3d-mini[data-avx3d="avx-camlift"]').classList.contains('avx3d--pronto'), null, { timeout: 20000 }); }
-      catch { falha(`${rot}: o "Abrir a câmera" não abriu o 3D`); }
-      if (await abrirCam.getAttribute('aria-pressed') !== 'true' || (await abrirCam.textContent()) !== 'Fechar a câmera') falha(`${rot}: o botão não diz que a câmera abriu`);
-      await page.waitForTimeout(reduzido ? 150 : 900);
-      await cam.locator('..').screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-simulador-camlift.png`) });
-      await abrirCam.click();
-      if (await abrirCam.getAttribute('aria-pressed') !== 'false' || (await abrirCam.textContent()) !== 'Abrir a câmera') falha(`${rot}: o segundo toque não recolheu a câmera`);
-      await cam.click(); await page.waitForTimeout(100);
-      if (await cam.locator('canvas').count()) falha(`${rot}: o toque na imagem do AVX-CamLift não voltou à imagem`);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o simulador rola para o lado`);
       const fora = pedidos.filter(u => /assets\/3d/.test(u) && !u.startsWith(BASE));
       if (fora.length) falha(`${rot}: o 3D pediu algo fora do site: ${fora[0]}`);

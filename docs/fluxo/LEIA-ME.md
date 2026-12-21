@@ -29,7 +29,7 @@ Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/20
 - [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
 
 Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
-direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-CamLift
+direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-Suporte Retrátil
 saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. A ordem do código está no
 [plano do site novo](../plano-site-novo.md). Uma página que a prancheta não tem passa por um fluxo aqui antes da
 prancheta e do código.

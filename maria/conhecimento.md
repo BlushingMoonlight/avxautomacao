@@ -249,9 +249,9 @@ resposta R-010.
 - revisar em: 2027-06-04
 - origem: DEC-102 (o formulário, com a opção "Outro"), a R-014 e a DEC-203, 06/12/2026
 
-### O AVX-CamLift
+### O AVX-Suporte Retrátil
 - id: R-024
-- resposta: O AVX-CamLift é o mecanismo retrátil de teto da AVX, um produto da linha AI Security: ele fica embutido
+- resposta: O AVX-Suporte Retrátil é o mecanismo retrátil de teto da AVX para câmera, um produto da linha AI Security: ele fica embutido
   no forro com a câmera do instalador dentro, baixa a câmera quando a central de alarme arma e a recolhe, sem energia,
   quando ela desarma; recolhido, é um spot no teto. A AVX vende só o mecanismo: a câmera não vem junto, é a do
   instalador. Ele aceita domos internas de até 111 mm de diâmetro, 110 mm de altura e 530 g, o tamanho das domos IP
@@ -301,7 +301,7 @@ resposta R-010.
   condição, porcentagem nem ponto (o material também não fala disso, DEC-179).
 - **Orçamento, renda ou "quanto quer gastar"** como pergunta.
 - **O WhatsApp como canal do site:** no site, o canal é o formulário.
-- **Do AVX-CamLift:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida além das da
+- **Do AVX-Suporte Retrátil:** o valor do lote (vem da equipe da AVX), prazo diferente de 30 a 45 dias, medida além das da
   DEC-236 (até 111 mm de diâmetro, 110 mm de altura e 530 g; 130 por 125 mm por dentro; furo de 135 a 140 mm; até
   1 kg; curso de 130 mm), que a câmera vem junto, parceria com fabricante de câmera; a garantia de 90 dias nunca junto dos 5 anos dos projetos.
 - **A plataforma por trás do app:** nem o nome dela, nem de que o app é feito por dentro; o app aparece no site só

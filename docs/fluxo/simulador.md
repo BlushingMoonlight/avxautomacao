@@ -25,10 +25,8 @@ continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 - A página abre sem esperar nenhum 3D: cada modelo só carrega quando a pessoa toca na imagem.
 - Com o pedido de menos movimento (DEC-144), o 3D aparece parado, e só gira pelo gesto.
 - No teclado, a imagem recebe o foco, abre com a tecla Enter e gira pelas setas.
-- O AVX-CamLift (DEC-240): tem a imagem e o 3D como os outros, no fim de AI Security, mas fica fora do projeto (sem
-  quantidade e sem preço). Ao lado, a ação "Abrir a câmera": abre o 3D, se ainda for a imagem, abre a tampa e baixa a
-  câmera; de novo, recolhe. Toques: **1** para ver abrindo, **1** para recolher. O 3D é desenho em escala, nunca foto do
-  produto (DEC-232), e a câmera do desenho é a do instalador, que não vem no lote (DEC-235).
+- O AVX-Suporte Retrátil (DEC-247): é um produto de AI Security como os outros, com imagem, 3D (desenho em escala, aberto, nunca foto
+  do produto) e quantidade. Vem só o mecanismo, sem câmera.
 
 ## Parte 2: a Maria dentro do site
 
@@ -97,7 +95,7 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
 
 1. **Modelo só para as famílias com variação:** sim. Além do AVX-Touchpad 1 a 4, o AVX-Socket & Touch 1 e 2 e o
    AVX-Plus-1 e 2 também viram um modelo só, com a variação certa, para o site ficar leve.
-2. **O AVX-CamLift:** ficou sem imagem e sem 3D até 17/12/2026, quando o Jean decidiu o 3D dele (DEC-240, parte 1).
+2. **O AVX-Suporte Retrátil:** tem imagem, 3D e quantidade, como os outros (DEC-240 e DEC-247).
 3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa confirma com
    1 toque; ela nunca muda o projeto sem a confirmação.
 4. **Como ela diz que a equipe chama depois:** "a equipe da AVX entra em contato pelo telefone que você deixar".
