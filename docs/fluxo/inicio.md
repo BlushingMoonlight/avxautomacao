@@ -67,8 +67,8 @@ Cada categoria mostra o nome, uma linha e um aparelho que representa a categoria
 - A rolagem da página continua funcionando por cima do aparelho: o giro só começa quando o arrasto é para os lados, e
   a aproximação só com dois dedos, para a pessoa nunca ficar presa no 3D.
 - No teclado: o aparelho recebe o foco e gira pelas setas; quem não vê ouve o nome do aparelho e a linha.
-- O AVX-CamLift continua só como nome na linha de AI Security: a categoria tem um aparelho em 3D (o AVX-MMWave), e o 3D
-  dele fica no simulador (DEC-240).
+- O AVX-Suporte Retrátil aparece pelo nome na linha de AI Security: a categoria tem um aparelho em 3D (o AVX-MMWave), e o 3D dele
+  fica no simulador (DEC-240).
 - Sai daqui para o simulador só quem quiser, pelo link que já existe ("Montar meu projeto"); a chamada principal
   continua a do formulário.
 

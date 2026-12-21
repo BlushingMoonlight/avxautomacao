@@ -31,10 +31,6 @@
 
 @media (prefers-reduced-motion: reduce) { .avx3d__canvas { transition: none; } }
 
-/* O AVX-CamLift no simulador (DEC-240): o botão "Abrir a câmera" fica embaixo do texto (os outros têm a quantidade) */
-.avx3d-abrir { justify-self: start; min-height: var(--alvo); }
-.avx3d-abrir[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
-
 /* O Início: a central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2). Sem gesto: a rolagem é o único
    comando, e o palco não prende o dedo. A frase da peça que ainda não encaixou fica apagada (só com o 3D ligado). */
 .avx3d--montar { max-width: none; margin-top: 0; padding-bottom: 0; }

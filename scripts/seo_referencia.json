@@ -48,7 +48,7 @@
       "@type": "ItemList",
       "name": "Catálogo AVX — Linha de Automação Bespoke",
       "description": "Linha completa de dispositivos de automação residencial AVX: iluminação, elétrica, climatização, cortinas, multimídia e segurança com IA.",
-      "numberOfItems": 33,
+      "numberOfItems": 34,
       "itemListElement": [
        {
         "@type": "ListItem",
@@ -544,6 +544,21 @@
          },
          "url": "https://avxautomacao.com.br/catalogo.html#card-avx-smoke"
         }
+       },
+       {
+        "@type": "ListItem",
+        "position": 34,
+        "item": {
+         "@type": "Product",
+         "name": "AVX-Suporte Retrátil",
+         "description": "Segurança discreta. Suporte de teto que esconde a câmera no forro e a baixa quando o alarme arma; vem sem câmera.",
+         "category": "AI Security",
+         "brand": {
+          "@type": "Brand",
+          "name": "AVX"
+         },
+         "url": "https://avxautomacao.com.br/catalogo.html#card-avx-suporte-retratil"
+        }
        }
       ]
      }
@@ -590,7 +605,7 @@
      "h3: AVX-Motion",
      "h3: AVX-Siren",
      "h3: AVX-Smoke",
-     "h3: AVX-CamLift",
+     "h3: AVX-Suporte Retrátil",
      "h2: Resumo do projeto",
      "h2: Certificações",
      "h2: Normas e métodos que seguimos"
@@ -643,7 +658,7 @@
      "assets/3d/imagens/avx-motion.webp 72x72 alt=\"\"",
      "assets/3d/imagens/avx-siren.webp 72x72 alt=\"\"",
      "assets/3d/imagens/avx-smoke.webp 72x72 alt=\"\"",
-     "assets/3d/imagens/avx-camlift.webp 72x72 alt=\"\""
+     "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
    "pesoKB": 294.5
@@ -2826,7 +2841,7 @@
      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
     ]
    },
-   "pesoKB": 388.2
+   "pesoKB": 387
   },
   "material/arquiteto/index.html": {
    "seo": {
