@@ -83,7 +83,7 @@
   topo.append(nomes, fechar);
   const lista = el('ol', 'chat-lista'); lista.setAttribute('aria-live', 'polite');
   const status = el('p', 'texto-3 chat-status'); status.setAttribute('role', 'status');
-  const fimBloco = el('div', 'aviso chat-fim'); fimBloco.hidden = true;
+  const fimBloco = el('div', 'aviso chat-fim'); fimBloco.hidden = true; fimBloco.setAttribute('role', 'status');
   const form = el('form', 'chat-form'); form.noValidate = true;
   const campo = el('label', 'campo');
   campo.append(el('span', 'rotulo', 'Sua mensagem'));
@@ -178,16 +178,23 @@
     else if (s === 0 && navigator.onLine === false) devolver(AVISO.rede);
     else devolver(AVISO.indisponivel);
     salvar(); desenhar();
-    if (!form.hidden) entrada.focus();
+    // No limite, o campo some: o foco vai para o link do formulário, e o Esc continua fechando (DEC-250)
+    (form.hidden ? fimBloco.querySelector('a') : entrada).focus();
   });
   entrada.addEventListener('input', contar);
   entrada.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 
-  function abrir() {
+  // De onde a pessoa abriu: ao fechar, o foco volta para lá, ou para o que estiver à vista (o atalho some no formulário)
+  let veio = atalho;
+  function abrir(e) {
+    veio = e && e.currentTarget || atalho;
     painel.hidden = false; atalho.hidden = true; atalho.setAttribute('aria-expanded', 'true');
     desenhar(); if (!form.hidden) entrada.focus(); else fechar.focus();
   }
-  function fecharPainel() { painel.hidden = true; atalho.hidden = false; atalho.setAttribute('aria-expanded', 'false'); atalho.focus(); }
+  function fecharPainel() { painel.hidden = true; atalho.hidden = false; atalho.setAttribute('aria-expanded', 'false'); acima();
+    const volta = [veio, atalho, document.querySelector('[data-chat-entrada] button')].find(x => x && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
+    if (volta) volta.focus({ preventScroll: true });
+  }
   atalho.addEventListener('click', abrir);
   fechar.addEventListener('click', fecharPainel);
   painel.addEventListener('keydown', e => { if (e.key === 'Escape') fecharPainel(); });
@@ -197,11 +204,17 @@
     let h = 0;
     document.querySelectorAll('.cookie.show, .sim-fim').forEach(x => { const r = x.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h = Math.max(h, innerHeight - r.top); });
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
+    // Nem um campo de formulário: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
+    const a = atalho.getBoundingClientRect();
+    const cobre = a.height > 0 && [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
+      const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; });
+    atalho.classList.toggle('chat-atalho--fora', cobre);
   }
   let quadro = 0;
   const depois = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; acima(); }); };
 
   function montar() {
+    folha.addEventListener('load', depois);
     document.head.appendChild(folha);
     document.body.append(atalho, painel); acima();
     addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois);

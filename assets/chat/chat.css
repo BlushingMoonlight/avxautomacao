@@ -8,6 +8,7 @@
 }
 .chat-atalho[hidden], .chat-painel[hidden], .chat-fim[hidden], .chat-form[hidden] { display: none; }
 .cookie-aberto .chat-atalho { display: none; }
+.chat-atalho--fora { visibility: hidden; }
 
 .chat-painel {
   position: fixed; z-index: 30;

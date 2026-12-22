@@ -111,9 +111,13 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   const fim = await t.page.locator('.chat-fim').textContent();
   if (await t.page.locator('.chat-msg').count() !== antes || !fim.startsWith('Não deu para enviar essa mensagem.') || !/formulário/.test(fim)) falha(`${l}: no limite, a mensagem recusada parece enviada: "${fim}"`);
   if (await t.page.locator('.chat-form').isVisible()) falha(`${l}: no limite, ainda deixa escrever`);
+  if (!(await t.page.evaluate(() => document.activeElement === document.querySelector('.chat-fim a')))) falha(`${l}: no limite, o foco se perdeu`);
+  if (await t.page.locator('.chat-fim').getAttribute('role') !== 'status') falha(`${l}: o aviso do limite não é lido`);
   await t.foto('limite');
   if (!(await t.estreito())) falha(`${l}: a conversa rola para o lado`);
   const p = await t.page.locator('.chat-painel').boundingBox(); if (p.x < 0 || p.x + p.width > l || p.y < 0) falha(`${l}: a conversa sai da tela`);
+  await t.page.keyboard.press('Escape');
+  if (await t.page.locator('.chat-painel').isVisible() || !(await t.page.evaluate(() => document.activeElement.matches('.chat-atalho, [data-chat-entrada] button')))) falha(`${l}: no limite, o Esc não fechou a conversa ou perdeu o foco`);
   if (t.pedidos.filter(x => x.corpo.modo === 'estado').length !== 1) falha(`${l}: perguntou o estado mais de uma vez na aba`);
   if (t.pedidos.some(x => x.cab['x-avx-origem'] !== 'avx-site-2026')) falha(`${l}: pedido sem a origem`);
   if (await t.page.evaluate(() => Object.keys(localStorage).some(k => /chat/i.test(k)) || document.cookie !== '')) falha(`${l}: a conversa saiu da aba`);
@@ -122,6 +126,32 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   await outra.route(u => !u.href.startsWith(BASE), r => r.request().url() === FALSO ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"codigo":"ligado"}' }) : r.abort());
   await outra.goto(BASE + '/index.html'); await outra.locator('.chat-atalho').click();
   if (await outra.locator('.chat-msg').count() !== 1) falha(`${l}: quem volta vê a conversa velha`);
+  if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
+  await t.ctx.close();
+});
+
+// O atalho nunca fica em cima de um campo do formulário, em nenhuma posição da página, e volta depois
+for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário, ${l} px`, async () => {
+  const t = await aba(FALSO, null, l);
+  for (const p of ['index.html', 'catalogo.html']) {
+    await t.ir(p); await t.atalho.waitFor({ state: 'visible' });
+    const r = await t.page.evaluate(async () => {
+      const f = document.querySelector('form:not(.chat-form)'), a = document.querySelector('.chat-atalho'), quadro = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      const topo = f.getBoundingClientRect().top + scrollY; let cobriu = 0, sumiu = 0;
+      for (let y = Math.max(0, topo - innerHeight); y < topo + f.offsetHeight; y += 40) {
+        scrollTo({ top: y, behavior: 'instant' }); await quadro();
+        const b = a.getBoundingClientRect(); if (getComputedStyle(a).visibility === 'hidden') { sumiu++; continue; }
+        if ([...f.querySelectorAll('input:not([type="hidden"]), select, textarea, button')].some(x => { const c = x.getBoundingClientRect(); return c.width > 1 && c.height > 1 && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) cobriu++;
+      }
+      if (matchMedia('(max-width: 43.99rem)').matches && f.id === 'contact-form') { f.querySelector('textarea').scrollIntoView({ block: 'end', behavior: 'instant' }); await quadro(); }
+      return { cobriu, sumiu };
+    });
+    if (r.cobriu) falha(`${l}, ${p}: cobriu um campo em ${r.cobriu} posições`);
+    if (l === 390 && !r.sumiu) falha(`${l}, ${p}: nunca saiu da frente`);
+    if (p === 'index.html') await t.foto('formulario');
+    await t.page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.page.waitForTimeout(100);
+    if (p === 'index.html' && !(await t.atalho.isVisible())) falha(`${l}, ${p}: o atalho não voltou`);
+  }
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
 });
@@ -142,7 +172,7 @@ await grupo('a verba acaba: a mensagem não parece enviada, e o formulário é o
   await t.ir(''); await t.atalho.click(); await t.falar('Meu contato é pessoa.teste@exemplo.invalido');
   if (await t.page.locator('.chat-msg--pessoa').count() || !(await t.page.locator('.chat-fim a').isVisible())) falha('verba: sem o caminho do formulário');
   await t.page.locator('.chat-fim a').click();
-  if (await t.page.locator('.chat-painel').isVisible() || !(await t.page.locator('.chat-atalho').isVisible())) falha('verba: a conversa cobre o formulário depois do toque');
+  if (await t.page.locator('.chat-painel').isVisible()) falha('verba: a conversa cobre o formulário depois do toque');
   await t.ctx.close();
 });
 
