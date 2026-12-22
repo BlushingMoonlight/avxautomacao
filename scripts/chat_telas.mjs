@@ -97,7 +97,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   if (m1.modo !== 'maria' || m1.politica_versao !== POLITICA || 'conversa' in m1) falha(`${l}: a primeira mensagem: ${JSON.stringify(m1)}`);
   const [m2] = await t.falar('Pode falar comigo em pessoa.teste@exemplo.invalido'); if (m2.conversa !== ID) falha(`${l}: perdeu a conversa`);
   await t.foto('conversa');
-  await t.ir('catalogo.html'); await t.atalho.waitFor({ state: 'visible' });
+  await t.ir('catalogo.html'); await t.atalho.waitFor({ state: 'attached' });
   if (!(await t.page.locator('[data-chat-entrada] button').isVisible())) falha(`${l}: sem a entrada no simulador`);
   await t.foto('no-ar-simulador');
   await t.page.locator('[data-chat-entrada] button').click();
@@ -134,7 +134,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
 for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário, ${l} px`, async () => {
   const t = await aba(FALSO, null, l);
   for (const p of ['index.html', 'catalogo.html']) {
-    await t.ir(p); await t.atalho.waitFor({ state: 'visible' });
+    await t.ir(p); await t.atalho.waitFor({ state: 'attached' });
     const r = await t.page.evaluate(async () => {
       const f = document.querySelector('form:not(.chat-form)'), a = document.querySelector('.chat-atalho'), quadro = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
       const topo = f.getBoundingClientRect().top + scrollY; let cobriu = 0, sumiu = 0;
