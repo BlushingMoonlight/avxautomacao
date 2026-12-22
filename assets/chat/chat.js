@@ -3,7 +3,9 @@
    dentro da montagem (o lugar marcado com data-chat-entrada), que leva junto os ambientes e os aparelhos escolhidos.
 
    Desligado de verdade: com o ENDERECO vazio, este arquivo para aqui, sem desenhar nada, sem carregar o estilo e sem
-   chamar nada. Ligado, a resposta "desligado" esconde o atalho e a conversa pelo resto da aba.
+   chamar nada. Com o endereço, ele pergunta uma vez por aba se a conversa está no ar (DEC-249: só { modo: "estado" },
+   nada da pessoa) e só desenha com o "ligado"; com qualquer outra resposta, erro ou sem rede, nada aparece. Se a Maria
+   desligar no meio, a resposta "desligado" esconde o atalho e a conversa pelo resto da aba.
    O que vale (conferido pelo scripts/verificar_site.mjs):
    - o endereço é o do workflow 98 da Maria, no mesmo n8n do formulário, com o cabeçalho de origem do site;
    - a conversa fica só nesta aba (sessionStorage), sem cookie, e some ao fechar a aba; o site nunca manda o
@@ -42,11 +44,10 @@
     } catch (e) {}
   };
 
-  // O estilo só entra quando a conversa está ligada
+  // O estilo só entra quando a conversa está no ar (no montar)
   const daqui = document.currentScript && document.currentScript.src;
   const folha = document.createElement('link');
   folha.rel = 'stylesheet'; folha.href = daqui ? new URL('chat.css', daqui).href : '/assets/chat/chat.css';
-  document.head.appendChild(folha);
 
   const OLA = 'Olá! Sou a Maria, assistente da AVX. Posso ajudar a montar o seu projeto. É para uma casa pronta ou em obra?';
   // Os códigos da Maria, em palavras
@@ -65,7 +66,7 @@
   };
 
   const el = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; };
-  const formulario = () => { const a = el('a', 'link link--alvo', 'Ir ao formulário'); a.href = '/#contato'; return a; };
+  const formulario = () => { const a = el('a', 'link link--alvo', 'Ir ao formulário'); a.href = '/#contato'; a.addEventListener('click', () => { painel.hidden = true; atalho.hidden = false; atalho.setAttribute('aria-expanded', 'false'); }); return a; };
 
   // O atalho, no canto
   const atalho = el('button', 'botao chat-atalho', 'Falar com a Maria');
@@ -106,7 +107,7 @@
     estado.msgs.forEach(m => lista.append(linha(m)));
     if (estado.fim) {
       fimBloco.textContent = '';
-      fimBloco.append(el('p', 'aviso__texto', (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.'), formulario());
+      fimBloco.append(el('p', 'aviso__texto', 'Não deu para enviar essa mensagem. ' + (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.'), formulario());
       fimBloco.hidden = false; form.hidden = true;
     }
     lista.scrollTop = lista.scrollHeight;
@@ -137,12 +138,8 @@
     document.querySelectorAll('[data-chat-entrada]').forEach(e => { e.textContent = ''; e.hidden = true; });
   }
 
-  async function mandar(texto) {
-    daAba();
-    const corpo = { mensagem: texto, modo: 'maria', politica_versao: POLITICA };
-    if (estado.conversa) corpo.conversa = estado.conversa;
-    const c = contexto(); if (c) corpo.contexto = c;
-    const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), 45000);
+  async function pedir(corpo, espera) {
+    const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), espera);
     try {
       const res = await fetch(ENDERECO, { method: 'POST', body: JSON.stringify(corpo), signal: parar.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'x-avx-origem': ORIGEM } });
@@ -150,6 +147,13 @@
       return { status: res.status, r: r && typeof r === 'object' ? r : {} };
     } catch (e) { return { status: 0, r: {} }; }
     finally { clearTimeout(relogio); }
+  }
+  function mandar(texto) {
+    daAba();
+    const corpo = { mensagem: texto, modo: 'maria', politica_versao: POLITICA };
+    if (estado.conversa) corpo.conversa = estado.conversa;
+    const c = contexto(); if (c) corpo.contexto = c;
+    return pedir(corpo, 45000);
   }
 
   form.addEventListener('submit', async e => {
@@ -166,7 +170,8 @@
     const devolver = aviso => { estado.msgs.pop(); entrada.value = texto; contar(); status.textContent = aviso; };
     if (s === 200 && r.codigo === 'desligado') { desligar(); return; }
     if (s === 200 && typeof r.fala === 'string' && r.fala) estado.msgs.push({ de: 'maria', t: r.fala });
-    else if (s === 429 && FIM[r.codigo]) estado.fim = r.codigo;
+    // No limite, a mensagem não entrou (nem o contato que estava nela): ela sai da lista, e o aviso diz isso (DEC-249).
+    else if (s === 429 && FIM[r.codigo]) { estado.msgs.pop(); estado.fim = r.codigo; }
     else if (s === 429) devolver(AVISO.ocupada);
     else if (s === 422) status.textContent = AVISO.segurou;
     else if (s === 400) devolver(AVISO.pedido);
@@ -193,18 +198,31 @@
     document.querySelectorAll('.cookie.show, .sim-fim').forEach(x => { const r = x.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h = Math.max(h, innerHeight - r.top); });
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
   }
-  let pedido = 0;
-  const depois = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; acima(); }); };
-  addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois);
-  new MutationObserver(depois).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  let quadro = 0;
+  const depois = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; acima(); }); };
 
   function montar() {
+    document.head.appendChild(folha);
     document.body.append(atalho, painel); acima();
+    addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois);
+    new MutationObserver(depois).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     // No simulador: a entrada dentro da montagem, a mesma conversa
     document.querySelectorAll('[data-chat-entrada]').forEach(lugar => {
       const b = el('button', 'botao', 'Montar com a Maria'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
+  // A conversa só aparece quando está no ar (DEC-249). O "ligado" vale para a aba inteira, e quem já conversa nela segue
+  // sem perguntar de novo; o "desligado" também vale para a aba. O resto não: a página seguinte pergunta outra vez.
+  async function comecar() {
+    if (!inicial.noAr && !estado.conversa && !estado.msgs.length) {
+      const { status: s, r } = await pedir({ modo: 'estado' }, 10000);
+      if (s === 200 && r.codigo === 'desligado') { estado.desligado = true; salvar(); return; }
+      if (s !== 200 || r.codigo !== 'ligado') return;
+      try { sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(guardado(), { noAr: true }))); } catch (e) {}
+    }
+    montar();
+  }
+  // Depois de a página carregar, para não disputar com ela
+  if (document.readyState === 'complete') comecar(); else addEventListener('load', comecar, { once: true });
 })();

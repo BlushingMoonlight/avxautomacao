@@ -56,6 +56,10 @@ flowchart TD
   sugere, e a pessoa decide (item 3 do fim).
 - **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
   principal nem o formulário, e não abre sozinho.
+- **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
+  nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
+  simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
+  aberta, sem mudar o site.
 - **No Início:** a mesma conversa é a do mordomo da casa viva ([`inicio.md`](inicio.md)).
 
 ### O que vale na conversa
@@ -75,7 +79,8 @@ flowchart TD
   navegador, sem cookie, e recomeça do zero ao fechar a aba.
 - **O limite:** cada pessoa tem um limite de mensagens (item 5 do fim), como o que já existe no atendimento da Maria. Chegou ao limite,
   a Maria encerra com gentileza: se já tem o contato, diz que a equipe continua por ele; se não tem, pede uma última
-  vez ou indica o formulário. O limite é conferido do lado da Maria, nunca só no navegador. Sem conta e sem cadastro.
+  vez ou indica o formulário. A mensagem que passou do limite não entra, nem o contato que estiver nela: ela sai da
+  conversa, e o aviso diz que não foi enviada (DEC-249). O limite é conferido do lado da Maria, nunca só no navegador. Sem conta e sem cadastro.
 - **A Política:** a conversa e o serviço de IA que responde entram na Política no PR de código que liga a conversa;
   o pedido de apagar continua indo a `privacidade@avxautomacao.com.br`.
 
