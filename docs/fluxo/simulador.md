@@ -55,7 +55,7 @@ flowchart TD
   e pode sugerir o que falta; a pessoa continua somando pela lista. A Maria não soma nem tira aparelho sozinha: ela
   sugere, e a pessoa decide (item 3 do fim).
 - **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
-  principal nem o formulário, e não abre sozinho.
+  principal nem o formulário (enquanto um campo passa por baixo dele, o atalho some), e não abre sozinho.
 - **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
