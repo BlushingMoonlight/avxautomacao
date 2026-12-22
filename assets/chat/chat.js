@@ -110,7 +110,10 @@
     estado.msgs.forEach(m => lista.append(linha(m)));
     if (estado.fim) {
       fimBloco.textContent = '';
-      fimBloco.append(el('p', 'aviso__texto', 'Não deu para enviar essa mensagem. ' + (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.'), formulario());
+      const aviso = el('p', 'aviso__texto', 'Não deu para enviar essa mensagem. ' + (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.');
+      aviso.id = 'chat-fim-texto';
+      const link = formulario(); link.setAttribute('aria-describedby', aviso.id);
+      fimBloco.append(aviso, link);
       fimBloco.hidden = false; form.hidden = true;
     }
     lista.scrollTop = lista.scrollHeight;

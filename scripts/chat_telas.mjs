@@ -113,6 +113,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   if (await t.page.locator('.chat-form').isVisible()) falha(`${l}: no limite, ainda deixa escrever`);
   if (!(await t.page.evaluate(() => document.activeElement === document.querySelector('.chat-fim a')))) falha(`${l}: no limite, o foco se perdeu`);
   if (await t.page.locator('.chat-fim').getAttribute('role') !== 'status') falha(`${l}: o aviso do limite não é lido`);
+  if (!(await t.page.evaluate(() => (document.getElementById(document.querySelector('.chat-fim a').getAttribute('aria-describedby')) || {}).textContent || '')).startsWith('Não deu para enviar')) falha(`${l}: o link do limite sem o aviso como descrição`);
   await t.foto('limite');
   if (!(await t.estreito())) falha(`${l}: a conversa rola para o lado`);
   const p = await t.page.locator('.chat-painel').boundingBox(); if (p.x < 0 || p.x + p.width > l || p.y < 0) falha(`${l}: a conversa sai da tela`);
