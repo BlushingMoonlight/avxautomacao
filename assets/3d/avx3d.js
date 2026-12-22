@@ -119,7 +119,7 @@ async function abrir(mini) {
   try {
     const m = await carregarMotor();
     if (aberta !== mini) return;
-    mini._v = m.visor(mini, mini.dataset.avx3d, { giroSozinho: true, dist: 3.9, aoSair: () => fechar(mini) });
+    mini._v = m.visor(mini, mini.dataset.avx3d, { giroSozinho: true, aoSair: () => fechar(mini) });
     mini.setAttribute('aria-pressed', 'true');
     mini.setAttribute('aria-label', `${mini.dataset.nome} em 3D. Arraste para os lados ou use as setas para girar; toque de novo para voltar à imagem.`);
   } catch (erro) {
