@@ -39,7 +39,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = (y + 0.5) / n, a = 255 * f(Math.min(u, 1 - u)) * f(Math.min(v, 1 - v)), i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = a; d[i + 3] = 255; }
       const t = new THREE.DataTexture(d, n, n); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
     };
-    const suave = borda(0.34), nitida = borda(0.1);
+    const suave = borda(0.34), nitida = borda(0.14);
     const caixa = (cor, forca, x, y, z, w, h, giro = 0, map = suave) => {
       const m = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map, color: new THREE.Color(cor).multiplyScalar(forca), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
       m.position.set(x, y, z); m.scale.set(w, h, 1); m.lookAt(0, 0, 0); m.rotateZ(giro); sala.add(m);
@@ -54,7 +54,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     caixa(0xf4f7ff, 1.1, 1.2, 3.6, -6, 6, 3.4, 0.2); // o fundo alto: o degradê no vidro deitado
     caixa(0xffffff, 0.8, 0, -5, 0, 8, 8);         // o rebote do piso
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromScene(sala, 0.008, 0.1, 100, { size: 512 }).texture;
+    const env = pmrem.fromScene(sala, 0.008).texture;
     pmrem.dispose(); plano.dispose(); suave.dispose(); nitida.dispose();
     return env;
   })();
