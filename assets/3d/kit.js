@@ -63,18 +63,20 @@ export function criarKit(THREE) {
     return s;
   }
 
-  function geo(pos, nor, uv, ind) {
+  // A tangente vai junto: sem ela, o escovado muda de rumo a cada face e o anel de metal parece facetado de perto.
+  function geo(pos, nor, uv, ind, tan) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute('tangent', new THREE.Float32BufferAttribute(tan, 4));
     g.setIndex(ind); return g;
   }
 
   /* A varredura. O perfil vai de trás para a frente por fora (e desce por dentro, no rebaixo). fim e inicio tapam as
      pontas; abre deixa sem parede os lados planos daquelas direções (para a parede com furos de verdade entrar); o UV fica em milímetros: ao longo do contorno (o escovado acompanha a volta) e do perfil. */
   function varre(contorno, perfil, { inicio = false, fim = false, abre = [] } = {}) {
-    const pos = [], nor = [], uv = [], ind = [], pf = suavizar(perfil);
+    const pos = [], nor = [], uv = [], tan = [], ind = [], pf = suavizar(perfil);
     let v = 0, nv = 0;
     pf.forEach(([o, z, no, nz], j) => {
       const an = contorno(-o); let u = 0; nv = an.length + 1;
@@ -82,7 +84,7 @@ export function criarKit(THREE) {
       for (let k = 0; k < nv; k++) {
         const q = an[k % an.length];
         if (k) { const w = an[k - 1]; u += Math.hypot(q[0] - w[0], q[1] - w[1]); }
-        pos.push(q[0], q[1], z); nor.push(q[2] * no, q[3] * no, nz); uv.push(u, v);
+        pos.push(q[0], q[1], z); nor.push(q[2] * no, q[3] * no, nz); uv.push(u, v); tan.push(-q[3], q[2], 0, 1);
       }
       if (j) { const A = (j - 1) * nv, B = j * nv; const reta = no > 0.999 && pf[j - 1][2] > 0.999;
         for (let k = 0; k < nv - 1; k++) {
@@ -93,21 +95,21 @@ export function criarKit(THREE) {
     });
     const tampar = ([o, z], sinal) => {
       const f = face(contorno, [], z, -o, sinal), b = pos.length / 3;
-      pos.push(...f.attributes.position.array); nor.push(...f.attributes.normal.array); uv.push(...f.attributes.uv.array);
+      pos.push(...f.attributes.position.array); nor.push(...f.attributes.normal.array); uv.push(...f.attributes.uv.array); tan.push(...f.attributes.tangent.array);
       for (const i of f.index.array) ind.push(b + i);
     };
     if (inicio) tampar(pf[0], -1);
     if (fim) tampar(pf[pf.length - 1], 1);
-    return geo(pos, nor, uv, ind);
+    return geo(pos, nor, uv, ind, tan);
   }
   // A face plana, com furos de verdade.
   function face(contorno, furos = [], z = 0, recuo = 0, sinal = 1) {
     const pt = (c, i) => { const s = []; for (const p of c(i)) { const u = s[s.length - 1]; if (!u || Math.hypot(u.x - p[0], u.y - p[1]) > 1e-4) s.push(new THREE.Vector2(p[0], p[1])); } if (s.length > 1 && s[0].distanceTo(s[s.length - 1]) < 1e-4) s.pop(); return s; };
     const fora = pt(contorno, recuo), dentro = furos.map((f) => pt(f, 0).reverse());
     const tri = THREE.ShapeUtils.triangulateShape(fora, dentro), todos = [fora, ...dentro].flat();
-    const pos = [], nor = [], uv = [];
-    for (const p of todos) { pos.push(p.x, p.y, z); nor.push(0, 0, sinal); uv.push(p.x, p.y); }
-    return geo(pos, nor, uv, tri.flatMap(([a, b, c]) => (sinal > 0 ? [a, b, c] : [a, c, b])));
+    const pos = [], nor = [], uv = [], tan = [];
+    for (const p of todos) { pos.push(p.x, p.y, z); nor.push(0, 0, sinal); uv.push(p.x, p.y); tan.push(1, 0, 0, sinal); }
+    return geo(pos, nor, uv, tri.flatMap(([a, b, c]) => (sinal > 0 ? [a, b, c] : [a, c, b])), tan);
   }
   // O bloco de cantos e quinas redondas, de z0 a z1.
   function bloco(w, h, z0, z1, r, q = 0.6, passos) {
@@ -143,7 +145,7 @@ export function criarKit(THREE) {
     return passa(passa(a, rx, 1, 0), ry, 0, 1);
   }
   const ruido = (n) => Float32Array.from({ length: n * n }, sorte);
-  const grao = relevo(128, borrar(ruido(128), 128, 1, 1), 1.1); grao.repeat.set(1 / 7, 1 / 7);
+  const grao = relevo(128, borrar(ruido(128), 128, 1, 1), 1.1); grao.repeat.set(1 / 5, 1 / 5);
   const risco = relevo(256, borrar(ruido(256), 256, 40, 0), 2.6); risco.repeat.set(1 / 40, 1 / 22);
   const trama = (() => { // o tecido da cortina
     const n = 64, a = new Float32Array(n * n);
@@ -208,6 +210,11 @@ export function criarKit(THREE) {
   }, 64 / (r * 8) * 1.5);
 
   /* ---------- o montador ---------- */
+  function tangentes(g) { // para a esfera, o tubo e a lente, que não vêm da varredura
+    const n = g.attributes.normal, t = new Float32Array(n.count * 4);
+    for (let i = 0; i < n.count; i++) { let x = n.getZ(i), z = -n.getX(i); const l = Math.hypot(x, z); if (l < 1e-3) { x = 1; z = 0; } else { x /= l; z /= l; } t.set([x, 0, z, 1], i * 4); }
+    g.setAttribute('tangent', new THREE.BufferAttribute(t, 4)); return g;
+  }
   function montador() {
     const lotes = new Map(), grupo = new THREE.Group(), v = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), q = new THREE.Quaternion(), eu = new THREE.Euler();
     let base = new THREE.Matrix4();
@@ -216,18 +223,18 @@ export function criarKit(THREE) {
       grupo,
       // um quadro: tudo o que entra dentro de fn fica naquele lugar e naquele giro
       em(pos, fn) { const antes = base; base = base.clone().multiply(lugar(...pos)); fn(); base = antes; return M; },
-      add(peca, material, ...pos) { const c = peca.clone().applyMatrix4(base.clone().multiply(lugar(...pos))); if (!lotes.has(material)) lotes.set(material, []); lotes.get(material).push(c); return M; },
+      add(peca, material, ...pos) { const c = (peca.attributes.tangent ? peca.clone() : tangentes(peca.clone())).applyMatrix4(base.clone().multiply(lugar(...pos))); if (!lotes.has(material)) lotes.set(material, []); lotes.get(material).push(c); return M; },
       solto(o, ...pos) { base.clone().multiply(lugar(...pos)).decompose(o.position, o.quaternion, o.scale); grupo.add(o); return o; }, // gravação ou parte que se mexe
       fechar() {
         for (const [material, gs] of lotes) {
           let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
-          const p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), u = new Float32Array(nv * 2), d = new Uint32Array(ni); let a = 0, b = 0;
+          const p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), u = new Float32Array(nv * 2), t = new Float32Array(nv * 4), d = new Uint32Array(ni); let a = 0, b = 0;
           for (const g of gs) {
-            p.set(g.attributes.position.array, a * 3); n.set(g.attributes.normal.array, a * 3); u.set(g.attributes.uv.array, a * 2);
+            p.set(g.attributes.position.array, a * 3); n.set(g.attributes.normal.array, a * 3); u.set(g.attributes.uv.array, a * 2); t.set(g.attributes.tangent.array, a * 4);
             const c = g.index ? g.index.count : g.attributes.position.count; for (let i = 0; i < c; i++) d[b + i] = a + (g.index ? g.index.array[i] : i);
             a += g.attributes.position.count; b += c;
           }
-          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.setIndex(new THREE.BufferAttribute(d, 1));
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.setAttribute('tangent', new THREE.BufferAttribute(t, 4)); g.setIndex(new THREE.BufferAttribute(d, 1));
           const malha = new THREE.Mesh(g, material); malha.castShadow = malha.receiveShadow = !material.isMeshBasicMaterial; grupo.add(malha);
         }
         lotes.clear(); return grupo;
