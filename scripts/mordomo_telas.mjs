@@ -1,7 +1,7 @@
 // Teste de tela do mordomo da demonstração do app (a seção "A casa viva" do Início; DEC-239, DEC-242), no Chromium:
 //   node scripts/mordomo_telas.mjs   (precisa do Playwright: npm install --no-save playwright)
 // O que confere:
-//   - com o endereço do workflow 98 vazio (o assets/chat/chat.js como está), o mordomo responde pelo intérprete local,
+//   - com o endereço do workflow 98 vazio (trocado no chat.js que o navegador recebe), o mordomo responde pelo intérprete local,
 //     como antes, e nada é pedido ao n8n;
 //   - com o endereço preenchido (só no teste, trocado no chat.js que o navegador recebe) e um servidor falso no lugar
 //     do 98: o pedido vai com o cabeçalho x-avx-origem, o modo "mordomo", a versão da Política do chat.js e o retrato
@@ -62,9 +62,11 @@ async function abrir(endereco, responder) {
   page.on('pageerror', e => erros.push(e.message));
   // Nada sai para a internet no teste: o Google e o resto caem aqui
   await page.route(u => !u.href.startsWith(BASE) && !u.href.startsWith(N8N), r => r.abort());
-  if (endereco) await page.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace("const ENDERECO = '';", `const ENDERECO = '${endereco}';`) }));
+  await page.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace(/const ENDERECO = '[^']*';/, `const ENDERECO = '${endereco}';`) }));
   await page.route(N8N + '/**', async r => {
     const q = r.request();
+    // A pergunta do chat, se a conversa está no ar (DEC-249), fica fora da conta dos pedidos do mordomo
+    if (JSON.parse(q.postData() || '{}').modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"codigo":"ligado"}' });
     pedidos.push({ url: q.url(), cab: q.headers(), corpo: JSON.parse(q.postData() || '{}') });
     const resposta = responder ? responder(pedidos[pedidos.length - 1], pedidos.length) : { status: 404, corpo: {} };
     if (resposta === 'sem-rede') return r.abort('internetdisconnected');
@@ -162,6 +164,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   const antes = falhas;
   const ID = '7d2e4a10-5b3c-4f6e-8a90-abcdef012345';
   const t = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: p.corpo.modo === 'maria' ? 'Olá, é para uma casa pronta?' : 'Pronto.', acoes: [] } }));
+  await t.page.waitForSelector('#chat-entrada', { state: 'attached' });
   const peloChat = async texto => {
     const n = await t.page.locator('.chat-msg--maria').count();
     await t.page.evaluate(x => { const e = document.getElementById('chat-entrada'); e.value = x; e.closest('form').requestSubmit(); }, texto);
@@ -181,6 +184,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (g.velha) falha('conversa única: ainda existe a chave avxMordomo');
   // Na ordem contrária: o mordomo abre a conversa e o chat segue nela
   const t2 = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: 'Certo.', acoes: [] } }));
+  await t2.page.waitForSelector('#chat-entrada', { state: 'attached' });
   await t2.falar('apaga a sala');
   await t2.page.evaluate(() => { const e = document.getElementById('chat-entrada'); e.value = 'E quanto custa?'; e.closest('form').requestSubmit(); });
   await t2.page.waitForFunction(() => document.querySelectorAll('.chat-msg--maria').length >= 2, null, { timeout: 25000 });
@@ -188,6 +192,17 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (t.erros.length || t2.erros.length) falha('conversa única: erro na página: ' + [...t.erros, ...t2.erros].join(' | '));
   if (falhas === antes) ok('conversa única: o chat e o mordomo levam o mesmo id, nos dois sentidos, numa chave só da aba');
   await t.ctx.close(); await t2.ctx.close();
+}
+
+// ---------- 4.1 No máximo 10 ações por pedido: da 11ª em diante, a casa não muda ----------
+{
+  const antes = falhas;
+  const t = await abrir(FALSO, () => ({ status: 200, corpo: { fala: 'Feito.', acoes: [...Array.from({ length: 10 }, (_, i) => ({ tipo: 'luz', comodo: 'living', valor: 21 + i })), { tipo: 'luz', comodo: 'living', valor: 77 }, { tipo: 'cortina', comodo: 'living', valor: 13 }] } }));
+  await t.falar('mexe em tudo');
+  const s = await t.sala('living');
+  if (s.luz !== 30 || s.cortina === 13) falha(`ações: passou de 10 (luz ${s.luz}, cortina ${s.cortina})`);
+  if (falhas === antes) ok('ações: 12 pedidas, só as 10 primeiras mudam a casa');
+  await t.ctx.close();
 }
 
 // ---------- 5. O volume da música: o número do 98 e o intérprete local (DEC-243) ----------

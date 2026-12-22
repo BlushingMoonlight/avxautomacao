@@ -25,10 +25,11 @@
     width: 26rem; max-height: 75vh;
     border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2);
   }
+  .chat-painel .chat-titulo { font-size: var(--letra-destaque); }
 }
 .chat-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaco-3); }
 .chat-topo .rotulo { margin: 0; }
-.chat-titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
+.chat-titulo { margin: 0; font-size: var(--letra-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
 
 .chat-lista {
   flex: 1 1 auto; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain;

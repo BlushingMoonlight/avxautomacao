@@ -197,6 +197,8 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/if \(!ENDERECO\) return;/.test(c)) erro(`${CHAT}: com o ENDERECO vazio, o chat para antes de desenhar ou chamar qualquer coisa ("if (!ENDERECO) return;")`);
     if (!c.includes(`const ORIGEM = '${ORIGEM}';`) || !c.includes(`'x-avx-origem': ORIGEM`)) erro(`${CHAT}: o envio precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(c)) erro(`${CHAT}: o texto entra só por textContent, nunca como HTML`);
+    // Fora do ar do lado da Maria, nada aparece (DEC-249): pergunta o estado e só monta com o "ligado".
+    if (!/pedir\(\{ modo: 'estado' \}/.test(c) || !/if \(s !== 200 \|\| r\.codigo !== 'ligado'\) return;/.test(c) || (c.match(/\bmontar\(\)/g) || []).length !== 2) erro(`${CHAT}: o atalho só aparece depois de a Maria dizer que a conversa está no ar ({ modo: 'estado' } e a resposta "ligado"; DEC-249)`);
     if (!/const LIMITE = 500;/.test(c)) erro(`${CHAT}: a mensagem tem até 500 letras (const LIMITE = 500;), como o workflow 98 aceita`);
     if (!/modo: 'maria'/.test(c)) erro(`${CHAT}: a conversa do site vai no modo "maria"`);
     if (/wa\.me|api\.whatsapp|whatsapp|\btel:/i.test(c)) erro(`${CHAT}: WhatsApp ou telefone não pode aparecer no site; o canal é o formulário e a conversa`);

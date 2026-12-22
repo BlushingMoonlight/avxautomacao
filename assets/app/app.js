@@ -779,7 +779,7 @@ export function iniciarApp(raiz) {
     catch (e) { resposta = { fala: 'Não consegui responder agora. Tente de novo em instantes.', acoes: [] }; }
     digitando.remove();
     const feitos = [];
-    for (const bruta of (Array.isArray(resposta.acoes) ? resposta.acoes.slice(0, 8) : [])) {
+    for (const bruta of (Array.isArray(resposta.acoes) ? resposta.acoes.slice(0, 10) : [])) {
       const a = validarAcao(bruta);
       if (a) feitos.push(aplicarAcao(a, 'mordomo'));
     }

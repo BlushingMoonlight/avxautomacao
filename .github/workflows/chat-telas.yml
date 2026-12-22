@@ -1,0 +1,67 @@
+name: Telas da conversa
+
+# O teste de tela da conversa com a Maria (scripts/chat_telas.mjs, DEC-249) e do mordomo da demonstração
+# (scripts/mordomo_telas.mjs, DEC-242), no Chromium, com um servidor falso no lugar do workflow 98: nada sai para fora.
+# Roda só quando o PR mexe na conversa, no app da demonstração ou nos próprios scripts (ADR 0016, item 2), e só depois
+# de a conferência leve passar (item 3). As capturas (390, 820 e 1440 px) ficam no artefato "telas-conversa", por 7 dias.
+on:
+  pull_request:
+    paths:
+      - 'assets/chat/**'
+      - 'assets/app/**'
+      - 'scripts/chat_telas.mjs'
+      - 'scripts/mordomo_telas.mjs'
+      - '.github/workflows/chat-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
+concurrency:
+  group: chat-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/verificar_site.mjs
+      - run: node scripts/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-conversa-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/chat_telas.mjs --saida=telas-conversa
+      - run: node scripts/mordomo_telas.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-conversa
+          path: telas-conversa/
+          retention-days: 7
