@@ -64,7 +64,9 @@ if (lugares.length) {
   const perto = new IntersectionObserver((entradas) => {
     if (!entradas.some((e) => e.isIntersecting)) return;
     perto.disconnect();
-    carregarMotor().then((m) => lugares.forEach((l) => ligarCategoria(m, l))).catch((erro) => console.warn('3D indisponível:', erro.message));
+    carregarMotor().then(async (m) => { // um por vez, com a página livre entre eles
+      for (const l of lugares) { ligarCategoria(m, l); await new Promise((ok) => setTimeout(ok, 30)); }
+    }).catch((erro) => console.warn('3D indisponível:', erro.message));
   }, { rootMargin: '200px' });
   perto.observe(secao);
 }
@@ -119,7 +121,7 @@ async function abrir(mini) {
   try {
     const m = await carregarMotor();
     if (aberta !== mini) return;
-    mini._v = m.visor(mini, mini.dataset.avx3d, { giroSozinho: true, dist: 3.9, aoSair: () => fechar(mini) });
+    mini._v = m.visor(mini, mini.dataset.avx3d, { giroSozinho: true, aoSair: () => fechar(mini) });
     mini.setAttribute('aria-pressed', 'true');
     mini.setAttribute('aria-label', `${mini.dataset.nome} em 3D. Arraste para os lados ou use as setas para girar; toque de novo para voltar à imagem.`);
   } catch (erro) {

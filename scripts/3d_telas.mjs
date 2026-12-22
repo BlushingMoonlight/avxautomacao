@@ -96,7 +96,9 @@ for (const [nomeMotor, tipo] of motores) {
       await page.waitForTimeout(800);
       // o giro sozinho: com menos movimento, o quadro não muda sem toque
       const quadro = () => ilum.locator('canvas').evaluate(c => c.toDataURL().length + ':' + c.toDataURL().slice(-200));
-      const a = await quadro(); await page.waitForTimeout(600); const b = await quadro();
+      const a = await quadro(); let b = a;
+      // sem placa de vídeo, os aparelhos na tela se revezam (um por quadro): espera a vez deste, até 6 s
+      for (let t = 0; t < 10 && a === b; t++) { await page.waitForTimeout(600); b = await quadro(); if (reduzido) break; }
       if (reduzido && a !== b) falha(`${rot}: com menos movimento, o aparelho girou sozinho`);
       if (!reduzido && a === b) falha(`${rot}: o aparelho não gira (nem sozinho)`);
       await page.waitForTimeout(150);

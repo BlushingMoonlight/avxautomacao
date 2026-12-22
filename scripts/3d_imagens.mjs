@@ -19,9 +19,9 @@ import { criarMotor, APARELHOS } from '/assets/3d/motor.js';
 const m = await criarMotor();
 window.gerar = (id, px) => {
   const p = document.getElementById('p'); p.style.width = p.style.height = (px / Math.min(2, devicePixelRatio)) + 'px';
-  const v = m.visor(p, id, { gestos: false, dist: px > 200 ? 4.1 : 3.9 });
+  const v = m.visor(p, id, { gestos: false });
   m.desenharAgora(v);
-  const url = v.c2d.toDataURL('image/webp', px > 200 ? 0.74 : 0.78);
+  const url = v.c2d.toDataURL('image/webp', px > 200 ? 0.74 : 0.76);
   m.remover(v);
   return url;
 };

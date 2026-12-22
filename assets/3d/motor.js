@@ -15,71 +15,115 @@ export { APARELHOS };
 
 export async function criarMotor({ reduzido = () => false, fundo = null } = {}) {
   // A logo desenhada no canvas usa a Inter do site: espera a fonte para não sair na reserva.
-  try { await document.fonts.load('600 120px Inter'); } catch (e) { /* segue com a reserva */ }
+  try { await Promise.all([300, 400, 500, 600].map((p) => document.fonts.load(p + ' 120px Inter'))); } catch (e) { /* segue com a reserva */ }
   const M = criarModelos(THREE);
   const tela = document.createElement('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(1); // o motor conta em pixels do aparelho (até 2 por ponto)
   renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping; // guarda a cor da marca (o vermelho não vira laranja)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const densidade = () => Math.min(2, window.devicePixelRatio || 1);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; // só quando a forma muda
+  // até 2 pixels por ponto; no aparelho que não acompanha o giro (menos de 22 quadros por segundo), menos
+  let ritmo = 16, quadros = 0, lento = false;
+  const densidade = () => Math.min(lento ? 1.25 : 2, window.devicePixelRatio || 1);
 
-  /* O estúdio gerado no navegador: uma sala com painéis de luz, passada pelo PMREM. Reflexo de estúdio no vidro e no
-     metal sem baixar HDR (o mesmo do protótipo aprovado). */
+  /* O estúdio feito no navegador (sem baixar HDR): uma sala escura com caixas de luz de borda suave, passada pelo PMREM.
+     Duas tiras atrás recortam o contorno do fundo escuro, a caixa grande de cima desenha o reflexo no vidro e a da
+     frente preenche. O estúdio gira com a câmera, como num prato giratório: o aparelho fica bem iluminado de todo lado. */
   const ambiente = (() => {
-    const sala = new THREE.Scene(), caixa = new THREE.BoxGeometry();
-    const paredes = new THREE.Mesh(caixa, new THREE.MeshStandardMaterial({ side: THREE.BackSide, color: 0x161616, roughness: 1 }));
-    paredes.scale.set(12, 8, 12); paredes.position.y = 2; sala.add(paredes);
-    sala.add(new THREE.AmbientLight(0xffffff, 0.6));
-    const painel = (cor, forca, x, y, z, sx, sy, sz) => {
-      const m = new THREE.Mesh(caixa, new THREE.MeshBasicMaterial({ color: new THREE.Color(cor).multiplyScalar(forca) }));
-      m.position.set(x, y, z); m.scale.set(sx, sy, sz); sala.add(m);
+    const sala = new THREE.Scene(), plano = new THREE.PlaneGeometry(1, 1);
+    sala.background = new THREE.Color(0x0b0b0c);
+    const borda = (largura) => {
+      const n = 64, d = new Uint8Array(n * n * 4), f = (t) => { t = Math.min(1, t / largura); return t * t * (3 - 2 * t); };
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = (y + 0.5) / n, a = 255 * f(Math.min(u, 1 - u)) * f(Math.min(v, 1 - v)), i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = a; d[i + 3] = 255; }
+      const t = new THREE.DataTexture(d, n, n); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
     };
-    painel(0xffffff, 18, 0, 5.8, 0, 7, 0.1, 5);
-    painel(0xfff1e0, 12, -5.8, 2.2, 1, 0.1, 4, 6);
-    painel(0xffffff, 7, 5.8, 1.6, -1, 0.1, 3, 5);
-    painel(0xffe6cc, 14, 0, 3.4, 5.8, 8, 1.2, 0.1);
-    painel(0xffffff, 5, 0, 1.2, -5.8, 5, 2.5, 0.1);
+    const suave = borda(0.34), nitida = borda(0.14);
+    const caixa = (cor, forca, x, y, z, w, h, giro = 0, map = suave) => {
+      const m = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map, color: new THREE.Color(cor).multiplyScalar(forca), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+      m.position.set(x, y, z); m.scale.set(w, h, 1); m.lookAt(0, 0, 0); m.rotateZ(giro); sala.add(m);
+    };
+    caixa(0xffffff, 9, 0, 6, 0.6, 7, 4.5);        // o teto de luz
+    caixa(0xffffff, 26, -5.4, 1.8, -3.6, 1.3, 7); // as tiras de recorte, atrás
+    caixa(0xffffff, 26, 5.4, 1.8, -3.6, 1.3, 7);
+    caixa(0xfff3e4, 10, -5.6, 2.2, 3.4, 2.4, 5);  // a lateral quente
+    caixa(0xeaf1ff, 4, 6, 1, 2.6, 2.2, 5);        // o preenchimento frio
+    caixa(0xf4f6ff, 0.8, -5.3, 1.3, 4, 4.4, 9, -0.42, nitida); // a janela que corta o vidro da frente em diagonal
+    caixa(0xffffff, 0.9, 2, -0.5, 7, 9, 5);       // a frente
+    caixa(0xf4f7ff, 1.1, 1.2, 3.6, -6, 6, 3.4, 0.2); // o fundo alto: o degradê no vidro deitado
+    caixa(0xffffff, 0.8, 0, -5, 0, 8, 8);         // o rebote do piso
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromScene(sala, 0.035).texture;
-    pmrem.dispose(); caixa.dispose();
+    const env = pmrem.fromScene(sala, 0.008).texture;
+    pmrem.dispose(); plano.dispose(); suave.dispose(); nitida.dispose();
     return env;
   })();
 
-  // A sombra de contato falsa (um plano com gradiente), igual para todos.
-  const sombraMat = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,0.65)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-    return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false });
-  })();
+  /* O piso: a sombra de contato do próprio aparelho (a silhueta vista de baixo, mais forte onde ele encosta, borrada em
+     dois passos), sobre a luz suave que o palco da página já tem. */
+  const TAM = 256, LADO = 3.2;
+  const cheio = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); cheio.frustumCulled = false;
+  const cenaCheia = new THREE.Scene(); cenaCheia.add(cheio);
+  const camCheia = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const alvoNovo = () => new THREE.WebGLRenderTarget(TAM, TAM, { depthBuffer: true });
+  const auxiliar = alvoNovo();
+  const VERT = 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const altura = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: 'varying float a; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); a = -p.z; gl_Position = projectionMatrix * p; }',
+    fragmentShader: 'varying float a; void main(){ gl_FragColor = vec4(vec3(exp(-a * 3.2)), 1.0); }' });
+  const borrao = new THREE.ShaderMaterial({ depthTest: false, uniforms: { t: { value: null }, d: { value: new THREE.Vector2() } }, vertexShader: VERT,
+    fragmentShader: 'varying vec2 u; uniform sampler2D t; uniform vec2 d; void main(){ float s = 0.0, k = 0.0; for (int i = -8; i <= 8; i++) { float w = exp(-float(i * i) / 24.0); s += w * texture2D(t, u + d * float(i)).r; k += w; } gl_FragColor = vec4(vec3(s / k), 1.0); }' });
+  const pisoMat = (tex) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, premultipliedAlpha: true, uniforms: { t: { value: tex } }, vertexShader: VERT,
+    fragmentShader: 'varying vec2 u; uniform sampler2D t; void main(){ gl_FragColor = vec4(vec3(0.0), min(1.0, texture2D(t, u).r * 1.3) * smoothstep(1.0, 0.55, length(u - 0.5) * 2.0) * 0.85); }' });
+  function sombrear(c) { // refaz a sombra de contato; o piso sai da cena enquanto isso
+    const antes = renderer.getClearColor(new THREE.Color()), alfa = renderer.getClearAlpha();
+    c.piso.visible = false; c.cena.overrideMaterial = altura; renderer.setClearColor(0x000000, 1); renderer.setScissorTest(false);
+    renderer.setRenderTarget(c.alvo); renderer.clear(); renderer.render(c.cena, c.debaixo);
+    c.cena.overrideMaterial = null; cheio.material = borrao;
+    for (const e of [1.5, 0.7]) {
+      borrao.uniforms.t.value = c.alvo.texture; borrao.uniforms.d.value.set(e / TAM, 0); renderer.setRenderTarget(auxiliar); renderer.render(cenaCheia, camCheia);
+      borrao.uniforms.t.value = auxiliar.texture; borrao.uniforms.d.value.set(0, e / TAM); renderer.setRenderTarget(c.alvo); renderer.render(cenaCheia, camCheia);
+    }
+    renderer.setRenderTarget(null); renderer.setClearColor(antes, alfa); c.piso.visible = true;
+  }
 
-  // A cena de um aparelho: o modelo normalizado (cabe numa esfera de raio 1), a luz de recorte quente e a sombra.
+  // A cena de um aparelho: o modelo normalizado (cabe numa esfera de raio 1), as luzes e o piso.
   function montarCena(id) {
     const a = APARELHOS[id]; if (!a) throw new Error('Aparelho sem modelo: ' + id);
     const m = M.criar(a.familia, a.params || {});
-    if (m.explodir) m.explodir(0);
     const caixa = new THREE.Box3().setFromObject(m.grupo);
-    const esfera = caixa.getBoundingSphere(new THREE.Sphere());
-    const escala = 1 / esfera.radius;
-    const pivo = new THREE.Group();
-    m.grupo.position.copy(esfera.center).multiplyScalar(-1);
+    const centro = caixa.getCenter(new THREE.Vector3()), p = new THREE.Vector3(); let raio = 0;
+    m.grupo.updateMatrixWorld(true);
+    m.grupo.traverse((o) => { if (o.isMesh && !o.userData.proprio) { const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i += 3) raio = Math.max(raio, p.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld).distanceToSquared(centro)); } });
+    const escala = 1 / Math.sqrt(raio), pivo = new THREE.Group();
+    m.grupo.position.copy(centro).multiplyScalar(-1);
     pivo.add(m.grupo); pivo.scale.setScalar(escala);
-    const cena = new THREE.Scene();
-    cena.environment = ambiente; cena.environmentIntensity = 1.35;
-    cena.add(pivo);
-    const recorte = new THREE.DirectionalLight(0xffd9b0, 1.6); recorte.position.set(-3, 2, -4); cena.add(recorte);
-    const chave = new THREE.DirectionalLight(0xffffff, 0.5); chave.position.set(3, 4, 3); cena.add(chave);
-    if (!m.teto) { // o que fica no teto não tem sombra no chão
-      const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), sombraMat);
-      sombra.rotation.x = -Math.PI / 2; sombra.position.y = (caixa.min.y - esfera.center.y) * escala - 0.02; sombra.renderOrder = -1;
-      cena.add(sombra);
+    const cena = new THREE.Scene(); cena.environment = ambiente; cena.environmentIntensity = 1; cena.add(pivo);
+    // a luz principal, do alto, dá a sombra própria das peças; as duas de trás acompanham a câmera e recortam a borda
+    const chave = new THREE.DirectionalLight(0xfff4e6, 1.5); chave.position.set(...(m.teto ? [-1.6, -2.2, 3] : [-1.5, 3.4, 2.4])); chave.castShadow = true;
+    chave.shadow.mapSize.set(1024, 1024); Object.assign(chave.shadow.camera, { left: -1.05, right: 1.05, top: 1.05, bottom: -1.05, near: 1, far: 7 }); chave.shadow.bias = -0.0006; chave.shadow.normalBias = 0.006; chave.shadow.radius = 3;
+    cena.add(chave);
+    const recorte = new THREE.Group();
+    for (const [x, y, z, f, cor] of [[-3, 1.4, -2.6, 2.4, 0xffe9d2], [3, 1.8, -2.4, 1.8, 0xe8f0ff]]) { const l = new THREE.DirectionalLight(cor, f); l.position.set(x, y, z); recorte.add(l, l.target); }
+    cena.add(recorte);
+    // a distância em que o aparelho enche o quadro sem cortar, em qualquer ponto do giro (a câmera abre 30 graus)
+    const { phi } = m.vista, folga = 0.9 * Math.tan(Math.PI / 12); let longe = 0;
+    m.grupo.traverse((o) => { if (!o.isMesh || o.userData.proprio) return; const q = o.geometry.attributes.position, passo = Math.max(1, q.count >> 9);
+      for (let i = 0; i < q.count; i += passo) { p.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld).sub(centro).multiplyScalar(escala);
+        const rh = Math.hypot(p.x, p.z), a0 = Math.atan2(p.x, p.z);
+        for (let k = 0; k < 24; k++) { const a = a0 + k * Math.PI / 12, x = rh * Math.sin(a), z = rh * Math.cos(a), frente = p.y * Math.cos(phi) + z * Math.sin(phi), alto = p.y * Math.sin(phi) - z * Math.cos(phi); longe = Math.max(longe, Math.max(Math.abs(x), Math.abs(alto)) / folga + frente); } } });
+    const c = { cena, modelo: m, recorte, suja: true, cabe: longe };
+    if (!m.teto) { // o que fica no teto não tem piso
+      const y = (caixa.min.y - centro.y) * escala - 0.004;
+      c.alvo = alvoNovo(); c.piso = new THREE.Mesh(new THREE.PlaneGeometry(LADO, LADO), pisoMat(c.alvo.texture)); c.piso.rotation.x = -Math.PI / 2; c.piso.position.y = y; c.piso.renderOrder = -1; cena.add(c.piso);
+      c.debaixo = new THREE.OrthographicCamera(-LADO / 2, LADO / 2, LADO / 2, -LADO / 2, 0, 3); c.debaixo.position.y = y; c.debaixo.up.set(0, 0, 1); c.debaixo.lookAt(0, y + 1, 0); c.debaixo.updateMatrixWorld();
     }
-    return { cena, modelo: m };
+    return c;
   }
-  const liberar = (cena) => cena.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); // os materiais ficam (divididos)
+  // As texturas e os materiais próprios de cada modelo (as gravações, o piso, a sombra) saem com ele; os da linha ficam.
+  const liberar = (v) => {
+    v.cena.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.userData.proprio) { o.material.map?.dispose(); o.material.dispose(); } } if (o.isDirectionalLight) o.shadow.map?.dispose(); });
+    if (v.piso) { v.piso.material.dispose(); v.alvo.dispose(); }
+  };
 
   /* ---------- os visores ---------- */
   const visores = new Set();
@@ -88,39 +132,38 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     pedir();
   }, { rootMargin: '100px' });
 
-  /* Um visor desenha um aparelho dentro de um elemento da página (o "palco", que já tem a imagem fixa do mesmo
+  /* dist: 1 enche o quadro; maior, afasta. Um visor desenha um aparelho dentro de um elemento da página (o "palco", que já tem a imagem fixa do mesmo
      ângulo). opcoes: giroSozinho (gira devagar enquanto ninguém mexe, nunca com menos movimento), dist. */
   function visor(palco, id, opcoes = {}) {
-    const { cena, modelo } = montarCena(id);
+    const c = montarCena(id), { modelo } = c;
     const c2d = document.createElement('canvas'); c2d.setAttribute('aria-hidden', 'true'); c2d.className = 'avx3d__canvas';
     palco.appendChild(c2d);
-    const v = { palco, c2d, ctx: c2d.getContext('2d'), cena, modelo, id, camera: new THREE.PerspectiveCamera(30, 1, 0.1, 50),
-      theta: modelo.vista.theta, phi: modelo.vista.phi, dist: opcoes.dist || 4.1, distMin: 2.4, distMax: 6,
+    const v = { palco, c2d, ctx: c2d.getContext('2d'), ...c, id, tempo: 0, camera: new THREE.PerspectiveCamera(30, 1, 0.1, 50),
+      theta: modelo.vista.theta, phi: modelo.vista.phi, dist: c.cabe * (opcoes.dist || 1), distMin: 2.2, distMax: 6,
       giroSozinho: !!opcoes.giroSozinho, ativo: false, visivel: true, sujo: true, aoSair: opcoes.aoSair || null };
     v.inicial = { theta: v.theta, phi: v.phi, dist: v.dist };
     visores.add(v); observar.observe(palco);
     if (opcoes.gestos !== false) ligarGestos(v);
-    pedir();
+    aprontar(v);
     return v;
   }
   function trocar(v, id) {
-    const { cena, modelo } = montarCena(id);
-    liberar(v.cena); Object.assign(v, { cena, modelo, id, sujo: true }); pedir();
+    liberar(v); Object.assign(v, { piso: null, alvo: null }, montarCena(id), { id, tempo: 0, sujo: true }); aprontar(v);
   }
   function remover(v) {
-    visores.delete(v); observar.unobserve(v.palco); liberar(v.cena); v.c2d.remove(); if (v.soltarGestos) v.soltarGestos();
+    visores.delete(v); observar.unobserve(v.palco); liberar(v); v.c2d.remove(); if (v.soltarGestos) v.soltarGestos();
     v.palco.classList.remove('avx3d--pronto');
   }
   const girar = (v, d) => { v.giroSozinho = false; v.theta += d; v.sujo = true; pedir(); };
   const aproximar = (v, f) => { v.dist = Math.min(v.distMax, Math.max(v.distMin, v.dist * f)); v.sujo = true; pedir(); };
   const inclinar = (v, d) => { v.phi = Math.min(2.6, Math.max(0.35, v.phi + d)); v.sujo = true; pedir(); };
-  const voltarAoInicio = (v) => { Object.assign(v, v.inicial); v.sujo = true; pedir(); };
+  const voltarAoInicio = (v) => { Object.assign(v, v.inicial, { tempo: 0 }); v.modelo.agir?.(0); if (v.modelo.mexe) v.suja = true; v.sujo = true; pedir(); };
   /* A central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2): p = 0 em peças, 1 montada. A câmera recua e
      gira um pouco enquanto as peças estão soltas, para caber tudo, e volta ao ângulo da imagem fixa quando monta. */
   const montar = (v, p) => {
     if (!v.modelo.explodir) return false;
     const solta = 1 - Math.min(1, Math.max(0, p));
-    v.modelo.explodir(solta);
+    v.modelo.explodir(solta); v.suja = true;
     v.theta = v.inicial.theta + solta * 0.9; v.dist = v.inicial.dist + solta * 1.6;
     v.sujo = true; pedir(); return true;
   };
@@ -184,6 +227,10 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     const s = Math.sin(v.phi);
     v.camera.position.set(v.dist * s * Math.sin(v.theta), v.dist * Math.cos(v.phi), v.dist * s * Math.cos(v.theta));
     v.camera.lookAt(0, 0, 0);
+    // o estúdio e as luzes de recorte acompanham o giro da câmera
+    const giro = v.theta - v.modelo.vista.theta; v.cena.environmentRotation.y = giro; v.recorte.rotation.y = giro;
+    if (v.suja) { if (v.piso) sombrear(v); renderer.shadowMap.needsUpdate = true; v.suja = false; }
+    renderer.toneMappingExposure = r.width < 120 ? 1.7 : 1; // na miniatura do simulador, mais claro, para a forma se ler
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
     renderer.clear();
@@ -192,19 +239,41 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     v.ctx.clearRect(0, 0, w, h);
     if (fundo) { v.ctx.fillStyle = fundo; v.ctx.fillRect(0, 0, w, h); }
     v.ctx.drawImage(tela, 0, tela.height - h, w, h, 0, 0, w, h);
-    v.sujo = false;
+    v.sujo = false; v.desenhado = true; // o primeiro quadro sai mesmo fora da tela: ao rolar, já é o 3D
     v.palco.classList.add('avx3d--pronto');
     return true;
   }
+  // Um aparelho por vez, na roda, até encher o tempo do quadro: com vários na tela, a página continua respondendo ao
+  // toque. Na máquina lenta (sem placa de vídeo), o próximo quadro espera o tanto que o último custou.
+  let vez = 0, ultimo = 0; // de quem é a vez e quando foi o último quadro
   function quadro() {
     pedido = false;
-    let animando = false;
-    for (const v of visores) {
-      if (!v.visivel) continue;
-      if (v.giroSozinho && !reduzido()) { v.theta += 0.004; v.sujo = true; animando = true; }
+    const prontos = [...visores].filter((v) => v.pronta), lista = prontos.filter((v) => v.visivel);
+    // o que está fora da tela faz só o primeiro quadro, e só depois de todos os da tela terem o deles
+    if (lista.every((v) => v.desenhado)) { const fora = prontos.find((v) => !v.visivel && !v.desenhado); if (fora) lista.push(fora); }
+    const inicio = performance.now(); let falta = false;
+    for (let i = 0; i < lista.length; i++) {
+      const v = lista[(vez + i) % lista.length], agora = performance.now();
+      if (agora - inicio > 12) { vez = (vez + i) % lista.length; falta = true; break; }
+      if (v.visivel && v.giroSozinho && !reduzido()) {
+        // enquanto ninguém mexe: o giro devagar e, se houver, o que o aparelho faz (acende, abre, corre)
+        const dt = Math.min(0.1, (agora - (v.antes || agora)) / 1000); v.antes = agora;
+        v.theta += 0.24 * dt; v.tempo += dt; if (v.modelo.agir) { v.modelo.agir(v.tempo); if (v.modelo.mexe) v.suja = true; }
+        v.sujo = true; falta = true;
+      }
       if (v.sujo) desenharVisor(v);
     }
-    if (animando) pedir();
+    if (prontos.some((v) => !v.desenhado)) falta = true;
+    const custo = performance.now() - inicio;
+    if (falta) { const d = inicio - ultimo; if (d < 1000) { ritmo += (d - ritmo) * 0.12; if (!lento && ++quadros > 12 && ritmo > 45) lento = true; } } ultimo = inicio;
+    if (falta) { if (custo > 40) { pedido = true; setTimeout(() => { pedido = false; pedir(); }, custo / 2); } else pedir(); }
+  }
+  // Prepara os programas da placa de vídeo sem travar a página; até lá, fica a imagem fixa.
+  function aprontar(v) {
+    const { cena } = v; v.pronta = false; renderer.compile(cena, v.camera);
+    const programas = [...renderer.info.programs]; // só os dele: não espera os dos aparelhos que vierem depois
+    const ver = () => { if (v.cena !== cena || !visores.has(v) || perdido) return; if (programas.every((p) => p.isReady())) { v.pronta = true; pedir(); } else setTimeout(ver, 20); };
+    ver();
   }
   addEventListener('resize', () => { for (const v of visores) v.sujo = true; pedir(); });
   tela.addEventListener('webglcontextlost', (e) => {
