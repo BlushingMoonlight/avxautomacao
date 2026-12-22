@@ -107,6 +107,10 @@ flowchart TD
   da lista fechada da casa de demonstração mudam a casa (luz, cortina, ar, música e cena); o resto é ignorado. Na
   música, o número que volta é o volume: a música fica tocando nele, e o 0 para (DEC-243). O intérprete da página
   também entende o volume ("volume 70 na sala", "volume da sala em 40", "abaixa a música").
+- **Quem responde, dito ali (DEC-251):** com a Maria no ar, uma linha junto do campo diz que quem responde é uma assistente
+  virtual (IA) e leva à Política. O site sabe disso pela mesma consulta da conversa (DEC-249); sem essa resposta, a linha não
+  aparece e nada do que a pessoa escreve sai da página. O contato escrito ali vale como no atalho da conversa: vai à
+  equipe, e a Maria confirma. Se for a própria página que responde, ela indica o formulário.
 - **Uma conversa só (DEC-243):** o mordomo e o atalho da conversa do site são a mesma conversa, com o mesmo
   identificador, guardado só na aba: quem começa (o mordomo ou o atalho) abre a conversa, e o outro segue nela. Por
   isso, a pessoa que fala com os dois gasta uma conversa só do limite por pessoa.

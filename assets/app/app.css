@@ -124,6 +124,9 @@
 .app-avx__sugestoes::-webkit-scrollbar { display: none; }
 .app-avx .app-avx__sugestao { flex: none; text-transform: none; letter-spacing: var(--ls-texto); font-weight: var(--peso-medio); font-size: var(--letra-pequena); border-color: var(--linha); border-radius: var(--raio-total); }
 .app-avx__envio { display: flex; gap: var(--espaco-2); padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
+.app-avx__ia { margin: 0; padding: 0 var(--espaco-4) var(--espaco-3); }
+.app-avx__ia[hidden] { display: none; }
+.app-avx__ia a { color: var(--texto); text-underline-offset: .2em; }
 .app-avx__entrada {
   flex: 1; min-width: 0; min-height: var(--alvo); padding: 0 var(--espaco-4);
   border: var(--espessura-linha) solid var(--borda-controle); border-radius: var(--raio-1);

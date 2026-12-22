@@ -4,7 +4,7 @@
    (1 minuto da casa a cada segundo) e moradores inventados. A planta é ilustrativa. Vem do protótipo aprovado.
    Quem carrega: assets/app/carregar.js, só quando a seção chega perto da tela (o LCP não espera por isto).
    Peças isoladas: o mordomo (assets/app/mordomo.js), o vocabulário fechado das ações (validarAcao) e a rotina (ROTINA). */
-import { perguntarAoMordomo } from './mordomo.js';
+import { perguntarAoMordomo, mariaResponde } from './mordomo.js';
 
 export function iniciarApp(raiz) {
   'use strict';
@@ -158,6 +158,7 @@ export function iniciarApp(raiz) {
             <input class="app-avx__entrada" id="app-avx-pergunta" name="pergunta" type="text" maxlength="500" placeholder="Peça algo para a casa" enterkeyhint="send">
             <button class="botao" type="submit">Enviar</button>
           </form>
+          <p class="app-avx__nota app-avx__ia" data-ref="ia" hidden>Assistente virtual (IA). <a href="/privacidade.html#chat">Política de Privacidade</a></p>
         </div>
       </section>
     </div>
@@ -795,6 +796,9 @@ export function iniciarApp(raiz) {
       b.addEventListener('click', () => enviar(t));
       $('sugestoes').appendChild(b);
     }
+    // Só com a Maria no ar: fora do ar, quem responde é a própria página (DEC-251)
+    const aviso = () => { $('ia').hidden = !mariaResponde(); };
+    window.addEventListener('avx-maria', aviso); aviso();
     $('envio').addEventListener('submit', e => {
       e.preventDefault();
       const i = raiz.querySelector('#app-avx-pergunta');

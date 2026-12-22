@@ -35,6 +35,8 @@
   const estado = { conversa: typeof inicial.conversa === 'string' ? inicial.conversa : '', msgs: Array.isArray(inicial.msgs) ? inicial.msgs : [],
     fim: typeof inicial.fim === 'string' ? inicial.fim : '', desligado: !!inicial.desligado };
   if (estado.desligado) return;
+  // O mordomo da demonstração (assets/app/mordomo.js) confere de novo se responde pela Maria (DEC-251)
+  const avisar = () => window.dispatchEvent(new Event('avx-maria'));
   const daAba = () => { if (!estado.conversa) { const g = guardado(); if (typeof g.conversa === 'string') estado.conversa = g.conversa; } };
   const salvar = () => {
     try {
@@ -42,6 +44,7 @@
       const g = guardado();
       sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(g, { conversa: estado.conversa, msgs: estado.msgs, fim: estado.fim, desligado: estado.desligado })));
     } catch (e) {}
+    avisar();
   };
 
   // O estilo só entra quando a conversa está no ar (no montar)
@@ -219,7 +222,8 @@
       const { status: s, r } = await pedir({ modo: 'estado' }, 10000);
       if (s === 200 && r.codigo === 'desligado') { estado.desligado = true; salvar(); return; }
       if (s !== 200 || r.codigo !== 'ligado') return;
-      try { sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(guardado(), { noAr: true }))); } catch (e) {}
+      try { sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(guardado(), { noAr: true, mordomoNoAr: r.mordomo === true }))); } catch (e) {}
+      avisar();
     }
     montar();
   }
