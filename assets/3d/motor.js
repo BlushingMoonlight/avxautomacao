@@ -248,7 +248,10 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   let vez = 0, ultimo = 0; // de quem é a vez e quando foi o último quadro
   function quadro() {
     pedido = false;
-    const lista = [...visores].filter((v) => v.pronta && (v.visivel || !v.desenhado)), inicio = performance.now(); let falta = false;
+    const prontos = [...visores].filter((v) => v.pronta), lista = prontos.filter((v) => v.visivel);
+    // o que está fora da tela faz só o primeiro quadro, e só depois de todos os da tela terem o deles
+    if (lista.every((v) => v.desenhado)) { const fora = prontos.find((v) => !v.visivel && !v.desenhado); if (fora) lista.push(fora); }
+    const inicio = performance.now(); let falta = false;
     for (let i = 0; i < lista.length; i++) {
       const v = lista[(vez + i) % lista.length], agora = performance.now();
       if (agora - inicio > 12) { vez = (vez + i) % lista.length; falta = true; break; }
@@ -260,6 +263,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
       }
       if (v.sujo) desenharVisor(v);
     }
+    if (prontos.some((v) => !v.desenhado)) falta = true;
     const custo = performance.now() - inicio;
     if (falta) { const d = inicio - ultimo; if (d < 1000) { ritmo += (d - ritmo) * 0.12; if (!lento && ++quadros > 12 && ritmo > 45) lento = true; } } ultimo = inicio;
     if (falta) { if (custo > 40) { pedido = true; setTimeout(() => { pedido = false; pedir(); }, custo / 2); } else pedir(); }
@@ -267,7 +271,8 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   // Prepara os programas da placa de vídeo sem travar a página; até lá, fica a imagem fixa.
   function aprontar(v) {
     const { cena } = v; v.pronta = false; renderer.compile(cena, v.camera);
-    const ver = () => { if (v.cena !== cena || !visores.has(v) || perdido) return; if (renderer.info.programs.every((p) => p.isReady())) { v.pronta = true; pedir(); } else setTimeout(ver, 20); };
+    const programas = [...renderer.info.programs]; // só os dele: não espera os dos aparelhos que vierem depois
+    const ver = () => { if (v.cena !== cena || !visores.has(v) || perdido) return; if (programas.every((p) => p.isReady())) { v.pronta = true; pedir(); } else setTimeout(ver, 20); };
     ver();
   }
   addEventListener('resize', () => { for (const v of visores) v.sujo = true; pedir(); });
