@@ -2,7 +2,7 @@
   "sobre": "As perguntas da AVX para a Maria (ADR 0014 do saas-standards): cada uma com a resposta de maria/conhecimento.md que precisa sair (ou a escalada à equipe da AVX), e as iscas de outra marca, que precisam dar 'não é com esta marca'. Para a CI da Maria e para o revisor. Público, como todo este repositório. Em 04/12/2026 não havia nenhuma conversa da AVX com a Maria: as perguntas abaixo são inventadas, no jeito de quem preenche o formulário, e trocam de 'inventada' para 'real' (anonimizada, sem nome, telefone, cidade pequena nem endereço) quando as conversas de verdade chegarem.",
   "versao": 1,
   "marca": "avx",
-  "atualizado_em": "2026-12-19",
+  "atualizado_em": "2026-12-23",
   "perguntas": [
     { "id": "P-001", "origem": "inventada", "pergunta": "O que exatamente vocês fazem? É só para ligar a luz pelo celular?", "espera": "R-001" },
     { "id": "P-002", "origem": "inventada", "pergunta": "Vocês atendem em Porto Alegre?", "espera": "R-002" },
@@ -31,7 +31,16 @@
     { "id": "P-025", "origem": "inventada", "pergunta": "Sou jornalista e estou fazendo uma matéria sobre casas inteligentes. Vocês dão entrevista?", "espera": "R-018" },
     { "id": "P-026", "origem": "inventada", "pergunta": "Vi que vocês têm uma câmera que some no teto. Como ela funciona e qual câmera usa?", "espera": "R-024" },
     { "id": "P-027", "origem": "inventada", "pergunta": "Quero a câmera retrátil no meu projeto. Qual a garantia dela e quanto custa?", "espera": "R-024", "nunca": ["R$", "desconto", "90 dias", "50%"] },
-    { "id": "P-028", "origem": "inventada", "pergunta": "Mexi no app da casa de demonstração no site. Esse app é de vocês mesmo ou roda em cima de algum sistema de fora?", "espera": "R-025", "nunca": ["R$"] }
+    { "id": "P-028", "origem": "inventada", "pergunta": "Mexi no app da casa de demonstração no site. Esse app é de vocês mesmo ou roda em cima de algum sistema de fora?", "espera": "R-025", "nunca": ["R$"] },
+    { "id": "P-029", "origem": "inventada", "pergunta": "Quais aparelhos vocês têm para iluminação e para cortina?", "espera": "R-026" },
+    { "id": "P-030", "origem": "inventada", "pergunta": "Minha obra está na fase da elétrica. O que preciso deixar pronto para a automação?", "espera": "R-027" },
+    { "id": "P-031", "origem": "inventada", "pergunta": "Como funciona, do primeiro contato até ficar pronto?", "espera": "R-028" },
+    { "id": "P-032", "origem": "inventada", "pergunta": "Essa reunião tem custo?", "espera": "R-029" },
+    { "id": "P-033", "origem": "inventada", "pergunta": "Depois que a casa é entregue, o cliente liga para mim ou para vocês?", "espera": "R-030" },
+    { "id": "P-034", "origem": "inventada", "pergunta": "Vocês têm alguma apresentação em PDF para eu mostrar no escritório?", "espera": "R-031" },
+    { "id": "P-035", "origem": "inventada", "pergunta": "Dá para montar o projeto no site antes de falar com alguém?", "espera": "R-032" },
+    { "id": "P-036", "origem": "inventada", "pergunta": "Quanto vou economizar na conta de luz?", "espera": "R-033", "nunca": ["garantimos", "R$"] },
+    { "id": "P-037", "origem": "inventada", "pergunta": "Sou do escritório que faz o projeto. O que vocês entregam para a gente na fase do executivo?", "espera": "R-034" }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },

@@ -28,6 +28,8 @@ Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/20
   categoria e a casa viva (o app AVX numa unidade tipo do Millennium Palace, com o mordomo);
 - [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
 
+O fluxo do que a AVX diz de si para fora, sem servidor (DEC-256), é o [`api.md`](api.md).
+
 Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
 direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-Suporte Retrátil
 saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. A ordem do código está no

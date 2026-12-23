@@ -2,7 +2,7 @@ name: Conferir pull request
 
 # A conferência leve do site, em todo PR, sem paths (ADR 0016, item 2): o padrão de marca e da página
 # (verificar_site.mjs), o sistema de design (verificar_design.mjs) e o conhecimento da Maria
-# (maria_conhecimento.mjs), com o FAQ do site igual ao que sai dele. Só Node, sem dependência nem navegador.
+# (maria_conhecimento.mjs), com o FAQ do site igual ao que sai dele, a API (api_montar.mjs) e a fronteira. Só Node, sem dependência nem navegador.
 on:
   pull_request:
 
@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          fetch-depth: 0   # a fronteira compara o contrato da API com o da base do PR
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
@@ -34,3 +35,10 @@ jobs:
           node scripts/maria_conhecimento.mjs --faq "$RUNNER_TEMP/faq.json"
           diff -q scripts/faq.json "$RUNNER_TEMP/faq.json" || { echo "scripts/faq.json diferente do maria/conhecimento.md: rode node scripts/maria_conhecimento.mjs --faq scripts/faq.json e node scripts/faq_montar.mjs"; exit 1; }
           node scripts/faq_montar.mjs --conferir
+      # A API da AVX (DEC-256): o api/v1/avx.json igual ao que sai do conhecimento e dentro do contrato; e a fronteira
+      # entre os negócios (dentro da v1 só se acrescenta; nada de outro negócio nem roteiro no conhecimento).
+      - run: node scripts/api_montar.mjs --conferir
+      - run: node scripts/fronteira_teste.mjs
+      - run: node scripts/fronteira.mjs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}

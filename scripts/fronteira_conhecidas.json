@@ -1,0 +1,7 @@
+{
+  "_leia": "As violações da fronteira que já existiam quando o conferidor entrou (ADR 0026). Só diminui: tirou uma, rode node scripts/fronteira.mjs --gravar no mesmo PR.",
+  "conhecidas": [
+    {"regra":"outro-negocio","onde":"assets/guias.css","achado":"rxsync","vezes":1},
+    {"regra":"outro-negocio","onde":"guias/_fonte/LEIA-ME.md","achado":"rxsync","vezes":1}
+  ]
+}
