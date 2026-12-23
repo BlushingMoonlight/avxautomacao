@@ -4,7 +4,7 @@
 //   pelo nome (:::nome … :::). A pasta começa com "_" e fica fora da publicação (a Action "Material de vendas" copia o
 //   site sem ela): as fontes não viram página. O molde (topo, rodapé e as 10 peças) é o guias/_fonte/molde.html.
 // - gera guias/<endereço>/index.html de cada fonte e, com pelo menos um guia publicado, guias/index.html (a página Guias);
-// - atualiza o sitemap.xml (só os guias publicados, com a data de revisão) e o link "Guias" no rodapé do
+// - atualiza o sitemap.xml (só os guias publicados, com a data da revisão ou do atualizado-em, a mais nova) e o link "Guias" no rodapé do
 //   index.html (só com pelo menos um guia publicado);
 // - rascunho (rascunho: sim): a página é gerada com noindex e fica fora do sitemap, da página Guias e dos relacionados;
 // - nenhum JavaScript nos guias: o índice do celular e o menu usam <details>; a regra de segurança (CSP) do molde não
@@ -65,6 +65,10 @@ export function lerCabecalho(txt, arq) {
   if (path.basename(arq) !== cab.endereco + '.md') throw new Error(`${arq}: o arquivo precisa se chamar ${cab.endereco}.md (o endereço)`);
   if (!TEMAS[cab.tema]) throw new Error(`${arq}: tema "${cab.tema}" não existe (${Object.keys(TEMAS).join(', ')})`);
   for (const c of ['publicado-em', 'revisado-em']) if (!/^\d{4}-\d{2}-\d{2}$/.test(cab[c]) || isNaN(Date.parse(cab[c]))) throw new Error(`${arq}: ${c} no formato AAAA-MM-DD`);
+  // O título de busca (o <title>, DEC-261): opcional e com até 60 letras, porque o Google corta o resto; sem ele, vale o titulo.
+  if ((cab['titulo-busca'] || '').length > 60) throw new Error(`${arq}: titulo-busca com ${cab['titulo-busca'].length} letras; o limite é 60`);
+  // Quando a página mudou sem o texto ser revisado (título de busca, descrição): só a data do sitemap.
+  if (cab['atualizado-em'] && (!/^\d{4}-\d{2}-\d{2}$/.test(cab['atualizado-em']) || isNaN(Date.parse(cab['atualizado-em'])))) throw new Error(`${arq}: atualizado-em no formato AAAA-MM-DD`);
   if (cab['revisado-em'] < cab['publicado-em']) throw new Error(`${arq}: revisado-em antes de publicado-em`);
   if (!/^(sim|não|nao)$/.test(cab.rascunho)) throw new Error(`${arq}: rascunho: sim ou não`);
   for (const p of cab.perguntas) if (!p.pergunta || !p.resposta) throw new Error(`${arq}: toda pergunta precisa de "pergunta" e "resposta"`);
@@ -199,7 +203,7 @@ function paginaGuia(g, ctx) {
     CAMINHO_GUIAS: ctx.temPublicado ? '<a href="/guias/">Guias</a>' : 'Guias', TITULO: esc(cab.titulo), TEMA_NOME: esc(TEMAS[cab.tema][1]), FAIXA_RASCUNHO: cab.rascunho ? pecas['faixa-rascunho'] : '',
     INDICE: indice, PUBLICADO_ISO: cab['publicado-em'], PUBLICADO: data(cab['publicado-em']), REVISADO_ISO: cab['revisado-em'], REVISADO: data(cab['revisado-em']),
     CORPO: partes.join('\n'), RELACIONADOS: rel.length ? preencher(pecas.relacionados, { CARTOES: rel.map(cartao).join('') }) : '' });
-  return pagina(ctx, { TITULO_PAGINA: esc(textoPuro(cab.titulo)) + ' | Guias AVX', TITULO: esc(textoPuro(cab.titulo)), DESCRICAO: esc(textoPuro(cab.descricao)), ROBOTS: cab.rascunho ? 'noindex, nofollow' : 'index, follow',
+  return pagina(ctx, { TITULO_PAGINA: esc(cab['titulo-busca'] || textoPuro(cab.titulo) + ' | Guias AVX'), TITULO: esc(textoPuro(cab.titulo)), DESCRICAO: esc(textoPuro(cab.descricao)), ROBOTS: cab.rascunho ? 'noindex, nofollow' : 'index, follow',
     URL: url, OG_TIPO: 'article', DADOS: dados, CONTEUDO: conteudo });
 }
 const linksSite = ctx => ({ RODAPE_GUIAS: ctx.temPublicado ? '<li><a href="/guias/">Guias</a></li>' : '' });
@@ -228,8 +232,9 @@ export function sitemapCom(atual, lista) {
   const fora = atual.replace(/\r\n/g, '\n').replace(/  <url>\n    <loc>https:\/\/avxautomacao\.com\.br\/guias\/[\s\S]*?<\/url>\n/g, '');
   if (!lista.length) return fora;
   const url = (loc, mod, freq, pri) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${mod}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>\n`;
-  const maisNova = lista.map(g => g.cab['revisado-em']).sort().pop();
-  const novos = url(`${SITE}/guias/`, maisNova, 'weekly', '0.6') + lista.map(g => url(`${SITE}/guias/${g.cab.endereco}/`, g.cab['revisado-em'], 'monthly', '0.6')).join('');
+  const mudou = g => [g.cab['revisado-em'], g.cab['atualizado-em'] || ''].sort().pop();
+  const maisNova = lista.map(mudou).sort().pop();
+  const novos = url(`${SITE}/guias/`, maisNova, 'weekly', '0.6') + lista.map(g => url(`${SITE}/guias/${g.cab.endereco}/`, mudou(g), 'monthly', '0.6')).join('');
   return fora.replace('</urlset>', novos + '</urlset>');
 }
 // O link "Guias" no rodapé da página inicial (a coluna "Site" do site novo, DEC-234): só com pelo menos um guia

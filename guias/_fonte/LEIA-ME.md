@@ -12,12 +12,15 @@ copia o site sem ela): nada daqui vira página, nem este arquivo. As páginas s�
 ```
 ---
 titulo: Título, com a pergunta que a pessoa faz ao Google ou ao assistente de IA
-descricao: Uma frase para o Google e para a prévia do link
+titulo-busca: (opcional) o título que o Google mostra, com a busca no começo, "| AVX" no fim e até 60 letras
+                                    (o titulo continua no alto da página e na prévia do link; DEC-261)
+descricao: Uma frase para o Google e para a prévia do link, com até uns 155 caracteres
 endereco: o-endereco-do-guia        (vira /guias/o-endereco-do-guia/; depois de publicado, nunca muda)
 tema: casa | arquitetos | tecnologia
 pesquisa-alvo: o que a pessoa pergunta
 publicado-em: AAAA-MM-DD
 revisado-em: AAAA-MM-DD             (troque a cada revisão; com mais de 6 meses, o verificar avisa)
+atualizado-em: AAAA-MM-DD           (opcional: a página mudou sem o texto ser revisado; vale só para o sitemap)
 rascunho: sim | não                 (sim: página com noindex, fora do sitemap, da página Guias e dos relacionados)
 relacionados: outro-guia, mais-um   (viram os cartões de "Leia também")
 perguntas:

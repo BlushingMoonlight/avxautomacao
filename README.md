@@ -24,6 +24,7 @@ entra na `main` vai ao ar em 1 ou 2 minutos. O material de vendas em PDF é gera
 | `api/v1/avx.json` | a API pública da AVX, só leitura: as respostas oficiais, geradas de `maria/`; o contrato está em `docs/api/` |
 | `docs/` | o fluxo do site, o contrato da API e o plano das mudanças de página |
 | `DECISOES.md` | resumo das decisões que as páginas e os scripts citam |
+| `<chave>.txt` na raiz | a chave pública do IndexNow, o aviso de página mudada aos buscadores (`scripts/indexnow.mjs`) |
 | `scripts/` | os verificadores e os geradores (veja abaixo) |
 
 ## Como rodar os verificadores

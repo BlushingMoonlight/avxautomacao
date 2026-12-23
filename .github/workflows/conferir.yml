@@ -39,6 +39,8 @@ jobs:
       # entre os negócios (dentro da v1 só se acrescenta; nada de outro negócio nem roteiro no conhecimento).
       - run: node scripts/api_montar.mjs --conferir
       - run: node scripts/fronteira_teste.mjs
+      # O aviso aos buscadores (DEC-262), com um servidor falso: nunca chama o de verdade.
+      - run: node scripts/indexnow_teste.mjs
       - run: node scripts/fronteira.mjs
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

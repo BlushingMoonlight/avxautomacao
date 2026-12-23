@@ -1,11 +1,13 @@
 ---
 titulo: Como escolher uma empresa de automação residencial: o que perguntar antes de contratar
-descricao: As perguntas que separam um bom fornecedor de automação: padrão aberto ou sistema fechado, o que para sem internet, garantia por escrito, responsável técnico, equipe pela NR-10, documentação e dados da casa.
+titulo-busca: Como escolher empresa de automação residencial | AVX
+descricao: O que perguntar antes de contratar: padrão aberto ou fechado, o que para sem internet, garantia por escrito, responsável técnico e dados da casa.
 endereco: como-escolher-empresa-de-automacao
 tema: casa
 pesquisa-alvo: como escolher empresa de automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-07
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: o-que-e-automacao-residencial, casa-que-funciona-sem-internet, automacao-no-projeto-de-arquitetura
 perguntas:

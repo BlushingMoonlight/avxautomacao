@@ -1,11 +1,13 @@
 ---
 titulo: A infraestrutura elétrica e de rede que a automação residencial pede
-descricao: O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10, qual norma vale para o cabeamento da casa, Cat6 ou Cat6A e o Wi-Fi certo para a automação.
+titulo-busca: Infraestrutura elétrica para automação residencial | AVX
+descricao: O que a NBR 5410 pede de DR e DPS, quem pode mexer na instalação pela NR-10 e o cabeamento (Cat6 ou Cat6A) e o Wi-Fi que a automação pede.
 endereco: infraestrutura-eletrica-e-rede
 tema: arquitetos
 pesquisa-alvo: infraestrutura elétrica e de rede para automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: automacao-no-projeto-de-arquitetura, matter-thread-zigbee-wifi, casa-que-funciona-sem-internet
 perguntas:

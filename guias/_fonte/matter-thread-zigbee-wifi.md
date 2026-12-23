@@ -1,13 +1,15 @@
 ---
 titulo: Matter, Thread, Zigbee, Z-Wave e Wi-Fi: o que muda para a sua casa
-descricao: As redes e os padrões da casa inteligente explicados sem jargão: para que serve cada um, o que é o Matter, por que o selo da Anatel importa e o que perguntar antes de comprar.
+titulo-busca: Matter, Thread, Zigbee, Z-Wave e Wi-Fi: diferenças | AVX
+descricao: A diferença entre Matter, Thread, Zigbee, Z-Wave e Wi-Fi, sem jargão: para que serve cada um, por que importa o selo da Anatel e o que perguntar.
 endereco: matter-thread-zigbee-wifi
 tema: tecnologia
 pesquisa-alvo: diferença entre Matter, Thread, Zigbee e Wi-Fi
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
-relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra
+relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra, como-escolher-empresa-de-automacao
 perguntas:
   - pergunta: O que é Matter na casa inteligente?
     resposta: É um padrão aberto, da Connectivity Standards Alliance, para os aparelhos de marcas diferentes conversarem entre si dentro da casa. Funciona pela rede Ethernet, Wi-Fi e Thread, e um mesmo aparelho pode ser usado por vários aplicativos.

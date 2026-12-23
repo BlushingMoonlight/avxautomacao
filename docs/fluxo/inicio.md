@@ -156,6 +156,13 @@ flowchart TD
 - **O que o site nunca diz:** o nome da plataforma de automação por trás do app. É sempre "o app AVX".
 - O app e o mordomo aparecem só como a demonstração do que o cliente AVX usa, sem mensalidade (DEC-224, DEC-228).
 
+## 8. Perguntas frequentes: a linha do fim (DEC-261)
+
+Depois da última pergunta, a linha que já existia ("Outra pergunta?", com o formulário e o e-mail) leva também a três
+guias, para quem ainda está decidindo: o que é automação residencial, automação sem obra e como escolher a empresa. São
+links no texto, sem botão nem cartão: não é uma segunda chamada. Toques: **1** até o guia, e dele o "Pedir proposta" já
+leva ao formulário.
+
 ## Os toques, do Início ao pedido
 
 Continuam **5** do Início até o pedido enviado pelo formulário, pelo "Pedir proposta" (DEC-238): nada do 3D nem da casa viva entra no caminho.

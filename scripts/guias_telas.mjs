@@ -123,13 +123,20 @@ ok(`as perguntas frequentes da página inicial: ${LARGURAS.map(l => l[0]).join('
 // A origem do pedido (DEC-238): de um guia, de um PDF ou passando pelo simulador até o formulário, a origem que chega à
 // Maria é a do começo da visita, e o link do PDF já escolhe o tipo. O envio não sai daqui: a página recebe um "ok"
 // falso, e o teste lê o que iria. Dados inventados.
+// A conversa do site pergunta sozinha, ao carregar, se está no ar (DEC-249): registrado antes do goto, o teste responde
+// "desligado" e nunca chama o servidor de verdade.
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' };
+const DESLIGADA = { status: 200, headers: CORS, contentType: 'application/json', body: '{"codigo":"desligado"}' };
+const semConversa = ctx => ctx.route('**/webhook/**', r => r.fulfill(DESLIGADA));
 async function enviar(page) {
   const enviado = new Promise(ok => page.route(u => !u.toString().startsWith(BASE), r => {
-    const q = r.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' };
+    const q = r.request();
     if (!/\/webhook\//.test(q.url())) return r.abort();
-    if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-    ok(JSON.parse(q.postData() || '{}'));
-    return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '{"ok":true}' });
+    if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: CORS });
+    const corpo = JSON.parse(q.postData() || '{}');
+    if (corpo.modo === 'estado') return r.fulfill(DESLIGADA);   // a consulta da conversa não é o pedido do formulário
+    ok(corpo);
+    return r.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: '{"ok":true}' });
   }));
   await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
   await page.fill('#cf-name', 'Pessoa de Teste');
@@ -149,6 +156,7 @@ const comparar = (nome, dados, esperado) => {
   const guia = guias.find(g => !fs.readFileSync(path.join(raiz, g, 'index.html'), 'utf8').includes('faixa-rascunho')) || guias[0];
   // 1. Do guia ao Início, pelo "Pedir proposta" da chamada
   let ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage();
+  await semConversa(ctx);
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
   await page.goto(BASE + guia, { waitUntil: 'load' });
   await Promise.all([page.waitForURL(/#contato$/), page.click('.p-chamada .botao')]);
@@ -156,6 +164,7 @@ const comparar = (nome, dados, esperado) => {
   await ctx.close();
   // 2. O link do PDF dos arquitetos, passando pelo simulador: a campanha fica, e o resumo escolhe o tipo
   ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); page = await ctx.newPage();
+  await semConversa(ctx);
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
   await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-arquiteto', { waitUntil: 'load' });
   if (await page.inputValue('#cf-subject') !== 'parceria-arquiteto') falha('o link do PDF dos arquitetos não escolheu "Parceria Arquiteto / Designer"');
