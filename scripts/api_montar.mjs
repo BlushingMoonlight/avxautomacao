@@ -3,15 +3,18 @@
 // para leitura. Nunca edite o avx.json à mão: mude o conhecimento, por PR, e gere de novo.
 // Uso: node scripts/api_montar.mjs (grava) · node scripts/api_montar.mjs --conferir (só confere; a "Conferir pull request").
 //
-// O que vai: as respostas que a Maria recebe (as "site: só" ficam de fora), as frases fechadas e a "versao", que é o
+// O que vai: as respostas que a Maria recebe (as "site: só" ficam de fora, e a SO_NA_CONVERSA também), as frases fechadas e a "versao", que é o
 // SHA-256 do texto exato que a Action "Publicar na Maria" manda. Quem recebeu a publicação calcula o mesmo hash do que
-// guardou e sabe se está em dia. Não vão a origem das respostas, os limites, a conduta nem os modelos de mensagem.
+// guardou e sabe se está em dia. O hash é do texto inteiro, com a que só existe na conversa. Não vão a origem das respostas, os limites, a conduta nem os modelos de mensagem.
 import fs from 'node:fs'; import { createHash } from 'node:crypto';
 import { ARQUIVO, corpoParaMaria, ler } from './maria_conhecimento.mjs';
 
 const SAIDA = 'api/v1/avx.json', CONTRATO = 'docs/api/avx.v1.json';
 const FRASES = ['instalação sem obras, em média 7 dias úteis', '5 anos de garantia com check-ups anuais inclusos',
   'processamento 100% local — a casa funciona com ou sem internet'];
+// A que vai à Maria e nunca ao arquivo público: a R-012 toca em reserva técnica, e o que a AVX publica não fala disso, nem
+// para negar (DEC-179). O fato do trabalho com o arquiteto está na R-034.
+const SO_NA_CONVERSA = new Set(['R-012']);
 const contrato = JSON.parse(fs.readFileSync(CONTRATO, 'utf8')), texto = fs.readFileSync(ARQUIVO, 'utf8');
 const erros = [];
 
@@ -19,7 +22,7 @@ const doc = {
   contrato: contrato.info.version, marca: 'avx', site: 'https://avxautomacao.com.br',
   versao: createHash('sha256').update(corpoParaMaria(texto), 'utf8').digest('hex'),
   frases_fechadas: FRASES,
-  respostas: ler(texto).respostas.filter(r => r.campos.site !== 'só')
+  respostas: ler(texto).respostas.filter(r => r.campos.site !== 'só' && !SO_NA_CONVERSA.has(r.campos.id))
     .map(r => ({ id: r.campos.id, assunto: r.assunto, resposta: r.campos.resposta, revisar_em: r.campos['revisar em'] })),
 };
 
@@ -39,9 +42,11 @@ const doc = {
   }
 })(doc, contrato.paths['/api/v1/avx.json'].get.responses['200'].content['application/json'].schema, SAIDA);
 
-// O arquivo sai no site e segue as regras dele: nada de WhatsApp, telefone, preço nem o nome de quem atende.
+// O arquivo sai no site e segue as regras dele: nada de WhatsApp, telefone, preço, comissão, reserva técnica nem o nome
+// de quem atende.
 const saida = JSON.stringify(doc, null, 2) + '\n';
 for (const [re, porque] of [[/whats\s*app|wa\.me/i, 'WhatsApp não aparece no site'], [/R\$/, 'a AVX não tem preço escrito'],
+  [/comiss[ãa]o|reserva t[ée]cnica|\bRT\b/i, 'o que a AVX publica não fala de comissão nem de reserva técnica (DEC-179)'],
   [/\bJean\b/, 'para fora, "a equipe da AVX" (DEC-226)'], [/\(?\b\d{2}\)?\s?9?\s?\d{4}[-\s.]\d{4}\b/, 'telefone não aparece no site']])
   if (re.test(saida.replace(doc.versao, ''))) erros.push(`${SAIDA}: ${porque} (achei "${saida.match(re)?.[0]}")`);
 const corrido = texto.replace(/\s+/g, ' ');

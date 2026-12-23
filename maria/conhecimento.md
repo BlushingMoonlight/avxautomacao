@@ -319,20 +319,20 @@ resposta R-010.
 ### Suporte depois da entrega
 - id: R-030
 - resposta: O suporte depois da entrega é da própria AVX, e não do escritório que fez o projeto, pelo
-  sac@avxautomacao.com.br: são 5 anos de garantia com check-ups anuais inclusos. O interruptor da parede funciona
-  sempre, mesmo sem internet e sem a Central. Se a Central falhar, a AVX reinstala a casa como foi entregue, a partir
+  sac@avxautomacao.com.br: são 5 anos de garantia com check-ups anuais inclusos. Sem internet, o interruptor
+  da parede funciona sempre. Se a Central falhar, a AVX reinstala a casa como foi entregue, a partir
   do projeto da casa.
 - site: não
 - revisar em: 2027-06-22
-- origem: o material para arquitetos e o para a sua casa (DEC-007, DEC-011, DEC-017), a decisão 133 da Maria (o
+- origem: o material para arquitetos e o para a sua casa (DEC-007, DEC-011, DEC-017) e a R-005 (o
   interruptor), 23/12/2026
 
 ### Os materiais em PDF
 - id: R-031
-- resposta: A AVX tem três materiais em PDF. "AVX para arquitetos", para o arquiteto, o designer de interiores e o
-  escritório de projeto: o que a automação pede do projeto e em que fase da obra. "AVX para a sua casa", para quem quer
-  automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. "Ficha técnica", para quem
-  está na obra, a construtora e a incorporadora: o ponto, a tomada, a rede e o espaço que cada família pede.
+- resposta: A AVX tem três materiais em PDF. "AVX para arquitetos", para arquitetos e designers de
+  interiores: o que a automação pede do projeto e em que fase da obra. "AVX para a sua casa", para quem quer
+  automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. "Ficha técnica", para
+  arquitetos e designers de interiores, junto com o primeiro: o ponto, a tomada, a rede e o espaço que cada família pede.
 - site: não
 - revisar em: 2027-06-22
 - origem: o material de vendas do site (DEC-177, DEC-180, DEC-246), 23/12/2026
@@ -348,8 +348,8 @@ resposta R-010.
 
 ### Economia de energia
 - id: R-033
-- resposta: A AVX não promete economia: ela depende do uso, do clima e dos aparelhos. O que a casa ganha é controle: as
-  tomadas medem a energia, uma tecla apaga as luzes, desliga o ar e fecha as cortinas, e a luz pode apagar sozinha no
+- resposta: A AVX não promete economia: ela depende do uso, do clima e dos aparelhos. As tomadas AVX-Socket
+  medem a energia, uma tecla apaga as luzes, desliga o ar e fecha as cortinas, e a luz pode apagar sozinha no
   cômodo vazio.
 - site: não
 - revisar em: 2027-06-22
@@ -359,7 +359,8 @@ resposta R-010.
 - id: R-034
 - resposta: No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede
   e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A
-  AVX cuida do projeto e da programação; os eletrodutos, as caixas e a fiação são da obra, pela lista. O dono do
+  obra executa os eletrodutos, as caixas e a fiação pela lista; as teclas, as tomadas, os motores e a Central entram no
+  acabamento, por parceiros credenciados pela AVX. O dono do
   sistema é o cliente, que recebe o acesso na entrega.
 - site: não
 - revisar em: 2027-06-22

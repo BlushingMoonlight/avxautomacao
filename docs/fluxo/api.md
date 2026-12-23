@@ -18,9 +18,10 @@ flowchart LR
 | Publicar | o Merge | o texto na Maria e o arquivo no site | nenhum |
 | Conferir a versão | o `versao` do JSON | igual ao SHA-256 do que a Maria guardou: em dia; diferente: a publicação não chegou | nenhum |
 
-- **O que vai no JSON:** as respostas que a Maria recebe, as frases de redação fechada e a versão. O formato é o do
+- **O que vai no JSON:** as respostas que a Maria recebe, menos a que só existe na conversa (a R-012), as frases de redação fechada e a versão. O formato é o do
   contrato, em [`../api/avx.v1.json`](../api/avx.v1.json).
-- **O que não vai:** a origem das respostas, os limites do que ela diz, os modelos de mensagem e qualquer dado de pessoa.
+- **O que não vai:** a R-012 e qualquer texto sobre comissão ou reserva técnica, que a AVX não publica (DEC-179; o
+  `api_montar.mjs` barra); a origem das respostas, os limites do que ela diz, os modelos de mensagem e qualquer dado de pessoa.
 - **O que é fato e o que é conduta:** o fato mora aqui; quantas perguntas fazer, quando oferecer a reunião e o tom são do
   manual da Maria. O `scripts/fronteira.mjs` acusa roteiro no conhecimento.
 - **Mudança que quebra:** dentro da v1 só se acrescenta. Tirar ou renomear um campo pede um `v2`, com os dois no ar até

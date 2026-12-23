@@ -38,7 +38,7 @@
           "contrato": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$", "description": "A versão deste contrato (info.version)." },
           "marca": { "type": "string", "enum": ["avx"] },
           "site": { "type": "string", "minLength": 1, "description": "O link oficial." },
-          "versao": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "O SHA-256 (UTF-8, em hexadecimal) do campo \"arquivo\" que a AVX publica na Maria. Hash igual ao do arquivo guardado: a versão está em dia." },
+          "versao": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "O SHA-256 (UTF-8, em hexadecimal) do campo \"arquivo\" que a AVX publica na Maria (o texto inteiro, não só as respostas daqui). Hash igual ao do arquivo guardado: a versão está em dia." },
           "frases_fechadas": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "As frases que se dizem só com esta redação." },
           "respostas": { "type": "array", "minItems": 1, "items": { "$ref": "#/components/schemas/Resposta" } }
         }

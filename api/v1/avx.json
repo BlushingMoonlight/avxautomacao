@@ -2,7 +2,7 @@
   "contrato": "1.0.0",
   "marca": "avx",
   "site": "https://avxautomacao.com.br",
-  "versao": "cd886a380920a80b6eb4bd05d50e5f78830c98bbf514ebef75c6321d5aaaf822",
+  "versao": "76742cecf5ba01f5b42e58416c8c2b8627154afdc8c56c9035e42b791cedb284",
   "frases_fechadas": [
     "instalação sem obras, em média 7 dias úteis",
     "5 anos de garantia com check-ups anuais inclusos",
@@ -73,12 +73,6 @@
       "id": "R-011",
       "assunto": "Tem mensalidade?",
       "resposta": "O projeto e a instalação são pagos uma vez, e a AVX não cobra mensalidade. O acesso de fora de casa usa um serviço opcional, pago direto a quem o oferece. 5 anos de garantia com check-ups anuais inclusos.",
-      "revisar_em": "2027-06-04"
-    },
-    {
-      "id": "R-012",
-      "assunto": "Arquiteto, decorador e reserva técnica",
-      "resposta": "A AVX trabalha junto do arquiteto ou do decorador, desde o projeto executivo, com um ponto único de contato e as mudanças por escrito. Reserva técnica ou comissão é assunto que a equipe da AVX trata pessoalmente com o profissional.",
       "revisar_em": "2027-06-04"
     },
     {
@@ -156,13 +150,13 @@
     {
       "id": "R-030",
       "assunto": "Suporte depois da entrega",
-      "resposta": "O suporte depois da entrega é da própria AVX, e não do escritório que fez o projeto, pelo sac@avxautomacao.com.br: são 5 anos de garantia com check-ups anuais inclusos. O interruptor da parede funciona sempre, mesmo sem internet e sem a Central. Se a Central falhar, a AVX reinstala a casa como foi entregue, a partir do projeto da casa.",
+      "resposta": "O suporte depois da entrega é da própria AVX, e não do escritório que fez o projeto, pelo sac@avxautomacao.com.br: são 5 anos de garantia com check-ups anuais inclusos. Sem internet, o interruptor da parede funciona sempre. Se a Central falhar, a AVX reinstala a casa como foi entregue, a partir do projeto da casa.",
       "revisar_em": "2027-06-22"
     },
     {
       "id": "R-031",
       "assunto": "Os materiais em PDF",
-      "resposta": "A AVX tem três materiais em PDF. \"AVX para arquitetos\", para o arquiteto, o designer de interiores e o escritório de projeto: o que a automação pede do projeto e em que fase da obra. \"AVX para a sua casa\", para quem quer automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. \"Ficha técnica\", para quem está na obra, a construtora e a incorporadora: o ponto, a tomada, a rede e o espaço que cada família pede.",
+      "resposta": "A AVX tem três materiais em PDF. \"AVX para arquitetos\", para arquitetos e designers de interiores: o que a automação pede do projeto e em que fase da obra. \"AVX para a sua casa\", para quem quer automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. \"Ficha técnica\", para arquitetos e designers de interiores, junto com o primeiro: o ponto, a tomada, a rede e o espaço que cada família pede.",
       "revisar_em": "2027-06-22"
     },
     {
@@ -174,13 +168,13 @@
     {
       "id": "R-033",
       "assunto": "Economia de energia",
-      "resposta": "A AVX não promete economia: ela depende do uso, do clima e dos aparelhos. O que a casa ganha é controle: as tomadas medem a energia, uma tecla apaga as luzes, desliga o ar e fecha as cortinas, e a luz pode apagar sozinha no cômodo vazio.",
+      "resposta": "A AVX não promete economia: ela depende do uso, do clima e dos aparelhos. As tomadas AVX-Socket medem a energia, uma tecla apaga as luzes, desliga o ar e fecha as cortinas, e a luz pode apagar sozinha no cômodo vazio.",
       "revisar_em": "2027-06-22"
     },
     {
       "id": "R-034",
       "assunto": "O que o escritório de arquitetura recebe",
-      "resposta": "No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A AVX cuida do projeto e da programação; os eletrodutos, as caixas e a fiação são da obra, pela lista. O dono do sistema é o cliente, que recebe o acesso na entrega.",
+      "resposta": "No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A obra executa os eletrodutos, as caixas e a fiação pela lista; as teclas, as tomadas, os motores e a Central entram no acabamento, por parceiros credenciados pela AVX. O dono do sistema é o cliente, que recebe o acesso na entrega.",
       "revisar_em": "2027-06-22"
     }
   ]
