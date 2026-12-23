@@ -34,7 +34,8 @@ const PAGINAS = ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
 let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); }; const ok = m => console.log('✓ ' + m);
 const grupo = async (nome, f) => { const antes = falhas; await f(); if (falhas === antes) ok(nome); };
 
-const browser = await pw.chromium.launch();
+// O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
+const browser = await pw.chromium.launch({ channel: 'chromium' });
 // Uma aba com o servidor falso: responder(corpo, n) devolve { status, corpo }, 'sem-rede', ou nada para a "ligado" do estado
 async function aba(endereco, responder, largura = 1024) {
   const ctx = await browser.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
@@ -43,8 +44,6 @@ async function aba(endereco, responder, largura = 1024) {
   page.on('pageerror', e => erros.push(e.message));
   page.on('dialog', d => { erros.push('janela: ' + d.message()); d.dismiss(); });
   await page.route(u => !u.href.startsWith(BASE) && !u.href.startsWith(N8N), r => r.abort());
-  // Sem o 3D dos aparelhos (o teste dele é o 3d_telas.mjs): a CI não tem placa de vídeo, e o desenho por software trava a captura
-  await page.route(BASE + '/assets/3d/avx3d.js', r => r.abort());
   await page.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace(/const ENDERECO = '[^']*';/, `const ENDERECO = '${endereco}';`) }));
   await page.route(N8N + '/**', async r => {
     const corpo = JSON.parse(r.request().postData() || '{}'); pedidos.push({ corpo, cab: r.request().headers() });

@@ -17,9 +17,6 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
 
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// A captura é só para olhar, não é conferência: o Chromium da CI às vezes recusa uma ("Unable to capture screenshot"),
-// então tenta de novo, até 3 vezes; se continuar, o teste cai.
-const captura = async (alvo, o) => { for (let i = 1; ; i++) { try { return await alvo.screenshot(o); } catch (e) { if (i === 3 || !/Unable to capture screenshot/.test(e.message)) throw e; await new Promise(ok => setTimeout(ok, 500 * i)); } } };
 const saida = path.resolve((process.argv.find(a => a.startsWith('--saida=')) || '--saida=telas-guias').slice(8));
 fs.mkdirSync(saida, { recursive: true });
 
@@ -38,7 +35,8 @@ const guias = fs.existsSync(path.join(raiz, 'guias')) ? fs.readdirSync(path.join
 const paginas = [...guias, ...(fs.existsSync(path.join(raiz, 'guias', 'index.html')) ? ['/guias/'] : [])];
 const LARGURAS = [[320, 640], [390, 844], [820, 1180], [1280, 800], [1440, 900]];
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+// O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: 'chromium' });
 let falhas = 0;
 const falha = m => { falhas++; console.log('✗ ' + m); };
 const ok = m => console.log('✓ ' + m);
@@ -85,7 +83,7 @@ for (const url of paginas) {
       if (await summary.isVisible()) { await summary.click(); if (!(await page.locator('.site-menu-m .site-folha').isVisible())) falha(`${nome}: o menu do celular não abre`); await summary.click(); }
     }
     if (erros.length) falha(`${nome}: erro na página: ${erros[0]}`);
-    if (w === 390 || w === 1280) await captura(page, { path: path.join(saida, `${nome.replace(' ', '-')}.png`), fullPage: true });
+    if (w === 390 || w === 1280) await page.screenshot({ path: path.join(saida, `${nome.replace(' ', '-')}.png`), fullPage: true });
     await ctx.close();
   }
   ok(`${url}: ${LARGURAS.map(l => l[0]).join(', ')} px`);
@@ -117,7 +115,7 @@ for (const [w, h] of LARGURAS) {
   }
   // Na foto, sem o menu fixo e o aviso de cookies por cima (só na captura)
   await page.evaluate(() => { for (const e of document.querySelectorAll('#nav, #cookie-banner')) e.style.visibility = 'hidden'; });
-  if (w === 390 || w === 1280) await captura(page.locator('#duvidas'), { path: path.join(saida, `inicio-duvidas-${w}px.png`) });
+  if (w === 390 || w === 1280) await page.locator('#duvidas').screenshot({ path: path.join(saida, `inicio-duvidas-${w}px.png`) });
   await ctx.close();
 }
 ok(`as perguntas frequentes da página inicial: ${LARGURAS.map(l => l[0]).join(', ')} px`);
