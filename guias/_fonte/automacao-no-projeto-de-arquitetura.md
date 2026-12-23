@@ -9,7 +9,7 @@ publicado-em: 2026-12-05
 revisado-em: 2026-12-05
 atualizado-em: 2026-12-23
 rascunho: não
-relacionados: infraestrutura-eletrica-e-rede, iluminacao-cenas-dimerizacao, cortinas-e-persianas-motorizadas
+relacionados: infraestrutura-eletrica-e-rede, iluminacao-cenas-dimerizacao, cortinas-e-persianas-motorizadas, como-escolher-empresa-de-automacao
 perguntas:
   - pergunta: Em que fase do projeto entra a automação residencial?
     resposta: O melhor momento é o projeto executivo, junto com o elétrico e o luminotécnico, antes do forro e da marcenaria. É quando os pontos, os circuitos e os caminhos dos cabos ainda podem mudar sem retrabalho.

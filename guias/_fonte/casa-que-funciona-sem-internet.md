@@ -9,7 +9,7 @@ publicado-em: 2026-12-05
 revisado-em: 2026-12-17
 atualizado-em: 2026-12-23
 rascunho: não
-relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade
+relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade, como-escolher-empresa-de-automacao
 perguntas:
   - pergunta: Casa inteligente funciona se a internet cair?
     resposta: Depende de onde o comando é processado. Aparelhos que dependem da nuvem do fabricante param; os que são comandados por uma central dentro da casa continuam funcionando, inclusive as cenas e os sensores.

@@ -9,7 +9,7 @@ publicado-em: 2026-12-05
 revisado-em: 2026-12-05
 atualizado-em: 2026-12-23
 rascunho: não
-relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra
+relacionados: casa-que-funciona-sem-internet, infraestrutura-eletrica-e-rede, automacao-sem-obra, como-escolher-empresa-de-automacao
 perguntas:
   - pergunta: O que é Matter na casa inteligente?
     resposta: É um padrão aberto, da Connectivity Standards Alliance, para os aparelhos de marcas diferentes conversarem entre si dentro da casa. Funciona pela rede Ethernet, Wi-Fi e Thread, e um mesmo aparelho pode ser usado por vários aplicativos.

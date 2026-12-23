@@ -1,0 +1,51 @@
+# IndexNow (DEC-262): depois de cada publicação do site na main, avisa o Bing e os outros buscadores do padrão quais
+# páginas do sitemap mudaram. Fica fora da "Material de vendas" de propósito: se o aviso falhar, o site já está no ar.
+# Pelo "Run workflow", manda o sitemap inteiro.
+# Economia (ADR 0016): um job curto, sem instalar nada; se nenhuma página mudou, não chama ninguém.
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: ['Material de vendas']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    # Só a publicação de verdade: nunca a rodada de um PR (nem de uma cópia do repositório com um branch "main").
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+      - name: Avisar o sitemap inteiro
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow.mjs --tudo
+      - name: Avisar as páginas que mudaram desde a publicação anterior
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FLUXO: ${{ github.event.workflow_run.workflow_id }}
+          RODADA: ${{ github.event.workflow_run.run_number }}
+        # A publicação anterior que deu certo, e não o commit anterior: a que ficou pelo caminho entra na conta.
+        run: |
+          desde=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$FLUXO/runs?branch=main&status=success&per_page=50" \
+            --jq "[.workflow_runs[] | select(.event != \"pull_request\" and .run_number < $RODADA)][0].head_sha // empty")
+          if [ -z "$desde" ]; then echo "Sem publicação anterior para comparar; nada a avisar."; exit 0; fi
+          node scripts/indexnow.mjs --desde="$desde"
