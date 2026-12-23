@@ -1,4 +1,4 @@
-# Fluxo: o 3D dos aparelhos e a Maria no simulador
+# Fluxo: o simulador, com o 3D dos aparelhos e a Maria
 
 O que muda no simulador (`catalogo.html`) e em todas as páginas do site, sem visual (o passo 1 do método). **Aprovado
 pelo Jean em 17/12/2026**, com todas as sugestões aceitas (o fim do documento); é a base da prancheta e o que as
@@ -12,6 +12,30 @@ continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 - **O arquiteto:** conferir o aparelho e tirar dúvida rápida enquanto monta o projeto de um cliente.
 - **A AVX:** conhecer quem já chegou ao simulador (quem chega lá tem interesse) e ficar com o contato, para a equipe
   continuar a conversa depois.
+
+## O caminho no simulador (DEC-258)
+
+```mermaid
+flowchart TD
+  N["Dá o nome ao primeiro ambiente"] --> L["Soma os aparelhos, categoria por categoria<br/>(os nomes das 7 categorias, no alto da lista, levam a cada uma)"]
+  L --> B{"Na barra que acompanha a lista"}
+  B -- "troca o ambiente" --> L
+  B -- "Criar outro ambiente" --> N
+  B -- "Ver resumo" --> R["Revê o projeto"]
+  R --> P["Baixa o PDF"]
+  R --> F["Pede a proposta: o projeto vai na mensagem do formulário"]
+```
+
+- **Trocar de ambiente não perde o lugar:** a pessoa troca pela barra que acompanha a lista e continua na mesma
+  categoria. Pelos nomes dos ambientes, no começo da página, também se troca.
+- **O que se faz com o ambiente atual** (clonar e excluir) vem depois de criar, com o nome dele escrito; o excluir por
+  último, com a confirmação.
+- **O projeto na mensagem do formulário** (que leva até 3.000 letras): inteiro quando cabe; o que não cabe vai compacto,
+  com todos os ambientes, os aparelhos e as quantidades, sem a descrição de cada um; se nem assim couber, com o total de
+  cada ambiente e o total de cada aparelho. Nos dois casos, a tela avisa e pede para mandar também o PDF. O texto deixa
+  folga para a pessoa completar, e nada é cortado no caminho.
+- **O PDF** diz a data, os totais, que é uma referência para a conversa (não é orçamento nem proposta) e a assinatura da
+  marca.
 
 ## Parte 1: o 3D ao lado de cada aparelho
 
@@ -56,6 +80,8 @@ flowchart TD
   sugere, e a pessoa decide (item 3 do fim).
 - **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
   principal nem o formulário (enquanto um campo passa por baixo dele, o atalho some), e não abre sozinho.
+- **Na lista do simulador (DEC-258):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
+  ali, a conversa abre pela barra que acompanha a lista.
 - **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
@@ -89,6 +115,8 @@ flowchart TD
 | Caminho | Toques |
 | --- | --- |
 | Ver um aparelho em 3D no simulador | 1 (e 1 para voltar) |
+| Trocar de ambiente, de qualquer ponto da lista | 2 (abrir a escolha e escolher) |
+| Ir a uma categoria, do alto da lista | 1 |
 | Abrir a conversa de qualquer página | 1 |
 | Deixar o contato na conversa | 0 além das mensagens (ela pede; a pessoa escreve) |
 | Do Início ao pedido pelo formulário | 5, como hoje (DEC-238) |

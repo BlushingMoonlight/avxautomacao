@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-9PNocx8NOnc+lutGcDgYzrgqce/zUis0ap7BPlzZPjU=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-OlRNPoEWCGWIJcgk2pylyE/hvQTjglzFL/XFsqkYlPw=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -599,11 +599,10 @@
 <main id="conteudo" class="miolo site-corpo sim">
 
 <div class="site-bloco">
-  <p class="eyebrow">Simulador de Projeto · Automação Bespoke</p>
-  <h1 class="display">Configure seu projeto.</h1>
+  <p class="eyebrow">Simulador de projeto</p>
+  <h1 class="display">Monte seu projeto.</h1>
   <hr class="regua">
-  <p class="texto-2 site-promessa">Crie os ambientes da sua residência, selecione os dispositivos AVX em cada um e finalize gerando um resumo em PDF ou enviando direto para nossa equipe.</p>
-  <p class="texto-2 site-promessa">Ambiente por ambiente, com os aparelhos de cada um. Sem preço: a proposta vem depois, feita para a sua casa.</p>
+  <p class="texto-2 site-promessa">Ambiente por ambiente, com os aparelhos de cada um. No fim, baixe o resumo em PDF ou peça a proposta. Sem preço: a proposta vem depois, feita para a sua casa.</p>
   <div class="site-acoes" data-chat-entrada hidden></div>
 </div>
 
@@ -614,7 +613,6 @@
     <div class="grupo" id="sim-ambientes-grupo" hidden>
       <p class="rotulo">Ambientes</p>
       <div class="sim-ambientes" id="sim-ambientes"></div>
-      <div class="site-acoes"><button class="botao" type="button" id="sim-clonar">Clonar ambiente</button></div>
     </div>
     <form class="sim-novo estado" id="sim-novo" novalidate>
       <div class="grupo" id="sim-vazio">
@@ -628,8 +626,12 @@
       </label>
       <button class="botao botao--principal" type="submit" id="create-room-btn">Criar ambiente</button>
     </form>
-    <!-- O perigoso no fim do grupo e separado (DEC-238): o "Excluir ambiente" depois de criar, longe do "Ver resumo" -->
-    <div class="site-acoes" id="sim-excluir-acoes" hidden><button class="botao botao--perigo" type="button" id="sim-excluir">Excluir ambiente</button></div>
+    <!-- O que se faz com o ambiente atual, no fim do grupo: o perigoso por último, depois de criar e longe do "Ver
+         resumo" (DEC-238) -->
+    <div class="sim-atual" id="sim-atual-acoes" hidden>
+      <p class="texto-2">Ambiente atual: <b id="sim-atual-nome"></b></p>
+      <div class="site-acoes"><button class="botao" type="button" id="sim-clonar">Clonar</button><button class="botao botao--perigo" type="button" id="sim-excluir">Excluir</button></div>
+    </div>
     <div class="aviso aviso--alerta" id="sim-confirmar" role="alertdialog" aria-labelledby="sim-confirmar-titulo" aria-describedby="sim-confirmar-texto" hidden>
       <p class="aviso__texto"><b id="sim-confirmar-titulo"></b> <span id="sim-confirmar-texto"></span></p>
       <div class="site-acoes"><button class="botao botao--perigo" type="button" id="sim-confirmar-sim">Excluir</button><button class="botao" type="button" id="sim-confirmar-nao">Agora não</button></div>
@@ -637,9 +639,10 @@
   </section>
 
   <div class="sim-linha" id="catalog">
-  <section class="sim-categoria" aria-labelledby="cat-1">
+  <nav class="sim-atalhos" aria-label="Categorias"><a class="link link--alvo" href="#categoria-1">Central de Controle</a><a class="link link--alvo" href="#categoria-2">Iluminação</a><a class="link link--alvo" href="#categoria-3">Elétrica &amp; Acabamentos</a><a class="link link--alvo" href="#categoria-4">Climatização</a><a class="link link--alvo" href="#categoria-5">Cortinas &amp; Persianas</a><a class="link link--alvo" href="#categoria-6">Multimídia</a><a class="link link--alvo" href="#categoria-7">AI Security</a></nav>
+  <section class="sim-categoria" id="categoria-1" aria-labelledby="cat-1">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">01</span> · <span class="numero">1</span> produto</p>
+      <p class="rotulo"><span class="numero">01</span> · <span class="numero">1</span> aparelho</p>
       <h2 class="sim-categoria__titulo" id="cat-1">Central de Controle</h2>
       <p class="texto-2"><b>A central da casa.</b> A central AVX-Pro é o coração do sistema.</p>
     </div>
@@ -650,11 +653,11 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-2">
+  <section class="sim-categoria" id="categoria-2" aria-labelledby="cat-2">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">02</span> · <span class="numero">9</span> produtos</p>
+      <p class="rotulo"><span class="numero">02</span> · <span class="numero">9</span> aparelhos</p>
       <h2 class="sim-categoria__titulo" id="cat-2">Iluminação</h2>
-      <p class="texto-2"><b>Iluminação Bespoke.</b> O sistema aprende seus hábitos e ajusta cenas de luz ao longo do dia.</p>
+      <p class="texto-2"><b>Iluminação Bespoke.</b> As cenas de luz mudam ao longo do dia, como você definir.</p>
     </div>
     <ul class="lista">
       <li class="lista__linha sim-item" id="card-avx-rgbw" data-id="avx-rgbw" data-cat="Iluminação">
@@ -695,9 +698,9 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-3">
+  <section class="sim-categoria" id="categoria-3" aria-labelledby="cat-3">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">03</span> · <span class="numero">11</span> produtos</p>
+      <p class="rotulo"><span class="numero">03</span> · <span class="numero">11</span> aparelhos</p>
       <h2 class="sim-categoria__titulo" id="cat-3">Elétrica &amp; Acabamentos</h2>
     </div>
     <ul class="lista">
@@ -747,9 +750,9 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-4">
+  <section class="sim-categoria" id="categoria-4" aria-labelledby="cat-4">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">04</span> · <span class="numero">2</span> produtos</p>
+      <p class="rotulo"><span class="numero">04</span> · <span class="numero">2</span> aparelhos</p>
       <h2 class="sim-categoria__titulo" id="cat-4">Climatização</h2>
       <p class="texto-2"><b>Conforto térmico.</b> Climatização programada: o ambiente é climatizado antes da sua chegada.</p>
     </div>
@@ -764,9 +767,9 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-5">
+  <section class="sim-categoria" id="categoria-5" aria-labelledby="cat-5">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">05</span> · <span class="numero">2</span> produtos</p>
+      <p class="rotulo"><span class="numero">05</span> · <span class="numero">2</span> aparelhos</p>
       <h2 class="sim-categoria__titulo" id="cat-5">Cortinas &amp; Persianas</h2>
       <p class="texto-2"><b>Controle solar.</b> As cortinas acompanham a posição do sol automaticamente.</p>
     </div>
@@ -781,9 +784,9 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-6">
+  <section class="sim-categoria" id="categoria-6" aria-labelledby="cat-6">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">06</span> · <span class="numero">1</span> produto</p>
+      <p class="rotulo"><span class="numero">06</span> · <span class="numero">1</span> aparelho</p>
       <h2 class="sim-categoria__titulo" id="cat-6">Multimídia</h2>
     </div>
     <ul class="lista">
@@ -793,9 +796,9 @@
       </li>
     </ul>
   </section>
-  <section class="sim-categoria" aria-labelledby="cat-7">
+  <section class="sim-categoria" id="categoria-7" aria-labelledby="cat-7">
     <div class="sim-categoria__topo">
-      <p class="rotulo"><span class="numero">07</span> · <span class="numero">8</span> produtos</p>
+      <p class="rotulo"><span class="numero">07</span> · <span class="numero">8</span> aparelhos</p>
       <h2 class="sim-categoria__titulo" id="cat-7">AI Security</h2>
       <p class="texto-2"><b>Segurança com IA.</b> Reconhecimento de padrões e notificações em tempo real.</p>
     </div>
@@ -836,8 +839,11 @@
   </section>
   </div>
 
-  <div class="sim-fim" id="budget-float" hidden>
+  <!-- A barra do fim: a conta, a troca de ambiente sem subir a página, a conversa (só no ar) e o resumo -->
+  <div class="sim-fim sim-barra" id="budget-float" hidden>
     <p class="texto-2" id="sim-conta" aria-live="polite"></p>
+    <span class="sim-barra__maria" data-chat-barra hidden></span>
+    <label class="sim-barra__ambiente"><span class="sr">Ambiente atual</span><select class="campo__entrada" id="sim-trocar"></select></label>
     <button class="botao botao--principal" type="button" id="open-budget-btn">Ver resumo</button>
   </div>
 </div>
@@ -848,14 +854,14 @@
   <div class="site-bloco">
     <h2 class="eyebrow" id="resumo-titulo">Resumo do projeto</h2>
     <p class="titulo" id="sim-resumo-total"></p>
-    <p class="texto-2">Revise os ambientes e dispositivos antes de finalizar.</p>
+    <p class="texto-2">Revise os ambientes e os aparelhos antes de pedir a proposta.</p>
   </div>
-  <div class="aviso aviso--alerta" id="sim-grande" hidden><span class="selo selo--alerta">Não cabe inteiro</span><p class="aviso__texto">O resumo passa de 3.000 letras. A mensagem leva os ambientes e as quantidades; mande também o PDF quando a AVX responder.</p></div>
+  <div class="aviso aviso--alerta" id="sim-grande" hidden><span class="selo selo--alerta">Não cabe inteiro</span><p class="aviso__texto">O projeto é grande para a mensagem do formulário. Ela leva os ambientes e as quantidades; mande também o PDF quando a AVX responder.</p></div>
   <div class="sim-resumo__ambientes" id="budget-list"></div>
   <div class="grupo">
     <p class="rotulo">Distribuição por categoria</p>
     <ul class="lista" id="breakdown-legend"></ul>
-    <p class="texto-2">Total de dispositivos: <b class="numero" id="modal-total-items">0</b></p>
+    <p class="texto-2">Total de aparelhos: <b class="numero" id="modal-total-items">0</b></p>
   </div>
   <p class="texto-3">O projeto fica só neste navegador, até você apagar ou recomeçar. Nada vai à AVX até você enviar o formulário.</p>
   <div class="site-acoes"><button class="botao botao--perigo" type="button" id="reset-btn">Recomeçar o projeto</button></div>
@@ -865,7 +871,7 @@
   </div>
   <div class="sim-fim">
     <button class="botao" type="button" id="pdf-btn">Baixar o resumo em PDF</button>
-    <button class="botao botao--principal" type="button" id="proposal-btn">Solicitar proposta</button>
+    <button class="botao botao--principal" type="button" id="proposal-btn">Pedir proposta</button>
   </div>
   <p class="texto-3" id="sim-resumo-status" role="status"></p>
 </section>
@@ -972,7 +978,7 @@ function avxOrigemAgora(){
     $('sim-vazio').hidden=tem;
     $('sim-novo').classList.toggle('estado',!tem);
     $('sim-ambientes-grupo').hidden=!tem;
-    $('sim-excluir-acoes').hidden=!tem;
+    $('sim-atual-acoes').hidden=!tem;
     $('budget-float').hidden=!tem;
     // A ação principal: criar o primeiro ambiente; depois, ver o resumo
     $('create-room-btn').classList.toggle('botao--principal',!tem);
@@ -987,8 +993,11 @@ function avxOrigemAgora(){
     });
     if(tem){
       const q=aparelhosDe(currentRoom);
-      $('sim-conta').innerHTML=`Ambiente atual: <b></b> · <span class="numero">${plural(q,'aparelho','aparelhos')}</span> · <span class="numero">${plural(salas.length,'ambiente','ambientes')}</span> no projeto`;
-      $('sim-conta').querySelector('b').textContent=currentRoom;
+      $('sim-atual-nome').textContent=currentRoom;
+      $('sim-conta').innerHTML=`<span class="numero">${plural(q,'aparelho','aparelhos')}</span> aqui · <span class="numero">${plural(salas.length,'ambiente','ambientes')}</span>`;
+      const troca=$('sim-trocar'); troca.textContent='';
+      salas.forEach(s=>troca.add(new Option(s,'='+s,false,s===currentRoom)));
+      troca.add(new Option('Criar outro ambiente','novo'));
     }
   }
 
@@ -998,6 +1007,13 @@ function avxOrigemAgora(){
     if(!nome){ erroCampo('Digite um nome para o ambiente, como "Sala".'); i.focus(); return; }
     if(budgetData[nome]){ erroCampo(`Já existe um ambiente "${nome}". Use outro nome, como "${nome} 2".`); i.focus(); return; }
     erroCampo(''); budgetData[nome]={}; currentRoom=nome; i.value=''; salvar(); desenhar();
+  }
+
+  // Na barra do fim: troca o ambiente onde a pessoa está na lista; "Criar outro ambiente" leva ao campo do nome
+  function trocar(){
+    const v=$('sim-trocar').value;
+    if(v==='novo'){ desenhar(); $('new-room-input').scrollIntoView({block:'center'}); $('new-room-input').focus({preventScroll:true}); return; }
+    currentRoom=v.slice(1); salvar(); desenhar();
   }
 
   function somar(pid,d){
@@ -1013,11 +1029,12 @@ function avxOrigemAgora(){
     budgetData[nome]=JSON.parse(JSON.stringify(budgetData[currentRoom])); currentRoom=nome; salvar(); desenhar();
   }
 
+  const fraseExcluir=q=>q===0?'O ambiente está vazio.':q===1?'O aparelho deste ambiente sai do projeto.':`Os ${n(q)} aparelhos deste ambiente saem do projeto.`;
   // Excluir um ambiente: confirma na própria página, sem a caixa do navegador
   function pedirExclusao(){
     if(!currentRoom) return;
     $('sim-confirmar-titulo').textContent=`Excluir "${currentRoom}"?`;
-    $('sim-confirmar-texto').textContent=`Os ${plural(aparelhosDe(currentRoom),'aparelho','aparelhos')} deste ambiente saem do projeto.`;
+    $('sim-confirmar-texto').textContent=fraseExcluir(aparelhosDe(currentRoom));
     $('sim-confirmar').hidden=false; $('sim-confirmar-nao').focus();
   }
   function excluir(){
@@ -1033,7 +1050,24 @@ function avxOrigemAgora(){
       for(const [pid,q] of Object.entries(it)){ const m=meta[pid]; t+=`   ${q}x ${m.name} (${m.tech})\n`; }
       t+='\n';
     }
-    return t+'--\nGerado pelo Simulador AVX';
+    return t+FIM_MENSAGEM;
+  }
+  // A mensagem do formulário leva até 3.000 letras (o que passa disso é cortado do outro lado). O projeto que não cabe vai
+  // compacto, com folga para a pessoa completar: todos os ambientes com os aparelhos e as quantidades, sem a descrição
+  // de cada um; se nem assim couber, o total de cada ambiente e o de cada aparelho.
+  const FIM_MENSAGEM='--\nGerado pelo Simulador AVX', CABE=2700;
+  function resumoMensagem(){
+    const inteiro=resumoTexto(); if(inteiro.length<=CABE) return inteiro;
+    const salas=Object.keys(budgetData).filter(r=>aparelhosDe(r)), topo='Projeto AVX Bespoke\n\n';
+    const compacto=topo+salas.map(r=>`${r.toUpperCase()}: ${Object.entries(budgetData[r]).map(([pid,q])=>`${q}x ${meta[pid].name}`).join(', ')}\n`).join('')+FIM_MENSAGEM;
+    if(compacto.length<=CABE) return compacto;
+    const porAparelho={};
+    salas.forEach(r=>{ for(const [pid,q] of Object.entries(budgetData[r])) porAparelho[pid]=(porAparelho[pid]||0)+q; });
+    const fim=`\nAPARELHOS, NO PROJETO TODO\n${Object.entries(porAparelho).map(([pid,q])=>`${q}x ${meta[pid].name}`).join(', ')}\n${FIM_MENSAGEM}`;
+    let t=topo+'APARELHOS POR AMBIENTE\n', i=0;
+    for(;i<salas.length;i++){ const linha=`${salas[i]}: ${aparelhosDe(salas[i])}\n`; if((t+linha+fim).length>CABE-60) break; t+=linha; }
+    if(i<salas.length) t+=`E mais ${plural(salas.length-i,'ambiente','ambientes')}, com ${plural(salas.slice(i).reduce((a,r)=>a+aparelhosDe(r),0),'aparelho','aparelhos')}\n`;
+    return t+fim;
   }
 
   function verResumo(){
@@ -1067,7 +1101,7 @@ function avxOrigemAgora(){
       leg.appendChild(li);
     }
     $('modal-total-items').textContent=n(total);
-    $('sim-grande').hidden=resumoTexto().length<=3000;
+    $('sim-grande').hidden=resumoTexto().length<=CABE;
     $('sim-recomecar').hidden=true;
     $('montagem').hidden=true; $('resumo').hidden=false;
     $('resumo').scrollIntoView(); $('resumo-titulo').setAttribute('tabindex','-1'); $('resumo-titulo').focus({preventScroll:true});
@@ -1076,14 +1110,14 @@ function avxOrigemAgora(){
 
   function pedirProposta(){
     // Sem aparelhos, não há o que propor: o pedido não sai e a pessoa vê o porquê (DEC-238)
-    if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de solicitar a proposta.'; return; }
+    if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de pedir a proposta.'; return; }
     gtag('event','request_proposal_form',{ 'event_category':'ecommerce', 'event_label':currentRoom||'Geral' });
-    try{ sessionStorage.setItem('avxProjectSummary', resumoTexto()); }catch(e){}
+    try{ sessionStorage.setItem('avxProjectSummary', resumoMensagem()); }catch(e){}
     window.location.href='index.html#contato';
   }
 
   function pedirRecomeco(){
-    $('sim-recomecar-texto').textContent=`Os ${plural(Object.keys(budgetData).length,'ambiente','ambientes')} e os ${plural(totalAparelhos(),'aparelho','aparelhos')} saem deste navegador. Se quiser guardar, baixe o resumo em PDF antes.`;
+    $('sim-recomecar-texto').textContent=`O projeto, com ${plural(Object.keys(budgetData).length,'ambiente','ambientes')} e ${plural(totalAparelhos(),'aparelho','aparelhos')}, sai deste navegador. Se quiser guardar, baixe o resumo em PDF antes.`;
     $('sim-recomecar').hidden=false; $('sim-recomecar-nao').focus();
   }
   function recomecar(){
@@ -1106,23 +1140,34 @@ function avxOrigemAgora(){
     doc.setFillColor(11,11,12); doc.rect(0,0,210,28,'F');
     doc.setFillColor(218,41,28); doc.rect(0,28,210,1,'F');
     doc.setTextColor(255,255,255); doc.setFontSize(18); doc.setFont('helvetica','bold'); doc.text('AVX.',15,18);
-    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.text('Automação Bespoke',195,18,{align:'right'});
+    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.text('Automação Residencial Bespoke',195,18,{align:'right'});
     doc.setTextColor(11,11,12); doc.setFontSize(14); doc.setFont('helvetica','bold'); doc.text('Resumo do Projeto',15,42);
-    let y=52;
+    const salas=Object.keys(budgetData).filter(r=>aparelhosDe(r));
+    doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(90,90,90);
+    doc.text(`${new Date().toLocaleDateString('pt-BR')} · ${plural(salas.length,'ambiente','ambientes')}, ${plural(totalAparelhos(),'aparelho','aparelhos')}`,15,48);
+    doc.text('Uma referência para a conversa: não é orçamento nem proposta.',15,53);
+    let y=66;
     for(const r in budgetData){
       const it=budgetData[r]; if(!Object.keys(it).length) continue;
-      if(y>270){ doc.addPage(); y=20; }
+      if(y>262){ doc.addPage(); y=20; }
       doc.setFillColor(241,241,241); doc.rect(15,y-5,180,8,'F');
       doc.setTextColor(11,11,12); doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.text(r.toUpperCase(),18,y); y+=10;
       doc.setFontSize(10);
       for(const [pid,q] of Object.entries(it)){
-        if(y>282){ doc.addPage(); y=20; }
+        if(y>274){ doc.addPage(); y=20; }
         const m=meta[pid];
         doc.setFont('helvetica','bold'); doc.setTextColor(11,11,12); doc.text(`• ${q}x ${m.name}`,22,y);
         doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(120,120,120); doc.text(`(${m.tech})`,90,y);
         doc.setFontSize(10); y+=6;
       }
       y+=4;
+    }
+    // A assinatura da marca e o número da página, no pé de todas
+    const paginas=doc.getNumberOfPages();
+    for(let p=1;p<=paginas;p++){
+      doc.setPage(p); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(90,90,90);
+      doc.text('AVX. · A casa que age. · Engenharia Bespoke · avxautomacao.com.br',15,289);
+      doc.text(`${p} / ${paginas}`,195,289,{align:'right'});
     }
     doc.save('AVX_Projeto.pdf');
   }
@@ -1131,6 +1176,7 @@ function avxOrigemAgora(){
   $('new-room-input').addEventListener('input',()=>erroCampo(''));
   $('catalog').addEventListener('click',e=>{ const b=e.target.closest('button[data-acao]'); if(b) somar(b.closest('.sim-item').dataset.id, b.dataset.acao==='somar'?1:-1); });
   $('sim-clonar').addEventListener('click',clonar);
+  $('sim-trocar').addEventListener('change',trocar);
   $('sim-excluir').addEventListener('click',pedirExclusao);
   $('sim-confirmar-sim').addEventListener('click',excluir);
   $('sim-confirmar-nao').addEventListener('click',()=>{ $('sim-confirmar').hidden=true; $('sim-excluir').focus(); });

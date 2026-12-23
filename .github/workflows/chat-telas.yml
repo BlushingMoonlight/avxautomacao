@@ -1,15 +1,18 @@
 name: Telas da conversa
 
 # O teste de tela da conversa com a Maria (scripts/chat_telas.mjs, DEC-249) e do mordomo da demonstração
-# (scripts/mordomo_telas.mjs, DEC-242), no Chromium, com um servidor falso no lugar do workflow 98: nada sai para fora.
-# Roda só quando o PR mexe na conversa, no app da demonstração ou nos próprios scripts (ADR 0016, item 2), e só depois
+# (scripts/mordomo_telas.mjs, DEC-242), e o do simulador (scripts/simulador_telas.mjs, DEC-258), no Chromium, com um servidor falso no lugar do workflow 98: nada sai para fora.
+# Roda só quando o PR mexe na conversa, no app da demonstração, no simulador ou nos próprios scripts (ADR 0016, item 2), e só depois
 # de a conferência leve passar (item 3). As capturas (390, 820 e 1440 px) ficam no artefato "telas-conversa", por 7 dias.
 on:
   pull_request:
     paths:
       - 'assets/chat/**'
       - 'assets/app/**'
+      - 'catalogo.html'
+      - 'assets/site.css'
       - 'scripts/chat_telas.mjs'
+      - 'scripts/simulador_telas.mjs'
       - 'scripts/mordomo_telas.mjs'
       - '.github/workflows/chat-telas.yml'
   workflow_dispatch:
@@ -59,6 +62,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/chat_telas.mjs --saida=telas-conversa
       - run: node scripts/mordomo_telas.mjs --saida=telas-conversa
+      - run: node scripts/simulador_telas.mjs --saida=telas-conversa
       - if: always()
         uses: actions/upload-artifact@v4
         with:
