@@ -190,7 +190,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   }
 }
 // A conversa com a Maria no site (DEC-239): um componente só (assets/chat/chat.js), no mesmo n8n do formulário (o
-// workflow 98 dela), com o cabeçalho de origem do site. O endereço fica vazio até o PR que liga a conversa; vazio, o
+// workflow 98 dela), com o cabeçalho de origem do site. O endereço entrou com a DEC-252; vazio, o
 // componente não desenha nada nem chama nada. Todo texto entra por textContent; a versão da Política que ele manda é a
 // do topo da privacidade.html; nada de WhatsApp nem de Google Analytics; as páginas públicas com JavaScript o carregam.
 {

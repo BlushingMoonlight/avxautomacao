@@ -17,8 +17,9 @@
    - a versão da Política que a pessoa vê na conversa vai junto (POLITICA, a mesma do topo da privacidade.html). */
 (function () {
   'use strict';
-  // O endereço do workflow 98: vazio até o PR que liga a conversa (o touch point avx.chat_site).
-  const ENDERECO = '';
+  // O endereço do workflow 98, público como o do formulário (vazio, nada aparece). Quem liga e desliga a conversa é a Maria
+  // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
+  const ENDERECO = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
   const ORIGEM = 'avx-site-2026';
   const POLITICA = '2026-12-v15';
   const LIMITE = 500;
@@ -216,7 +217,10 @@
     // a conversa abre pela barra do fim
     const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
     const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
-    const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
+    // Nem da casa viva: o celular e a casa em 3D são tocados ali, e a Maria já responde dentro dela (DEC-252)
+    const casa = document.querySelector('[data-app-avx]'), k = casa && casa.getBoundingClientRect();
+    const naCasa = !!k && k.height > 0 && k.left < a.right && k.right > a.left && k.top < a.bottom && k.bottom > a.top;
+    const cobre = a.height > 0 && (naLista || naCasa || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
       const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
     atalho.classList.toggle('chat-atalho--fora', cobre);
   }
