@@ -1,7 +1,7 @@
 // Gera as imagens fixas do 3D dos aparelhos (DEC-239), do mesmo modelo que o site mostra em 3D (assets/3d/modelos.js),
 // no mesmo ângulo em que o 3D começa: assim, quando o 3D chega, nada muda de lugar.
 //   - assets/3d/imagens/<aparelho>.webp: a miniatura do simulador (144 px, para 72 px na tela);
-//   - assets/3d/imagens/grande/<aparelho>.webp: o aparelho de cada categoria do Início (560 px).
+//   - assets/3d/imagens/grande/<aparelho>.webp: o aparelho de cada categoria do Início e os do material de vendas (560 px).
 // As imagens ficam no repositório. Mudou um modelo, rode de novo e mande as imagens no mesmo PR:
 //   node scripts/3d_imagens.mjs [--so=avx-pro-server]   (sem o --so, todas; precisa do Playwright: npm install --no-save playwright; usa o Chromium)
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
@@ -12,6 +12,8 @@ try { ({ chromium } = require('playwright')); } catch { console.log('Falta o Pla
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 // O aparelho de cada categoria do Início (docs/fluxo/inicio.md, seção 3)
 export const CATEGORIAS = ['avx-pro-server', 'avx-touchpad-4', 'avx-socket-2', 'avx-ht', 'avx-curtain', 'avx-ip', 'avx-mmwave'];
+// Os outros aparelhos que aparecem maiores nos PDFs do material de vendas (DEC-264)
+export const MATERIAL = ['avx-rgbw', 'avx-dimmer', 'avx-plus-1', 'avx-pro-4', 'avx-socket-touchpad-1', 'avx-usb-a-c', 'avx-ethernet', 'avx-rm', 'avx-2pm', 'avx-door', 'avx-flood', 'avx-gas', 'avx-motion', 'avx-siren', 'avx-smoke'];
 const PAGINA = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/fontes/fontes.css">
 <style>body{margin:0;background:transparent}#p{position:relative;width:200px;height:200px}</style></head><body><div id="p"></div>
 <script type="module">
@@ -51,6 +53,6 @@ for (const id of (await page.evaluate(() => window.lista)).filter((i) => !so || 
   if (!url.startsWith('data:image/webp')) throw new Error('o navegador não gerou WebP');
   salvar(path.join(raiz, 'assets/3d/imagens', id + '.webp'), url); total++;
 }
-for (const id of CATEGORIAS.filter((i) => !so || i === so)) { salvar(path.join(raiz, 'assets/3d/imagens/grande', id + '.webp'), await page.evaluate(([i, px]) => window.gerar(i, px), [id, 560])); total++; }
+for (const id of [...CATEGORIAS, ...MATERIAL].filter((i) => !so || i === so)) { salvar(path.join(raiz, 'assets/3d/imagens/grande', id + '.webp'), await page.evaluate(([i, px]) => window.gerar(i, px), [id, 560])); total++; }
 console.log(`${total} imagens gravadas em assets/3d/imagens/.`);
 await browser.close(); servidor.close();

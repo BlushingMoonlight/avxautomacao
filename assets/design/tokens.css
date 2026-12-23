@@ -118,26 +118,17 @@
   --borda-segura-baixo: env(safe-area-inset-bottom, 0px);
   --borda-segura-direita: env(safe-area-inset-right, 0px);
 
-  /* O material de vendas (DEC-177): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
-     largura da página (cqw, a página é o contêiner), para a mesma página caber na tela do celular e no PDF; o máximo é
-     o valor no PDF. A página de 1080 px é lida em cerca de 390 px no celular (DEC-226): o corpo fica em
-     37 px, o eyebrow e o rodapé em 30 px, e a régua e o título sempre na mesma altura (y≈215). */
-  --material-largura: 1080px;
-  --letra-material-legenda: clamp(.75rem, 2.222cqw, 1.5rem);    /* 24 px no PDF: só o "Imagem ilustrativa", discreto */
-  --letra-material-rotulo: clamp(.75rem, 2.778cqw, 1.875rem);   /* 30 px no PDF: o eyebrow, o rodapé e o cabeçalho da tabela */
-  --letra-material-corpo: clamp(.75rem, 3.426cqw, 2.3125rem);    /* 37 px: o texto e os valores da tabela */
-  --letra-material-destaque: clamp(.75rem, 4.444cqw, 3rem);      /* 48 px */
-  --letra-material-titulo: clamp(.75rem, 6.667cqw, 4.5rem);      /* 72 px */
-  --letra-material-display: clamp(.75rem, 9.259cqw, 6.25rem);    /* 100 px: o título da capa */
-  --letra-material-numero: clamp(.75rem, 14.815cqw, 10rem);      /* 160 px: o número grande no espaço livre */
-  --espaco-material-1: 1.481cqw;   /* 16 px */
-  --espaco-material-2: 2.963cqw;   /* 32 px */
-  --espaco-material-3: 5.926cqw;   /* 64 px */
-  --espaco-material-4: 8.889cqw;   /* 96 px: a margem da página */
-  --material-topo: 11.019cqw;      /* 119 px: o logo e o eyebrow; com a margem, a régua cai em y≈215 */
-  --regua-material-largura: 5.37cqw;              /* os 58 px da régua da marca */
-  --regua-material-altura: max(1px, .185cqw);     /* os 2 px */
-  --foto-material-minimo: 28cqw;                  /* a foto nunca vira uma faixa: 302 px no PDF */
+  /* O material de vendas (DEC-177, DEC-264): folhas A4 em pé, 794 × 1123 px (210 × 297 mm no PDF; 1 px = 0,75 pt). */
+  --material-largura: 794px;
+  --material-altura: 1123px;
+  --material-margem: 64px;
+  --letra-material-rotulo: .75rem;      /* 9 pt: o cabeçalho, o rodapé, as legendas, as fontes e o alto das tabelas */
+  --letra-material-tabela: .8125rem;    /* 9,75 pt: as tabelas */
+  --letra-material-corpo: .9rem;        /* 10,8 pt: o texto */
+  --letra-material-sub: 1rem;           /* 12 pt: os títulos dentro da página */
+  --letra-material-destaque: 1.0625rem; /* 12,75 pt: a abertura de cada capítulo */
+  --letra-material-titulo: 1.875rem;    /* 22,5 pt: o título da página */
+  --letra-material-display: 2.125rem;   /* 25,5 pt: o título da capa */
 }
 
 /* Menos movimento: saem as animações, não o conteúdo */
@@ -155,6 +146,20 @@
   --linha-suave: rgba(11, 11, 12, .1);
   --borda-controle: rgba(11, 11, 12, .55);
   --foco: var(--ink);
+}
+
+/* A faixa escura dentro de uma folha clara do material (DEC-264): os aparelhos em 3D são brancos e só aparecem no escuro. */
+[data-faixa="escura"] {
+  --fundo: var(--ink);
+  --superficie: var(--panel);
+  --superficie-2: var(--ink-soft);
+  --texto: var(--bone);
+  --texto-2: var(--bone-dim);
+  --texto-3: var(--ash);
+  --linha: rgba(236, 232, 225, .12);
+  --linha-suave: rgba(236, 232, 225, .07);
+  --borda-controle: rgba(236, 232, 225, .5);
+  --foco: var(--bone);
 }
 
 @media (prefers-reduced-motion: reduce) {

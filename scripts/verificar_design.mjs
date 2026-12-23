@@ -1,5 +1,5 @@
 // Conferência do sistema de design (ADR 0004; a pesquisa de design da AVX):
-// - o contraste da WCAG 2.2, par por par, no escuro e na faixa clara (DEC-259) dos tokens (assets/design/tokens.css): 4,5:1 para texto,
+// - o contraste da WCAG 2.2, par por par, no escuro, na faixa clara (DEC-259) e na faixa escura do material (DEC-264) dos tokens (assets/design/tokens.css): 4,5:1 para texto,
 //   3:1 para bordas de controle, foco e o acento como texto grande;
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
@@ -27,7 +27,11 @@ const raiz = vars(tokens.match(/:root\s*\{([\s\S]*?)\n\}/)[1]);
 if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site não tem modo claro (DEC-143, DEC-221); o claro é só a faixa de uma seção, [data-faixa="clara"] (DEC-259)`);
 const faixa = tokens.match(/\[data-faixa="clara"\]\s*\{([\s\S]*?)\n\}/);
 if (!faixa) erro(`${TOKENS}: falta a faixa clara, [data-faixa="clara"] (DEC-259)`);
-const modos = { escuro: raiz, 'faixa clara': { ...raiz, ...vars(faixa ? faixa[1] : '') } };
+// A faixa escura do material (DEC-264): dentro de uma folha clara, volta aos valores do escuro
+const escura = tokens.match(/\[data-faixa="escura"\]\s*\{([\s\S]*?)\n\}/);
+if (!escura) erro(`${TOKENS}: falta a faixa escura do material, [data-faixa="escura"] (DEC-264)`);
+const claros = { ...raiz, ...vars(faixa ? faixa[1] : '') };
+const modos = { escuro: raiz, 'faixa clara': claros, 'faixa escura': { ...claros, ...vars(escura ? escura[1] : '') } };
 
 // Cor: #hex ou rgba(); var() resolvido no modo. Transparência, misturada sobre o fundo do par.
 const cor = (v, m, prof = 0) => {
@@ -95,6 +99,9 @@ const folhasDeProtótipo = andar('prototipo').filter(f => f.endsWith('.css'));
 const materiais = andar('material').filter(f => f.endsWith('.html'));
 const folhasDoMaterial = andar('material').filter(f => f.endsWith('.css'));
 for (const f of materiais) if (!/assets\/design\/tokens\.css"/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: o material carrega tokens.css`);
+// O material em A4 (DEC-264): na folha clara, o aparelho em 3D, que é branco, só dentro da vitrine escura
+for (const f of materiais) for (const m of fs.readFileSync(f, 'utf8').matchAll(/<section class="pagina[^>]*id="(\w+)" data-faixa="clara"[\s\S]*?<\/section>/g))
+  if (/assets\/3d\//.test(m[0].replace(/<figure class="vitrine" data-faixa="escura">[\s\S]*?<\/figure>/g, ''))) erro(`${f}: a folha clara ${m[1]} tem aparelho em 3D fora da vitrine escura (DEC-264)`);
 // Os guias: as páginas montadas (fora as fontes em guias/_fonte/) e a folha deles
 const GUIAS_CSS = 'assets/guias.css';
 // O estilo do site (o topo, o rodapé e as seções do Início, DEC-234): também só com tokens

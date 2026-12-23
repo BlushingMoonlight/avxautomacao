@@ -280,7 +280,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   if (fs.existsSync('assets/app')) for (const f of andar('assets/app', () => false)) { const m = fs.readFileSync(f, 'utf8').match(NA_DEMO); if (m) erro(`${f}: o app da demonstração cita "${m[0]}" (DEC-221, DEC-239)`); }
 }
 // O material de vendas (DEC-177): noindex e fora do sitemap; cada foto com "Imagem ilustrativa"; os claims
-// só com a redação fechada; nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
+// só com a redação fechada; as marcas compatíveis com a linha delas; a valorização com a ressalva (DEC-264); nenhuma palavra sobre comissão nem reserva técnica (o Código de Ética do CAU); o PDF sai
 // da página pela Action "Material de vendas", nunca entra no repositório.
 {
   const CLAIMS = [[/dias úteis|em \d+ dias/, 'instalação sem obras, em média 7 dias úteis'], [/anos de garantia|garantia de \d/i, '5 anos de garantia com check-ups anuais inclusos'],
@@ -295,6 +295,9 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (/<img(?![^>]*\balt="[^"]+")/.test(s)) erro(`${f}: foto sem o texto alternativo (alt)`);
     for (const [re, claim] of CLAIMS) for (const m of texto.matchAll(new RegExp(re.source, 'g' + re.flags.replace('g', ''))))
       if (![claim, claim[0].toUpperCase() + claim.slice(1)].some(c => texto.slice(Math.max(0, m.index - claim.length), m.index + claim.length).includes(c))) erro(`${f}: "${m[0]}" fora da redação fechada ("${claim}")`);
+    if (/Lutron|Crestron|KNX|Sonos|Somfy|Alexa|HomeKit/.test(texto) && !texto.includes('As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.')) erro(`${f}: marca de compatibilidade sem a linha "As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial."`);
+    if (/11,3/.test(texto) && !(texto.includes('valorização estimada de até 11,3%*') && texto.includes('* Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina.'))) erro(`${f}: a valorização só com a redação fechada, o asterisco e a fonte na mesma página`);
+    if (/assets\/3d\//.test(s) && !/fora de escala\. Não são fotos do produto/.test(texto)) erro(`${f}: o aparelho em 3D leva o aviso de que é desenho, não foto (DEC-240)`);
     // O material não fala de comissão nem de reserva técnica, nem para negar (DEC-179)
     for (const m of texto.matchAll(/comiss[ãa]o|reserva técnica|\bRT\b|bonifica[çc][ãa]o|repasse|percentual/gi)) erro(`${f}: o material não fala de comissão nem de reserva técnica, nem para negar (achei "${m[0]}")`);
   }
