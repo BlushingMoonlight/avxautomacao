@@ -38,6 +38,7 @@ jobs:
       # A API da AVX (DEC-256): o api/v1/avx.json igual ao que sai do conhecimento e dentro do contrato; e a fronteira
       # entre os negócios (dentro da v1 só se acrescenta; nada de outro negócio nem roteiro no conhecimento).
       - run: node scripts/api_montar.mjs --conferir
+      - run: node scripts/fronteira_teste.mjs
       - run: node scripts/fronteira.mjs
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

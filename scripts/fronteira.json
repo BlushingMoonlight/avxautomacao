@@ -7,7 +7,7 @@
     "conhecimento": { "tipo": "texto", "caminhos": ["maria/conhecimento.md"] }
   },
   "regras": [
-    { "id": "outro-negocio", "escopos": ["publicado"], "procura": "rx\\s?sync", "porque": "A AVX não fala de outro negócio.", "conserto": "Tire o nome; o que é do outro fica com ele." },
+    { "id": "outro-negocio", "escopos": ["publicado"], "procura": "rx[\\s-]?sync", "porque": "A AVX não fala de outro negócio.", "conserto": "Tire o nome; o que é do outro fica com ele." },
     { "id": "conduta-da-maria", "escopos": ["conhecimento"], "procura": "a maria (oferece|pergunta|pede|passa|agradece|avisa|responde|manda|marca|diz)\\b|dois horários|uma por mensagem|no máximo \\d+ perguntas|(primeira|segunda) resposta", "porque": "O conhecimento é fato, não roteiro: a conduta na conversa é do manual da Maria.", "conserto": "Escreva o fato da AVX e deixe o jeito de conversar para o manual dela (DEC-256)." }
   ],
   "permitidas": [

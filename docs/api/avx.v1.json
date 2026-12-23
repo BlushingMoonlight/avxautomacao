@@ -3,7 +3,7 @@
   "info": {
     "title": "API pública da AVX",
     "version": "1.0.0",
-    "x-dono": "avx",
+    "x-dono": "avxautomacao",
     "description": "O que a AVX diz de si, num arquivo público do próprio site: as respostas oficiais e as frases de redação fechada. Só leitura, sem chave, sem servidor e sem dado de pessoa nenhuma. É gerado do maria/conhecimento.md pelo scripts/api_montar.mjs. A AVX não recebe nada por API. Dentro da v1 só se acrescenta: quem lê ignora o campo que não conhece. Tirar ou renomear um campo pede um arquivo v2."
   },
   "servers": [{ "url": "https://avxautomacao.com.br" }],
