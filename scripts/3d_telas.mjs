@@ -44,7 +44,7 @@ for (const [nomeMotor, tipo] of motores) {
       // O aviso de cookies fica de fora: o consentimento já vem gravado (recusado, para o Analytics nem carregar).
       await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
       // A conversa do site pergunta sozinha se está no ar (DEC-249): o teste responde "desligado" e nunca chama o servidor de verdade.
-      await ctx.route('**/webhook/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"estado":"desligado"}',
+      await ctx.route('**/webhook/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"codigo":"desligado"}',
         headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' } }));
       const page = await ctx.newPage();
       const erros = [], pedidos = [];

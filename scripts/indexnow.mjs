@@ -4,7 +4,7 @@
 // site, prova que o aviso é do dono do site.
 // Uso: node scripts/indexnow.mjs --desde=<commit>  (as páginas mudadas desde aquele commit)
 //      node scripts/indexnow.mjs --tudo            (o sitemap inteiro)
-// INDEXNOW_ENDERECO troca o servidor (o teste usa um falso: scripts/indexnow_teste.mjs).
+// INDEXNOW_ENDERECO e INDEXNOW_ESPERA (ms) trocam o servidor e a espera (o teste usa um falso: scripts/indexnow_teste.mjs).
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 
 const SITE = 'https://avxautomacao.com.br', CHAVE = '171422290e3bb6a6311c9291b2229ee4';
@@ -12,7 +12,10 @@ const ENDERECO = process.env.INDEXNOW_ENDERECO || 'https://api.indexnow.org/inde
 const opcao = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').slice(n.length + 3);
 
 const sair = (msg, codigo) => { console.log(msg); process.exit(codigo); };
+// Vermelho só para o que alguém precisa consertar aqui (a chave, o pedido). O que passa sozinho (servidor fora, demora,
+// limite) é só um aviso na rodada: o site já está no ar, e os buscadores acham a página pelo sitemap.
 const falha = msg => sair(`::error title=IndexNow::${msg}`, 1);
+const aviso = msg => sair(`::warning title=IndexNow::${msg}; as páginas não foram avisadas desta vez`, 0);
 
 if (!fs.existsSync(`${CHAVE}.txt`) || fs.readFileSync(`${CHAVE}.txt`, 'utf8').trim() !== CHAVE) falha(`falta o arquivo ${CHAVE}.txt na raiz, com a própria chave dentro`);
 const sitemap = [...fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
@@ -31,9 +34,11 @@ if (!urls.length) sair('IndexNow: nenhuma página do sitemap mudou; nada a avisa
 
 let r;
 try {
-  r = await fetch(ENDERECO, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(20000),
+  r = await fetch(ENDERECO, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(Number(process.env.INDEXNOW_ESPERA) || 20000),
     body: JSON.stringify({ host: new URL(SITE).host, key: CHAVE, keyLocation: `${SITE}/${CHAVE}.txt`, urlList: urls }) });
-} catch (e) { falha(`sem resposta do servidor (${e.name})`); }
+} catch (e) { aviso(`sem resposta do servidor (${e.name})`); }
 // 200: recebido. 202: recebido, com a conferência da chave ainda na fila (o comum no primeiro aviso).
-if (r.status !== 200 && r.status !== 202) falha(`o servidor respondeu ${r.status}`);
+// 400: pedido errado. 403: chave recusada. 422: endereço de outro site ou chave fora do padrão.
+if ([400, 403, 422].includes(r.status)) falha(`o servidor recusou o aviso (${r.status}): confira a chave e os endereços`);
+if (r.status !== 200 && r.status !== 202) aviso(`o servidor respondeu ${r.status}`);
 console.log(`IndexNow: ${urls.length} página(s) avisada(s), resposta ${r.status}.\n${urls.join('\n')}`);

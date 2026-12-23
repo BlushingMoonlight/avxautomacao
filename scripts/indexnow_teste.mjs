@@ -9,7 +9,7 @@ assert.match(chave, /^[a-zA-Z0-9-]{8,128}$/);
 assert.equal(fs.readFileSync(`${chave}.txt`, 'utf8'), chave, 'o arquivo da chave, na raiz do site');
 
 let resposta = 200, pedidos = [];
-const falso = http.createServer((q, r) => { let c = ''; q.on('data', d => c += d); q.on('end', () => { pedidos.push(JSON.parse(c)); r.writeHead(resposta); r.end(); }); });
+const falso = http.createServer((q, r) => { let c = ''; q.on('data', d => c += d); q.on('end', () => { pedidos.push(JSON.parse(c)); if (!resposta) return; r.writeHead(resposta); r.end(); }); });
 await new Promise(ok => falso.listen(0, '127.0.0.1', ok));
 const endereco = `http://127.0.0.1:${falso.address().port}/indexnow`;
 
@@ -18,7 +18,7 @@ const por = (f, t) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursiv
 const git = (...a) => execFileSync('git', ['-c', 'user.name=Teste', '-c', 'user.email=teste@exemplo.com', '-c', 'commit.gpgsign=false', ...a], { cwd: dir, encoding: 'utf8' }).trim();
 const gravar = () => { git('add', '-A'); git('commit', '-qm', 'teste'); return git('rev-parse', 'HEAD'); };
 const rodar = (arg, para = endereco) => new Promise(ok => { pedidos = [];
-  const p = spawn(process.execPath, [SCRIPT, arg], { cwd: dir, env: { ...process.env, INDEXNOW_ENDERECO: para } });
+  const p = spawn(process.execPath, [SCRIPT, arg], { cwd: dir, env: { ...process.env, INDEXNOW_ENDERECO: para, INDEXNOW_ESPERA: '1500' } });
   let saida = ''; p.stdout.on('data', d => saida += d); p.on('close', codigo => ok({ codigo, saida, pedidos })); });
 
 try {
@@ -39,8 +39,12 @@ try {
   resposta = 202; r = await rodar('--tudo');
   assert.equal(r.codigo, 0, '202 também é recebido'); assert.deepEqual(r.pedidos[0].urlList, paginas.map(p => SITE + p));
 
-  for (resposta of [403, 429, 500]) assert.equal((await rodar('--tudo')).codigo, 1, `${resposta} é falha`);
-  assert.equal((await rodar('--tudo', 'http://127.0.0.1:1/')).codigo, 1, 'servidor fora do ar é falha');
+  const conferir = (r, codigo, marca, nome) => { assert.equal(r.codigo, codigo, nome); assert.match(r.saida, new RegExp(`^::${marca} `), nome); };
+  for (resposta of [400, 403, 422]) conferir(await rodar('--tudo'), 1, 'error', `${resposta} é erro de configuração`);
+  for (resposta of [429, 500, 503]) conferir(await rodar('--tudo'), 0, 'warning', `${resposta} é só aviso`);
+  resposta = 0; conferir(await rodar('--tudo'), 0, 'warning', 'a demora é só aviso'); resposta = 200;
+  conferir(await rodar('--tudo', 'http://127.0.0.1:1/'), 0, 'warning', 'servidor fora do ar é só aviso');
   assert.equal((await rodar('--desde=' + '0'.repeat(40))).codigo, 1, 'commit que não existe é falha');
+  fs.rmSync(path.join(dir, `${chave}.txt`)); conferir(await rodar('--tudo'), 1, 'error', 'sem o arquivo da chave é erro de configuração');
   console.log('IndexNow: o teste passou (servidor falso).');
-} finally { falso.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+} finally { falso.closeAllConnections(); falso.close(); fs.rmSync(dir, { recursive: true, force: true }); }

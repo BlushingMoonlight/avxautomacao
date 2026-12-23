@@ -1,5 +1,6 @@
 # IndexNow (DEC-262): depois de cada publicação do site na main, avisa o Bing e os outros buscadores do padrão quais
 # páginas do sitemap mudaram. Fica fora da "Material de vendas" de propósito: se o aviso falhar, o site já está no ar.
+# Fica vermelha só por erro de configuração (a chave, o pedido); servidor fora, demora ou limite é só um aviso na rodada.
 # Pelo "Run workflow", manda o sitemap inteiro.
 # Economia (ADR 0016): um job curto, sem instalar nada; se nenhuma página mudou, não chama ninguém.
 name: IndexNow
@@ -46,6 +47,7 @@ jobs:
         # A publicação anterior que deu certo, e não o commit anterior: a que ficou pelo caminho entra na conta.
         run: |
           desde=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$FLUXO/runs?branch=main&status=success&per_page=50" \
-            --jq "[.workflow_runs[] | select(.event != \"pull_request\" and .run_number < $RODADA)][0].head_sha // empty")
+            --jq "[.workflow_runs[] | select(.event != \"pull_request\" and .run_number < $RODADA)][0].head_sha // empty") \
+            || { echo "::warning title=IndexNow::o GitHub não disse qual foi a publicação anterior; as páginas não foram avisadas desta vez"; exit 0; }
           if [ -z "$desde" ]; then echo "Sem publicação anterior para comparar; nada a avisar."; exit 0; fi
           node scripts/indexnow.mjs --desde="$desde"
