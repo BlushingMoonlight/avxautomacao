@@ -28,12 +28,13 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   let ritmo = 16, quadros = 0, lento = false;
   const densidade = () => Math.min(lento ? 1.25 : 2, window.devicePixelRatio || 1);
 
-  /* O estúdio feito no navegador (sem baixar HDR): uma sala escura com caixas de luz de borda suave, passada pelo PMREM.
-     Duas tiras atrás recortam o contorno do fundo escuro, a caixa grande de cima desenha o reflexo no vidro e a da
-     frente preenche. O estúdio gira com a câmera, como num prato giratório: o aparelho fica bem iluminado de todo lado. */
+  /* O estúdio feito no navegador (sem baixar HDR): uma sala cinza com caixas de luz de borda suave, passada pelo PMREM.
+     É a luz de foto de produto branco (DEC-253): neutra, a principal pela esquerda e pela frente, a direita mais baixa
+     para a forma aparecer no degradê, e o alto contido, para o tampo não estourar. Duas tiras finas atrás clareiam a
+     borda e soltam o contorno do fundo escuro. O estúdio gira com a câmera, como num prato giratório: o aparelho fica bem iluminado de todo lado. */
   const ambiente = (() => {
     const sala = new THREE.Scene(), plano = new THREE.PlaneGeometry(1, 1);
-    sala.background = new THREE.Color(0x0b0b0c);
+    sala.background = new THREE.Color(0x3a3a3d);
     const borda = (largura) => {
       const n = 64, d = new Uint8Array(n * n * 4), f = (t) => { t = Math.min(1, t / largura); return t * t * (3 - 2 * t); };
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = (x + 0.5) / n, v = (y + 0.5) / n, a = 255 * f(Math.min(u, 1 - u)) * f(Math.min(v, 1 - v)), i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = a; d[i + 3] = 255; }
@@ -44,15 +45,15 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
       const m = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map, color: new THREE.Color(cor).multiplyScalar(forca), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
       m.position.set(x, y, z); m.scale.set(w, h, 1); m.lookAt(0, 0, 0); m.rotateZ(giro); sala.add(m);
     };
-    caixa(0xffffff, 9, 0, 6, 0.6, 7, 4.5);        // o teto de luz
-    caixa(0xffffff, 26, -5.4, 1.8, -3.6, 1.3, 7); // as tiras de recorte, atrás
-    caixa(0xffffff, 26, 5.4, 1.8, -3.6, 1.3, 7);
-    caixa(0xfff3e4, 10, -5.6, 2.2, 3.4, 2.4, 5);  // a lateral quente
-    caixa(0xeaf1ff, 4, 6, 1, 2.6, 2.2, 5);        // o preenchimento frio
-    caixa(0xf4f6ff, 0.8, -5.3, 1.3, 4, 4.4, 9, -0.42, nitida); // a janela que corta o vidro da frente em diagonal
-    caixa(0xffffff, 0.9, 2, -0.5, 7, 9, 5);       // a frente
-    caixa(0xf4f7ff, 1.1, 1.2, 3.6, -6, 6, 3.4, 0.2); // o fundo alto: o degradê no vidro deitado
-    caixa(0xffffff, 0.8, 0, -5, 0, 8, 8);         // o rebote do piso
+    caixa(0xffffff, 2.5, -0.6, 6, 0.8, 7, 5);       // o teto de luz
+    caixa(0xffffff, 11, -5.4, 1.8, -3.6, 1.1, 7);   // as tiras de recorte, atrás
+    caixa(0xffffff, 11, 5.4, 1.8, -3.6, 1.1, 7);
+    caixa(0xfffcf8, 5.5, -5.4, 2, 3.6, 3.4, 6);     // a principal, larga, pela esquerda
+    caixa(0xf3f7ff, 0.9, 6, 0.6, 2.6, 2.6, 5);      // o preenchimento, baixo
+    caixa(0xffffff, 2.1, -4.8, 1.2, 6.6, 6, 10, -0.42, nitida); // a janela que corta o vidro da frente em diagonal
+    caixa(0xffffff, 1.9, -1.2, 2.2, 6.6, 7, 6);      // a frente, do alto: o vidro em pé ganha degradê
+    caixa(0xffffff, 0.9, 1.2, 3.6, -6, 6, 3.4, 0.2); // o fundo alto: o degradê no vidro deitado
+    caixa(0xffffff, 0.35, 0, -5, 0, 8, 8);          // o rebote do piso
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(sala, 0.008).texture;
     pmrem.dispose(); plano.dispose(); suave.dispose(); nitida.dispose();
@@ -99,11 +100,11 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     pivo.add(m.grupo); pivo.scale.setScalar(escala);
     const cena = new THREE.Scene(); cena.environment = ambiente; cena.environmentIntensity = 1; cena.add(pivo);
     // a luz principal, do alto, dá a sombra própria das peças; as duas de trás acompanham a câmera e recortam a borda
-    const chave = new THREE.DirectionalLight(0xfff4e6, 1.5); chave.position.set(...(m.teto ? [-1.6, -2.2, 3] : [-1.5, 3.4, 2.4])); chave.castShadow = true;
+    const chave = new THREE.DirectionalLight(0xfffaf4, 1.15); chave.position.set(...(m.teto ? [-2.2, -1.8, 3] : [-2.3, 2.7, 2.6])); chave.castShadow = true;
     chave.shadow.mapSize.set(1024, 1024); Object.assign(chave.shadow.camera, { left: -1.05, right: 1.05, top: 1.05, bottom: -1.05, near: 1, far: 7 }); chave.shadow.bias = -0.0006; chave.shadow.normalBias = 0.006; chave.shadow.radius = 3;
     cena.add(chave);
     const recorte = new THREE.Group();
-    for (const [x, y, z, f, cor] of [[-3, 1.4, -2.6, 2.4, 0xffe9d2], [3, 1.8, -2.4, 1.8, 0xe8f0ff]]) { const l = new THREE.DirectionalLight(cor, f); l.position.set(x, y, z); recorte.add(l, l.target); }
+    for (const [x, y, z, f, cor] of [[-3, 1.4, -2.6, 0.9, 0xffffff], [3, 1.8, -2.4, 0.8, 0xf2f6ff]]) { const l = new THREE.DirectionalLight(cor, f); l.position.set(x, y, z); recorte.add(l, l.target); }
     cena.add(recorte);
     // a distância em que o aparelho enche o quadro sem cortar, em qualquer ponto do giro (a câmera abre 30 graus)
     const { phi } = m.vista, folga = 0.9 * Math.tan(Math.PI / 12); let longe = 0;
@@ -247,7 +248,6 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     const giro = v.theta - v.modelo.vista.theta; v.cena.environmentRotation.y = giro; v.recorte.rotation.y = giro;
     if (v.suja) { if (v.piso && !(v.montagem && v.desenhado)) sombrear(v); // na montagem, a base não sai do piso: a sombra dela é uma só
       renderer.shadowMap.needsUpdate = true; v.suja = false; }
-    renderer.toneMappingExposure = r.width < 120 ? 1.7 : 1; // na miniatura do simulador, mais claro, para a forma se ler
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
     renderer.clear();

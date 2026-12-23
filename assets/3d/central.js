@@ -47,7 +47,7 @@ export function criarCentral(THREE, K) {
     };
     return proprios;
   }
-  const branco = S({ color: 0xaeafb1, roughness: 0.62, normalMap: mat.claro.normalMap, normalScale: new THREE.Vector2(0.12, 0.12) });
+  const branco = mat.branco; // o branco da linha (DEC-253)
   const brancoDentro = S({ color: 0x8e9092, roughness: 0.7 });
   const pe = S({ color: 0x55575a, roughness: 0.9 });
 
