@@ -206,7 +206,6 @@ export function criarKit(THREE) {
     vidro: F({ color: 0x08090a, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02, ior: 1.52 }),
     borda: F({ color: 0x5b6466, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, ior: 1.52 }), // o vidro visto de topo: mais claro
     escovado: F({ color: 0xa9aaaf, metalness: 1, roughness: 0.3, normalMap: risco, normalScale: V2(0.45), anisotropy: 0.55 }),
-    tubo: S({ color: 0xa9aaaf, metalness: 1, roughness: 0.27, normalMap: risco, normalScale: V2(0.5) }),
     escuro: F({ color: 0x55565c, metalness: 1, roughness: 0.34, normalMap: risco, normalScale: V2(0.7), anisotropy: 0.5 }), // o escovado grafite
     anodizado: S({ color: 0x65666d, metalness: 1, roughness: 0.42, normalMap: grao, normalScale: V2(0.25) }),
     fosco: S({ color: 0x212226, roughness: 0.54, normalMap: grao, normalScale: V2(0.3) }),
