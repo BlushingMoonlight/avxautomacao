@@ -123,16 +123,10 @@ export async function perguntarAoMordomo(texto, casa) {
 
 /* ---------- O intérprete local (o do protótipo aprovado) ---------- */
 const SINONIMOS = [
-  ['sala de tv', 'tv'], ['sala de cinema', 'tv'], ['cinema da casa', 'tv'], ['\\btv\\b', 'tv'], ['televisao', 'tv'],
-  ['quarto do theo', 'suite2'], ['suite do theo', 'suite2'], ['suite 2', 'suite2'], ['suite 3', 'suite3'], ['suite 4', 'suite4'], ['hospedes', 'suite3'],
-  ['suite master', 'master'], ['nosso quarto', 'master'], ['quarto principal', 'master'], ['master', 'master'], ['closet', 'master'], ['banheira', 'master'], ['\\bquarto\\b', 'master'],
-  ['lounge', 'lounge'], ['escritorio', 'lounge'], ['home office', 'lounge'], ['jogos', 'lounge'], ['\\bbar\\b', 'lounge'],
-  ['sala de jantar', 'jantar'], ['jantar', 'jantar'], ['\\bmesa\\b', 'jantar'],
-  ['cozinha', 'cozinha'], ['copa', 'cozinha'],
-  ['sacada', 'sacada'], ['varanda', 'sacada'], ['piscina', 'sacada'], ['gourmet', 'sacada'], ['churrasqueira', 'sacada'],
-  ['lavabo', 'lavabo'], ['\\bhall\\b', 'hall'], ['entrada', 'hall'], ['elevador', 'hall'], ['servico', 'servico'], ['lavanderia', 'servico'], ['dependencia', 'dependencia'],
-  ['living', 'living'], ['\\bsala\\b', 'living'], ['estar', 'living'], ['lareira', 'living'],
-  ['casa toda', 'todos'], ['casa inteira', 'todos'], ['\\btudo\\b', 'todos'], ['todas', 'todos'], ['todos', 'todos']
+  ['casa toda', 'todos'], ['casa inteira', 'todos'], ['\\btudo\\b', 'todos'], ['todas', 'todos'], ['todos', 'todos'],
+  ['suite', 'suite'], ['quarto principal', 'suite'], ['nosso quarto', 'suite'], ['quarto', 'quarto'],
+  ['cozinha', 'cozinha'], ['banheiro', 'banheiro'], ['varanda', 'varanda'], ['sacada', 'varanda'],
+  ['\\bsala\\b', 'sala'], ['\\bestar\\b', 'sala'], ['jantar', 'sala'], ['\\bhall\\b', 'sala'], ['entrada', 'sala']
 ];
 const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 const acharComodo = t => { for (const [re, id] of SINONIMOS) if (new RegExp(re).test(t)) return id; return null; };
@@ -154,32 +148,39 @@ function interpretarLocal(texto, casa) {
   } else if (/preco|valor|quanto custa|orcamento|comprar|contratar|instala|ter isso|na minha casa|no meu apartamento/.test(t)) {
     fala = 'Sobre o projeto da sua casa e os valores, quem cuida é a equipe da AVX. Pelo formulário do site, ela marca uma conversa sem compromisso.';
   } else if (/cinema|filme|assistir/.test(t)) {
-    acoes.push({ tipo: 'cena', valor: 'cinema' }); fala = 'Sala de TV pronta para o filme: luz baixa, cortinas fechadas e ar em 22 °C.';
+    acoes.push({ tipo: 'cena', valor: 'cinema' }); fala = 'Sala pronta para o filme: luz baixa, cortinas fechadas, TV ligada e ar em 22 °C.';
   } else if (/boa noite|dormir|deitar/.test(t)) {
-    acoes.push({ tipo: 'cena', valor: 'boa-noite' }); fala = 'Boa noite. Apaguei as luzes, fechei as cortinas e deixei o ar dos quartos em 23 °C.';
+    acoes.push({ tipo: 'cena', valor: 'boa-noite' }); fala = 'Boa noite. Fechei as cortinas, tranquei a porta e deixei só uma luz baixa na suíte, com o ar dos quartos em 23 °C.';
   } else if (/bom dia|acordar|\bmanha\b/.test(t)) {
-    acoes.push({ tipo: 'cena', valor: 'manha' }); fala = 'Bom dia. Abri as cortinas da frente e coloquei uma música leve na cozinha.';
+    acoes.push({ tipo: 'cena', valor: 'manha' }); fala = 'Bom dia. Abri as cortinas e coloquei uma música leve na cozinha.';
   } else if (/saindo|vou sair|vamos sair|estamos indo|sair de casa/.test(t)) {
-    acoes.push({ tipo: 'cena', valor: 'saindo' }); fala = 'Tudo certo para sair: luzes, ar e música desligados.';
-  } else if (/lareira/.test(t)) {
-    const ligar = !negar; acoes.push({ tipo: 'lareira', comodo: 'living', valor: ligar ? 'ligar' : 'desligar' });
-    fala = ligar ? 'Lareira do living acesa.' : 'Lareira do living apagada.';
+    acoes.push({ tipo: 'luz', comodo: 'todos', valor: 0 }, { tipo: 'clima', comodo: 'todos', valor: 'desligar' }, { tipo: 'musica', comodo: 'todos', valor: 'parar' }, { tipo: 'tv', comodo: 'sala', valor: 'desligar' }, { tipo: 'porta', comodo: 'sala', valor: 'fechar' });
+    fala = 'Tudo certo para sair: luzes, ar, TV e música desligados, e a porta trancada.';
+  } else if (/cheguei|chegando|estou em casa/.test(t)) {
+    acoes.push({ tipo: 'cena', valor: 'cheguei' }); fala = 'Que bom que você chegou. Abri a porta, acendi a sala, a cozinha e a varanda e liguei o ar da sala.';
+  } else if (/\bporta\b|\btranca|destranca/.test(t)) {
+    const abre = /\b(abre|abrir|abra|destranca|destrancar|destranque)\b/.test(t); acoes.push({ tipo: 'porta', comodo: 'sala', valor: abre ? 'abrir' : 'fechar' });
+    fala = abre ? 'Porta de entrada aberta.' : 'Porta de entrada trancada.';
+  } else if (/\btv\b|televisao|televisor/.test(t)) {
+    acoes.push({ tipo: 'tv', comodo: 'sala', valor: negar ? 'desligar' : 'ligar' }); fala = negar ? 'TV da sala desligada.' : 'TV da sala ligada.';
   } else if (/\bar\b|ar-condicionado|ar condicionado|temperatura|graus|calor|frio|clima/.test(t)) {
-    const alvo = comodo || 'living';
-    if (/\b(desliga|desligar)\b/.test(t)) { acoes.push({ tipo: 'clima', comodo: alvo, valor: 'desligar' }); fala = `Ar desligado: ${nome(alvo)}.`; }
+    const alvo = comodo || 'sala';
+    if (alvo !== 'todos' && !casa.temAr(alvo)) fala = `${casa.nome(alvo)} não tem ar nesta demonstração. Experimente na sala, no quarto ou na suíte.`;
+    else if (/\b(desliga|desligar)\b/.test(t)) { acoes.push({ tipo: 'clima', comodo: alvo, valor: 'desligar' }); fala = `Ar desligado: ${nome(alvo)}.`; }
     else {
       const n = numero ? Number(numero) : (/calor/.test(t) ? 22 : /frio/.test(t) ? 25 : 23);
       if (n < 17 || n > 28) fala = 'Consigo deixar o ar entre 17 e 28 °C. Qual temperatura você prefere?';
       else { acoes.push({ tipo: 'clima', comodo: alvo, valor: n }); fala = `Ar em ${n} °C: ${nome(alvo)}.`; }
     }
   } else if (/cortina|persiana|blackout/.test(t)) {
-    const alvo = comodo || 'living';
+    const alvo = comodo || 'sala';
     const v = Math.min(100, /meio|metade/.test(t) ? 50 : (pct ? Number(pct) : (/\b(fecha|fechar|fechem)\b/.test(t) ? 0 : 100)));
-    acoes.push({ tipo: 'cortina', comodo: alvo, valor: v });
-    fala = v === 0 ? `Fechando as cortinas: ${nome(alvo)}.` : v === 100 ? `Abrindo as cortinas: ${nome(alvo)}.` : `Cortinas em ${v}%: ${nome(alvo)}.`;
+    if (alvo !== 'todos' && !casa.temCortina(alvo)) fala = `${casa.nome(alvo)} não tem cortina nesta demonstração. Experimente na sala, no quarto ou na suíte.`;
+    else acoes.push({ tipo: 'cortina', comodo: alvo, valor: v });
+    if (acoes.length) fala = v === 0 ? `Fechando as cortinas: ${nome(alvo)}.` : v === 100 ? `Abrindo as cortinas: ${nome(alvo)}.` : `Cortinas em ${v}%: ${nome(alvo)}.`;
   } else if (/musica|toca|tocar|\bsom\b|playlist|volume/.test(t)) {
-    const alvo = comodo || 'living';
-    // Só o número do volume, nunca o do cômodo (DEC-243): tira "suite 2", "suite 3"... do texto e aceita o número logo
+    const alvo = comodo || 'sala';
+    // Só o número do volume, nunca o de um cômodo ("suite 2"; DEC-243): tira-o do texto e aceita o número logo
     // depois de "volume" ("volume 40", "volume em 40", "volume para 40"), depois do cômodo ("volume da sala em 40") ou com "%".
     const semComodo = t.replace(/\bsuite\s*\d+\b/g, ' ');
     const volume = (semComodo.match(/\bvolume\s+(?:(?:em|para|pra|no|na|a|de)\s+)?(\d{1,3})\b/) || [])[1]
@@ -187,10 +188,10 @@ function interpretarLocal(texto, casa) {
       ?? (semComodo.match(/(\d{1,3})\s*(%|por cento)/) || [])[1];
     const subir = /aumenta|sobe|mais alto|\balto\b/.test(t), descer = /abaixa|diminui|\bbaixa\b|mais baixo|\bbaixo\b/.test(t);
     const parar = /\b(desliga|desligar|desligue|tira|tirar|zera|zerar)\b.*\b(volume|som|musica)\b/.test(t) || /\bsem som\b/.test(t) || (negar && !/\bvolume\b/.test(t));
-    if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente no living, no lounge, na sala de TV, na suíte master, na sacada ou na cozinha.`;
+    if (alvo !== 'todos' && !casa.temSom(alvo)) fala = `${casa.nome(alvo)} não tem som nesta demonstração. Experimente na sala, na cozinha, na suíte ou na varanda.`;
     else if (volume != null || ((subir || descer) && !parar)) {
       // O volume: o número pedido ou 20 a mais ou a menos que o de agora (30, se estiver parada), de 5 a 100.
-      const agora = (casa.salas.find(s => s.id === (alvo === 'todos' ? 'living' : alvo)) || {}).musica;
+      const agora = (casa.salas.find(s => s.id === (alvo === 'todos' ? 'sala' : alvo)) || {}).musica;
       const base = typeof agora === 'number' ? agora : 30;
       const v = volume != null ? Math.min(100, Number(volume)) : Math.max(5, Math.min(100, base + (subir ? 20 : -20)));
       if (v === 0) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
@@ -199,18 +200,18 @@ function interpretarLocal(texto, casa) {
     else if (parar) { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'parar' }); fala = `Música parada: ${nome(alvo)}.`; }
     else { acoes.push({ tipo: 'musica', comodo: alvo, valor: 'tocar' }); fala = `Música tocando: ${nome(alvo)}.`; }
   } else if (/apaga|desliga|acende|liga|luz|luzes|ilumina|diminui|aumenta|escurece|clareia/.test(t)) {
-    const alvo = comodo || 'living';
+    const alvo = comodo || 'sala';
     const v = Math.min(100, /\b(apaga|apague|desliga|desligue)\b/.test(t) ? 0 : pct ? Number(pct) : /diminui|baixa|meia luz|escurece/.test(t) ? 30 : 100);
     acoes.push({ tipo: 'luz', comodo: alvo, valor: v });
     fala = v === 0 ? `Pronto, apaguei: ${nome(alvo)}.` : `Luz em ${v}%: ${nome(alvo)}.`;
   } else if (/quem|em casa|onde esta|onde estao|cade/.test(t)) {
-    fala = casa.quemEstaEmCasa();
+    fala = 'Nesta demonstração, a casa é só sua: ninguém mais está aqui.';
   } else if (/status|resumo|como esta a casa|o que esta ligado|ligado agora/.test(t)) {
     fala = casa.retrato();
   } else if (/^(oi|ola|e ai|boa tarde|opa)\b/.test(t)) {
     fala = 'Olá. Posso cuidar das luzes, das cortinas, do ar, da música e das cenas. O que você quer na casa agora?';
   } else {
-    fala = 'Ainda não entendi esse pedido. Experimente: "cinema", "boa noite", "apaga a sala", "abre as cortinas" ou "temperatura 22".';
+    fala = 'Ainda não entendi esse pedido. Experimente: "cinema", "boa noite", "apaga a sala", "abre as cortinas" ou "ar em 22".';
   }
   const espera = casa.semEspera ? 0 : 450 + Math.min(700, fala.length * 6);
   return new Promise(resolve => setTimeout(() => resolve({ fala, acoes }), espera));
