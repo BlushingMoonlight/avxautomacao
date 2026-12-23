@@ -64,6 +64,11 @@ const nada = async (t, nome) => {
   if (await t.page.locator('[data-chat-entrada]:visible, [data-chat-barra]:visible').count()) falha(`${nome}: a entrada do simulador apareceu`);
   if (t.erros.length) falha(`${nome}: erro na página: ${t.erros.join(' | ')}`);
 };
+// O botão não usa o nome da assistente, que o visitante não conhece (DEC-263), e o texto cabe em uma linha
+const nome = async (b, texto, onde) => {
+  const r = await b.evaluate(x => { const f = document.createRange(); f.selectNodeContents(x); return { texto: x.textContent, linhas: new Set([...f.getClientRects()].map(c => Math.round(c.top))).size }; });
+  if (r.texto !== texto || r.linhas !== 1) falha(`${onde}: "${r.texto}" em ${r.linhas} linha(s), esperado "${texto}" em uma`);
+};
 const estado = codigo => c => c.modo === 'estado' ? { status: 200, corpo: { codigo } } : null;
 
 // ---------- 1. Fora do ar: nada aparece e nada quebra ----------
@@ -92,6 +97,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' }); await t.foto('no-ar-inicio');
   if (!(await t.estreito())) falha(`${l}: a página rola para o lado`);
   const caixa = await t.atalho.boundingBox(); if (caixa.height < 44 || caixa.x < 0 || caixa.x + caixa.width > l) falha(`${l}: o atalho saiu da tela ou é pequeno (${JSON.stringify(caixa)})`);
+  await nome(t.atalho, 'Fale com a AVX', `${l}: o atalho`);
   await t.atalho.click(); await t.foto('aberta');
   if ((await t.page.locator('.chat-titulo').boundingBox()).height > 34) falha(`${l}: o título da conversa quebra em duas linhas`);
   const [m1] = await t.falar('Quero automatizar um apartamento em obra');
@@ -100,6 +106,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   await t.foto('conversa');
   await t.ir('catalogo.html'); await t.atalho.waitFor({ state: 'attached' });
   if (!(await t.page.locator('[data-chat-entrada] button').isVisible())) falha(`${l}: sem a entrada no simulador`);
+  await nome(t.page.locator('[data-chat-entrada] button'), 'Montar com ajuda', `${l}: a entrada do simulador`);
   await t.foto('no-ar-simulador');
   await t.page.locator('[data-chat-entrada] button').click();
   if (await t.page.locator('.chat-msg').count() !== 5) falha(`${l}: a conversa não continuou na outra página`);
@@ -173,6 +180,7 @@ for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do si
   if (cobriu) falha(`${l}: o atalho cobriu um botão do simulador em ${cobriu} posições`);
   await t.page.locator('#categoria-4').evaluate(x => x.scrollIntoView({ behavior: 'instant' }));
   const b = t.page.locator('[data-chat-barra] button'); if (!(await b.isVisible()) || (await b.boundingBox()).height < 44) falha(`${l}: sem a conversa na barra do fim`);
+  await nome(b, 'Fale com a AVX', `${l}: a barra do simulador`);
   if (!(await t.estreito())) falha(`${l}: a barra faz a página rolar para o lado`);
   await t.foto('simulador-lista'); await b.click(); if (!(await t.page.locator('.chat-painel').isVisible())) falha(`${l}: a barra não abriu a conversa`);
   await t.page.keyboard.press('Escape'); if (!(await t.page.evaluate(() => !!document.activeElement.closest('[data-chat-barra]')))) falha(`${l}: o foco não voltou para a barra`);

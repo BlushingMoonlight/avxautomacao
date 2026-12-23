@@ -78,7 +78,7 @@ resposta R-010.
 ### Qual é a garantia?
 - id: R-004
 - resposta: São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação
-  e as atualizações testadas; o que fica fora vai escrito nos Termos.
+  e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato.
 - site: sim
 - revisar em: 2027-06-04
 - origem: o claim do site e a DEC-011, 04/12/2026

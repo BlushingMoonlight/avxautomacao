@@ -73,7 +73,7 @@
   const formulario = () => { const a = el('a', 'link link--alvo', 'Ir ao formulário'); a.href = '/#contato'; a.addEventListener('click', () => { painel.hidden = true; atalho.hidden = false; atalho.setAttribute('aria-expanded', 'false'); }); return a; };
 
   // O atalho, no canto
-  const atalho = el('button', 'botao chat-atalho', 'Falar com a Maria');
+  const atalho = el('button', 'botao chat-atalho', 'Fale com a AVX');
   atalho.type = 'button'; atalho.setAttribute('aria-expanded', 'false'); atalho.setAttribute('aria-controls', 'chat-painel');
 
   // A conversa
@@ -235,11 +235,11 @@
     new MutationObserver(depois).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     // No simulador: a entrada dentro da montagem, a mesma conversa
     document.querySelectorAll('[data-chat-entrada]').forEach(lugar => {
-      const b = el('button', 'botao', 'Montar com a Maria'); b.type = 'button'; b.addEventListener('click', abrir);
+      const b = el('button', 'botao', 'Montar com ajuda'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
     });
     document.querySelectorAll('[data-chat-barra]').forEach(lugar => {
-      const b = el('button', 'link link--alvo chat-na-barra', 'Falar com a Maria'); b.type = 'button'; b.addEventListener('click', abrir);
+      const b = el('button', 'link link--alvo chat-na-barra', 'Fale com a AVX'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
     });
   }

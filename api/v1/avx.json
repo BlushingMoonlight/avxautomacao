@@ -2,7 +2,7 @@
   "contrato": "1.0.0",
   "marca": "avx",
   "site": "https://avxautomacao.com.br",
-  "versao": "e243c63f02fbc8e93bbdf58dd696aa4dcfb8ef3b8ff8286d1f8ffd3db8a3b2ae",
+  "versao": "7826e25c2be62956cb7f6fc2bdefa26f088698af8047f477de30523bc25bad58",
   "frases_fechadas": [
     "instalação sem obras, em média 7 dias úteis",
     "5 anos de garantia com check-ups anuais inclusos",
@@ -30,7 +30,7 @@
     {
       "id": "R-004",
       "assunto": "Qual é a garantia?",
-      "resposta": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito nos Termos.",
+      "resposta": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato.",
       "revisar_em": "2027-06-04"
     },
     {

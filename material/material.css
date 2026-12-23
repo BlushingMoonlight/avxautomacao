@@ -75,6 +75,8 @@ td { color: var(--texto-2); }
 .solta :is(th, td) { padding-top: 11px; padding-bottom: 11px; }
 .justa :is(tbody th, td) { padding-top: 6px; padding-bottom: 6px; }
 .k1 { width: 8.33%; } .k2 { width: 16.66%; } .k3 { width: 25%; } .k4 { width: 33.33%; } .k5 { width: 41.66%; } .k6 { width: 50%; } .k7 { width: 58.33%; } .k8 { width: 66.66%; } .k9 { width: 75%; }
+.matriz .k2 { width: 12%; }
+.matriz .k3:last-child { width: 27%; }
 .matriz td { color: var(--texto); }
 .matriz .nao { color: var(--texto-3); }
 

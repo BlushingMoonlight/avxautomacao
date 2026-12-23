@@ -2689,7 +2689,7 @@
           "name": "Qual é a garantia?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito nos Termos."
+           "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato."
           }
          },
          {
@@ -2984,7 +2984,7 @@
     "aceite": [],
     "imagens": [
      "../../assets/material/cliente-capa.jpg 1700x1700 alt=\"Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade\"",
-     "../../assets/material/cliente-sala.jpg 1080x1350 alt=\"Sala de estar ao entardecer, com a luz quente acesa\"",
+     "../../assets/material/cliente-cozinha.jpg 1700x1126 alt=\"Cozinha à noite, com pendentes e arandelas acesos e bancada de pedra clara\"",
      "../../assets/material/cliente-estar.jpg 1700x1133 alt=\"Sala de estar com pé-direito duplo, lareira e poltronas claras\"",
      "../../assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, em desenho 3D\"",
      "../../assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad, AVX-Dimmer, AVX-RGBW, em desenho 3D\"",
@@ -2997,7 +2997,7 @@
      "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 1536.2
+   "pesoKB": 1541.8
   },
   "material/ficha/index.html": {
    "seo": {
@@ -3056,7 +3056,7 @@
      "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 454.5
+   "pesoKB": 455.9
   },
   "privacidade.html": {
    "seo": {
