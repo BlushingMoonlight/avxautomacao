@@ -27,15 +27,16 @@
    "camadas": [
     "aberta",
     "fechada",
-    "sanca"
+    "sanca",
+    "fechada-sanca"
    ],
    "troca": "fechada",
    "foco": "50,52,50",
-   "alt": "Sala de estar com janela do piso ao teto ao pôr do sol",
+   "alt": "Sala de estar ao pôr do sol, com janelas do piso ao teto e a sala de jantar ao fundo",
    "aparelho": {
     "nome": "AVX-Curtain",
-    "x": 48,
-    "y": 31
+    "x": 51.7,
+    "y": 30.0
    }
   },
   "cozinha": {
@@ -60,7 +61,12 @@
     "tela"
    ],
    "foco": "50,66,50",
-   "alt": "Sala à noite, com a luz baixa e a tela acesa"
+   "alt": "Sala à noite, com a luz baixa e a tela acesa",
+   "aparelho": {
+    "nome": "AVX-IP",
+    "x": 70.5,
+    "y": 62.4
+   }
   },
   "suite": {
    "camadas": [
@@ -468,39 +474,76 @@
   },
   "living-aberta": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 12523,
-      "webp": 16756
+      "l": 1280,
+      "a": 800,
+      "avif": 27026,
+      "webp": 35022
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 36342,
+      "webp": 46434
      }
     ]
    }
   },
   "living-fechada": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 3827,
-      "webp": 4288
+      "l": 1280,
+      "a": 800,
+      "avif": 14682,
+      "webp": 18240
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 19571,
+      "webp": 24002
+     }
+    ]
+   }
+  },
+  "living-fechada-sanca": {
+   "deitada": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 800,
+      "avif": 11253,
+      "webp": 14226
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 14891,
+      "webp": 19732
      }
     ]
    }
   },
   "living-sanca": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 8725,
-      "webp": 12622
+      "l": 1280,
+      "a": 800,
+      "avif": 9311,
+      "webp": 12062
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 12244,
+      "webp": 16816
      }
     ]
    }

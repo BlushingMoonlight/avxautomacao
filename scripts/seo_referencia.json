@@ -2841,9 +2841,10 @@
      "assets/casa/entrada-base-1008.jpg 1008x630 alt=\"Entrada da casa com a porta aberta para o jardim e o caminho aceso\"",
      "assets/casa/entrada-luz-1008.webp 1008x630 alt=\"\"",
      "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"\"",
-     "assets/casa/living-aberta-1008.jpg 1008x630 alt=\"Sala de estar com janela do piso ao teto ao pôr do sol\"",
-     "assets/casa/living-fechada-1008.webp 1008x630 alt=\"\"",
-     "assets/casa/living-sanca-1008.webp 1008x630 alt=\"\"",
+     "assets/casa/living-aberta-1280.jpg 1600x1000 alt=\"Sala de estar ao pôr do sol, com janelas do piso ao teto e a sala de jantar ao fundo\"",
+     "assets/casa/living-fechada-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/living-sanca-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/living-fechada-sanca-1280.webp 1600x1000 alt=\"\"",
      "assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"\"",
      "assets/casa/cozinha-base-1008.jpg 1008x630 alt=\"Cozinha com ilha de pedra, pendentes acesos e mesa de jantar\"",
      "assets/casa/cozinha-pend-1008.webp 1008x630 alt=\"\"",
@@ -2874,7 +2875,7 @@
      "assets/casa/casa-viva-varanda-1008.webp 1008x630 alt=\"\""
     ]
    },
-   "pesoKB": 713.6
+   "pesoKB": 802.3
   },
   "material/arquiteto/index.html": {
    "seo": {

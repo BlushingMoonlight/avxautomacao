@@ -32,6 +32,7 @@
 .quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) 50%; }
 .quadro .luz { mix-blend-mode: screen; opacity: var(--v, 1); transition: opacity var(--tempo-luz) var(--easing); }
 .quadro .troca { opacity: var(--v, 1); transition: opacity var(--tempo-cortina) var(--easing); }
+.quadro .luz[data-camada^="living-"] { transition-duration: var(--tempo-cortina); }
 .na-mao .quadro .luz { transition-duration: var(--tempo-curto); }
 /* O aparelho no lugar real dele: um ponto com o nome, que o texto ao lado repete */
 .marca { position: absolute; z-index: 2; display: none; width: var(--espaco-3); height: var(--espaco-3); margin: calc(var(--espaco-3) / -2) 0 0 calc(var(--espaco-3) / -2); pointer-events: none; }

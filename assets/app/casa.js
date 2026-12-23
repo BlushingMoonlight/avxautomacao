@@ -48,6 +48,8 @@ let atual = vivo() ? 'exterior' : TODA, aba = 'ambiente', cena = vivo() ? '' : '
 const imagens = Object.fromEntries(todos('[data-camada]').map(i => [i.dataset.camada, i]));
 function pintar(p) {
   for (const i of CASA[p].itens) if (i.camada && imagens[i.camada]) imagens[i.camada].style.setProperty('--v', i.t === 'faixa' ? estado[p][i.id] / 100 : estado[p][i.id]);
+  // A sanca do living tem duas camadas, uma com a cortina aberta e outra com ela fechada: a luz passa de uma para a outra
+  if (p === 'living') { const l = estado.living, por = (n, v) => imagens[n]?.style.setProperty('--v', v); por('living-sanca', l.cortina ? 0 : l.sanca / 100); por('living-fechada-sanca', l.cortina ? l.sanca / 100 : 0); }
 }
 function mudar(p, id, v) { estado[p][id] = v; mexeu[p] = true; if (p === TODA) cena = ''; pintar(p); }
 function agir(p) {
@@ -58,7 +60,7 @@ function agir(p) {
 }
 ORDEM.forEach(pintar);
 // A camada que o aplicativo não comanda (a luz do nicho da Central) fica sempre acesa
-for (const [n, i] of Object.entries(imagens)) if (!ORDEM.some(p => CASA[p].itens.some(x => x.camada === n))) i.style.setProperty('--v', 1);
+for (const [n, i] of Object.entries(imagens)) if (n !== 'living-fechada-sanca' && !ORDEM.some(p => CASA[p].itens.some(x => x.camada === n))) i.style.setProperty('--v', 1);
 
 /* ---------- O aplicativo ---------- */
 const app = um('#app'), corpo = um('.app__corpo'), alca = um('.app__alca'), abas = todos('[data-aba]');
