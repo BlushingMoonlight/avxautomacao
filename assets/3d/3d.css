@@ -34,7 +34,19 @@
 /* O Início: a central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2). Sem gesto: a rolagem é o único
    comando, e o palco não prende o dedo. A frase da peça que ainda não encaixou fica apagada (só com o 3D ligado). */
 .avx3d--montar { max-width: none; margin-top: 0; padding-bottom: 0; }
-.avx3d--montar .avx3d__palco { cursor: default; }
+.avx3d--montar .avx3d__palco { cursor: default; aspect-ratio: auto; height: var(--palco-alto); touch-action: auto; }
+.avx3d--montar .avx3d__canvas { mask-image: linear-gradient(transparent, black var(--espaco-6)); } /* a tampa sai e entra por cima sem corte seco */
+.site-principio__corpo { --palco-alto: min(calc(100svh - var(--navh) - var(--espaco-6)), calc(var(--alvo) * 12)); }
+@media (min-width: 44rem) { .site-principio__corpo { --palco-alto: min(calc(100svh - var(--navh) - var(--espaco-6)), calc(var(--alvo) * 14)); } }
+/* O trilho: o palco fica parado no meio da tela enquanto a página anda por esta altura a mais. A altura vem do estilo,
+   desde a abertura: nada pula quando o 3D chega. Sem JavaScript, com menos movimento ou sem o 3D, não há trilho. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .avx3d--montar:not(.avx3d--parada) { height: calc(var(--palco-alto) + 140svh); }
+  .avx3d--montar:not(.avx3d--parada) .avx3d__palco { position: sticky; top: calc((100svh + var(--navh) - var(--palco-alto)) / 2); }
+}
+@media (min-width: 44rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .site-principio__corpo .site-frases { position: sticky; top: calc((100svh + var(--navh) - var(--palco-alto)) / 2); align-self: start; align-content: center; min-height: var(--palco-alto); }
+}
 .site-frase { transition: color var(--tempo-curto) var(--easing), border-color var(--tempo-curto) var(--easing); }
 .site-frase--apagada, .site-frase--apagada .texto-2 { color: var(--texto-3); border-top-color: var(--linha-suave); }
 @media (prefers-reduced-motion: reduce) { .site-frase { transition: none; } }

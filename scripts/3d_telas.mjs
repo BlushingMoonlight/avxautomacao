@@ -58,6 +58,10 @@ for (const [nomeMotor, tipo] of motores) {
       // ---------- a central que se monta com a rolagem ----------
       const montar = page.locator('[data-avx3d-montar]');
       const rolarPalco = (frac) => page.evaluate((f) => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top - innerHeight * f, behavior: 'instant' }); }, frac);
+      // o trilho: a fração 0 é o palco acabando de prender na tela; a 1, o fim do percurso dele
+      const noTrilho = (f) => page.evaluate((f) => { const l = document.querySelector('[data-avx3d-montar]'), p = l.querySelector('.avx3d__palco'), a = l.getBoundingClientRect(), b = p.getBoundingClientRect(); scrollBy({ top: a.top - (parseFloat(getComputedStyle(p).top) || (innerHeight - b.height) / 2) + (a.height - b.height) * f, behavior: 'instant' }); }, f);
+      // espera a montagem alcançar a rolagem: o quadro para de mudar
+      const parou = async () => { await page.waitForTimeout(200); await page.waitForFunction(() => document.querySelector('[data-avx3d-montar]').dataset.andando !== 'sim', null, { timeout: 60000 }); await page.waitForTimeout(300); };
       await rolarPalco(0.95);
       try { await page.waitForFunction(() => document.querySelector('[data-avx3d-montar] .avx3d__palco').classList.contains('avx3d--pronto'), null, { timeout: 20000 }); }
       catch { falha(`${rot}: a central do princípio não virou 3D`); }
@@ -66,11 +70,20 @@ for (const [nomeMotor, tipo] of motores) {
       const emPecas = await estado();
       if (reduzido && (emPecas.m !== 'montada' || emPecas.apagadas)) falha(`${rot}: com menos movimento, a central não ficou montada direto (${JSON.stringify(emPecas)})`);
       if (!reduzido && (emPecas.m !== 'montando' || emPecas.apagadas !== 3)) falha(`${rot}: antes da rolagem, a central não está em peças com as frases apagadas (${JSON.stringify(emPecas)})`);
-      await montar.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-central-pecas.png`) });
-      await page.evaluate(() => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight * 0.4, behavior: 'instant' }); });
-      await page.waitForTimeout(200);
+      // a montagem em cinco pontos: o quadro muda a cada um, o palco fica inteiro na tela, e a volta mostra o mesmo que a ida
+      if (!reduzido) {
+        const quadros = [], alturas = [];
+        for (const f of [0, 25, 50, 75, 100]) { await noTrilho(f / 100 * 0.9); alturas.push(await page.evaluate(() => scrollY)); await parou(); quadros.push(await montar.locator('canvas').evaluate((c) => c.toDataURL('image/webp', 0.5)));
+          const caixa = await montar.locator('.avx3d__palco').boundingBox(); if (caixa.y < 0 || caixa.y + caixa.height > h + 1) falha(`${rot}: em ${f}% da montagem, o palco não está inteiro na tela`);
+          await page.screenshot({ path: path.join(saida, `${nomeMotor}-${w}-montagem-${f}.png`) }); }
+        if (new Set(quadros).size !== 5) falha(`${rot}: a montagem não muda com a rolagem`);
+        await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), alturas[2]); await parou();
+        if (await montar.locator('canvas').evaluate((c) => c.toDataURL('image/webp', 0.5)) !== quadros[2]) falha(`${rot}: a volta não mostra o mesmo que a ida`);
+      }
+      await noTrilho(1);
+      await parou();
       const montada = await estado();
-      if (montada.m !== 'montada' || montada.apagadas) falha(`${rot}: no meio da tela, a central não montou (${JSON.stringify(montada)})`);
+      if (montada.m !== 'montada' || montada.apagadas) falha(`${rot}: no fim do trilho, a central não montou (${JSON.stringify(montada)})`);
       await page.locator('.site-principio').screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-central-montada.png`) });
       if (!reduzido) {
         await rolarPalco(0.95); await page.waitForTimeout(200);

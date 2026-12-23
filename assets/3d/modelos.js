@@ -8,6 +8,7 @@
    m.grupo é o Object3D; m.vista, o ângulo de vitrine; m.explodir(p) (só a central) separa as peças (0 montada, 1 separada);
    m.agir(s), onde existe, mostra o que o aparelho faz no segundo s (em 0, é a imagem fixa); m.mexe diz que a forma muda. */
 import { criarKit } from './kit.js';
+import { criarCentral } from './central.js';
 
 export function criarModelos(THREE) {
   const K = criarKit(THREE);
@@ -167,50 +168,8 @@ export function criarModelos(THREE) {
     return { grupo: M.fechar(), vista: { theta: 0.72, phi: 1.36 } };
   }
 
-  /* ---------- AVX-Pro-Server (a central) ---------- */
-  function central() {
-    const W = 190, P = 150, R = 20, C = ret(W, P, R, 20), g = new THREE.Group();
-    const base = montador(), tampa = montador(), frente = montador(), placaM = montador(), pes = montador();
-    // o corpo: uma bandeja de alumínio, com as laterais e as costas furadas de verdade
-    base.add(varre(C, [[8, 0], [2.4, 0, 0.6], [2.4, 2, 0.4], [0, 2, 0.8], [0, 36, 0.8], [2.6, 36, 0.3], [2.6, 4, 0.5], [6, 4]], { inicio: true, fim: true, abre: [[1, 0], [-1, 0], [0, 1]] }), mat.anodizado);
-    for (const s of [1, -1]) base.em([s * W / 2, 0, 19, PI / 2, s * PI / 2, 0], () => vazada(base, ret(P - 2 * R, 32.4), faixa(20, 4.6).map((x) => em(ret(1.9, 19, 0.95, 6), x, 0)), 0, mat.anodizado, { prof: 2.4, quina: 0.25 }));
-    base.em([0, P / 2, 19, ...TRAS], () => { // as costas: a rede, a força e os respiros
-      const forca = em(ret(20, 13, 3), -48, -2);
-      vazada(base, ret(W - 2 * R, 32.4), [em(RJ, 46, -3), ...faixa(12, 4.4).map((x) => em(ret(1.9, 19, 0.95, 6), x, 0))], 0, mat.anodizado, { prof: 2.5, quina: 0.25, fundo: mat.furo });
-      base.add(varre(em(ret(16, 12.4, 0.6), 46, -2.4), [[0, 0], [0, 0.5, 0.2], [0.6, 0.5, 0.2], [0.6, 0]]), mat.niquel);
-      base.add(varre(circ(5.4, 12), [[-1.4, 0], [-1.4, 0.9, 0.3], [0, 0.9, 0.3], [0, 0.1]]), mat.aco, -48, -2, 0); base.add(face(circ(5.4), [], 0.12), mat.furo, -48, -2, 0); base.add(disco(1.1, 0, 0.7, 0.3, 8), mat.dourado, -48, -2, 0);
-    });
-    // a tampa: o quadro de metal escovado com o vidro embutido, uma folga em volta
-    tampa.add(varre(C, [[9, -1.6], [2.8, -1.6, 0.4], [2.8, 0], [0, 0, 0.5], [0, 2.4, 0.7], [3, 2.4, 0.4], [3, 1.2], [5, 1.2]], { inicio: true, fim: true }), mat.escovado);
-    tampa.add(varre(ret(W - 7.6, P - 7.6, R - 3.8, 20), [[0, 1], [0, 2.9, 0.6], [0.9, 2.9]]), mat.borda); tampa.add(face(ret(W - 7.6, P - 7.6, R - 3.8, 20), [], 2.9, 0.9), mat.vidro);
-    tampa.solto(logo(7, COR.claro), 0, 0, 2.94);
-    // a frente: a lâmina de vidro com a linha de luz
-    const f = ret(W - 2 * R + 6, 25, 4);
-    frente.add(varre(f, [[2, -1.6], [0, -1.6], [0, 1.5, 0.5], [0.7, 1.5]]), mat.borda); frente.add(face(f, [], 1.5, 0.7), mat.vidro);
-    frente.solto(logo(5, COR.claro), -58, 0, 1.54);
-    const luz = frente.solto(gravura(64, 14, (c) => { c.shadowColor = 'rgba(218,41,28,.95)'; c.shadowBlur = 20; c.fillStyle = COR.avx; for (let i = 0; i < 2; i++) { c.beginPath(); c.roundRect(-26, -0.55, 52, 1.1, 0.55); c.fill(); } }, 10), 42, 0, 1.54);
-    // por dentro: a placa, o processador sob o dissipador, a memória e os componentes
-    placaM.add(bloco(164, 122, 0, 1.6, 4, 0.3), mat.placa);
-    placaM.solto(gravura(164, 122, (c) => { c.strokeStyle = 'rgba(120,170,145,.32)'; c.lineWidth = 0.35; for (let i = 0; i < 26; i++) { const y = -52 + i * 1.9; c.beginPath(); c.moveTo(-76, y); c.lineTo(-44 - (i % 5) * 2, y); c.lineTo(-36 - (i % 5) * 2, y + 8); c.lineTo(-10, y + 8); c.stroke(); c.beginPath(); c.moveTo(76, y + 40); c.lineTo(52 + (i % 4) * 3, y + 40); c.lineTo(44 + (i % 4) * 3, y + 32); c.stroke(); } c.fillStyle = 'rgba(214,174,92,.75)'; for (let i = 0; i < 60; i++) { c.beginPath(); c.arc(-72 + (i * 37) % 146, -54 + (i * 53) % 108, 0.5, 0, TAU); c.fill(); } }, 6), 0, 0, 1.64);
-    placaM.add(bloco(46, 46, 1.6, 3.2, 1.5, 0.3), mat.chip, 28, 6, 0); placaM.add(bloco(56, 56, 3.2, 6.6, 2, 0.5), mat.aco, 28, 6, 0);
-    for (const x of faixa(13, 4.3)) placaM.add(bloco(1.2, 56, 6.4, 25, 0.4, 0.35), mat.aco, 28 + x, 6, 0);
-    for (const [x, y] of [[-3, -25], [59, -25], [-3, 37], [59, 37]]) parafuso(placaM, x, y, 1.6, 2.6, x);
-    for (const x of [-52, -42]) { placaM.add(bloco(4, 78, 1.6, 5, 0.6, 0.3), mat.liso, x, 10, 0); placaM.add(bloco(1.2, 72, 4, 24, 0.3, 0.2), mat.placa, x, 10, 0); for (const y of faixa(6, 11.4)) placaM.add(bloco(8, 9.6, 0, 1.1, 0.4, 0.2), mat.chip, x + 0.6, 10 + y, 14.5, 0, PI / 2, 0); }
-    placaM.add(bloco(80, 22, 4, 6.2, 0.8, 0.3), mat.liso, 6, -45, 0); for (const x of [-22, 2, 26]) placaM.add(bloco(17, 15, 6.2, 7.4, 0.5, 0.2), mat.chip, x, -45, 0);
-    for (const [x, y] of [[-70, 44], [-70, 32], [-70, 20], [70, -30], [70, -42]]) { placaM.add(disco(4, 1.6, 12.5, 0.6, 10), mat.liso, x, y, 0); placaM.add(disco(3.3, 12.5, 12.7, 0.08, 10), mat.aco, x, y, 0); }
-    placaM.add(bloco(16, 17, 1.6, 14.5, 0.6, 0.3), mat.aco, -46, 55, 0);
-    for (const x of [-78, 78]) for (const y of [-57, 57]) placaM.add(disco(2.4, 1.6, 2.4, 0.3, 8), mat.dourado, x, y, 0);
-    for (const x of [-72, 72]) for (const y of [-52, 52]) { pes.add(varre(circ(9, 14), [[2, -5], [0.8, -5, 0.8], [0, 0], [2, 0]], { inicio: true, fim: true }), mat.borracha, x, y, 0); }
-    // Onde cada peça fica separada, e em que trecho da rolagem ela encaixa (a placa entra primeiro, a tampa por último).
-    const pecas = [
-      [placaM, [0, 0, 7], [0, 0, 74], [0, 0.45]], [pes, [0, 0, 0], [0, 0, -34], [0.1, 0.45]],
-      [frente, [0, -P / 2, 19], [0, -P / 2 - 62, 19], [0.35, 0.75]], [tampa, [0, 0, 36], [0, 0, 132], [0.55, 1]],
-    ].map(([m, a, b, trecho]) => ({ o: m.fechar(), a: new THREE.Vector3(...a), b: new THREE.Vector3(...b), trecho }));
-    const mesa = new THREE.Group(); mesa.rotation.x = -PI / 2; mesa.add(base.fechar(), ...pecas.map((p) => p.o)); pecas[2].o.rotation.x = PI / 2; g.add(mesa);
-    const explodir = (p) => pecas.forEach(({ o, a, b, trecho: [i, f2] }) => o.position.lerpVectors(b, a, suave((1 - p - i) / (f2 - i))));
-    explodir(0);
-    return { grupo: g, explodir, agir: (s) => { luz.material.opacity = 0.72 + 0.28 * Math.cos(s * 1.6); }, vista: { theta: -0.55, phi: 1.08 } };
-  }
+  /* ---------- AVX-Pro-Server (a central): tem arquivo próprio, o central.js ---------- */
+  const central = criarCentral(THREE, K);
 
   /* ---------- AVX-IP (o módulo de áudio): as laterais em aletas, o tampo ventilado, a frente de vidro ---------- */
   function ip() {
@@ -534,7 +493,8 @@ export function criarModelos(THREE) {
     if (!f) throw new Error('Família sem modelo: ' + familia);
     return f(params);
   }
-  return { criar, materiais: mat };
+  const passos = (familia) => familias[familia].passos || [];
+  return { criar, passos, materiais: mat };
 }
 
 /* Cada aparelho do simulador (o data-id da lista do catalogo.html) aponta para a sua família, com a variação certa:
