@@ -39,6 +39,7 @@ export function criarCentral(THREE, K) {
       componente: S({ color: 0xffffff, roughness: 0.55 }),
       indutor: S({ color: 0x4b4d51, roughness: 0.72, metalness: 0.15 }),
       epoxi: S({ color: 0x1b1c1f, roughness: 0.5 }),
+      flex: S({ color: 0xc98d58, metalness: 0.55, roughness: 0.45 }),
       marfim: S({ color: 0xd9d3c3, roughness: 0.55 }),
       preto: S({ color: 0x141517, roughness: 0.6 }),
       aluminio: S({ color: 0xc9cbcf, metalness: 1, roughness: 0.36 }),
@@ -48,8 +49,8 @@ export function criarCentral(THREE, K) {
     return proprios;
   }
   const branco = mat.branco; // o branco da linha (DEC-253)
-  const brancoDentro = S({ color: 0x8e9092, roughness: 0.7 });
-  const pe = S({ color: 0x55575a, roughness: 0.9 });
+  const brancoDentro = S({ color: 0xc6c8ca, roughness: 0.7 });
+  const pe = S({ color: 0x6a6c6f, roughness: 0.9 });
 
   /* ---------- a pintura: a cor e os dados desenhados juntos, em milímetros, com o y para cima ---------- */
   function pintura(w, h, px, base) {
@@ -72,8 +73,8 @@ export function criarCentral(THREE, K) {
   }
   const dado = (relevo, rugoso, metal) => `rgb(${relevo},${rugoso},${metal})`;
   const TINTA = {
-    mascara: ['#052a21', dado(110, 105, 0)], derrame: ['#08382c', dado(126, 100, 0)], folga: ['#031a13', dado(92, 120, 0)],
-    trilha: ['#125542', dado(172, 92, 40)], ouro: ['#d8ae5e', dado(150, 78, 255)], estanho: ['#b9bdc1', dado(180, 95, 255)],
+    mascara: ['#073227', dado(110, 105, 0)], derrame: ['#0b4335', dado(126, 100, 0)], folga: ['#031a13', dado(92, 120, 0)],
+    trilha: ['#17644e', dado(172, 92, 40)], ouro: ['#d8ae5e', dado(150, 78, 255)], estanho: ['#b9bdc1', dado(180, 95, 255)],
     seda: ['#e3e8e3', dado(142, 175, 0)], buraco: ['#020403', dado(20, 220, 0)], via: ['#1d6a54', dado(165, 95, 60)],
   };
   // o corte da placa: a fibra clara entre as camadas de cobre
@@ -356,7 +357,7 @@ export function criarCentral(THREE, K) {
     for (const [x, cor] of [[21.4, m.preto], [24.4, pe]]) { M.add(disco(1.1, z + 0.8, z + 1.7, 0.2, 8), m.ouro, x, 3.4, 0);
       const fim = x < 22 ? [[16.4, -4, z + 2.6], [16, -22, z + 1.4], [15.4, -50, z + 1.6], [10, -56, z + 3], [4, -60.8, z + 5]] : [[18.4, -5, z + 3], [17.6, -22, z + 1.9], [15.6, -40, z + 3.4], [15.8, -52, z + 2], [25, -58.4, z + 2], [30, -63.4, z + 5]];
       M.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x, 3.4, z + 1.7], [x, 1.2, z + 2.7], ...fim].map((q) => new THREE.Vector3(...q))), 56, 0.55, 6), cor); }
-    for (const x of [-8, 34]) { M.add(bloco(24, 0.5, z, z + 9, 0.2, 0.1, 2), m.preto, x, -63.6, 0); M.add(bloco(20, 0.2, z + 2, z + 7.6, 0.1, 0.05, 2), mat.cobre, x, -63.95, 0); }
+    for (const x of [-8, 34]) { M.add(bloco(24, 0.5, z, z + 9, 0.2, 0.1, 2), m.preto, x, -63.6, 0); M.add(bloco(20, 0.2, z + 2, z + 7.6, 0.1, 0.05, 2), m.flex, x, -63.95, 0); }
     // a barra de pinos, o conector de fita e o do botão
     M.add(bloco(11, 4.4, z, z + 2.4, 0.2, 0.15, 2), m.preto, 12, -59, 0); for (const x of faixa(4, 2.54)) for (const y of [-1.1, 1.1]) M.add(bloco(0.6, 0.6, z, z + 7.4, 0.1, 0.12, 2), m.ouro, 12 + x, -59 + y, 0);
     M.add(bloco(13, 4, z, z + 2, 0.3, 0.2, 2), m.marfim, -8, 49, 0); M.add(bloco(13.4, 1.3, z + 0.4, z + 2.3, 0.2, 0.15, 2), m.preto, -8, 47.2, 0);
