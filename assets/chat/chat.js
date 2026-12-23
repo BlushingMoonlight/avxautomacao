@@ -17,7 +17,8 @@
    - a versão da Política que a pessoa vê na conversa vai junto (POLITICA, a mesma do topo da privacidade.html). */
 (function () {
   'use strict';
-  // O endereço do workflow 98: vazio até o PR que liga a conversa (o touch point avx.chat_site).
+  // O endereço do workflow 98, público como o do formulário. Vazio, nada aparece; quem liga e desliga a conversa é a Maria
+  // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
   const ENDERECO = '';
   const ORIGEM = 'avx-site-2026';
   const POLITICA = '2026-12-v13';
