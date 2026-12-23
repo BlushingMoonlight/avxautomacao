@@ -180,6 +180,28 @@ for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do si
   await t.ctx.close();
 });
 
+// Nem da casa viva, que se comanda com toques (DEC-252): no meio dela o atalho sai, e depois volta
+for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a casa viva, ${l} px`, async () => {
+  const t = await aba(FALSO, null, l); await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' });
+  const r = await t.page.evaluate(async () => {
+    const k = document.querySelector('[data-app-avx]'), a = document.querySelector('.chat-atalho'); let cobriu = 0, sumiu = 0;
+    const quadro = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    k.scrollIntoView({ block: 'start', behavior: 'instant' }); await new Promise(ok => setTimeout(ok, 1500)); // a demonstração carrega ao chegar perto
+    const topo = () => k.getBoundingClientRect().top + scrollY;
+    for (let y = Math.max(0, topo() - innerHeight); y < topo() + k.offsetHeight; y += 40) {
+      scrollTo({ top: y, behavior: 'instant' }); await quadro();
+      if (getComputedStyle(a).visibility === 'hidden') { sumiu++; continue; }
+      const b = a.getBoundingClientRect(), c = k.getBoundingClientRect(); if (c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top) cobriu++;
+    }
+    return { cobriu, sumiu };
+  });
+  if (r.cobriu || !r.sumiu) falha(`${l}: o atalho sobre a casa viva (cobriu em ${r.cobriu} posições, saiu da frente em ${r.sumiu})`);
+  await t.page.locator('#projetos').evaluate(x => x.scrollIntoView({ behavior: 'instant' })); await t.page.waitForTimeout(150);
+  if (!(await t.atalho.isVisible())) falha(`${l}: o atalho não voltou depois da casa viva`);
+  if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
+  await t.ctx.close();
+});
+
 // ---------- 3. A Maria não responde no meio ----------
 for (const [nome, r, aviso] of [['503', { status: 503, corpo: { codigo: 'indisponivel' } }, /fora do ar/], ['sem rede', 'sem-rede', /fora do ar|Sem conexão/], ['ocupada', { status: 429, corpo: { codigo: 'ocupada', conversa: ID } }, /ainda está respondendo/]])
   await grupo(`a Maria não responde (${nome}): o texto volta ao campo`, async () => {
