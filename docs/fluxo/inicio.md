@@ -41,9 +41,13 @@ Os claims que ficarem seguem a redação fechada do `CLAUDE.md`; nenhum texto no
 ## 2. O objeto 3D que se forma
 
 - O que a pessoa vê: a Central de Controle (o AVX-Pro-Server) que começa em partes e se
-  monta conforme ela rola; cada parte que encaixa acompanha uma frase curta (a promessa, o "100% local", a garantia).
+  monta conforme ela rola, na ordem em que se monta de verdade: a base, a placa, o SSD e a memória, o dissipador, a
+  tampa e, por último, os parafusos (DEC-254); cada parte que encaixa acompanha uma frase curta (a promessa, o "100% local", a garantia).
 - Toques: **0**. Só a rolagem. Voltar a rolagem desfaz a montagem.
-- Com o pedido de menos movimento no aparelho (DEC-144), o objeto aparece já montado, parado, com as frases em
+- O objeto fica parado na tela enquanto a página anda por um trecho a mais, para a montagem ser vista do começo ao fim. A
+  rolagem nunca trava: quem quer passar, passa.
+- Nenhum nome de peça nem especificação aparece: o que há por dentro é desenho, e o modelo se define no projeto (DEC-193).
+- Com o pedido de menos movimento no aparelho (DEC-144), não há trecho a mais, e o objeto aparece já montado, parado, com as frases em
   sequência.
 - A página abre e se lê sem esperar o 3D: até ele carregar, a pessoa vê uma imagem do objeto montado, e a chamada
   principal já funciona.

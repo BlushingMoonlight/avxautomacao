@@ -44,7 +44,8 @@ flowchart TD
   aproxima e afasta com a pinça. Outro toque (ou sair dali) volta à imagem.
 - Toques: **1** para ver em 3D, **1** para voltar; o giro e a aproximação são gestos. Somar o aparelho ao ambiente
   continua igual, e ver o 3D não soma nada.
-- **O AVX-Touchpad 1 a 4** é um modelo só, com o número certo de teclas em cada um (1, 2, 3 ou 4). O mesmo vale para
+- **O AVX-Touchpad 1 a 4** é um modelo só, com o número certo de teclas em cada um (1, 2, 3 ou 4), uma
+  embaixo da outra (DEC-253). O mesmo vale para
   as famílias com variação parecida (o AVX-Socket & Touch 1 e 2, o AVX-Plus-1 e 2), como decidido (item 1 do fim).
 - A página abre sem esperar nenhum 3D: cada modelo só carrega quando a pessoa toca na imagem.
 - Com o pedido de menos movimento (DEC-144), o 3D aparece parado, e só gira pelo gesto.
