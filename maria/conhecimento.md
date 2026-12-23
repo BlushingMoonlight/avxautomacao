@@ -1,11 +1,13 @@
 <!-- Para quem mantém: as decisões citadas (DEC-NNN) estão resumidas no DECISOES.md da raiz deste repositório. Este comentário não vai à Maria. -->
 # Conhecimento da Maria: AVX
 
-O que a Maria pode dizer em nome da AVX, quando atende o formulário do site no tom de concierge e leva à reunião com a
-equipe da AVX. Para quem mantém o site e para o revisor. Segue o modelo de conhecimento da Maria (versão 1). O arquivo é
-público, como todo este repositório: só entra aqui o que pode ser dito ao cliente.
+Os fatos da AVX que a Maria pode dizer: a marca, a linha, a venda, as respostas e os limites. Só fato: o jeito de
+conversar (quantas perguntas, quando oferecer a reunião, o tom) é do manual da Maria e não entra aqui (DEC-256). Para
+quem mantém o site e para o revisor. Segue o modelo de conhecimento da Maria (versão 1). O arquivo é público, como todo
+este repositório: só entra aqui o que pode ser dito ao cliente.
 
-Versão do modelo: 1. Quem muda: a AVX, por PR neste repositório; a Action "Publicar na Maria" manda o arquivo no Merge.
+Versão do modelo: 1. Quem muda: a AVX, por PR neste repositório; a Action "Publicar na Maria" manda o arquivo no Merge,
+e o site publica as respostas em `/api/v1/avx.json`, gerado daqui.
 Nada de cliente, obra ou número que não esteja no site. As respostas com "site: sim" são também as perguntas
 frequentes do site (o assunto é a pergunta); as com "site: só" vão só ao site e não chegam à Maria (DEC-203).
 
@@ -19,32 +21,26 @@ frequentes do site (o assunto é a pergunta); as com "site: só" vão só ao sit
 - **Para quem:** quem vai morar na casa (casa pronta, em obra ou na planta), o arquiteto ou decorador do projeto e a
   incorporadora. O formulário do site é só residencial (DEC-102).
 - **Onde:** sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil, como diz o site.
-- **O link oficial:** avxautomacao.com.br. O contato público é o formulário do site e o `sac@avxautomacao.com.br`;
-  privacidade, o `privacidade@avxautomacao.com.br`.
+- **Quem atende:** para fora, quem conversa sobre o projeto e faz a reunião é "a equipe da AVX", que cuida pessoalmente
+  de cada projeto (DEC-226).
+- **O link oficial:** avxautomacao.com.br, o único que a AVX manda (DEC-234). O contato público é o formulário do site
+  e o `sac@avxautomacao.com.br`; privacidade, o `privacidade@avxautomacao.com.br`.
 
 ## O jeito
 
-Na ordem do modelo.
+Os fatos da venda da AVX. A conduta na conversa é a do manual da Maria, que vale sobre este arquivo (DEC-256).
 
-1. **O tipo de venda:** consultiva de alto valor. Cada projeto é desenhado para a casa, com visita técnica antes da
-   proposta (DEC-099).
-2. **Onde fecha:** na reunião com a equipe da AVX, nunca na conversa. A proposta vem depois, em PDF, com validade de 15 dias
-   (DEC-100).
-3. **As perguntas** (no máximo 3, uma por mensagem, só o que ajuda a equipe da AVX a chegar preparada):
-   - **o imóvel e o momento** (casa ou apartamento; na planta, em obra ou pronto): o momento muda o que a equipe leva,
-     porque o melhor é entrar no projeto executivo, antes do forro e da marcenaria;
-   - **a cidade:** para a equipe saber se vai até lá e como (fora de Santa Catarina, a equipe explica na reunião);
-   - **se já há arquiteto ou decorador no projeto:** para a equipe combinar a reunião com quem desenha a casa.
-4. **O que nunca perguntar:** orçamento, renda, "quanto quer gastar". O valor é assunto da reunião.
-5. **O registro:** concierge, formal: sem "tá", "pra" nem minúscula no começo da frase; cordial, sem pressa, sem
-   folheto; o nome da pessoa uma vez; sem emoji. Para fora, quem conversa e faz a reunião é "a equipe da AVX"
-   (DEC-226).
-6. **O sinal para a reunião:** depois da primeira ou da segunda resposta, ou na hora, se a pessoa pedir. A Maria
-   oferece dois horários em dias diferentes, da agenda de reunião da AVX.
-7. **O que nunca dizer:** a seção "O que ela nunca diz", abaixo.
-8. **O que é escalada** (vai à equipe da AVX na hora, e a Maria oferece a conversa com ela): valor e negociação,
-   prazo de uma obra, reserva técnica ou comissão, projeto comercial ou industrial, pedido de privacidade (vai também ao
-   `privacidade@`), reclamação de cliente e imprensa (DEC-189, DEC-191, a R-018) e tudo o que não estiver nas respostas abaixo.
+- **O tipo de venda:** consultiva de alto valor. Cada projeto é desenhado para a casa, com visita técnica (na casa
+  pronta) ou estudo da planta (na obra) antes da proposta (DEC-099).
+- **Onde fecha:** com a equipe da AVX, nunca na conversa. A proposta vem depois da reunião, em PDF, com validade de 15
+  dias (DEC-100).
+- **A reunião:** com a equipe da AVX, gratuita e sem compromisso. É o lugar do orçamento, do projeto, da visita e do
+  valor: vem quando a pessoa pede ou quando a conversa chega a um desses assuntos.
+- **O que ajuda a equipe a se preparar:** o imóvel e o momento dele (casa ou apartamento; na planta, em obra ou pronto),
+  a cidade e se há arquiteto ou decorador no projeto.
+- **O que é escalada, porque só a equipe da AVX trata:** valor e negociação, prazo de uma obra, reserva técnica ou
+  comissão, projeto comercial ou industrial, pedido de privacidade (também pelo `privacidade@avxautomacao.com.br`),
+  reclamação de cliente e imprensa (DEC-189, DEC-191) e o que não estiver nas respostas abaixo.
 
 ## Os preços
 
@@ -121,7 +117,6 @@ resposta R-010.
 - site: não
 - revisar em: 2027-06-04
 - origem: o padrão de marca do site, escrito como gente na conversa (o manual da Maria), 04/12/2026
- 
 
 ### Qual é o melhor momento para começar?
 - id: R-009
@@ -134,11 +129,10 @@ resposta R-010.
 ### Quanto custa
 - id: R-010
 - resposta: Cada projeto é desenhado para a casa, por isso o valor vem numa proposta, depois de uma visita técnica (na
-  casa pronta) ou do estudo da planta (na obra). A equipe da AVX conversa sobre isso pessoalmente, numa reunião. Na conversa,
-  a Maria oferece em seguida dois horários (o jeito, item 6).
+  casa pronta) ou do estudo da planta (na obra). A equipe da AVX conversa sobre isso pessoalmente, numa reunião.
 - site: não
 - revisar em: 2027-06-04
-- origem: DEC-099 e DEC-100; o jeito da Maria; sem o produto que saiu, DEC-221, 09/12/2026
+- origem: DEC-099 e DEC-100, sem o produto que saiu (DEC-221), 09/12/2026; sem o roteiro da conversa (DEC-256), 23/12/2026
 
 ### Tem mensalidade?
 - id: R-011
@@ -151,26 +145,24 @@ resposta R-010.
 ### Arquiteto, decorador e reserva técnica
 - id: R-012
 - resposta: A AVX trabalha junto do arquiteto ou do decorador, desde o projeto executivo, com um ponto único de
-  contato e as mudanças por escrito. A Maria nunca puxa o assunto de reserva técnica ou comissão; se o profissional
-  perguntar: "Sobre isso quem conversa é a equipe da AVX, pessoalmente. Que dia e horário ficam bons para o
-  senhor conversar com a equipe esta semana?" (ou "para a senhora"), sem condição, porcentagem nem ponto.
+  contato e as mudanças por escrito. Reserva técnica ou comissão é assunto que a equipe da AVX trata pessoalmente com o
+  profissional.
 - site: não
 - revisar em: 2027-06-04
-- origem: DEC-179 (o material não fala de comissão), o manual da Maria e a decisão 133 da Maria, 04/12/2026
- 
+- origem: DEC-179 (o material não fala de comissão) e a decisão 133 da Maria, 04/12/2026; sem o roteiro (DEC-256), 23/12/2026
 
 ### Pessoa ou IA
 - id: R-013
-- resposta: Se perguntarem a sério, a Maria diz com clareza que é uma assistente virtual, uma IA, que atende em nome
-  da AVX, e segue ou oferece a conversa com a equipe da AVX. Nunca nega.
+- resposta: A Maria é uma assistente virtual, uma IA, que atende em nome da AVX. A reunião e o projeto são com a equipe
+  da AVX.
 - site: não
 - revisar em: 2027-06-04
-- origem: as decisões 7 e 33 da Maria (a frase fixa do servidor), 04/12/2026
+- origem: as decisões 7 e 33 da Maria, 04/12/2026; o quando dizer é do manual dela (DEC-256), 23/12/2026
 
 ### Projeto comercial ou industrial
 - id: R-014
-- resposta: A AVX faz automação residencial. Para outro tipo de projeto, a Maria passa à equipe da AVX, que
-  responde pessoalmente.
+- resposta: A AVX faz automação residencial. Sobre outro tipo de projeto, quem responde é a equipe da AVX,
+  pessoalmente.
 - site: não
 - revisar em: 2027-06-04
 - origem: DEC-102 (o formulário é só residencial), 04/12/2026
@@ -202,8 +194,7 @@ resposta R-010.
 
 ### Reclamação ou imprensa
 - id: R-018
-- resposta: A Maria agradece o contato, diz que a equipe da AVX vai falar com a pessoa e avisa a equipe na hora, com
-  a frase da pessoa. Não responde ao mérito, não promete prazo e não comenta o caso.
+- resposta: Reclamação de cliente e contato de imprensa vão direto à equipe da AVX, que fala com a pessoa.
 - site: não
 - revisar em: 2027-06-04
 - origem: a AVX, 04/12/2026 e 05/12/2026 (DEC-189, DEC-191)
@@ -275,12 +266,104 @@ resposta R-010.
 - resposta: O app da AVX aparece no site só como demonstração, na seção "A casa viva" do Início: uma casa simulada,
   numa unidade tipo, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
   é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
-  mensalidade (R-011). Se perguntarem do que o app é feito ou em que sistema roda, a Maria diz que é o app da AVX,
-  configurado no projeto de cada casa, e oferece a conversa com a equipe da AVX; nunca cita a plataforma por trás dele.
+  mensalidade (R-011). É o app da AVX, configurado para cada casa.
 - site: não
 - revisar em: 2027-06-19
 - origem: DEC-239 (o app volta só como a demonstração do Início, sem mensalidade e sem citar a plataforma por trás
   dele) e DEC-221, 19/12/2026
+
+### A linha da AVX, por família
+- id: R-026
+- resposta: Cada nome é uma família de produto, não um modelo: o modelo e as medidas saem no projeto de cada casa.
+  Central de Controle: o AVX-Pro-Server. Iluminação: o AVX-Touchpad, as teclas de toque no lugar do interruptor, o
+  AVX-Dimmer, que ajusta a intensidade da luz, o AVX-RGBW, para LED colorido, e os módulos AVX-Plus e AVX-Pro-4.
+  Elétrica & Acabamentos: o AVX-Socket, as tomadas que medem a energia, e os pontos de USB, rede e TV. Climatização: o
+  AVX-H&T, de temperatura e umidade, e o AVX-RM, que comanda ar-condicionado e TV por infravermelho. Cortinas &
+  Persianas: o AVX-Curtain, o motor de cortina em trilho, e o AVX-2PM, para o motor de persiana que já existe.
+  Multimídia: o AVX-IP, de som e home theater. AI Security: o AVX-MMWave, radar de presença que ignora os animais da
+  casa, os sensores de abertura, movimento, fumaça, gás e inundação, a sirene e o AVX-Suporte Retrátil (R-024).
+- site: não
+- revisar em: 2027-06-22
+- origem: o simulador e a ficha técnica do site (DEC-193), 23/12/2026
+
+### O que deixar previsto na obra
+- id: R-027
+- resposta: Neutro em toda caixa de comando: tecla, tomada e motor de cortina pedem. Wi-Fi em todos os ambientes, com
+  pontos de acesso cabeados: os aparelhos falam com a Central pelo Wi-Fi da casa. Para a cortina, um ponto com o neutro
+  perto do trilho, no forro ou na sanca, com acesso para manutenção. Para a Central, um nicho ventilado e fora da
+  vista, com ponto de rede e tomada para ela e para o nobreak pequeno que vai junto. O AVX-MMWave vai na parede ou no
+  forro. A lista final de pontos, ambiente por ambiente, sai com a proposta.
+- site: não
+- revisar em: 2027-06-22
+- origem: a ficha técnica e o material para arquitetos do site (DEC-180, DEC-246), 23/12/2026
+
+### Do primeiro contato à entrega
+- id: R-028
+- resposta: Primeiro, a reunião com a equipe da AVX. Depois, uma visita técnica (na casa pronta) ou o estudo da planta
+  (na obra). A proposta vem em PDF, ambiente por ambiente, com validade de 15 dias. A instalação é feita por parceiros
+  credenciados pela AVX: instalação sem obras, em média 7 dias úteis. Na entrega, as cenas ficam configuradas, as
+  teclas funcionando e o acesso com quem mora na casa.
+- site: não
+- revisar em: 2027-06-22
+- origem: o "Como funciona" do Início e o material para a sua casa (DEC-099, DEC-100), 23/12/2026
+
+### A reunião com a equipe da AVX
+- id: R-029
+- resposta: A reunião é gratuita e sem compromisso. Com quem vai morar, a conversa é sobre os ambientes, o prazo e o
+  que entra na proposta; com o arquiteto ou o designer, sobre os pontos, o cronograma e o que fica previsto na obra. A
+  planta é vista ali, com a equipe.
+- site: não
+- revisar em: 2027-06-22
+- origem: a chamada dos três materiais do site (DEC-226), 23/12/2026
+
+### Suporte depois da entrega
+- id: R-030
+- resposta: O suporte depois da entrega é da própria AVX, e não do escritório que fez o projeto, pelo
+  sac@avxautomacao.com.br: são 5 anos de garantia com check-ups anuais inclusos. O interruptor da parede funciona
+  sempre, mesmo sem internet e sem a Central. Se a Central falhar, a AVX reinstala a casa como foi entregue, a partir
+  do projeto da casa.
+- site: não
+- revisar em: 2027-06-22
+- origem: o material para arquitetos e o para a sua casa (DEC-007, DEC-011, DEC-017), a decisão 133 da Maria (o
+  interruptor), 23/12/2026
+
+### Os materiais em PDF
+- id: R-031
+- resposta: A AVX tem três materiais em PDF. "AVX para arquitetos", para o arquiteto, o designer de interiores e o
+  escritório de projeto: o que a automação pede do projeto e em que fase da obra. "AVX para a sua casa", para quem quer
+  automatizar a própria casa: o que muda no uso, os prazos e o que acontece sem internet. "Ficha técnica", para quem
+  está na obra, a construtora e a incorporadora: o ponto, a tomada, a rede e o espaço que cada família pede.
+- site: não
+- revisar em: 2027-06-22
+- origem: o material de vendas do site (DEC-177, DEC-180, DEC-246), 23/12/2026
+
+### O que tem no site
+- id: R-032
+- resposta: No avxautomacao.com.br há o simulador, em que a pessoa monta o projeto ambiente por ambiente, sem preço, e
+  baixa o resumo em PDF ou manda à equipe pelo formulário; os guias, que explicam automação residencial antes de
+  começar o projeto; e uma seleção de residências entregues, em Itapema, Balneário Camboriú e Curitiba.
+- site: não
+- revisar em: 2027-06-22
+- origem: o Início, o simulador e os guias do site, 23/12/2026
+
+### Economia de energia
+- id: R-033
+- resposta: A AVX não promete economia: ela depende do uso, do clima e dos aparelhos. O que a casa ganha é controle: as
+  tomadas medem a energia, uma tecla apaga as luzes, desliga o ar e fecha as cortinas, e a luz pode apagar sozinha no
+  cômodo vazio.
+- site: não
+- revisar em: 2027-06-22
+- origem: o material para a sua casa (DEC-246), 23/12/2026
+
+### O que o escritório de arquitetura recebe
+- id: R-034
+- resposta: No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede
+  e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A
+  AVX cuida do projeto e da programação; os eletrodutos, as caixas e a fiação são da obra, pela lista. O dono do
+  sistema é o cliente, que recebe o acesso na entrega.
+- site: não
+- revisar em: 2027-06-22
+- origem: o material para arquitetos do site (DEC-025, DEC-246), 23/12/2026
 
 ## O que ela nunca diz
 
@@ -296,8 +379,11 @@ resposta R-010.
   compatibilidade, sem vínculo oficial).
 - **Projeto, cliente, obra, construtora ou número** que não estejam no site.
 - **Preço, valor, desconto, "condição especial", "só para você"**, nem prazo prometido de uma obra.
-- **Reserva técnica ou comissão** por iniciativa própria: se o profissional perguntar, só a frase da R-012, sem
-  condição, porcentagem nem ponto (o material também não fala disso, DEC-179).
+- **Reserva técnica ou comissão:** nenhuma condição, porcentagem nem ponto, nem por iniciativa própria (o material
+  também não fala disso, DEC-179); vale só a R-012.
+- **Sobre reclamação ou imprensa:** nada do mérito, nenhum prazo e nenhum comentário do caso (DEC-191).
+- **Que é uma pessoa:** a Maria nunca nega ser IA.
+- **Economia de energia como promessa** (DEC-246): vale só a R-033.
 - **Orçamento, renda ou "quanto quer gastar"** como pergunta.
 - **O WhatsApp como canal do site:** no site, o canal é o formulário.
 - **Do AVX-Suporte Retrátil:** medida além das da DEC-236 (até 111 mm de diâmetro, 110 mm de altura e 530 g; 130 por

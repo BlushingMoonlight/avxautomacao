@@ -1,0 +1,16 @@
+{
+  "_leia": "A fronteira da AVX (ADR 0026 do saas-standards, DEC-256): os contratos dela e o que não pode entrar aqui. Quem lê é o scripts/fronteira.mjs.",
+  "contratos": ["docs/api/avx.v1.json"],
+  "provas": [],
+  "escopos": {
+    "publicado": { "tipo": "texto", "caminhos": ["index.html", "catalogo.html", "privacidade.html", "termos.html", "llms.txt", "assets/", "guias/", "material/", "api/", "maria/conhecimento.md"], "extensoes": [".html", ".js", ".css", ".json", ".md", ".txt"], "menos": ["assets/3d/vendor/"] },
+    "conhecimento": { "tipo": "texto", "caminhos": ["maria/conhecimento.md"] }
+  },
+  "regras": [
+    { "id": "outro-negocio", "escopos": ["publicado"], "procura": "rx\\s?sync", "porque": "A AVX não fala de outro negócio.", "conserto": "Tire o nome; o que é do outro fica com ele." },
+    { "id": "conduta-da-maria", "escopos": ["conhecimento"], "procura": "a maria (oferece|pergunta|pede|passa|agradece|avisa|responde|manda|marca|diz)\\b|dois horários|uma por mensagem|no máximo \\d+ perguntas|(primeira|segunda) resposta", "porque": "O conhecimento é fato, não roteiro: a conduta na conversa é do manual da Maria.", "conserto": "Escreva o fato da AVX e deixe o jeito de conversar para o manual dela (DEC-256)." }
+  ],
+  "permitidas": [
+    { "regra": "outro-negocio", "onde": "^privacidade\\.html$", "porque": "A Política conta por onde os contatos antigos passaram (LGPD): é transparência, não mistura." }
+  ]
+}

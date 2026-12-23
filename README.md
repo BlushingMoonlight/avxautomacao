@@ -21,7 +21,8 @@ entra na `main` vai ao ar em 1 ou 2 minutos. O material de vendas em PDF é gera
 | `assets/` | estilos, imagens, a fonte Inter (com a licença) e os tokens de design em `assets/design/` |
 | `prototipo/` | protótipos de design em HTML, fora do sitemap e dos buscadores |
 | `maria/` | o que a assistente virtual pode dizer pela AVX; as perguntas frequentes do site saem daqui |
-| `docs/` | o fluxo do site e o plano das mudanças de página |
+| `api/v1/avx.json` | a API pública da AVX, só leitura: as respostas oficiais, geradas de `maria/`; o contrato está em `docs/api/` |
+| `docs/` | o fluxo do site, o contrato da API e o plano das mudanças de página |
 | `DECISOES.md` | resumo das decisões que as páginas e os scripts citam |
 | `scripts/` | os verificadores e os geradores (veja abaixo) |
 
@@ -33,18 +34,23 @@ Precisa só do Node.js. Na raiz do repositório:
 node scripts/verificar_site.mjs
 node scripts/verificar_design.mjs
 node scripts/maria_conhecimento.mjs
+node scripts/api_montar.mjs --conferir
+node scripts/fronteira.mjs
 ```
 
 - `verificar_site.mjs`: links, imagens, metadados, sitemap e o padrão de marca.
 - `verificar_design.mjs`: o uso dos tokens, contraste, tamanho mínimo de letra e alvos de toque.
 - `maria_conhecimento.mjs`: confere o conhecimento e as perguntas da pasta `maria/`.
 
-Os três rodam também em todo pull request, na Action "Conferir pull request".
+- `api_montar.mjs`: gera o `api/v1/avx.json`; com `--conferir`, só confere que ele bate com `maria/` e com o contrato.
+- `fronteira.mjs`: confere o contrato da API e que nada de outro negócio entra aqui.
+
+Os cinco rodam também em todo pull request, na Action "Conferir pull request".
 
 ## Como contribuir
 
 Mudanças entram só por **pull request**, em português, usando o modelo em `.github/pull_request_template.md`. Não há
-push direto na `main`. Antes de abrir, rode os três verificadores acima; o pull request só segue com a conferência
+push direto na `main`. Antes de abrir, rode os cinco verificadores acima; o pull request só segue com a conferência
 verde e depois de uma revisão independente. Para desfazer uma mudança, abra um pull request de reversão.
 
 Não abra Issue neste repositório e não coloque nele nenhum dado de cliente, senha, token ou detalhe interno.
