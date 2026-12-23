@@ -13,7 +13,7 @@ continua o da prancheta aprovada (DEC-231) e do acabamento (DEC-238).
 - **A AVX:** conhecer quem já chegou ao simulador (quem chega lá tem interesse) e ficar com o contato, para a equipe
   continuar a conversa depois.
 
-## O caminho no simulador (DEC-257)
+## O caminho no simulador (DEC-258)
 
 ```mermaid
 flowchart TD
@@ -80,7 +80,7 @@ flowchart TD
   sugere, e a pessoa decide (item 3 do fim).
 - **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
   principal nem o formulário (enquanto um campo passa por baixo dele, o atalho some), e não abre sozinho.
-- **Na lista do simulador (DEC-257):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
+- **Na lista do simulador (DEC-258):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
   ali, a conversa abre pela barra que acompanha a lista.
 - **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do

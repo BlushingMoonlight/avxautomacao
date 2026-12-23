@@ -212,7 +212,7 @@
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
     // Nem um campo de formulário: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
     const a = atalho.getBoundingClientRect();
-    // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-257); ali,
+    // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-258); ali,
     // a conversa abre pela barra do fim
     const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
     const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;

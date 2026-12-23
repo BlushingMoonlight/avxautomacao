@@ -1,4 +1,4 @@
-// Teste de tela do simulador (catalogo.html; DEC-257), no Chromium, sem nada sair para a internet:
+// Teste de tela do simulador (catalogo.html; DEC-258), no Chromium, sem nada sair para a internet:
 //   node scripts/simulador_telas.mjs [--saida=pasta]   (precisa do Playwright: npm install --no-save playwright)
 // O que confere, em 390, 820 e 1280 px:
 //   - a linha do aparelho no celular: o nome numa linha só, a altura contida e nada saindo da tela;

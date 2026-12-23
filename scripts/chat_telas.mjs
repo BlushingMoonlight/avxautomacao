@@ -157,7 +157,7 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
   await t.ctx.close();
 });
 
-// Nem de um botão de somar ou tirar do simulador (DEC-257); ali, a conversa abre pela barra do fim
+// Nem de um botão de somar ou tirar do simulador (DEC-258); ali, a conversa abre pela barra do fim
 for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do simulador, ${l} px`, async () => {
   const t = await aba(FALSO, null, l); await t.ir('catalogo.html'); await t.atalho.waitFor({ state: 'attached' });
   await t.page.fill('#new-room-input', 'Sala'); await t.page.click('#create-room-btn');
