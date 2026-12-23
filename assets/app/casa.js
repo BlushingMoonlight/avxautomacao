@@ -190,6 +190,7 @@ abas.forEach((b, k) => {
 });
 function abrirFolha(a) { app.dataset.aberta = a ? '1' : '0'; raiz.classList.toggle('folha-aberta', a); alca.setAttribute('aria-expanded', String(a)); um('[data-abrir]').textContent = a ? 'Fechar' : 'Abrir o app'; desenhar(); corpo.scrollTop = 0; }
 alca.addEventListener('click', () => abrirFolha(!aberta()));
+app.addEventListener('transitionend', e => { if (e.target === app) marcar(); }); addEventListener('avx-cookies', () => marcar());
 app.addEventListener('keydown', e => { if (e.key === 'Escape' && aberta() && celular.matches) { abrirFolha(false); alca.focus({ preventScroll: true }); } });
 celular.addEventListener('change', desenhar);
 
@@ -230,9 +231,16 @@ function marcar() {
     const im = um('img', c), propria = emPe.matches && um('source[media]', c);   // a imagem em pé, feita para o celular
     const [largo, estreito, medio] = c.dataset.foco.split(',').map(Number), fx = propria || r.width / r.height > 1.25 ? largo : r.width < 700 ? estreito : medio; q.style.setProperty('--foco-x', fx + '%');
     const m = um('.marca', c); if (!m) return;
+    if (propria && !m.dataset.xPe) { m.style.visibility = 'hidden'; return; }   // a câmera em pé é outra: sem a posição nela, sem o nome
     const W = propria ? 3 : +im.getAttribute('width'), H = propria ? 4 : +im.getAttribute('height'), e = Math.max(r.width / W, r.height / H);
-    const x = (r.width - W * e) * fx / 100 + W * e * (propria && m.dataset.xPe || m.dataset.x) / 100, y = (r.height - H * e) / 2 + H * e * (propria && m.dataset.yPe || m.dataset.y) / 100;
-    m.style.left = x + 'px'; m.style.top = y + 'px'; m.classList.toggle('marca--esq', x > r.width - (r.width > 1000 ? 520 : 150)); m.style.visibility = x < 30 || x > r.width - 30 || y < 80 ? 'hidden' : '';
+    const x = (r.width - W * e) * fx / 100 + W * e * (propria ? m.dataset.xPe : m.dataset.x) / 100, y = (r.height - H * e) / 2 + H * e * (propria ? m.dataset.yPe : m.dataset.y) / 100;
+    m.style.left = x + 'px'; m.style.top = y + 'px';
+    // Nunca cortado nem atrás do aplicativo: o nome vai para a direita do ponto ou, se ali ele bate no celular ou na borda, para
+    // a esquerda; se não cabe em nenhum lado, ou se o próprio ponto está atrás do celular, a marca inteira sai
+    const a = vivo() && app.getBoundingClientRect(), largura = um('span', m).offsetWidth, alto = 16;
+    const livre = (e, d) => e >= 10 && d <= r.width - 10 && y >= 80 && !(a && e < a.right + 8 && d > a.left - 8 && y - alto < a.bottom + 8 && y + alto > a.top - 8);
+    const direita = livre(x - 10, x + 20 + largura), esquerda = livre(x - 20 - largura, x + 10);
+    m.classList.toggle('marca--esq', !direita && esquerda); m.style.visibility = direita || esquerda ? '' : 'hidden';
   });
 }
 

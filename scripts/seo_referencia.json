@@ -661,7 +661,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 292.2
+   "pesoKB": 292.3
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -2846,10 +2846,10 @@
      "assets/casa/living-sanca-1280.webp 1600x1000 alt=\"\"",
      "assets/casa/living-fechada-sanca-1280.webp 1600x1000 alt=\"\"",
      "assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"\"",
-     "assets/casa/cozinha-base-1008.jpg 1008x630 alt=\"Cozinha com ilha de pedra, pendentes acesos e mesa de jantar\"",
-     "assets/casa/cozinha-pend-1008.webp 1008x630 alt=\"\"",
-     "assets/casa/cozinha-jantar-1008.webp 1008x630 alt=\"\"",
-     "assets/casa/cozinha-bancada-1008.webp 1008x630 alt=\"\"",
+     "assets/casa/cozinha-base-1280.jpg 1600x1000 alt=\"Cozinha com ilha de pedra, pendentes acesos e mesa de jantar\"",
+     "assets/casa/cozinha-pend-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cozinha-jantar-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cozinha-bancada-1280.webp 1600x1000 alt=\"\"",
      "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"\"",
      "assets/casa/cinema-base-1280.jpg 1600x1000 alt=\"Sala à noite, com a luz baixa e a tela acesa\"",
      "assets/casa/cinema-sanca-1280.webp 1600x1000 alt=\"\"",
@@ -2875,7 +2875,7 @@
      "assets/casa/casa-viva-varanda-1008.webp 1008x630 alt=\"\""
     ]
    },
-   "pesoKB": 802.3
+   "pesoKB": 998.8
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -3178,7 +3178,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 172.2
+   "pesoKB": 172.4
   },
   "termos.html": {
    "seo": {
@@ -3263,7 +3263,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 141
+   "pesoKB": 141.1
   }
  }
 }

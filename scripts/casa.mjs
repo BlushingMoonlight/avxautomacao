@@ -13,7 +13,7 @@ export const TETO = { computador: 12 * 1024, celular: 5 * 1024, primeiraTela: 40
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const EM_PE = '(orientation: portrait)';
 // A largura com que a imagem aparece: ela cobre a tela inteira (deitada) ou o alto dela (em pé)
-const SIZES = { deitada: r => `max(100vw, ${Math.ceil(r * 100)}vh)`, 'em-pe': r => `max(100vw, ${Math.ceil(r * 74)}vh)` };
+const SIZES = { deitada: r => `max(100vw, ${Math.ceil(r * 100)}vh)`, 'em-pe': r => `max(60vw, ${Math.ceil(r * 74 * 0.6)}vh)` };   // em pé, 60% da largura: na tela densa do celular a cena escura não perde nada, e a rede lenta ganha
 const FIM = { deitada: '', 'em-pe': '-pe' };
 
 function imagem(m, parada, camada, i) {
@@ -31,16 +31,23 @@ function imagem(m, parada, camada, i) {
   const pressa = parada === 'exterior' ? (base ? ' fetchpriority="high"' : ' fetchpriority="low"') : ' loading="lazy"';
   return `<picture>${fontes.join('')}<img${classe} src="${PASTA}/${src}" width="${maior.l}" height="${maior.a}" alt="${base ? esc(p.alt) : ''}"${pressa} decoding="async"></picture>`;
 }
+// O pedido antecipado da imagem da abertura: em pé ou deitada, no tamanho que o navegador vai usar
+const DEITADA = '(orientation: landscape)';
+function preload(m) {
+  const a = m.arquivos['exterior-base'];
+  const linha = (forma, media) => { const f = a[forma], g = f.tamanhos.at(-1); return `<link rel="preload" as="image" type="image/avif"${media ? ` media="${media}"` : ''} imagesrcset="${f.tamanhos.map(t => `${PASTA}/exterior-base${FIM[forma]}-${t.l}.avif ${t.l}w`).join(', ')}" imagesizes="${SIZES[forma](g.l / g.a)}" fetchpriority="high">`; };
+  return '\n' + (a['em-pe'] ? [linha('em-pe', EM_PE), linha('deitada', DEITADA)] : [linha('deitada', '')]).join('\n') + '\n';
+}
 function bloco(m, parada) {
   const p = m.paradas[parada], a = p.aparelho;
   const ponto = a ? `\n<div class="marca" aria-hidden="true" data-x="${a.x}" data-y="${a.y}"${a.pe ? ` data-x-pe="${a.pe.x}" data-y-pe="${a.pe.y}"` : ''}><i></i><span>${esc(a.nome)}</span></div>` : '';
   return `\n<div class="cena" data-foco="${p.foco}">\n${p.camadas.map((c, i) => imagem(m, parada, c, i)).join('\n')}${ponto}\n</div>\n`;
 }
 export function montar(html = fs.readFileSync('index.html', 'utf8'), m = JSON.parse(fs.readFileSync(MANIFESTO, 'utf8'))) {
-  for (const parada of Object.keys(m.paradas)) {
+  for (const parada of ['preload', ...Object.keys(m.paradas)]) {
     const de = `<!-- casa:${parada} -->`, ate = `<!-- /casa:${parada} -->`, a = html.indexOf(de), b = html.indexOf(ate);
     if (a < 0 || b < a) throw new Error(`index.html: faltam os marcadores ${de} e ${ate}`);
-    html = html.slice(0, a + de.length) + bloco(m, parada) + html.slice(b);
+    html = html.slice(0, a + de.length) + (parada === 'preload' ? preload(m) : bloco(m, parada)) + html.slice(b);
   }
   return html;
 }

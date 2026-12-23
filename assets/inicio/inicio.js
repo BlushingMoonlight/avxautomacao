@@ -149,7 +149,14 @@ function avxConsent(grant){
   const b=document.getElementById('cookie-banner'); if(b) b.classList.remove('show');
   document.documentElement.classList.remove('com-cookies');
 }
-function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); const r=document.documentElement; r.classList.add('com-cookies'); r.style.setProperty('--cookies-alto', b.offsetHeight+'px'); } }
+function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); document.documentElement.classList.add('com-cookies'); } }
+/* A folha do aplicativo e o balão da conversa ficam em cima da tira: a altura dela é medida sempre que muda (a letra que
+   chega, o texto que quebra, a tela que gira). O chat.js e o casa.js escutam o avx-cookies. */
+(function(){
+  const b=document.getElementById('cookie-banner'); if(!b) return;
+  const medir=()=>{ document.documentElement.style.setProperty('--cookies-alto', b.offsetHeight+'px'); window.dispatchEvent(new Event('avx-cookies')); };
+  if(window.ResizeObserver) new ResizeObserver(medir).observe(b); else addEventListener('resize',medir);
+})();
 /* O foco nunca fica atrás do que está preso embaixo da tela: o aviso de cookies e a folha do aplicativo
    (WCAG 2.4.11). Só a rolagem muda; o aviso, o texto e o consentimento ficam iguais. */
 (function(){

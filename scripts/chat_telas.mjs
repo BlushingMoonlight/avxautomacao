@@ -1,6 +1,6 @@
 // Teste de tela da conversa com a Maria no site (assets/chat/chat.js; DEC-239, DEC-249), no Chromium, com um servidor
 // falso no lugar do workflow 98 (nada sai para a internet):
-//   node scripts/chat_telas.mjs [--saida=pasta]   (precisa do Playwright: npm install --no-save playwright)
+//   node scripts/chat_telas.mjs [--saida=pasta] [--motor=webkit]   (precisa do Playwright: npm install --no-save playwright)
 // O que confere:
 //   - com o endereço vazio, nada aparece e nada é pedido; com o endereço preenchido (só no teste) e a conversa fora do ar
 //     ("desligado", limite, erro, resposta que o 98 não conhece, sem rede), nada aparece, nada quebra, e o que a pessoa vê
@@ -35,7 +35,8 @@ let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); }; const
 const grupo = async (nome, f) => { const antes = falhas; await f(); if (falhas === antes) ok(nome); };
 
 // O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
-const browser = await pw.chromium.launch({ channel: 'chromium' });
+const motor = (process.argv.find(a => a.startsWith('--motor=')) || '--motor=chromium').slice(8);
+const browser = await pw[motor].launch(motor === 'chromium' ? { channel: 'chromium' } : {});
 // Uma aba com o servidor falso: responder(corpo, n) devolve { status, corpo }, 'sem-rede', ou nada para a "ligado" do estado
 async function aba(endereco, responder, largura = 1024, viva = false) {   // viva: com movimento (a casa presa atrás) e o aviso de cookies
   const ctx = await browser.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, reducedMotion: viva ? 'no-preference' : 'reduce' });
@@ -56,7 +57,7 @@ async function aba(endereco, responder, largura = 1024, viva = false) {   // viv
   const falar = async t => { const n = pedidos.length; await page.fill('#chat-entrada', t); await page.click('.chat-form .botao--principal');
     await page.waitForFunction(() => !document.querySelector('.chat-form [aria-busy="true"]')); return pedidos.slice(n).map(p => p.corpo); };
   const estreito = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  const foto = async nome => { if (saida) await page.screenshot({ path: path.join(saida, `${nome}-${largura}.png`) }); };
+  const foto = async nome => { if (saida) await page.screenshot({ path: path.join(saida, `${motor === 'chromium' ? '' : motor + '-'}${nome}-${largura}.png`) }); };
   return { ctx, page, erros, pedidos, ir, atalho, falar, estreito, foto };
 }
 const nada = async (t, nome) => {
@@ -153,6 +154,9 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
         if ([...f.querySelectorAll('input:not([type="hidden"]), select, textarea, button, .toques span')].some(x => { const c = x.getBoundingClientRect(); return c.width > 1 && c.height > 1 && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) cobriu++;
       }
       if (matchMedia('(max-width: 43.99rem)').matches && f.id === 'contact-form') { f.querySelector('button').scrollIntoView({ block: 'end', behavior: 'instant' }); await quadro(); }
+      // Com o formulário reclamando, nem a mensagem de erro
+      if (f.id === 'contact-form') { document.getElementById('form-submit').click(); await quadro();
+        for (const e of f.querySelectorAll('.campo--erro .campo__ajuda')) for (let y = 40; y < innerHeight; y += 30) { scrollTo({ top: e.getBoundingClientRect().top + scrollY - y, behavior: 'instant' }); await quadro(); await quadro(); const b = a.getBoundingClientRect(), c = e.getBoundingClientRect(); if (getComputedStyle(a).visibility !== 'hidden' && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top) cobriu++; } }
       return { cobriu, sumiu };
     });
     if (r.cobriu) falha(`${l}, ${p}: cobriu um campo em ${r.cobriu} posições`);
@@ -202,6 +206,8 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
     return r;
   });
   const conferir = async onde => { const r = await bate(); if (r.length) falha(`${l}, ${onde}: ${r.join('; ')}`); };
+  // A folha do aplicativo e o balão ficam em cima da tira de cookies, sem vão e sem cobrir (a altura é medida quando a letra chega)
+  if (l === 390) { await t.page.evaluate(() => document.fonts.ready); await t.page.waitForTimeout(400); const d = await t.page.evaluate(() => { const y = s => document.querySelector(s).getBoundingClientRect(); return { folha: Math.abs(y('.app').bottom - y('.cookie').top), balao: y('.cookie').top - y('.chat-atalho').bottom }; }); if (d.folha > 1 || d.balao < 0 || d.balao > 60) falha(`${l}: a folha ou o balão fora do lugar com os cookies (${JSON.stringify(d)})`); }
   await conferir('com os cookies'); await t.foto('inicio-cookies'); await t.page.click('#ck-decline');
   for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
     await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: 'instant' }); }, p);

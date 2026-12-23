@@ -218,13 +218,13 @@
     let h = 0;
     document.querySelectorAll('.cookie.show, .sim-fim').forEach(x => { const r = x.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h = Math.max(h, innerHeight - r.top); });
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
-    // Nem um campo de formulário: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
+    // Nem um campo de formulário, a mensagem de erro dele ou o aviso do envio: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
     const a = atalho.getBoundingClientRect();
     // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-258); ali,
     // a conversa abre pela barra do fim
     const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
     const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
-    const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
+    const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label, p), .form-aviso, .form-estado')].some(x => {
       const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
     atalho.classList.toggle('chat-atalho--fora', cobre);
   }
@@ -235,7 +235,7 @@
     folha.addEventListener('load', depois);
     document.head.appendChild(folha);
     document.body.append(atalho, painel); acima();
-    addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois);
+    addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois); addEventListener('avx-cookies', depois);
     new MutationObserver(depois).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     // No simulador: a entrada dentro da montagem, a mesma conversa
     document.querySelectorAll('[data-chat-entrada]').forEach(lugar => {

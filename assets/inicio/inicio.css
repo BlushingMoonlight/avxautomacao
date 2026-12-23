@@ -49,6 +49,8 @@
 .hora > * { white-space: nowrap; }
 .hora > :first-child { font-feature-settings: var(--numeros-iguais); font-weight: var(--peso-medio); }
 .hora b { font-weight: var(--peso-normal); color: var(--texto-2); }
+.vivo .hora b { color: var(--bone); }
+.vivo .claro .hora b { color: var(--texto-2); }
 .fala h2, .grande { font-size: var(--letra-cena); font-weight: var(--peso-normal); line-height: var(--altura-linha-cena); letter-spacing: var(--ls-cena); text-wrap: balance; }
 .texto-cena { font-size: var(--letra-fala); text-wrap: pretty; }
 .inicio-novo main .fala h2 + .texto-cena, .inicio-novo main .lado .texto-cena { margin-top: var(--espaco-5); max-width: 36ch; }
@@ -66,6 +68,19 @@
 .abertura h1 { font-size: var(--letra-cartaz); font-weight: var(--peso-leve); line-height: .9; letter-spacing: var(--ls-cartaz); }
 .inicio-novo .abertura h1 { margin-left: -.05em; }
 .abertura .texto-cena { max-width: 46ch; }
+.inicio-novo main .ilustrativa { margin-top: var(--espaco-2); font-size: var(--letra-rotulo); color: var(--texto); text-wrap: balance; }
+/* Sem a casa presa atrás (menos movimento, sem JavaScript, celular deitado): a abertura inteira, com o título e a chamada
+   sobre a imagem, na primeira tela; as outras paradas são a imagem e, embaixo, o texto */
+html:not(.vivo) .abertura { display: grid; }
+html:not(.vivo) .abertura > * { grid-area: 1 / 1; }
+html:not(.vivo) .abertura .quadro { aspect-ratio: auto; }
+html:not(.vivo) .abertura .fala { display: flex; flex-direction: column; justify-content: space-between; gap: var(--espaco-5); min-height: calc(100vh - var(--navh)); min-height: calc(100svh - var(--navh)); padding-block: var(--espaco-6); }
+html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--veu-leve), var(--veu-nada) 60%), linear-gradient(0deg, var(--veu-forte) 0, var(--veu-medio) 40%, var(--veu-nada) 70%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
+@media (max-height: 479px) and (min-width: 560px) {
+  html:not(.vivo) .abertura .fala { gap: var(--espaco-2); padding-block: var(--espaco-2); }
+  html:not(.vivo) .abertura .acoes { margin-top: var(--espaco-2); }
+  html:not(.vivo) .abertura .texto-cena { max-width: 60ch; font-size: var(--letra-corpo); }
+}
 
 /* A casa presa atrás da página */
 .vivo .quadro { position: fixed; inset: 0; height: 100lvh; aspect-ratio: auto; z-index: 0; opacity: 0; visibility: hidden; transition: opacity var(--tempo-cena) var(--easing), visibility var(--tempo-cena); }

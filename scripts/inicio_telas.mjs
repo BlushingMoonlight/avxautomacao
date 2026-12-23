@@ -6,6 +6,7 @@
 //   - um aparelho em 3D por parada, um contexto WebGL só, e nada de 3D antes da primeira parada que tem aparelho;
 //   - a internet que cai na Central e volta ao sair; o teclado nas faixas e nas abas; os alvos de 44 px; nada cortado;
 //   - "reduzir movimento" e sem JavaScript: cada parada acesa, uma embaixo da outra, com o texto e o formulário;
+//   - o nome do aparelho nunca cortado nem atrás do aplicativo; a abertura inteira na primeira tela, também com o celular deitado;
 //   - o formulário: os campos que a Maria aceita, a mensagem escrita com os toques, o resumo do simulador, o tipo pelo link;
 //   - os cookies: nada do Google antes do aceite, e o Google permitido pela regra de segurança depois dele;
 //   - a regra de segurança (CSP) da própria página, sem nenhuma recusa. Nada sai para a internet.
@@ -21,8 +22,9 @@ const servidor = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 }).listen(0, '127.0.0.1');
 await new Promise(ok => servidor.on('listening', ok));
-const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 390: 844, 820: 1180, 1180: 820, 1440: 900 };
+const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 390: 844, 844: 390, 820: 1180, 1180: 820, 1440: 900 };
 let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); };
+const js = op => op.js !== false;
 const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 'banheiro', 'central', 'casa-viva'];
 
 for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
@@ -68,6 +70,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
         const r = [], app = document.querySelector('.app').getBoundingClientRect();
         for (const e of document.querySelectorAll('.app :is(button, .ctl--faixa, .pedir input)')) { const b = e.getBoundingClientRect(); if (b.width && b.height && (b.height < 43.9 || b.width < 43.9)) r.push(`alvo pequeno: ${e.textContent}`); }
         for (const e of document.querySelectorAll('.app :is(b, span, small, button, .app__titulo)')) if (e.offsetWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') r.push(`texto cortado: ${e.textContent}`);
+        const k = document.querySelector('.quadro.agora .marca'); if (k && getComputedStyle(k).visibility !== 'hidden') { const n = k.querySelector('span').getBoundingClientRect(), d = k.getBoundingClientRect(), e = Math.min(n.left, d.left), z = Math.max(n.right, d.right); if (e < 0 || z > innerWidth || (e < app.right && z > app.left && n.top < app.bottom && n.bottom > app.top)) r.push(`o nome do aparelho cortado: ${k.textContent}`); }
         const c = document.querySelector('.app__corpo'); if (innerWidth >= 700 && innerHeight >= 800 && c.scrollHeight > c.clientHeight + 1) r.push(`o aplicativo não cabe (${c.scrollHeight - c.clientHeight} px)`);
         const h = document.querySelector('.abertura h1').getBoundingClientRect(); if (innerWidth > 1100 && h.right > app.left - 8 && document.querySelector('.abertura h1').scrollWidth) { const g = document.createRange(); g.selectNodeContents(document.querySelector('.abertura h1').lastChild); if (g.getBoundingClientRect().right > app.left - 8) r.push('o título encosta no aplicativo'); }
         if (app.right > innerWidth + 1 || app.bottom > innerHeight + 1) r.push('o aplicativo saiu da tela');
@@ -116,11 +119,22 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     const antes = falhas, t = await abrir(l, op); if (op.menos) await t.p.waitForFunction(() => window.avxCasa);
     const caixas = []; for (const id of PARADAS) { const c = await t.p.locator(`.quadro[data-cena="${id}"]`).boundingBox(); caixas.push(c); if (!c || c.height < 100 || !(await t.p.locator(`[data-parada="${id}"] :is(h1, h2)`).isVisible())) falha(`${motor}, ${nome}, ${l}: a parada ${id} não aparece`); }
     if (caixas.some((c, i) => i && c.y <= caixas[i - 1].y)) falha(`${motor}, ${nome}, ${l}: as paradas não estão uma embaixo da outra`);
+    const dobra = await t.p.evaluate(() => Math.max(...['.abertura h1', '.abertura .acao', '.ilustrativa'].map(x => document.querySelector(x).getBoundingClientRect().bottom)) - innerHeight).catch(() => 0);
+    if (js(op) && dobra > 0) falha(`${motor}, ${nome}, ${l}: o título ou a chamada ficam abaixo da dobra (${dobra} px)`);
+    for (const x of ['.abertura h1', '.abertura .acao']) { const c = await t.p.locator(x).first().boundingBox(); if (c.y < 60 || c.y + c.height > ALTURA[l]) falha(`${motor}, ${nome}, ${l}: ${x} fora da primeira tela`); }
     if (await t.p.locator('#app').isVisible() !== !!op.menos) falha(`${motor}, ${nome}, ${l}: o aplicativo`);
     if (!(await t.p.locator('#form-submit').isVisible())) falha(`${motor}, ${nome}, ${l}: sem o formulário`);
     if (op.menos && await t.p.locator('canvas').count()) falha(`${motor}, ${nome}: abriu o 3D`);
-    if (saida) { await t.p.locator('#entrada').scrollIntoViewIfNeeded(); await t.p.waitForTimeout(500); await foto(t, `${l}-${op.menos ? 'menos-movimento' : 'sem-js'}`); }
+    if (saida) { await foto(t, `${l}-${op.menos ? 'menos-movimento' : 'sem-js'}`); }
     await t.fim(`${motor}, ${nome}, ${l}`); if (falhas === antes) console.log(`✓ ${motor}: ${nome}, ${l}`);
+  }
+
+  // O celular deitado: o título, a chamada e o aviso na primeira tela, sem um em cima do outro
+  {
+    const antes = falhas, t = await abrir(844); await t.p.waitForFunction(() => window.avxCasa);
+    const r = await t.p.evaluate(() => { const y = s => document.querySelector(s).getBoundingClientRect(); return { vivo: document.documentElement.classList.contains('vivo'), h1: [y('.abertura h1').top, y('.abertura h1').bottom], texto: y('.abertura .texto-cena').top, acao: y('.abertura .acao').bottom, alto: innerHeight }; });
+    if (r.vivo || r.h1[0] < 60 || r.h1[1] > r.texto || r.acao > r.alto) falha(`${motor}, celular deitado: ${JSON.stringify(r)}`);
+    await foto(t, '844-deitado'); await t.fim(`${motor}, celular deitado`); if (falhas === antes) console.log(`✓ ${motor}: o celular deitado`);
   }
 
   // ---------- 4. O formulário e os cookies ----------
