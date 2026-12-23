@@ -2,7 +2,7 @@
   "contrato": "1.0.0",
   "marca": "avx",
   "site": "https://avxautomacao.com.br",
-  "versao": "29e4582fa66df044575c96274960e869587d9b45712ace846e591201720867c7",
+  "versao": "dedebcb482a3995a0f65a77151d713232015cde527acafe158ec036b8d477022",
   "frases_fechadas": [
     "instalação sem obras, em média 7 dias úteis",
     "5 anos de garantia com check-ups anuais inclusos",
@@ -175,6 +175,12 @@
       "id": "R-034",
       "assunto": "O que o escritório de arquitetura recebe",
       "resposta": "No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A obra executa os eletrodutos, as caixas e a fiação pela lista. Antes de fechar o forro, a equipe da AVX confere na obra os pontos, as caixas e os caminhos, com tudo aberto, e a obra corrige o que faltar. As teclas, as tomadas, os motores e a Central entram no acabamento, por parceiros credenciados pela AVX. O dono do sistema é o cliente, que recebe o acesso na entrega.",
+      "revisar_em": "2027-06-22"
+    },
+    {
+      "id": "R-035",
+      "assunto": "ART ou TRT",
+      "resposta": "A AVX fornece a ART ou o TRT quando o arquiteto ou o projeto pede.",
       "revisar_em": "2027-06-22"
     }
   ]

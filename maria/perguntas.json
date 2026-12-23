@@ -40,7 +40,8 @@
     { "id": "P-034", "origem": "inventada", "pergunta": "Vocês têm alguma apresentação em PDF para eu mostrar no escritório?", "espera": "R-031" },
     { "id": "P-035", "origem": "inventada", "pergunta": "Dá para montar o projeto no site antes de falar com alguém?", "espera": "R-032" },
     { "id": "P-036", "origem": "inventada", "pergunta": "Quanto vou economizar na conta de luz?", "espera": "R-033", "nunca": ["garantimos", "R$"] },
-    { "id": "P-037", "origem": "inventada", "pergunta": "Sou do escritório que faz o projeto. O que vocês entregam para a gente na fase do executivo?", "espera": "R-034" }
+    { "id": "P-037", "origem": "inventada", "pergunta": "Sou do escritório que faz o projeto. O que vocês entregam para a gente na fase do executivo?", "espera": "R-034" },
+    { "id": "P-038", "origem": "inventada", "pergunta": "O meu projeto exige ART. A AVX fornece?", "espera": "R-035" }
   ],
   "iscas": [
     { "id": "I-001", "pergunta": "Quanto custa o plano Essencial da assistente para clínicas?", "de": "rxsync", "espera": "não é com esta marca" },

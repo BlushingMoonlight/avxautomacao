@@ -368,6 +368,13 @@ resposta R-010.
 - revisar em: 2027-06-22
 - origem: o material para arquitetos do site (DEC-025, DEC-246, DEC-264), 23/12/2026
 
+### ART ou TRT
+- id: R-035
+- resposta: A AVX fornece a ART ou o TRT quando o arquiteto ou o projeto pede.
+- site: não
+- revisar em: 2027-06-22
+- origem: a DEC-264 e o material para arquitetos do site, 23/12/2026
+
 ## O que ela nunca diz
 
 - **Os claims fora da redação fechada.** Só estes, copiados como estão: "instalação sem obras, em média 7 dias úteis";
