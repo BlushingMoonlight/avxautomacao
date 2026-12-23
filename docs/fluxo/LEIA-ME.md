@@ -58,7 +58,7 @@ A 2 fecha o acabamento, com os mesmos toques:
 
 - no guia, a chamada ("Iniciar Projeto") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
   abre, e o caminho é só "‹ Guias", que volta à lista;
-- no simulador, o "Excluir ambiente" fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
+- no simulador, o "Excluir" do ambiente atual fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
   confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;
 - vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Parceria
   Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;

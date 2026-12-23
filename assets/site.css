@@ -174,6 +174,18 @@ img { max-width: 100%; display: block; }
 .sim-ambientes .botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
 .sim-novo { display: grid; justify-items: start; gap: var(--espaco-4); margin: 0; }
 .sim-novo .campo { width: 100%; max-width: 28rem; }
+/* O ambiente novo: o campo e o "Criar" na mesma linha; a ajuda fica embaixo dos dois */
+@media (min-width: 30rem) {
+  .sim-novo { grid-template-columns: minmax(0, 28rem) auto; justify-content: start; }
+  .sim-novo > #sim-vazio { grid-column: 1 / -1; }
+  .sim-novo > .botao { align-self: start; margin-top: calc(var(--letra-rotulo) * var(--altura-linha) + var(--espaco-2)); }
+}
+.sim-atual { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3) var(--espaco-4); padding-top: var(--espaco-3); border-top: var(--espessura-linha) solid var(--linha); }
+.sim-atual p { margin: 0; overflow-wrap: anywhere; }
+.sim-atual b { color: var(--texto); font-weight: var(--peso-medio); }
+/* As categorias, em links: do alto da lista a qualquer uma num toque */
+.sim-atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-4); font-size: var(--letra-pequena); }
+@media (min-width: 44rem) { .sim-atalhos { display: flex; flex-wrap: wrap; column-gap: var(--espaco-5); } }
 .sim-novo .campo__entrada { width: 100%; }
 .sim-linha { display: grid; gap: var(--espaco-7); }
 .sim-categoria { display: grid; gap: var(--espaco-4); }
@@ -187,6 +199,16 @@ img { max-width: 100%; display: block; }
 .sim-item--tem { border-left: var(--regua-altura) solid var(--acento); padding-left: var(--espaco-3); }
 .sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); flex: none; }
 .sim-quantidade .botao { min-width: var(--alvo); padding: 0; }
+/* No celular, a linha do aparelho em duas partes: a foto com o nome inteiro, e embaixo o texto com a quantidade */
+@media (max-width: 43.99rem) {
+  .sim-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-2) var(--espaco-4); padding: var(--espaco-4) 0; }
+  .sim-item--tem { padding-left: var(--espaco-3); }
+  .sim-item > .lista__texto { display: contents; }
+  .sim-item > .avx3d-mini { grid-row: 1 / 3; }
+  .sim-item__nome { grid-column: 2 / -1; align-self: end; }
+  .sim-item__tecnico { grid-column: 2 / -1; align-self: start; }
+  .sim-item__texto { grid-column: 1 / 3; }
+}
 .sim-quantidade .numero { min-width: 3ch; text-align: center; font-weight: var(--peso-medio); }
 .sim-fim {
   position: sticky; bottom: 0; z-index: 5;
@@ -195,6 +217,13 @@ img { max-width: 100%; display: block; }
   border-top: var(--espessura-linha) solid var(--linha); background: var(--fundo);
 }
 .sim-fim p { margin: 0; }
+/* A barra do simulador: no celular, a conta (e a conversa) em cima, e o ambiente e o resumo na linha de baixo */
+.sim-barra { gap: var(--espaco-2) var(--espaco-4); }
+.sim-barra > p { flex: 1 1 auto; font-size: var(--letra-pequena); }
+.sim-barra__ambiente { flex: 1 1 8rem; min-width: 0; }
+.sim-barra__ambiente select { width: 100%; text-overflow: ellipsis; }
+@media (max-width: 43.99rem) { .sim-barra { padding: var(--espaco-3) 0 calc(var(--espaco-3) + var(--borda-segura-baixo)); } .sim-barra__ambiente { order: 1; } .sim-barra > .botao { order: 2; } .sim-barra > p { flex-basis: 60%; } }
+@media (min-width: 44rem) { .sim-barra__ambiente { order: -1; flex: 0 1 16rem; } }
 .sim-resumo .aviso, .sim .aviso { max-width: 48rem; }
 .sim-resumo__ambientes { display: grid; gap: var(--espaco-6); }
 .sim-resumo__ambientes h3 { margin: 0; }
