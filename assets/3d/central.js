@@ -1,4 +1,4 @@
-/* A Central de Controle (AVX-Pro-Server) em 3D (DEC-252): a caixa branca e baixa por fora e, por dentro, a placa de
+/* A Central de Controle (AVX-Pro-Server) em 3D (DEC-254): a caixa branca e baixa por fora e, por dentro, a placa de
    circuito com as trilhas, as vias, a serigrafia e os componentes, que se monta com a rolagem do Início.
    Para quem: o assets/3d/modelos.js, que liga este arquivo à lista dos aparelhos. As formas vêm do kit.js.
 
