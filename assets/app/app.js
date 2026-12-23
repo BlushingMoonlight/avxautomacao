@@ -182,6 +182,10 @@ export function iniciarApp(raiz) {
   function faixa(rotulo, ler, mudar) {
     const i = cria('input', 'app-faixa'); Object.assign(i, { type: 'range', min: 0, max: 100, step: 5 }); i.setAttribute('aria-label', rotulo);
     i.addEventListener('input', aoTocar(() => mudar(Number(i.value))));
+    // Quem começa a rolar a página com o dedo sobre a faixa não muda a casa: quando o gesto vira rolagem, tudo volta ao que era
+    let antes = null;
+    i.addEventListener('pointerdown', () => { antes = { sala: JSON.stringify(estado.salas[estado.aberta]), cena: estado.cena }; }, true);
+    i.addEventListener('pointercancel', () => { if (antes) { Object.assign(estado.salas[estado.aberta], JSON.parse(antes.sala)); estado.cena = antes.cena; desenhar(); } antes = null; });
     i.atualizar = () => { const v = ler(); if (Number(i.value) !== v) i.value = v; i.style.setProperty('--p', v / 100); i.setAttribute('aria-valuetext', v + '%'); };
     return i;
   }
@@ -252,10 +256,15 @@ export function iniciarApp(raiz) {
   }
   // Sem o 3D: a imagem da cena que mais se parece com a casa de agora
   const pasta = new URL('imagens/', import.meta.url);
+  let querida = '';
   function mostrarImagem() {
     if (!imagem || raiz.dataset.gemeo !== 'imagem') return;
     const s = estado.salas.sala, qual = !estado.noite ? 'dia' : s.tv ? 'cinema' : s.luz > 30 || estado.salas.cozinha.luz > 30 ? 'cheguei' : 'boa-noite';
-    const src = new URL(`${qual}.webp`, pasta).href; if (imagem.src !== src) imagem.src = src;
+    const src = new URL(`${qual}.webp`, pasta).href; querida = src;
+    if (imagem.src === src) return imagem.decode().catch(() => {});
+    // A imagem nova só entra depois de chegar: até lá fica a de antes, e o palco nunca pisca vazio
+    const nova = new Image(); nova.src = src;
+    return nova.decode().then(() => { if (querida === src) imagem.src = src; return imagem.decode(); }).catch(() => {});
   }
 
   /* ---------- A conversa com o mordomo ---------- */
@@ -326,7 +335,7 @@ export function iniciarApp(raiz) {
   raiz.querySelectorAll('[data-noite]').forEach(b => b.addEventListener('click', () => { estado.noite = b.dataset.noite === '1'; estado.hora = estado.noite ? '20:30' : '10:20'; estado.cena = { id: null, origem: 'app' }; desenhar(); }));
   raiz.querySelectorAll('[data-giro]').forEach(b => b.addEventListener('click', () => { if (gemeo) gemeo.girar(Number(b.dataset.giro)); }));
   $('inteira').addEventListener('click', () => abrir(null));
-  function semO3D() { gemeo = null; raiz.dataset.gemeo = 'imagem'; $('giro').hidden = true; palco.removeAttribute('tabindex'); palco.setAttribute('aria-label', 'Imagem do apartamento da demonstração'); mostrarImagem(); }
+  function semO3D() { gemeo = null; raiz.dataset.gemeo = 'imagem'; $('giro').hidden = true; palco.removeAttribute('tabindex'); palco.setAttribute('aria-label', 'Imagem do apartamento da demonstração'); return mostrarImagem(); }
 
   casaDeDia(); montarInicio(); montarMordomo(); desenhar();
   raiz.classList.add('app-avx--pronto');

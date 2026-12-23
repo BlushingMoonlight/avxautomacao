@@ -62,7 +62,7 @@ for (const [nome, m] of Object.entries(modos)) for (const [t, f, min, uso] of PA
 // aparelho em 3D dentro (os aparelhos são brancos e precisam do fundo escuro).
 {
   const secoes = [...fs.readFileSync('index.html', 'utf8').matchAll(/<section class="site-bloco[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
-  const clara = s => /^<section[^>]*(data-faixa="clara"|site-casa-viva)/.test(s), n = secoes.filter(clara).length;
+  const clara = s => /^<section[^>]*data-faixa="clara"/.test(s), n = secoes.filter(clara).length;
   if (n < 1 || n > 3) erro(`index.html: ${n} faixas claras; o ritmo do Início pede de 1 a 3 (DEC-259)`);
   secoes.forEach((s, i) => {
     const id = (s.match(/^<section[^>]*\bid="([^"]+)"/) || [])[1] || `seção ${i + 1}`;

@@ -73,29 +73,36 @@ for (const l of [390, 820, 1280]) {
 }
 
 // O pedido grande: o texto que chega ao formulário, contra o projeto guardado
-for (const [nome, salas, tipos, qtd] of [['10 ambientes com 8 aparelhos', 10, 8, 3], ['8 ambientes com a linha inteira', 8, 34, 2], ['60 ambientes de nome longo com a linha inteira', 60, 34, 999]]) {
+// (o jeito em que cada projeto tem de ir: "um a um", com os aparelhos de cada ambiente, ou "totais", quando nem o compacto cabe)
+const LINHA = 34;
+for (const [nome, salas, tipos, qtd, jeito] of [['10 ambientes com 8 aparelhos', 10, 8, 3, 'um a um'], ['8 ambientes com 21 aparelhos', 8, 21, 2, 'um a um'], ['8 ambientes com a linha inteira', 8, LINHA, 2, 'totais'], ['60 ambientes de nome longo com a linha inteira', 60, LINHA, 999, 'totais']]) {
   const antes = falhas, { ctx, page } = await pagina(390);
   const nomes = await page.evaluate(([salas, tipos, qtd]) => {
-    const ids = [...document.querySelectorAll('.sim-item')].map(x => x.dataset.id).slice(0, tipos), o = {};
+    const todos = [...document.querySelectorAll('.sim-item')].map(x => x.dataset.id), ids = todos.slice(0, tipos), o = {};
+    if (ids.length < tipos) return null;
     for (let i = 1; i <= salas; i++) { const n = salas > 20 ? `Quarto de hóspedes número ${i}`.slice(0, 30) : `Ambiente ${i}`; o[n] = {}; ids.forEach(p => { o[n][p] = qtd; }); }
     localStorage.setItem('avxBudgetData', JSON.stringify(o)); return Object.keys(o);
   }, [salas, tipos, qtd]);
+  if (!nomes || (tipos === LINHA && await page.locator('.sim-item').count() !== LINHA)) { falha(`${nome}: a linha não tem ${LINHA} aparelhos; acerte o LINHA do teste`); await ctx.close(); continue; }
   await page.goto(BASE + '/catalogo.html#resumo'); await page.reload();
   if (!(await page.locator('#sim-grande').isVisible())) falha(`${nome}: sem o aviso`);
   await Promise.all([page.waitForURL(/index\.html#contato$/), page.click('#proposal-btn')]);
   const msg = await page.inputValue('#cf-message');
   if (msg.length > 2700) falha(`${nome}: ${msg.length} letras, sem folga para as 3.000`);
   if (!msg.endsWith('Gerado pelo Simulador AVX')) falha(`${nome}: a mensagem sem o fim`);
-  if (/APARELHOS POR AMBIENTE/.test(msg)) {
+  const foi = /APARELHOS POR AMBIENTE/.test(msg) ? 'totais' : 'um a um';
+  if (foi !== jeito) falha(`${nome}: foi por "${foi}", e devia ir por "${jeito}"`);
+  if (/AVX-/.test(msg)) falha(`${nome}: o "AVX-" repetido no resumo compacto`);
+  if (foi === 'totais') {
     const linhas = [...msg.split('APARELHOS, NO PROJETO TODO')[0].matchAll(/^.+: (\d+)$/gm)], resto = msg.match(/E mais ([\d.]+) ambientes?, com ([\d.]+) aparelhos?/);
     const num = t => Number(t.replace(/\./g, '')), soma = linhas.reduce((a, m) => a + num(m[1]), 0) + (resto ? num(resto[2]) : 0);
     if (linhas.length + (resto ? num(resto[1]) : 0) !== salas || soma !== salas * tipos * qtd) falha(`${nome}: os totais não batem (${linhas.length} linhas, ${soma})`);
     if ((msg.split('NO PROJETO TODO')[1].match(new RegExp(`${salas * qtd}x `, 'g')) || []).length !== tipos) falha(`${nome}: faltam aparelhos no total`);
   } else {
     for (const s of nomes) if (!msg.includes(s.toUpperCase() + ': ')) falha(`${nome}: faltou o ambiente ${s}`);
-    if ((msg.match(new RegExp(`\\b${qtd}x AVX-`, 'g')) || []).length !== salas * tipos) falha(`${nome}: faltaram aparelhos`);
+    if ((msg.match(new RegExp(`\\b${qtd}x `, 'g')) || []).length !== salas * tipos) falha(`${nome}: faltaram aparelhos`);
   }
-  if (falhas === antes) ok(`${nome}: ${msg.length} letras, com tudo`);
+  if (falhas === antes) ok(`${nome}: ${msg.length} letras, ${jeito === 'totais' ? 'com os totais por ambiente e por aparelho' : 'com os aparelhos de cada ambiente'}`);
   await ctx.close();
 }
 await browser.close(); servidor.close();

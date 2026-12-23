@@ -33,7 +33,7 @@
 .app-gemeo__rotulo--aberto { background: var(--ink); color: var(--paper); }
 .app-gemeo__alto { position: absolute; z-index: 1; left: var(--espaco-3); right: var(--espaco-3); top: var(--espaco-3); display: flex; justify-content: space-between; gap: var(--espaco-2); pointer-events: none; }
 .app-gemeo__giro { position: absolute; z-index: 1; right: var(--espaco-3); bottom: var(--espaco-3); display: flex; gap: var(--espaco-2); }
-.app-gemeo__par { display: flex; border-radius: var(--raio-total); background: var(--app-cartao); }
+.app-gemeo__par { display: flex; border-radius: var(--raio-total); background: var(--app-cartao); box-shadow: 0 0 0 var(--espessura-linha) var(--linha); }
 .app-gemeo button { pointer-events: auto; min-height: var(--alvo); min-width: var(--alvo); display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--raio-total); background: var(--app-cartao); color: var(--ink); font-size: var(--letra-pequena); font-weight: var(--peso-medio); padding: 0 var(--espaco-3); }
 .app-gemeo__giro button { padding: 0; }
 .app-gemeo__par button { padding: 0 var(--espaco-4); }

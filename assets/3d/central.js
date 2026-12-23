@@ -297,7 +297,7 @@ export function criarCentral(THREE, K) {
     // as costas: a rede, a força e os respiros, abertos de verdade
     M.em([0, W / 2, meio, ...TRAS], () => {
       const y = (z) => z - meio, topo = PZ + ESP;
-      vazada(M, ret(W - 2 * R, h), [em(ret(17, 14.4, 1), -REDE, y(topo + 7)), em(circ(5.6, 14), -FORCA, y(topo + 6)), ...faixa(9, 4.2).map((x) => em(ret(1.9, 17, 0.95, 6), x, 0))]);
+      vazada(M, ret(W - 2 * R, h), faixa(9, 4.2).map((x) => em(ret(1.9, 17, 0.95, 6), x, 0)), [em(ret(17, 14.4, 1), -REDE, y(topo + 7)), em(circ(5.6, 14), -FORCA, y(topo + 6))]);
     });
     const g = M.fechar(); g.traverse((o) => { o.castShadow = false; }); // solta no ar, ela não escurece a placa
     // o ponto Vermelho AVX, na frente
@@ -305,16 +305,17 @@ export function criarCentral(THREE, K) {
     luz.position.set(34, -W / 2 - 0.05, 21); luz.rotation.x = PI / 2; g.add(luz);
     return { g, luz };
   }
-  function vazada(M, contorno, furos) { // a parede com as aberturas e o escuro lá dentro
-    M.add(face(contorno, furos.map((f) => { const g = (i) => f(i - 0.45); g.concavo = f.concavo; return g; }), 0), branco);
-    for (const f of furos) { M.add(furo(f, 0, -2.6, 0.3, false), branco); M.add(face(f, [], -2.6), mat.furo); }
+  function vazada(M, contorno, furos, passam) { // a parede com as aberturas: nos respiros, o escuro lá dentro; as que passam mostram o conector da placa
+    M.add(face(contorno, [...furos, ...passam].map((f) => { const g = (i) => f(i - 0.45); g.concavo = f.concavo; return g; }), 0), branco);
+    for (const f of [...furos, ...passam]) M.add(furo(f, 0, -2.6, 0.3, false), branco);
+    for (const f of furos) M.add(face(f, [], -2.6), mat.furo);
   }
   function portas(M, m) { // a rede e a força, na borda de trás da placa (z = 0 na face de cima dela)
     M.add(bloco(16, 21, 0, 13.4, 0.5, 0.3, 2), m.aluminio, REDE, 58.6, 0);
     for (const s of [1, -1]) for (const y of [54, 63]) M.add(bloco(0.5, 4.6, 3, 9.6, 0.2, 0.15, 2), m.estanho, REDE + s * 8.1, y, 0); // as molas da blindagem
     M.add(bloco(16.8, 1, -0.2, 14, 0.4, 0.2, 2), m.estanho, REDE, 68.4, 0); for (const y of [51, 60]) M.add(face(ret(9, 0.35, 0.1, 2), [], 13.43), mat.fundo, REDE, y, 0);
     M.em([REDE, 69.2, 7, ...TRAS], () => { M.add(face(ret(12, 8.6, 0.4, 2), [], 0.03), mat.furo, 0, -0.6, 0); M.add(varre(ret(12.4, 9, 0.5, 2), [[-1, 0], [-1, 0.3, 0.1], [0, 0.3, 0.1], [0, 0]]), m.estanho, 0, -0.6, 0); for (const x of faixa(8, 1.05)) M.add(bloco(0.4, 2.6, 0, 0.12, 0.1, 0.04, 2), m.ouro, x, 2, 0); });
-    M.add(bloco(9.6, 14, 0, 11.2, 0.8, 0.4, 3), m.preto, FORCA, 61.6, 0);
+    M.add(bloco(9.6, 14, 0, 11.2, 0.8, 0.4, 3), m.preto, FORCA, 61.6, 0); M.add(bloco(12, 0.8, 0, 12, 0.6, 0.2, 2), m.preto, FORCA, 68.2, 0); // o corpo e o espelho, que fecha a abertura
     M.em([FORCA, 68.6, 6, ...TRAS], () => { M.add(varre(circ(3.9, 14), [[-0.8, 0], [-0.8, 0.4, 0.1], [0, 0.4, 0.1], [0, 0]]), m.aco); M.add(face(circ(3.9, 14), [], 0.05), mat.furo); M.add(disco(1, 0, 0.6, 0.2, 6), m.ouro); });
   }
 
@@ -322,7 +323,7 @@ export function criarCentral(THREE, K) {
   function placaMontada(E) {
     const m = materiais(), p = projeto(), M = montador(), z = ESP, corpo = ret(L, L, RP, 14), furos = FIXA.map(([x, y]) => em(circ(1.8, 12), x, y));
     M.add(face(corpo, furos, z), m.placa); M.add(varre(corpo, [[0, 0], [0, z]]), m.canto); M.add(face(corpo, furos, 0, 0, -1), mat.placa);
-    M.em([0, 0, z], () => portas(M, m));
+    M.em([0, 1, z], () => portas(M, m));
     // o processador: o substrato, a tampa de metal e os capacitores em volta
     M.add(bloco(36, 36, z + 0.3, z + 1.5, 0.6, 0.15, 3), mat.placa, -14, 21, 0); M.add(bloco(25, 25, z + 1.5, z + 3.1, 2, 0.5, 5), m.aluminio, -14, 21, 0);
     // a alimentação: os indutores, os transistores e os capacitores de polímero
@@ -424,7 +425,7 @@ export function criarCentral(THREE, K) {
     const g = new THREE.Group(), mesa = new THREE.Group(); mesa.rotation.x = -PI / 2; g.add(mesa);
     const base = caixaBase(), { g: tampa, luz } = caixaTampa(); mesa.add(base, tampa);
     const vista = { theta: -0.55, phi: 1.08 }, agir = (s) => { luz.material.opacity = 0.8 + 0.2 * Math.cos(s * 1.6); };
-    if (!interior) { const M = montador(); M.em([0, PY, PZ + ESP], () => portas(M, materiaisDeFora())); mesa.add(M.fechar()); return { grupo: g, agir, vista }; }
+    if (!interior) { const M = montador(); M.em([0, PY + 1, PZ + ESP], () => portas(M, materiaisDeFora())); mesa.add(M.fechar()); return { grupo: g, agir, vista }; }
 
     const E = etiquetas(), z = PZ + ESP;
     /* As peças, na ordem em que se monta: onde ficam, de onde vêm (o quanto acima, e o giro da que entra inclinada) e em

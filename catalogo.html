@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-OlRNPoEWCGWIJcgk2pylyE/hvQTjglzFL/XFsqkYlPw=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-ffOCFQjXTx1yFQLoOvXkw2GFRtrxH2kj/hT9G8DuNnc=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -1054,16 +1054,16 @@ function avxOrigemAgora(){
   }
   // A mensagem do formulário leva até 3.000 letras (o que passa disso é cortado do outro lado). O projeto que não cabe vai
   // compacto, com folga para a pessoa completar: todos os ambientes com os aparelhos e as quantidades, sem a descrição
-  // de cada um; se nem assim couber, o total de cada ambiente e o de cada aparelho.
+  // de cada um e sem repetir o "AVX-" dos nomes; se nem assim couber, o total de cada ambiente e o de cada aparelho.
   const FIM_MENSAGEM='--\nGerado pelo Simulador AVX', CABE=2700;
   function resumoMensagem(){
     const inteiro=resumoTexto(); if(inteiro.length<=CABE) return inteiro;
-    const salas=Object.keys(budgetData).filter(r=>aparelhosDe(r)), topo='Projeto AVX Bespoke\n\n';
-    const compacto=topo+salas.map(r=>`${r.toUpperCase()}: ${Object.entries(budgetData[r]).map(([pid,q])=>`${q}x ${meta[pid].name}`).join(', ')}\n`).join('')+FIM_MENSAGEM;
+    const salas=Object.keys(budgetData).filter(r=>aparelhosDe(r)), topo='Projeto AVX Bespoke\n\n', curto=(pid,q)=>`${q}x ${meta[pid].name.replace(/^AVX-/,'')}`;
+    const compacto=topo+salas.map(r=>`${r.toUpperCase()}: ${Object.entries(budgetData[r]).map(([pid,q])=>curto(pid,q)).join(', ')}\n`).join('')+FIM_MENSAGEM;
     if(compacto.length<=CABE) return compacto;
     const porAparelho={};
     salas.forEach(r=>{ for(const [pid,q] of Object.entries(budgetData[r])) porAparelho[pid]=(porAparelho[pid]||0)+q; });
-    const fim=`\nAPARELHOS, NO PROJETO TODO\n${Object.entries(porAparelho).map(([pid,q])=>`${q}x ${meta[pid].name}`).join(', ')}\n${FIM_MENSAGEM}`;
+    const fim=`\nAPARELHOS, NO PROJETO TODO\n${Object.entries(porAparelho).map(([pid,q])=>curto(pid,q)).join(', ')}\n${FIM_MENSAGEM}`;
     let t=topo+'APARELHOS POR AMBIENTE\n', i=0;
     for(;i<salas.length;i++){ const linha=`${salas[i]}: ${aparelhosDe(salas[i])}\n`; if((t+linha+fim).length>CABE-60) break; t+=linha; }
     if(i<salas.length) t+=`E mais ${plural(salas.length-i,'ambiente','ambientes')}, com ${plural(salas.slice(i).reduce((a,r)=>a+aparelhosDe(r),0),'aparelho','aparelhos')}\n`;
@@ -1111,7 +1111,7 @@ function avxOrigemAgora(){
   function pedirProposta(){
     // Sem aparelhos, não há o que propor: o pedido não sai e a pessoa vê o porquê (DEC-238)
     if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de pedir a proposta.'; return; }
-    gtag('event','request_proposal_form',{ 'event_category':'ecommerce', 'event_label':currentRoom||'Geral' });
+    gtag('event','request_proposal_form',{ 'event_category':'ecommerce' });
     try{ sessionStorage.setItem('avxProjectSummary', resumoMensagem()); }catch(e){}
     window.location.href='index.html#contato';
   }

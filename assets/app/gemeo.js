@@ -115,7 +115,8 @@ export async function criarGemeo(palco, { reduzido, aoTocar, aoCair }) {
 
   new IntersectionObserver((es) => { visivel = es[es.length - 1].isIntersecting; pedir(); }, { rootMargin: '200px' }).observe(palco);
   new ResizeObserver(() => pedir()).observe(palco);
-  function cair() { if (caiu) return; caiu = true; palco.classList.remove('app-gemeo--pronto'); c2d.remove(); aoCair(); }
+  // O último quadro do 3D fica no lugar até a imagem da cena chegar
+  function cair() { if (caiu) return; caiu = true; Promise.resolve(aoCair()).finally(() => { palco.classList.remove('app-gemeo--pronto'); c2d.remove(); }); }
   tela.addEventListener('webglcontextlost', cair);
-  return { mostrar, focar, girar, vista, meta, comodoEm, foco: () => foco, pontoDe: (id) => { const r = palco.getBoundingClientRect(), [x, z] = COMODOS3D[id].foco; ponto.set(x - LARGURA / 2, .25, z - FUNDO / 2).project(camera); return [r.left + (ponto.x + 1) / 2 * r.width, r.top + (1 - ponto.y) / 2 * r.height]; }, agora: () => { if (!agora) return; andar(1); visivel = true; desenhar(); }, quadro: () => c2d.toDataURL('image/webp', .74) };
+  return { mostrar, focar, girar, vista, meta, comodoEm, cair, foco: () => foco, pontoDe: (id) => { const r = palco.getBoundingClientRect(), [x, z] = COMODOS3D[id].foco; ponto.set(x - LARGURA / 2, .25, z - FUNDO / 2).project(camera); return [r.left + (ponto.x + 1) / 2 * r.width, r.top + (1 - ponto.y) / 2 * r.height]; }, agora: () => { if (!agora) return; andar(1); visivel = true; desenhar(); }, quadro: () => c2d.toDataURL('image/webp', .74) };
 }

@@ -341,9 +341,9 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     // A rolagem: começa em cada parte da seção, e a página anda
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     const cdp = await ctx.newCDPSession(page);
-    for (const [onde, preparar] of [['.app-gemeo', null], ['.app-faixa', 'sala'], ['.app-avx__conversa', 'mordomo']]) {
+    for (const [onde, preparar] of [['.app-gemeo', null], ['[aria-label="Brilho da luz"]', 'sala'], ['[aria-label="Abertura da cortina"]', 'sala'], ['[aria-label="Volume da música"]', 'varanda'], ['.app-avx__conversa', 'mordomo']]) {
       await page.evaluate(p => { if (p === 'mordomo') document.querySelector('.app-avx__aba[data-aba="mordomo"]').click(); else window.avxApp.abrir(p); }, preparar);
-      const c = await page.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, rola: scrollY, theta: window.g.meta.theta, perto: window.g.meta.perto, luz: window.avxApp.estado.salas.sala.luz }; }, onde);
+      const c = await page.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, rola: scrollY, theta: window.g.meta.theta, perto: window.g.meta.perto, casa: JSON.stringify([window.avxApp.estado.salas, window.avxApp.estado.cena]) }; }, onde);
       if (toque) { // o dedo sobe 260 px
         const dedo = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: c.x, y }] });
         await dedo('touchStart', c.y); for (let i = 1; i <= 13; i++) await dedo('touchMove', c.y - i * 20); await dedo('touchEnd');
@@ -351,12 +351,22 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
       else { await page.mouse.move(c.x, c.y); await page.mouse.wheel(0, 260); }
       const andou = await page.waitForFunction(y => scrollY > y + 120, c.rola, { timeout: 15000 }).then(() => true, () => false);
       if (!andou) falha(`rolagem, ${l}: sobre ${onde}, a página não andou`);
-      const d = await page.evaluate(() => ({ theta: window.g.meta.theta, perto: window.g.meta.perto }));
+      const d = await page.evaluate(() => ({ theta: window.g.meta.theta, perto: window.g.meta.perto, casa: JSON.stringify([window.avxApp.estado.salas, window.avxApp.estado.cena]) }));
+      if (d.casa !== c.casa) falha(`rolagem, ${l}: rolar sobre ${onde} mudou a casa`);
       if (Math.abs(d.theta - c.theta) > .12 || d.perto !== c.perto) falha(`rolagem, ${l}: rolar sobre ${onde} girou ou aproximou a casa`);
     }
     // O arrasto para os lados gira, sem rolar
     // Antes, a página precisa parar: o embalo do dedo anterior ainda a move por um tempo
     const parar = () => page.evaluate(() => new Promise(ok => { let y = scrollY, iguais = 0; const t = setInterval(() => { iguais = scrollY === y ? iguais + 1 : 0; y = scrollY; if (iguais > 5) { clearInterval(t); ok(); } }, 100); }));
+    // O dedo que corre a faixa para os lados continua mudando o valor
+    await parar();
+    if (toque) {
+      await page.evaluate(() => { window.avxApp.abrir('sala'); document.querySelector('[aria-label="Brilho da luz"]').scrollIntoView({ block: 'center', behavior: 'instant' }); }); await parar();
+      const f = await page.evaluate(() => { const r = document.querySelector('[aria-label="Brilho da luz"]').getBoundingClientRect(); return { x: r.left, l: r.width, y: r.top + r.height / 2 }; });
+      const dedo = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: f.y }] });
+      await dedo('touchStart', f.x + f.l * .8); for (let i = 1; i <= 6; i++) await dedo('touchMove', f.x + f.l * (.8 - i * .09)); await dedo('touchEnd');
+      const luz = await page.evaluate(() => window.avxApp.estado.salas.sala.luz); if (luz < 10 || luz > 45) falha(`faixa, ${l}: o arrasto para os lados não mudou a luz (${luz})`);
+    }
     await parar(); await page.evaluate(() => window.avxApp.abrir(null)); await noMeio(); await parar();
     const g0 = await page.evaluate(() => { const r = document.querySelector('.app-gemeo').getBoundingClientRect(); return { x: r.left + r.width * .3, y: r.top + r.height * .55, theta: window.g.meta.theta, rola: scrollY }; });
     if (toque) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: g0.x, y: g0.y }] }); for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g0.x + i * 14, y: g0.y }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
@@ -364,6 +374,21 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     const g1 = await page.evaluate(() => ({ theta: window.g.meta.theta, rola: scrollY, aberta: window.avxApp.estado.aberta }));
     if (Math.abs(g1.theta - g0.theta) < .3) falha(`giro, ${l}: o arrasto para os lados não girou a casa`);
     if (Math.abs(g1.rola - g0.rola) > 2 || g1.aberta) falha(`giro, ${l}: o arrasto rolou a página (${g0.rola} → ${g1.rola}) ou abriu um cômodo (${g1.aberta})`);
+    // O 3D cai com a casa de noite: o último quadro fica até a imagem da cena chegar, e o palco nunca pisca vazio
+    if (l === 390) {
+      await page.route('**/assets/app/imagens/cheguei.webp', async r => { await new Promise(ok => setTimeout(ok, 800)); await r.continue(); });
+      const q = await page.evaluate(async () => {
+        const app = document.querySelector('[data-app-avx]'), palco = document.querySelector('.app-gemeo'), img = document.querySelector('[data-app-avx-imagem]');
+        window.avxApp.cena('cheguei'); window.g.agora(); window.g.cair(); let vazio = 0; const ate = performance.now() + 20000;
+        while (performance.now() < ate) {
+          const tem3D = palco.classList.contains('app-gemeo--pronto') && palco.querySelector('canvas'), temImagem = img.complete && img.naturalWidth && /cheguei/.test(img.src);
+          if (!tem3D && !temImagem) vazio++; if (!tem3D && temImagem) break;
+          await new Promise(requestAnimationFrame);
+        }
+        return { vazio, estado: app.dataset.gemeo, fim: img.src.split('/').pop(), canvas: !!palco.querySelector('canvas') };
+      });
+      if (q.vazio || q.estado !== 'imagem' || q.fim !== 'cheguei.webp' || q.canvas) falha(`o 3D que cai: ${JSON.stringify(q)}`);
+    }
     if (erros.length) falha(`3D, ${l}: erro na página: ${erros.join(' | ')}`);
     await ctx.close();
   }
@@ -371,9 +396,9 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   const t = await abrir('', null);
   await t.page.waitForFunction(() => document.querySelector('[data-app-avx]').dataset.gemeo === 'imagem');
   await t.page.evaluate(() => window.avxApp.cena('cinema'));
-  if (!/imagens\/cinema\.webp$/.test(await t.page.locator('[data-app-avx-imagem]').getAttribute('src'))) falha('sem o 3D: a imagem não acompanhou a cena');
+  if (!await t.page.waitForFunction(() => /imagens\/cinema\.webp$/.test(document.querySelector('[data-app-avx-imagem]').src), null, { timeout: 10000 }).then(() => true, () => false)) falha('sem o 3D: a imagem não acompanhou a cena');
   await t.ctx.close();
-  if (falhas === antes) ok('a casa em 3D: um contexto só, o toque abre o cômodo, a cena muda a casa, a página rola por cima de tudo, e sem o 3D fica a imagem');
+  if (falhas === antes) ok('a casa em 3D: um contexto só, o toque abre o cômodo, a cena muda a casa, a página rola por cima de tudo sem mudar a casa, e sem o 3D fica a imagem');
 }
 
 await browser.close(); servidor.close();
