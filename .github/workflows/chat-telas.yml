@@ -10,16 +10,38 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: c0-b424fcd, ref: b424fcd9f9363c6e1af4bb3520e9ca95153354b8, cmd: 'true' }
-          - { n: c1-66a98e2, ref: 66a98e2d3f291276268c204133bf696507ca1cda, cmd: 'true' }
-          - { n: c2-15372e4, ref: 15372e46f2ce6dfdc3deb46539901b9c0976a390, cmd: 'true' }
-          - { n: c3-970c1dc, ref: 970c1dc0af1769d8f7544a4d3b85df2acd813554, cmd: 'true' }
-          - { n: c4-97f635f, ref: 97f635f5b54acce032bc1c2ea2a0390f7367e771, cmd: 'true' }
-          - { n: c5-8db86fd, ref: 8db86fd7c1b43a2c7f5b51aa944bb5b31518ecf6, cmd: 'true' }
-          - { n: c6-c203bc1, ref: c203bc100783d8f638da030ca8d4a3c4f6f404e6, cmd: 'true' }
-          - { n: c7-2023e86, ref: 2023e8659fd7a42f01991a790416fab8e471449b, cmd: 'true' }
-          - { n: X-sem-faixa-casa, ref: integracao-site-pronto, cmd: "sed -i 's/id=.casa-viva. data-faixa=.clara./id=\"casa-viva\"/' index.html" }
-          - { n: Y-sem-sem-foto, ref: integracao-site-pronto, cmd: "sed -i 's/, .site-categorias + .site-imagem//' assets/site.css" }
+          - n: V1-sem-gradiente
+            ref: integracao-site-pronto
+            cmd: |
+              sed -i 's/background: radial-gradient(closest-side, var(--superficie-2), transparent)/background: none/' assets/3d/3d.css
+          - n: V2-gradiente-circular
+            ref: integracao-site-pronto
+            cmd: |
+              sed -i 's/radial-gradient(closest-side/radial-gradient(circle closest-side/' assets/3d/3d.css
+          - n: V3-quadrado-como-antes
+            ref: integracao-site-pronto
+            cmd: |
+              sed -i 's/aspect-ratio: auto; height: var(--palco-alto); touch-action: auto;//' assets/3d/3d.css
+          - n: V4-sem-mascara
+            ref: integracao-site-pronto
+            cmd: |
+              sed -i '/avx3d--montar .avx3d__canvas/d' assets/3d/3d.css
+          - n: V5-sem-imagem-central
+            ref: integracao-site-pronto
+            cmd: |
+              sed -i '/data-avx3d-montar/s/<img[^>]*>//' index.html
+          - n: V6-imagem-antiga
+            ref: integracao-site-pronto
+            cmd: |
+              git fetch -q origin main && git checkout FETCH_HEAD -- assets/3d/imagens
+          - n: V7-3dcss-antigo
+            ref: integracao-site-pronto
+            cmd: |
+              git fetch -q origin main && git checkout FETCH_HEAD -- assets/3d/3d.css
+          - n: V8-controle
+            ref: integracao-site-pronto
+            cmd: |
+              true
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false, ref: '${{ matrix.ref }}' }
