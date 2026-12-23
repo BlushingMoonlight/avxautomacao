@@ -289,13 +289,14 @@ resposta R-010.
 ### O que deixar previsto na obra
 - id: R-027
 - resposta: Neutro em toda caixa de comando: tecla, tomada e motor de cortina pedem. Wi-Fi em todos os ambientes, com
-  pontos de acesso cabeados: os aparelhos falam com a Central pelo Wi-Fi da casa. Para a cortina, um ponto com o neutro
+  pontos de acesso cabeados: os aparelhos falam com a Central por MQTT, um protocolo aberto, pelo Wi-Fi da casa. Para a
+  cortina, um ponto com o neutro
   perto do trilho, no forro ou na sanca, com acesso para manutenção. Para a Central, um nicho ventilado e fora da
   vista, com ponto de rede e tomada para ela e para o nobreak pequeno que vai junto. O AVX-MMWave vai na parede ou no
   forro. A lista final de pontos, ambiente por ambiente, sai com a proposta.
 - site: não
 - revisar em: 2027-06-22
-- origem: a ficha técnica e o material para arquitetos do site (DEC-180, DEC-246), 23/12/2026
+- origem: a ficha técnica e o material para arquitetos do site (DEC-180, DEC-246, DEC-264), 23/12/2026
 
 ### Do primeiro contato à entrega
 - id: R-028
@@ -359,12 +360,13 @@ resposta R-010.
 - id: R-034
 - resposta: No projeto executivo, a AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede
   e o lugar da Central. Uma pessoa só da equipe acompanha o projeto, e mudança de ponto ou de escopo é por escrito. A
-  obra executa os eletrodutos, as caixas e a fiação pela lista; as teclas, as tomadas, os motores e a Central entram no
+  obra executa os eletrodutos, as caixas e a fiação pela lista. Antes de fechar o forro, a equipe da AVX confere na obra
+  os pontos, as caixas e os caminhos, com tudo aberto, e a obra corrige o que faltar. As teclas, as tomadas, os motores e a Central entram no
   acabamento, por parceiros credenciados pela AVX. O dono do
   sistema é o cliente, que recebe o acesso na entrega.
 - site: não
 - revisar em: 2027-06-22
-- origem: o material para arquitetos do site (DEC-025, DEC-246), 23/12/2026
+- origem: o material para arquitetos do site (DEC-025, DEC-246, DEC-264), 23/12/2026
 
 ## O que ela nunca diz
 

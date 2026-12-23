@@ -73,7 +73,7 @@
       <tr><th scope="row">Anteprojeto</th><td data-r="O que se decide">O lugar da Central e do rack. As janelas com cortina motorizada.</td><td data-r="O que a automação precisa ter">Um nicho ventilado e um caminho de rede até ele.</td></tr>
       <tr><th scope="row">Projeto executivo</th><td data-r="O que se decide">Os comandos das cenas, os pontos, o neutro, a rede e a lista dos aparelhos.</td><td data-r="O que a automação precisa ter">A AVX estuda a planta e devolve, por ambiente, os pontos de comando, o neutro, a rede e o lugar da Central.</td></tr>
       <tr><th scope="row">Infraestrutura</th><td data-r="O que se decide">A obra executa eletrodutos, caixas e fiação pela lista. Mudança de ponto, só por escrito.</td><td data-r="O que a automação precisa ter">As caixas com neutro e profundidade, e a tubulação de rede até o rack.</td></tr>
-      <tr><th scope="row">Antes do forro</th><td data-r="O que se decide">A conferência da infraestrutura, com tudo ainda aberto.</td><td data-r="O que a automação precisa ter">Trilho e ponto da cortina, sensores no forro e o nicho da Central no lugar.</td></tr>
+      <tr><th scope="row">Antes do forro</th><td data-r="O que se decide">A AVX confere a infraestrutura na obra, com tudo ainda aberto.</td><td data-r="O que a automação precisa ter">Trilho e ponto da cortina, sensores no forro e o nicho da Central no lugar.</td></tr>
       <tr><th scope="row">Acabamento</th><td data-r="O que se decide">Entram as teclas, as tomadas, os motores e a Central.</td><td data-r="O que a automação precisa ter">Parceiros credenciados pela AVX no local.</td></tr>
       <tr><th scope="row">Entrega</th><td data-r="O que se decide">As cenas ajustadas com o morador.</td><td data-r="O que a automação precisa ter">O acesso entregue a quem vai morar.</td></tr>
     </tbody></table>
@@ -149,7 +149,7 @@
       <tr><th scope="row">Pontos por ambiente</th><td data-r="Escritório">Compatibiliza a lista com o elétrico, o forro e a marcenaria.</td><td data-r="AVX">Estuda a planta e entrega a lista de pontos.</td><td data-r="Obra">Recebe a lista final, com a proposta.</td><td data-r="Cliente"><span class="nao">—</span></td></tr>
       <tr><th scope="row">Proposta</th><td data-r="Escritório">Avalia junto com o cliente.</td><td data-r="AVX">Entrega em PDF, com validade de 15 dias.</td><td data-r="Obra"><span class="nao">—</span></td><td data-r="Cliente">Aprova e assina o contrato.</td></tr>
       <tr><th scope="row">Infraestrutura</th><td data-r="Escritório">Recebe por escrito qualquer mudança de ponto.</td><td data-r="AVX">Responde às dúvidas pelo ponto único de contato.</td><td data-r="Obra">Executa eletrodutos, caixas e fiação pela lista.</td><td data-r="Cliente"><span class="nao">—</span></td></tr>
-      <tr><th scope="row">Antes do forro</th><td data-r="Escritório">Acompanha, se contratado para a obra.</td><td data-r="AVX">Tira dúvidas pelo ponto único de contato.</td><td data-r="Obra">Confere a lista com tudo aberto.</td><td data-r="Cliente"><span class="nao">—</span></td></tr>
+      <tr><th scope="row">Antes do forro</th><td data-r="Escritório">Acompanha, se contratado para a obra.</td><td data-r="AVX">Confere na obra os pontos, as caixas e os caminhos com tudo aberto.</td><td data-r="Obra">Deixa tudo aberto e corrige o que faltar.</td><td data-r="Cliente"><span class="nao">—</span></td></tr>
       <tr><th scope="row">Instalação</th><td data-r="Escritório"><span class="nao">—</span></td><td data-r="AVX">Põe teclas, tomadas, motores e Central, por parceiros credenciados.</td><td data-r="Obra">Libera os ambientes prontos.</td><td data-r="Cliente"><span class="nao">—</span></td></tr>
       <tr><th scope="row">Entrega</th><td data-r="Escritório"><span class="nao">—</span></td><td data-r="AVX">Configura as cenas e entrega o acesso.</td><td data-r="Obra"><span class="nao">—</span></td><td data-r="Cliente">Recebe o acesso: é o dono do sistema.</td></tr>
       <tr><th scope="row">Depois</th><td data-r="Escritório">Fica livre do suporte.</td><td data-r="AVX">Dá o suporte e faz os check-ups anuais.</td><td data-r="Obra"><span class="nao">—</span></td><td data-r="Cliente">Fala direto com a AVX.</td></tr>
@@ -190,13 +190,14 @@
   </section>
   <section class="pagina" id="p11" data-faixa="clara" aria-label="Página 11 de 15: Integração e padrões">
     <header class="topo"><svg class="logo" viewBox="0 0 98 40" role="img" aria-label="AVX."><text x="0" y="36" font-size="44">AVX<tspan class="logo__ponto">.</tspan></text></svg><span>Integração e padrões</span></header>
-    <div class="abertura"><hr class="regua"><div><p class="num">7</p><h2>Integração <em>e padrões abertos</em></h2></div><p class="intro">Na AVX, a Central de Controle conversa com os aparelhos dentro da própria casa, pelo Wi-Fi, sem depender da nuvem do fabricante. O que já existe na casa entra por compatibilidade, conferida no projeto.</p></div>
-    <table class="justa"><caption>As redes de uma casa automatizada</caption><colgroup><col class="k2"><col class="k6"><col class="k4"></colgroup><thead><tr><th scope="col">Rede</th><th scope="col">Como funciona</th><th scope="col">Para que serve</th></tr></thead><tbody>
+    <div class="abertura"><hr class="regua"><div><p class="num">7</p><h2>Integração <em>e padrões abertos</em></h2></div><p class="intro">Os aparelhos AVX falam com a Central por MQTT, um protocolo aberto, pela rede Wi-Fi da casa, sem depender da nuvem do fabricante. O que já existe na casa entra por compatibilidade, conferida no projeto.</p></div>
+    <table class="justa"><caption>As redes e os protocolos de uma casa automatizada</caption><colgroup><col class="k2"><col class="k6"><col class="k4"></colgroup><thead><tr><th scope="col">Nome</th><th scope="col">Como funciona</th><th scope="col">Para que serve</th></tr></thead><tbody>
       <tr><th scope="row">Ethernet</th><td data-r="Como funciona">Cabo</td><td data-r="Para que serve">Central, rack, TVs e pontos fixos</td></tr>
       <tr><th scope="row">Wi-Fi</th><td data-r="Como funciona">A rede da casa, com mais banda e mais consumo</td><td data-r="Para que serve">Som, TVs e os aparelhos AVX</td></tr>
-      <tr><th scope="row">Thread</th><td data-r="Como funciona">Malha de baixo consumo, sem ponto único de falha¹</td><td data-r="Para que serve">Sensores, fechaduras, interruptores</td></tr>
-      <tr><th scope="row">Zigbee</th><td data-r="Como funciona">Malha de baixo consumo que se refaz sozinha²</td><td data-r="Para que serve">Sensores a pilha, interruptores, lâmpadas</td></tr>
-      <tr><th scope="row">Matter</th><td data-r="Como funciona">Não é rede: é a língua comum entre marcas, sobre Ethernet, Wi-Fi e Thread. O controle é local²</td><td data-r="Para que serve">Marcas diferentes na mesma casa</td></tr>
+      <tr><th scope="row">MQTT</th><td data-r="Como funciona">Protocolo aberto de mensagens, padrão OASIS e ISO/IEC 20922¹</td><td data-r="Para que serve">Os aparelhos AVX e a Central</td></tr>
+      <tr><th scope="row">Thread</th><td data-r="Como funciona">Malha de baixo consumo, sem ponto único de falha²</td><td data-r="Para que serve">Sensores, fechaduras, interruptores</td></tr>
+      <tr><th scope="row">Zigbee</th><td data-r="Como funciona">Malha de baixo consumo que se refaz sozinha³</td><td data-r="Para que serve">Sensores a pilha, interruptores</td></tr>
+      <tr><th scope="row">Matter</th><td data-r="Como funciona">Não é rede: é a língua comum entre marcas, sobre Ethernet, Wi-Fi e Thread. O controle é local³</td><td data-r="Para que serve">Marcas diferentes na mesma casa</td></tr>
     </tbody></table>
     <table class="justa"><caption>Exemplos de compatibilidade citados no site da AVX</caption><colgroup><col class="k3"><col class="k9"></colgroup><thead><tr><th scope="col">Área</th><th scope="col">Marcas e padrões</th></tr></thead><tbody>
       <tr><th scope="row">Controle e iluminação</th><td>KNX, Lutron, Crestron, Savant, Control4, Philips Hue</td></tr>
@@ -205,8 +206,8 @@
       <tr><th scope="row">Cortinas</th><td>Somfy, Hunter Douglas</td></tr>
       <tr><th scope="row">Segurança e rede</th><td>Intelbras, Yale, Ring, Arlo, Ubiquiti</td></tr>
     </tbody></table>
-    <p class="destaque"><b>Antes de comprar um aparelho de outra marca,</b> confirme se ele funciona sem a nuvem do fabricante, se segue um padrão aberto e se tem o selo da Anatel.³ O modelo exato se define no projeto.</p>
-    <p class="fonte">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial. Fontes: 1. Thread Group, Thread Benefits, 2026. 2. Connectivity Standards Alliance, Zigbee e Matter FAQ, 2026. 3. gov.br, homologação de produtos de telecomunicações (Anatel).</p>
+    <p class="destaque"><b>Antes de comprar um aparelho de outra marca,</b> confirme se ele funciona sem a nuvem do fabricante, se segue um padrão aberto e se tem o selo da Anatel.⁴</p>
+    <p class="fonte">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial. Fontes: 1. OASIS, MQTT 5.0, 2019; ISO/IEC 20922:2016 (MQTT 3.1.1). 2. Thread Group, Thread Benefits, 2026. 3. Connectivity Standards Alliance, Zigbee e Matter FAQ, 2026. 4. gov.br, homologação de produtos de telecomunicações (Anatel).</p>
     <footer class="rodape"><span>AVX para arquitetos · Dezembro de 2026</span><span>11 de 15</span></footer>
   </section>
   <section class="pagina" id="p12" aria-label="Página 12 de 15: Sem internet">

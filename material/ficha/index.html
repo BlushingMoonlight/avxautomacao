@@ -55,7 +55,7 @@
     <table><colgroup><col class="k2"><col class="k5"><col class="k5"></colgroup><thead><tr><th scope="col">Decisão</th><th scope="col">O que prever</th><th scope="col">Por que</th></tr></thead><tbody>
       <tr><th scope="row">Neutro</th><td data-r="O que prever">Em toda caixa de comando: tecla, tomada e motor de cortina.</td><td data-r="Por que">O aparelho eletrônico precisa dele para ficar em espera.</td></tr>
       <tr><th scope="row">Caixas</th><td data-r="O que prever">Profundidade para o módulo junto com os fios.</td><td data-r="Por que">O módulo divide a caixa com a fiação existente.</td></tr>
-      <tr><th scope="row">Wi-Fi</th><td data-r="O que prever">Sinal em todos os ambientes, com pontos de acesso cabeados.</td><td data-r="Por que">Os aparelhos falam com a Central pelo Wi-Fi da casa.</td></tr>
+      <tr><th scope="row">Wi-Fi</th><td data-r="O que prever">Sinal em todos os ambientes, com pontos de acesso cabeados.</td><td data-r="Por que">Os aparelhos falam com a Central por MQTT, um protocolo aberto,¹ pelo Wi-Fi da casa.</td></tr>
       <tr><th scope="row">Quadro</th><td data-r="O que prever">Folga para módulos em trilho DIN, DR e DPS.</td><td data-r="Por que">É onde entra o <span class="junto">AVX-Pro-4</span>.</td></tr>
       <tr><th scope="row">Nicho da Central</th><td data-r="O que prever">Ventilado e fora da vista, com tomada e ponto de rede.</td><td data-r="Por que">A Central fica ligada o tempo todo.</td></tr>
     </tbody></table>
@@ -64,11 +64,11 @@
       <tr><th scope="row">DR de até 30&nbsp;mA</th><td data-r="Referência">Banheiros, cozinhas, copas, lavanderias, áreas de serviço, garagens, tomadas externas e as internas que alimentem equipamento do lado de fora</td><td data-r="Fonte">NBR 5410, 5.1.3.2.2</td></tr>
       <tr><th scope="row">DPS</th><td data-r="Referência">Alimentação aérea em região com mais de 25 dias de trovoada por ano, ou instalação do lado de fora</td><td data-r="Fonte">NBR 5410, 5.4.2.1.1</td></tr>
       <tr><th scope="row">Linhas de sinal</th><td data-r="Referência">DPS também em telefone, dados e vídeo</td><td data-r="Fonte">NBR 5410, 5.4.2.2</td></tr>
-      <tr><th scope="row">Eletrodutos</th><td data-r="Referência">Até 40% da seção ocupada, com três ou mais condutores</td><td data-r="Fonte">NBR 5410, 6.2.11.1.6</td></tr>
+      <tr><th scope="row">Eletrodutos</th><td data-r="Referência">Até 40% da seção, com três ou mais condutores</td><td data-r="Fonte">NBR 5410, 6.2.11.1.6</td></tr>
       <tr><th scope="row">Cabeamento da casa</th><td data-r="Referência">Estruturado, com a automação entre as aplicações</td><td data-r="Fonte">NBR 16264</td></tr>
       <tr><th scope="row">Canal de rede</th><td data-r="Referência">Até 100&nbsp;m do rack ao ponto</td><td data-r="Fonte">ANSI/TIA-568, ISO/IEC 11801</td></tr>
     </tbody></table>
-    <p class="fonte">ABNT NBR 5410:2004, em revisão: até sair a nova, vale esta edição. Fontes de leitura: UDESC (choque elétrico, 2024; proteção contra sobretensões) e Target Normas (NBR 16264, 2014).</p>
+    <p class="fonte">1. Padrão OASIS (MQTT 5.0, 2019) e ISO/IEC 20922:2016 (MQTT 3.1.1). ABNT NBR 5410:2004, em revisão: até sair a nova, vale esta edição. Fontes: UDESC, 2024; Target Normas, 2014.</p>
     <footer class="rodape"><span>AVX: ficha técnica · Dezembro de 2026</span><span>3 de 11</span></footer>
   </section>
   <section class="pagina" id="p4" data-faixa="clara" aria-label="Página 4 de 11: Central e Multimídia">
@@ -188,7 +188,7 @@
   </section>
   <section class="pagina" id="p10" data-faixa="clara" aria-label="Página 10 de 11: Matriz das etapas">
     <header class="topo"><svg class="logo" viewBox="0 0 98 40" role="img" aria-label="AVX."><text x="0" y="36" font-size="44">AVX<tspan class="logo__ponto">.</tspan></text></svg><span>Matriz das etapas</span></header>
-    <div class="abertura"><hr class="regua"><div><p class="num">8</p><h2>Cada família <em>em cada etapa</em></h2></div><p class="intro">O que se decide no projeto, o que a obra deixa pronto e o que a AVX instala no acabamento.</p></div>
+    <div class="abertura"><hr class="regua"><div><p class="num">8</p><h2>Cada família <em>em cada etapa</em></h2></div><p class="intro">O que se decide, o que a obra deixa pronto e o que a AVX instala.</p></div>
     <table class="justa"><colgroup><col class="k2"><col class="k3"><col class="k3"><col class="k3"><col class="k2"></colgroup><thead><tr><th scope="col">Família</th><th scope="col">Projeto executivo</th><th scope="col">Infraestrutura</th><th scope="col">Antes do forro</th><th scope="col">Acabamento</th></tr></thead><tbody>
       <tr><th scope="row">Central de Controle</th><td data-r="Projeto executivo">Lugar do nicho e do rack</td><td data-r="Infraestrutura">Tomada, rede e tubulação</td><td data-r="Antes do forro">Nicho com ventilação</td><td data-r="Acabamento">Central instalada</td></tr>
       <tr><th scope="row">Iluminação</th><td data-r="Projeto executivo">Cenas, grupos de luz, dímer e LED</td><td data-r="Infraestrutura">Caixas com neutro, um retorno por grupo</td><td data-r="Antes do forro">Pontos de luz, e lugar com acesso para os drivers</td><td data-r="Acabamento">Teclas e módulos</td></tr>
@@ -201,7 +201,7 @@
     <table class="justa"><caption>Quem faz em cada etapa</caption><colgroup><col class="k3"><col class="k4"><col class="k5"></colgroup><thead><tr><th scope="col">Etapa</th><th scope="col">Quem faz</th><th scope="col">O que fecha a etapa</th></tr></thead><tbody>
       <tr><th scope="row">Projeto executivo</th><td data-r="Quem faz">Escritório e AVX</td><td data-r="O que fecha a etapa">A lista de pontos por ambiente</td></tr>
       <tr><th scope="row">Infraestrutura</th><td data-r="Quem faz">Obra</td><td data-r="O que fecha a etapa">Caixas, eletrodutos e fiação pela lista</td></tr>
-      <tr><th scope="row">Antes do forro</th><td data-r="Quem faz">Obra; escritório, se contratado</td><td data-r="O que fecha a etapa">A conferência; a AVX tira dúvidas</td></tr>
+      <tr><th scope="row">Antes do forro</th><td data-r="Quem faz">AVX e obra; escritório, se contratado</td><td data-r="O que fecha a etapa">A AVX confere na obra, com tudo aberto; a obra corrige o que faltar</td></tr>
       <tr><th scope="row">Acabamento</th><td data-r="Quem faz">Parceiros credenciados pela AVX</td><td data-r="O que fecha a etapa">Teclas, tomadas, motores e Central no lugar</td></tr>
       <tr><th scope="row">Entrega</th><td data-r="Quem faz">AVX</td><td data-r="O que fecha a etapa">Cenas configuradas e acesso entregue</td></tr>
     </tbody></table>
