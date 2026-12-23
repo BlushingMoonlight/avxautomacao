@@ -1,4 +1,4 @@
-/* A demonstração do app AVX no Início (a seção "A casa viva"; DEC-239, DEC-252, docs/fluxo/inicio.md, seção 4).
+/* A demonstração do app AVX no Início (a seção "A casa viva"; DEC-239, DEC-257, docs/fluxo/inicio.md, seção 4).
    Um apartamento inventado, em duas partes que mudam juntas: o gêmeo digital em 3D (gemeo.js e apartamento.js) e o app,
    claro, dentro de um celular desenhado aqui. Nada muda sozinho: a casa só muda pelo toque, pela cena ou pelo mordomo.
    Quem carrega: assets/app/carregar.js, só quando a seção chega perto da tela (o LCP não espera por isto).

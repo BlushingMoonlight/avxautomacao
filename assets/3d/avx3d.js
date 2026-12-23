@@ -138,5 +138,5 @@ minis.forEach((mini) => {
 });
 
 // Para os testes de tela (scripts/3d_telas.mjs): o estado do motor, sem mexer em nada.
-// O carregar serve à demonstração do app (assets/app/gemeo.js), que desenha no mesmo contexto WebGL (DEC-252).
+// O carregar serve à demonstração do app (assets/app/gemeo.js), que desenha no mesmo contexto WebGL (DEC-257).
 window.avx3d = { motor: () => motor, carregar: carregarMotor };

@@ -1,4 +1,4 @@
-/* O gêmeo digital da demonstração: põe o apartamento (apartamento.js) na tela e o deixa igual ao app (DEC-252).
+/* O gêmeo digital da demonstração: põe o apartamento (apartamento.js) na tela e o deixa igual ao app (DEC-257).
    Usa o renderizador do motor do 3D do site (assets/3d/motor.js): continua um contexto WebGL por página. Desenha só
    quando algo muda (um controle, um giro) e só com a seção na tela.
    Gestos: arrastar para os lados gira; o arrasto para cima e para baixo é sempre da página (touch-action: pan-y); a

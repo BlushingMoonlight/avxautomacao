@@ -76,7 +76,7 @@ img { max-width: 100%; display: block; }
 .site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
 .site-categoria__titulo em, .site-principio em { font-style: normal; color: var(--texto-2); }
 
-/* A casa viva (DEC-239, DEC-252): a única faixa clara do Início (o papel do padrão), de ponta a ponta da tela, para se
+/* A casa viva (DEC-239, DEC-257): a única faixa clara do Início (o papel do padrão), de ponta a ponta da tela, para se
    ver onde o site para e a demonstração começa. A moldura já tem o tamanho e o claro finais, para a página não pular
    quando a demonstração carrega (o app, o 3D e o estilo deles ficam em assets/app/, carregados só quando a seção chega
    perto). No celular, a própria moldura é o celular; do iPad em diante, é o palco da casa com o celular ao lado. */

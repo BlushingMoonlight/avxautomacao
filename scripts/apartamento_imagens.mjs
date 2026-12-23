@@ -1,4 +1,4 @@
-// Gera as imagens fixas do apartamento da demonstração (a seção "A casa viva" do Início; DEC-252), do mesmo modelo que o
+// Gera as imagens fixas do apartamento da demonstração (a seção "A casa viva" do Início; DEC-257), do mesmo modelo que o
 // site mostra em 3D (assets/app/apartamento.js) e no mesmo ângulo: assets/app/imagens/{dia,cheguei,cinema,boa-noite}.webp.
 // Elas valem até o 3D chegar e quando ele não abre. Mudou o apartamento, uma cena ou a luz: rode de novo e mande no PR.
 //   node scripts/apartamento_imagens.mjs   (precisa do Playwright: npm install --no-save playwright; usa o Chromium)

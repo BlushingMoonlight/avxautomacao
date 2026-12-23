@@ -1,4 +1,4 @@
-/* O apartamento da demonstração em 3D (a seção "A casa viva" do Início; DEC-252, docs/fluxo/inicio.md, seção 4).
+/* O apartamento da demonstração em 3D (a seção "A casa viva" do Início; DEC-257, docs/fluxo/inicio.md, seção 4).
    Só o modelo: a planta, as paredes baixas (em corte), os móveis, as luzes e o que mexe (cortinas, porta, TV, ar, som).
    Planta, prédio e móveis inventados, desenhados em código, sem arquivo de fora. Quem desenha na tela: gemeo.js.
 

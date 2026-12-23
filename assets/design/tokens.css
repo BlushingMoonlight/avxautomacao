@@ -27,7 +27,7 @@
   --estado-ok: #9FE0B4;
   --estado-neutro: #B6B2AA;
 
-  /* O app da demonstração (assets/app/, DEC-252): o cartão claro e a cor de cada tipo de aparelho ligado. São de
+  /* O app da demonstração (assets/app/, DEC-257): o cartão claro e a cor de cada tipo de aparelho ligado. São de
      interface, não de marca: as mesmas das categorias do simulador, sempre com o ícone e a letra em --ink. */
   --app-cartao: #FFFFFF;
   --app-luz: #C0A87A;

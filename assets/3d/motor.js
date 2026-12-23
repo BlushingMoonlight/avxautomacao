@@ -286,7 +286,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     visor, trocar, remover, girar, aproximar, montar, voltarAoInicio,
     desenharAgora: (v) => desenharVisor(v),
     redesenhar: () => { for (const v of visores) v.sujo = true; pedir(); },
-    renderer, tela, // o mesmo contexto WebGL desenha também o apartamento da demonstração (assets/app/gemeo.js, DEC-252)
+    renderer, tela, // o mesmo contexto WebGL desenha também o apartamento da demonstração (assets/app/gemeo.js, DEC-257)
     estado: () => ({ visores: visores.size, visiveis: [...visores].filter((v) => v.visivel).length }),
   };
 }
