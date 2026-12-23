@@ -204,7 +204,7 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
   const conferir = async onde => { const r = await bate(); if (r.length) falha(`${l}, ${onde}: ${r.join('; ')}`); };
   await conferir('com os cookies'); await t.foto('inicio-cookies'); await t.page.click('#ck-decline');
   for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
-    await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: 'instant' }); }, p);
+    await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: 'instant' }); }, p);
     await t.page.waitForFunction(i => window.avxCasa.atual() === i, p).catch(async () => falha(`${l}: não chegou à parada ${p} (${await t.page.evaluate(() => `${window.avxCasa.atual()}, ${Math.round(scrollY)}`)})`)); await t.page.waitForTimeout(120); await conferir(p);
     if (l === 390) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); await conferir(p + ', folha aberta'); await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
   }

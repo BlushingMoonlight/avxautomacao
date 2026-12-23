@@ -44,7 +44,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       envios.push({ c, cab: q.headers() }); return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"ok":true}' });
     });
     await p.goto(BASE + '/index.html'); await p.waitForLoadState('load');
-    const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: 'instant' }); }, id);
+    const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: 'instant' }); }, id);
     // No WebKit, a captura do Playwright põe um <style> na página, que a CSP recusa: esse aviso é do teste
     const fim = async nome => { if (js) { const c = (await p.evaluate(() => window.__csp)).filter(x => !(motor === 'webkit' && saida && /^style-src/.test(x))); if (c.length) erros.push('CSP ' + c[0]); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) erros.push('rola para o lado'); } if (erros.length) falha(`${nome}: ${erros.slice(0, 3).join(' | ')}`); await ctx.close(); };
     return { ctx, p, erros, pedidos, envios, ate, fim };
@@ -92,7 +92,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.ate('casa-viva'); await t.p.waitForFunction(() => window.avxCasa.estado.central.internet === 1).catch(() => falha(`${rot}: a internet não voltou`));
     if (l === 390) await t.p.click('.app__alca');
     await t.p.evaluate(() => document.getElementById('duvidas').scrollIntoView({ behavior: 'instant' })); await t.p.waitForTimeout(250);
-    if (!await t.p.evaluate(() => document.getElementById('app').inert && document.querySelector('.site-topo').dataset.fundo === 'claro')) falha(`${rot}: na manhã, o aplicativo ainda recebe o teclado ou o topo não clareou`);
+    await t.p.waitForFunction(() => document.getElementById('app').inert && document.querySelector('.site-topo').dataset.fundo === 'claro', null, { timeout: 5000 }).catch(() => falha(`${rot}: na manhã, o aplicativo ainda recebe o teclado ou o topo não clareou`));
     for (const id of ['projetos', 'como-funciona', 'arquitetos', 'contato']) { await t.p.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), id); await t.p.waitForTimeout(400); await foto(t, `${l}-${id}`); }
     await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: a noite inteira`);
   }

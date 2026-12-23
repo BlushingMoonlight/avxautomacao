@@ -76,14 +76,14 @@
 .vivo .quadro::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--veu-forte) 0, var(--veu-medio) 26%, var(--veu-nada) 58%), linear-gradient(180deg, var(--veu-forte), var(--veu-nada) 17%), linear-gradient(0deg, var(--veu-leve), var(--veu-nada) 30%); }
 .vivo .abertura .quadro::after { background: linear-gradient(90deg, var(--veu-leve), var(--veu-nada) 50%), linear-gradient(0deg, var(--veu-forte) 0, var(--veu-medio) 30%, var(--veu-nada) 56%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
 .vivo .marca { display: block; }
-.vivo .parada { min-height: 165svh; scroll-margin-top: -32.5svh; display: flex; align-items: center; pointer-events: none; }
+.vivo .parada { min-height: 165svh; scroll-margin-top: calc(-32.5svh - var(--navh) - var(--espaco-4)); display: flex; align-items: center; pointer-events: none; }
 .vivo .parada .fala { width: 100%; padding-block: 0; }
 .vivo .parada .fala__bloco > *, .vivo .abertura h1 { pointer-events: auto; }
 .vivo .parada .fala__bloco { max-width: min(31rem, 40vw); }
 .vivo .abertura { min-height: 118svh; scroll-margin-top: 0; align-items: flex-start; }
 .vivo .abertura .fala { height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: calc(var(--navh) + var(--espaco-7)) calc(var(--espaco-7) + var(--espaco-6)); }
 .vivo .abertura .fala__bloco { max-width: min(46rem, 60vw); }
-.vivo .fim-da-noite { min-height: 150svh; scroll-margin-top: -25svh; }
+.vivo .fim-da-noite { min-height: 150svh; scroll-margin-top: calc(-25svh - var(--navh) - var(--espaco-4)); }
 
 /* O aplicativo: acompanha a casa inteira; as seções opacas passam por cima dele. Embaixo dele, o lugar da conversa */
 .app { background: var(--app-fundo); color: var(--bone); font-size: var(--letra-nota); display: flex; flex-direction: column; }
@@ -222,8 +222,8 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 18%, var(--veu-nada) 44%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
   .vivo .app { --alto: min(612px, 54svh); top: auto; bottom: 88px; }
   .vivo .parada .fala__bloco { max-width: calc(100vw - var(--app-largura-ipad) - 3 * var(--shell-cena)); }
-  .vivo .parada { align-items: flex-end; scroll-margin-top: -65svh; }
-  .vivo .fim-da-noite { scroll-margin-top: -50svh; }
+  .vivo .parada { align-items: flex-end; scroll-margin-top: calc(-65svh - var(--navh) - var(--espaco-4)); }
+  .vivo .fim-da-noite { scroll-margin-top: calc(-50svh - var(--navh) - var(--espaco-4)); }
   .vivo .parada .fala { padding-bottom: 88px; }
   .vivo .abertura { align-items: flex-start; scroll-margin-top: 0; }
 }
@@ -233,13 +233,13 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .quadro { height: 70lvh; }
   .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 20%, var(--veu-nada) 46%), linear-gradient(180deg, var(--veu-medio), var(--veu-nada) 24%); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-forte) 18%, var(--veu-medio) 32%, var(--veu-nada) 50%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 50%); }
-  .vivo .parada { min-height: 190svh; scroll-margin-top: -90svh; align-items: flex-end; }
+  .vivo .parada { min-height: 190svh; scroll-margin-top: calc(-90svh - var(--navh) - var(--espaco-4)); align-items: flex-end; }
   .vivo .parada .fala__bloco, .vivo .abertura .fala__bloco { max-width: none; }
   .vivo .parada .fala { padding-bottom: calc(var(--app-folha) + var(--espaco-6) + var(--borda-segura-baixo)); }
   .vivo .parada:not(.abertura) .fala::before { content: ""; position: absolute; inset: -7rem 0 0; z-index: -1; background: linear-gradient(0deg, var(--ink) 70%, var(--veu-nada)); }
   .vivo .abertura { min-height: 130svh; scroll-margin-top: 0; align-items: flex-start; }
   .vivo .abertura .fala { height: 100svh; padding-block: calc(var(--navh) + var(--espaco-6)) calc(var(--app-folha) + var(--espaco-3) + var(--borda-segura-baixo)); }
-  .vivo .fim-da-noite { min-height: 170svh; scroll-margin-top: -70svh; }
+  .vivo .fim-da-noite { min-height: 170svh; scroll-margin-top: calc(-70svh - var(--navh) - var(--espaco-4)); }
   .abertura .texto-cena { font-size: var(--letra-corpo); }
   .acoes { margin-top: var(--espaco-4); }
   .peca__giro { width: 84px; height: 84px; }

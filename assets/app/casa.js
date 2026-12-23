@@ -109,7 +109,7 @@ function resumo(p) {
   return l ? (l === 1 ? '1 luz acesa' : l + ' luzes acesas') : 'Luzes apagadas';
 }
 // Até a parada, com o texto dela à vista: no meio (o texto ao lado da casa) ou no fim (o texto embaixo, no celular e no iPad em pé)
-const ir = p => { const s = um(`[data-parada="${p}"]`), t = s.getBoundingClientRect(), sobra = t.height - innerHeight; scrollTo({ top: t.top + scrollY + (!vivo() || p === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: menos.matches ? 'auto' : 'smooth' }); };
+const ir = p => { const s = um(`[data-parada="${p}"]`), t = s.getBoundingClientRect(), sobra = t.height - innerHeight; scrollTo({ top: t.top + scrollY + (!vivo() || p === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: menos.matches ? 'auto' : 'smooth' }); };
 function porCena(id) { cena = id; Object.assign(estado[TODA], CENAS[id].luz); mexeu[TODA] = true; pintar(TODA); }
 function aplicarCena(id) { porCena(id); if (vivo() && atual !== TODA) ir(TODA); desenhar(); }
 

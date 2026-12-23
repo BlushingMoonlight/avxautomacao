@@ -141,6 +141,7 @@ async function enviar(page) {
   await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
   await page.fill('#cf-name', 'Pessoa de Teste');
   await page.fill('#cf-email', 'teste@exemplo.com');
+  await page.evaluate(() => { document.getElementById('mais-mensagem').open = true; });   // a mensagem é opcional e fica recolhida
   await page.fill('#cf-message', 'Mensagem de teste.');
   await page.click('#form-submit');
   return Promise.race([enviado, new Promise(ok => setTimeout(() => ok(null), 8000))]);
@@ -154,7 +155,7 @@ const comparar = (nome, dados, esperado) => {
 };
 {
   const guia = guias.find(g => !fs.readFileSync(path.join(raiz, g, 'index.html'), 'utf8').includes('faixa-rascunho')) || guias[0];
-  // 1. Do guia ao Início, pelo "Pedir proposta" da chamada
+  // 1. Do guia ao Início, pelo "Marcar a reunião" da chamada
   let ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage();
   await semConversa(ctx);
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
@@ -167,7 +168,7 @@ const comparar = (nome, dados, esperado) => {
   await semConversa(ctx);
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
   await page.goto(BASE + '/?utm_source=material&utm_medium=pdf&utm_campaign=material-arquiteto', { waitUntil: 'load' });
-  if (await page.inputValue('#cf-subject') !== 'parceria-arquiteto') falha('o link do PDF dos arquitetos não escolheu "Parceria Arquiteto / Designer"');
+  if (await page.locator('#contact-form input[name="subject"]:checked').inputValue() !== 'parceria-arquiteto') falha('o link do PDF dos arquitetos não marcou "Arquiteto ou designer"');
   await page.goto(BASE + '/catalogo.html', { waitUntil: 'load' });
   await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });
   await page.fill('#new-room-input', 'Sala');
