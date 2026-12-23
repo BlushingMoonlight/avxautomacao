@@ -11,6 +11,9 @@ const require = createRequire(import.meta.url);
 let pw;
 try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+// A captura é só para olhar, não é conferência: o Chromium da CI às vezes recusa uma ("Unable to capture screenshot"),
+// então tenta de novo, até 3 vezes; se continuar, o teste cai.
+const captura = async (alvo, o) => { for (let i = 1; ; i++) { try { return await alvo.screenshot(o); } catch (e) { if (i === 3 || !/Unable to capture screenshot/.test(e.message)) throw e; await new Promise(ok => setTimeout(ok, 500 * i)); } } };
 const saida = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8);
 if (saida) fs.mkdirSync(saida, { recursive: true });
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
@@ -29,7 +32,7 @@ async function pagina(largura) {
   const page = await ctx.newPage(); page.on('pageerror', e => falha(`${largura}: erro na página: ${e.message}`));
   await page.route(u => !u.href.startsWith(BASE), r => r.abort());
   await page.goto(BASE + '/catalogo.html', { waitUntil: 'load' });
-  return { ctx, page, foto: async n => { if (saida) await page.screenshot({ path: path.join(saida, `simulador-${n}-${largura}.png`) }); } };
+  return { ctx, page, foto: async n => { if (saida) await captura(page, { path: path.join(saida, `simulador-${n}-${largura}.png`) }); } };
 }
 
 for (const l of [390, 820, 1280]) {
