@@ -2835,9 +2835,9 @@
      "carrega ao abrir só com o aceite guardado"
     ],
     "imagens": [
-     "assets/casa/exterior-base-1280.jpg 1920x1080 alt=\"Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina\"",
-     "assets/casa/exterior-dentro-1280.webp 1920x1080 alt=\"\"",
-     "assets/casa/exterior-jardim-1280.webp 1920x1080 alt=\"\"",
+     "assets/casa/exterior-base-1280.jpg 1920x1200 alt=\"Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina\"",
+     "assets/casa/exterior-dentro-1280.webp 1920x1200 alt=\"\"",
+     "assets/casa/exterior-jardim-1280.webp 1920x1200 alt=\"\"",
      "assets/casa/entrada-base-1008.jpg 1008x630 alt=\"Entrada da casa com a porta aberta para o jardim e o caminho aceso\"",
      "assets/casa/entrada-luz-1008.webp 1008x630 alt=\"\"",
      "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"\"",
@@ -2850,9 +2850,9 @@
      "assets/casa/cozinha-jantar-1008.webp 1008x630 alt=\"\"",
      "assets/casa/cozinha-bancada-1008.webp 1008x630 alt=\"\"",
      "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"\"",
-     "assets/casa/cinema-base-1008.jpg 1008x630 alt=\"Sala à noite, com a cortina fechada, a luz baixa e a tela acesa\"",
-     "assets/casa/cinema-sanca-1008.webp 1008x630 alt=\"\"",
-     "assets/casa/cinema-tela-1008.webp 1008x630 alt=\"\"",
+     "assets/casa/cinema-base-1280.jpg 1600x1000 alt=\"Sala à noite, com a luz baixa e a tela acesa\"",
+     "assets/casa/cinema-sanca-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cinema-tela-1280.webp 1600x1000 alt=\"\"",
      "assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"\"",
      "assets/casa/suite-base-1008.jpg 1008x630 alt=\"Suíte à noite com os abajures acesos\"",
      "assets/casa/suite-abajur-1008.webp 1008x630 alt=\"\"",
@@ -2874,7 +2874,7 @@
      "assets/casa/casa-viva-varanda-1008.webp 1008x630 alt=\"\""
     ]
    },
-   "pesoKB": 682.2
+   "pesoKB": 713.6
   },
   "material/arquiteto/index.html": {
    "seo": {

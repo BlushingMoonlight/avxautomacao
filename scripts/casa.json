@@ -60,12 +60,7 @@
     "tela"
    ],
    "foco": "50,66,50",
-   "alt": "Sala à noite, com a cortina fechada, a luz baixa e a tela acesa",
-   "aparelho": {
-    "nome": "AVX-IP",
-    "x": 63,
-    "y": 59
-   }
+   "alt": "Sala à noite, com a luz baixa e a tela acesa"
   },
   "suite": {
    "camadas": [
@@ -281,39 +276,57 @@
   },
   "cinema-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 1868,
-      "webp": 2528
+      "l": 1280,
+      "a": 800,
+      "avif": 1595,
+      "webp": 2778
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 1973,
+      "webp": 4098
      }
     ]
    }
   },
   "cinema-sanca": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 5594,
-      "webp": 8028
+      "l": 1280,
+      "a": 800,
+      "avif": 9932,
+      "webp": 11750
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 13570,
+      "webp": 16528
      }
     ]
    }
   },
   "cinema-tela": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 6346,
-      "webp": 7798
+      "l": 1280,
+      "a": 800,
+      "avif": 11594,
+      "webp": 12588
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 15771,
+      "webp": 17670
      }
     ]
    }
@@ -398,57 +411,57 @@
   },
   "exterior-base": {
    "deitada": {
-    "origem": "derivada",
+    "origem": "render",
     "tamanhos": [
      {
       "l": 1280,
-      "a": 720,
-      "avif": 31247,
-      "webp": 40982
+      "a": 800,
+      "avif": 31860,
+      "webp": 38918
      },
      {
       "l": 1920,
-      "a": 1080,
-      "avif": 59165,
-      "webp": 79124
+      "a": 1200,
+      "avif": 58747,
+      "webp": 74278
      }
     ]
    }
   },
   "exterior-dentro": {
    "deitada": {
-    "origem": "derivada",
+    "origem": "render",
     "tamanhos": [
      {
       "l": 1280,
-      "a": 720,
-      "avif": 12085,
-      "webp": 18076
+      "a": 800,
+      "avif": 17785,
+      "webp": 27504
      },
      {
       "l": 1920,
-      "a": 1080,
-      "avif": 21004,
-      "webp": 31704
+      "a": 1200,
+      "avif": 31007,
+      "webp": 47332
      }
     ]
    }
   },
   "exterior-jardim": {
    "deitada": {
-    "origem": "derivada",
+    "origem": "render",
     "tamanhos": [
      {
       "l": 1280,
-      "a": 720,
-      "avif": 8564,
-      "webp": 13694
+      "a": 800,
+      "avif": 10562,
+      "webp": 13604
      },
      {
       "l": 1920,
-      "a": 1080,
-      "avif": 14480,
-      "webp": 24198
+      "a": 1200,
+      "avif": 18060,
+      "webp": 23498
      }
     ]
    }
