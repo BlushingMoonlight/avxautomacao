@@ -79,7 +79,7 @@ export function criarModelos(THREE) {
   const cavaDaTecla = (M, x, y) => M.add(seixo(circ(TECLA, 20), Array.from({ length: 9 }, (_, i) => { const s = 1 - i / 8; return [s, -0.55 * (1 - s * s)]; })), mat.vidroBranco, x, y, PL.z);
   function anelDeLuz(g, aceso) {
     g.beginPath(); g.arc(0, 0, TECLA, 0, TAU);
-    if (!aceso) { g.strokeStyle = COR.fino; g.lineWidth = 0.75; g.stroke(); return; }
+    if (!aceso) { g.strokeStyle = '#85868a'; g.lineWidth = 0.95; g.stroke(); return; }
     const h = g.createRadialGradient(0, 0, TECLA * 0.55, 0, 0, TECLA * 1.5); h.addColorStop(0, 'rgba(218,41,28,0)'); h.addColorStop(0.47, 'rgba(218,41,28,.3)'); h.addColorStop(1, 'rgba(218,41,28,0)');
     g.save(); g.fillStyle = h; g.fillRect(-13, -13, 26, 26); g.restore(); g.strokeStyle = COR.avx; g.lineWidth = 1.15; g.stroke();
   }
@@ -371,7 +371,7 @@ export function criarModelos(THREE) {
     for (let i = 0; i < 4; i++) { const a = -PI / 2 + i * PI / 2; M.em([0, 0, 0, 0, 0, a], () => { M.add(varre(circ(3, 14), [[0.6, 0], [0, 0.4, 0.3], [0, 3]], { inicio: true }), mat.dourado, 32, 0, 0); }); }
     // a água no piso
     const agua = new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: 0.02, clearcoat: 1, ior: 1.6, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }); // só o brilho: a água é clara
-    for (const [x, y, r, k] of [[27, -52, 8.5, 0.42], [42, -38, 4.4, 0.5], [12, -58, 3.4, 0.55], [52, -52, 2.4, 0.6]]) { const g = new THREE.SphereGeometry(r, 36, 14, 0, TAU, 0, PI / 2).scale(1, k, 0.86).rotateX(PI / 2); M.add(g, agua, x, y, 0); }
+    for (const [x, y, r, k] of [[25, -46, 7.5, 0.42], [38, -36, 4, 0.5], [11, -48, 3, 0.55], [38, -46, 2.2, 0.6]]) { const g = new THREE.SphereGeometry(r, 36, 14, 0, TAU, 0, PI / 2).scale(1, k, 0.86).rotateX(PI / 2); M.add(g, agua, x, y, 0); }
     return deitar(M, { vista: { theta: 0.35, phi: 1.0 } });
   }
   function smoke() { // o detector de fumaça: a base de teto, a fresta da câmara em volta e a cúpula com o botão de teste
