@@ -20,7 +20,7 @@
   // O endereço do workflow 98: vazio até o PR que liga a conversa (o touch point avx.chat_site).
   const ENDERECO = '';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v13';
+  const POLITICA = '2026-12-v14';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
