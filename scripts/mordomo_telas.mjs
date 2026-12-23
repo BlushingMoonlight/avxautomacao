@@ -355,13 +355,15 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
       if (Math.abs(d.theta - c.theta) > .12 || d.perto !== c.perto) falha(`rolagem, ${l}: rolar sobre ${onde} girou ou aproximou a casa`);
     }
     // O arrasto para os lados gira, sem rolar
-    await page.evaluate(() => window.avxApp.abrir(null)); await noMeio();
+    // Antes, a página precisa parar: o embalo do dedo anterior ainda a move por um tempo
+    const parar = () => page.evaluate(() => new Promise(ok => { let y = scrollY, iguais = 0; const t = setInterval(() => { iguais = scrollY === y ? iguais + 1 : 0; y = scrollY; if (iguais > 5) { clearInterval(t); ok(); } }, 100); }));
+    await parar(); await page.evaluate(() => window.avxApp.abrir(null)); await noMeio(); await parar();
     const g0 = await page.evaluate(() => { const r = document.querySelector('.app-gemeo').getBoundingClientRect(); return { x: r.left + r.width * .3, y: r.top + r.height * .55, theta: window.g.meta.theta, rola: scrollY }; });
     if (toque) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: g0.x, y: g0.y }] }); for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g0.x + i * 14, y: g0.y }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
     else { await page.mouse.move(g0.x, g0.y); await page.mouse.down(); for (let i = 1; i <= 8; i++) await page.mouse.move(g0.x + i * 14, g0.y); await page.mouse.up(); }
     const g1 = await page.evaluate(() => ({ theta: window.g.meta.theta, rola: scrollY, aberta: window.avxApp.estado.aberta }));
     if (Math.abs(g1.theta - g0.theta) < .3) falha(`giro, ${l}: o arrasto para os lados não girou a casa`);
-    if (Math.abs(g1.rola - g0.rola) > 2 || g1.aberta) falha(`giro, ${l}: o arrasto rolou a página ou abriu um cômodo`);
+    if (Math.abs(g1.rola - g0.rola) > 2 || g1.aberta) falha(`giro, ${l}: o arrasto rolou a página (${g0.rola} → ${g1.rola}) ou abriu um cômodo (${g1.aberta})`);
     if (erros.length) falha(`3D, ${l}: erro na página: ${erros.join(' | ')}`);
     await ctx.close();
   }
