@@ -308,17 +308,18 @@
   </figure>
 </section>
 
-<!-- ===================== A CASA VIVA: a demonstração do app numa unidade tipo do Millennium Palace (DEC-239,
-     docs/fluxo/inicio.md, seção 4). O app fica em assets/app/ e só carrega quando a seção chega perto. A conferência
-     aceita os dois nomes só dentro desta seção (verificar_site.mjs). ===================== -->
-<section class="site-bloco" id="casa-viva" data-demonstracao-app aria-labelledby="titulo-casa-viva">
+<!-- ===================== A CASA VIVA: a demonstração do app num apartamento inventado, em 3D, com o app dentro de um
+     celular, numa faixa clara (DEC-239, DEC-252, docs/fluxo/inicio.md, seção 4). O código fica em assets/app/ e só carrega
+     quando a seção chega perto. A conferência aceita os nomes do app só dentro desta seção (verificar_site.mjs). ===================== -->
+<section class="site-bloco site-casa-viva" id="casa-viva" data-demonstracao-app aria-labelledby="titulo-casa-viva">
   <p class="eyebrow">A casa viva</p>
-  <h2 class="titulo" id="titulo-casa-viva">O app AVX, numa unidade tipo do <em>Millennium Palace.</em></h2>
-  <p class="texto-2">Uma casa que parece habitada, no prédio da FG em Balneário Camboriú. Toque num ambiente ou numa cena, ou peça ao mordomo.</p>
+  <h2 class="titulo" id="titulo-casa-viva">Controle esta casa <em>pelo app AVX.</em></h2>
+  <p class="texto-2">Toque numa cena ou num ambiente do celular e veja o apartamento mudar em 3D.</p>
   <div class="site-app app-avx" data-app-avx role="region" aria-label="Demonstração do app AVX">
+    <img src="assets/app/imagens/dia.webp" width="960" height="720" alt="Apartamento da demonstração visto de cima, em 3D: sala, cozinha, quarto, suíte, banheiro e varanda" loading="lazy" decoding="async" data-app-avx-imagem>
     <p class="site-app__espera" data-app-avx-aviso>A demonstração abre aqui.<noscript> Ela precisa do JavaScript ligado no navegador.</noscript></p>
   </div>
-  <p class="texto-3">Demonstração do app que o cliente AVX usa. Moradores, rotina e dados inventados; planta ilustrativa, inspirada na planta de divulgação da unidade tipo, que não é a planta oficial.</p>
+  <p class="texto-3">Demonstração do app que o cliente AVX usa, num apartamento inventado. Nada daqui comanda uma casa de verdade.</p>
   <script src="assets/app/carregar.js" defer></script>
 </section>
 
