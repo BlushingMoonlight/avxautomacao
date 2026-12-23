@@ -396,15 +396,4 @@ resposta R-010.
 
 ## Os modelos de mensagem
 
-### primeiro-contato
-- risco: médio
-- texto: {{saudacao}}, {{nome}}. Aqui é a Maria, da AVX. Recebemos o seu contato pelo site e agradecemos o interesse.
-  Para a equipe da AVX, que cuida pessoalmente de cada projeto, chegar preparada à conversa, o imóvel é uma casa ou
-  um apartamento? E em que momento está, na planta, em obra ou pronto?
-- aprovado: aguarda a AVX
-
-### oferecer-reuniao
-- risco: médio
-- texto: Obrigada. Com isso a equipe da AVX já consegue preparar a conversa. Há {{horario_1}} ou {{horario_2}}. Algum
-  dos dois fica bom?
-- aprovado: aguarda a AVX
+Nenhum modelo de mensagem.
