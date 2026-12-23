@@ -37,6 +37,8 @@
 .marca { position: absolute; z-index: 2; display: none; width: var(--espaco-3); height: var(--espaco-3); margin: calc(var(--espaco-3) / -2) 0 0 calc(var(--espaco-3) / -2); pointer-events: none; }
 .marca i { position: absolute; inset: 1px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 5px var(--linha); }
 .marca span { position: absolute; left: calc(100% + var(--espaco-3)); top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: var(--letra-pequena); background: var(--veu-forte); padding: var(--espaco-1) var(--espaco-2); }
+.marca { transition: opacity var(--tempo-curto) var(--easing); }
+.marca--fora { opacity: 0; }
 .marca--esq span { left: auto; right: calc(100% + var(--espaco-3)); }
 
 .parada { position: relative; }

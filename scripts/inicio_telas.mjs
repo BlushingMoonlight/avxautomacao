@@ -75,6 +75,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       });
       if (m.length) falha(`${rot}, ${id}: ${m.slice(0, 3).join('; ')}`);
       if (id === 'casa-viva') await t.p.waitForFunction(() => window.avxCasa.cena() === 'cheguei');
+      if (await t.p.evaluate(() => { const m = document.querySelector('.quadro.agora .marca'); if (!m || m.classList.contains('marca--fora') || getComputedStyle(m).visibility === 'hidden') return false; const a = m.querySelector('span').getBoundingClientRect(); return [...document.querySelectorAll('.parada :is(.hora, h2)')].some(x => { const b = x.getBoundingClientRect(); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }) && innerWidth < 1000; })) falha(`${rot}, ${id}: o nome do aparelho fica embaixo do título`);
       if (saida) { await t.p.waitForFunction(() => { const q = document.querySelector('.quadro.agora'); return [...q.querySelectorAll('[data-camada]')].every(x => Math.abs(getComputedStyle(x).opacity - x.style.getPropertyValue('--v')) < 0.02); }); await t.p.waitForTimeout(700); await foto(t, `${l}-${id}`); }
     }
     if (await t.p.evaluate(() => window.__gl) !== 1) falha(`${rot}: ${await t.p.evaluate(() => window.__gl)} contextos WebGL (é um só)`);
