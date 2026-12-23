@@ -1,5 +1,5 @@
 // Conferência do sistema de design (ADR 0004; a pesquisa de design da AVX):
-// - o contraste da WCAG 2.2, par por par, no modo escuro dos tokens (assets/design/tokens.css): 4,5:1 para texto,
+// - o contraste da WCAG 2.2, par por par, no escuro e na faixa clara (DEC-259) dos tokens (assets/design/tokens.css): 4,5:1 para texto,
 //   3:1 para bordas de controle, foco e o acento como texto grande;
 // - nenhum valor fora dos tokens nos componentes e nos protótipos (cor, tamanho de letra, letter-spacing, tempo);
 // - a letra nunca abaixo de 12 px; os alvos com a altura mínima de 44 px (--alvo);
@@ -20,12 +20,14 @@ const erro = m => { erros++; console.log('::error::' + m); };
 const TOKENS = 'assets/design/tokens.css', COMPONENTES = 'assets/design/componentes.css';
 const tokens = fs.readFileSync(TOKENS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-// O bloco de variáveis: o :root, o escuro da marca. O site é só escuro (DEC-143): o modo claro saiu com o App AVX e o
-// painel técnico (DEC-221), e nenhum seletor pode voltar a pôr o site no claro.
+// O bloco de variáveis: o :root, o escuro da marca. O site não tem modo claro (DEC-143, DEC-221): nenhum
+// seletor pode voltar a pôr a página no claro. O claro existe só na faixa de uma seção, o [data-faixa="clara"] (DEC-259).
 const vars = bloco => Object.fromEntries([...bloco.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
 const raiz = vars(tokens.match(/:root\s*\{([\s\S]*?)\n\}/)[1]);
-if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site é só escuro (DEC-143); o modo claro saiu com o App AVX (DEC-221)`);
-const modos = { escuro: raiz };
+if (/data-tema="claro"|prefers-color-scheme:\s*light/.test(tokens)) erro(`${TOKENS}: o site não tem modo claro (DEC-143, DEC-221); o claro é só a faixa de uma seção, [data-faixa="clara"] (DEC-259)`);
+const faixa = tokens.match(/\[data-faixa="clara"\]\s*\{([\s\S]*?)\n\}/);
+if (!faixa) erro(`${TOKENS}: falta a faixa clara, [data-faixa="clara"] (DEC-259)`);
+const modos = { escuro: raiz, 'faixa clara': { ...raiz, ...vars(faixa ? faixa[1] : '') } };
 
 // Cor: #hex ou rgba(); var() resolvido no modo. Transparência, misturada sobre o fundo do par.
 const cor = (v, m, prof = 0) => {
@@ -54,6 +56,19 @@ for (const [nome, m] of Object.entries(modos)) for (const [t, f, min, uso] of PA
   if (!fc || !tc0) { erro(`${TOKENS}: ${nome}: não consegui ler ${t} ou ${f}`); continue; }
   const fundoBase = sobre(fc, cor(m['--fundo'], m)), r = razao(sobre(tc0, fundoBase), fundoBase);
   if (!(r >= min)) erro(`${TOKENS}: ${nome}: ${t} sobre ${f} tem contraste ${r.toFixed(2)}:1; o mínimo para ${uso} é ${min}:1`);
+}
+
+// A faixa clara (DEC-259) é para dar ritmo ao Início: de uma a três seções, nunca duas seguidas, nunca a primeira, e sem
+// aparelho em 3D dentro (os aparelhos são brancos e precisam do fundo escuro).
+{
+  const secoes = [...fs.readFileSync('index.html', 'utf8').matchAll(/<section class="site-bloco[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
+  const clara = s => /^<section[^>]*data-faixa="clara"/.test(s), n = secoes.filter(clara).length;
+  if (n < 1 || n > 3) erro(`index.html: ${n} faixas claras; o ritmo do Início pede de 1 a 3 (DEC-259)`);
+  secoes.forEach((s, i) => {
+    const id = (s.match(/^<section[^>]*\bid="([^"]+)"/) || [])[1] || `seção ${i + 1}`;
+    if (clara(s) && (i === 0 || clara(secoes[i - 1]))) erro(`index.html: a faixa clara "${id}" abre a página ou vem logo depois de outra clara (DEC-259)`);
+    if (/^<section[^>]*data-faixa="clara"/.test(s) && /data-avx3d|assets\/3d\//.test(s)) erro(`index.html: a faixa clara "${id}" tem aparelho em 3D; aparelho branco fica no escuro (DEC-259)`);
+  });
 }
 
 // A letra: nenhum token de tamanho abaixo de 12 px (.75rem); no clamp, conta o mínimo.
@@ -138,5 +153,5 @@ for (const f of prototipos) {
   if (sitemap.includes(url.replace(/index\.html$/, ''))) erro(`${f}: protótipo no sitemap.xml`);
   if (!/assets\/design\/tokens\.css"/.test(s) || !/assets\/design\/componentes\.css"/.test(s)) erro(`${f}: o protótipo carrega tokens.css e componentes.css`);
 }
-console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste no escuro, ${prototipos.length} protótipo(s), ${materiais.length} material(is), ${paginasDeGuia.length} página(s) de guia e os documentos legais, só tokens.`);
+console.log(erros ? `${erros} problema(s) no design.` : `Design ok: contraste no escuro e na faixa clara, ${prototipos.length} protótipo(s), ${materiais.length} material(is), ${paginasDeGuia.length} página(s) de guia e os documentos legais, só tokens.`);
 process.exit(erros ? 1 : 0);

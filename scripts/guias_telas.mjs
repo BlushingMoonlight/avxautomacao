@@ -35,7 +35,8 @@ const guias = fs.existsSync(path.join(raiz, 'guias')) ? fs.readdirSync(path.join
 const paginas = [...guias, ...(fs.existsSync(path.join(raiz, 'guias', 'index.html')) ? ['/guias/'] : [])];
 const LARGURAS = [[320, 640], [390, 844], [820, 1180], [1280, 800], [1440, 900]];
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+// O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: 'chromium' });
 let falhas = 0;
 const falha = m => { falhas++; console.log('✗ ' + m); };
 const ok = m => console.log('✓ ' + m);
@@ -146,7 +147,7 @@ const comparar = (nome, dados, esperado) => {
 };
 {
   const guia = guias.find(g => !fs.readFileSync(path.join(raiz, g, 'index.html'), 'utf8').includes('faixa-rascunho')) || guias[0];
-  // 1. Do guia ao Início, pelo "Iniciar Projeto" da chamada
+  // 1. Do guia ao Início, pelo "Pedir proposta" da chamada
   let ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await ctx.newPage();
   await page.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
   await page.goto(BASE + guia, { waitUntil: 'load' });

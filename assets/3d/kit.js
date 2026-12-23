@@ -1,5 +1,5 @@
-/* O kit de modelagem do 3D dos aparelhos (DEC-248): as formas, os materiais e as gravações que todos os modelos usam.
-   Para quem: o assets/3d/modelos.js. Tudo é código (nenhum arquivo de modelo nem de textura), em milímetros.
+/* O kit de modelagem do 3D dos aparelhos (DEC-248 e DEC-253): as formas, os materiais e as gravações que todos os modelos usam.
+   Para quem: o assets/3d/modelos.js e o assets/3d/central.js. Tudo é código (nenhum arquivo de modelo nem de textura), em milímetros.
 
    A peça de base é a varredura: um contorno fechado (retângulo, círculo ou polígono, de cantos redondos) percorre um
    perfil de pares [recuo, altura, raio do canto]. As normais saem da conta, não da média das faces: por isso o canto é
@@ -40,6 +40,20 @@ export function criarKit(THREE) {
   }
   const ret = (w, h, r = 0, passos) => poligono([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], Math.min(r, w / 2, h / 2), passos);
   const circ = (r, passos = 24) => ret(2 * r, 2 * r, r, passos);
+  /* O retângulo de canto contínuo: a curva entra e sai do lado reto sem salto de curvatura (o arco de círculo salta, e o
+     reflexo quebra ali). r é o raio do círculo que passa pelo mesmo canto; com r igual à metade, volta a ser círculo. */
+  function cont(w, h, r, passos = 22) {
+    return (recuo) => {
+      const a = w / 2 - recuo, b = h / 2 - recuo, q = Math.max(0.02, Math.min(r, w / 2, h / 2) - recuo), e = Math.min(1.528 * q, a, b);
+      const n = Math.max(2, Math.log(2) / -Math.log(1 - 0.29289 * q / e)), quarto = [];
+      for (let j = 0; j <= passos; j++) {
+        const t = (Math.PI / 2) * j / passos, u = j === passos ? 0 : Math.pow(Math.cos(t), 2 / n), v = j ? Math.pow(Math.sin(t), 2 / n) : 0;
+        const x = Math.pow(u, n - 1), y = Math.pow(v, n - 1), l = Math.hypot(x, y); quarto.push([a - e + e * u, b - e + e * v, x / l, y / l]);
+      }
+      const volta = quarto.slice().reverse();
+      return [...quarto, ...volta.map(([x, y, i, k]) => [-x, y, -i, k]), ...quarto.map(([x, y, i, k]) => [-x, -y, -i, -k]), ...volta.map(([x, y, i, k]) => [x, -y, i, -k])];
+    };
+  }
   // O mesmo contorno noutro lugar da face.
   const em = (c, x, y) => { const f = (i) => c(i).map((p) => [p[0] + x, p[1] + y, p[2], p[3]]); f.concavo = c.concavo; return f; };
 
@@ -102,6 +116,26 @@ export function criarKit(THREE) {
     if (fim) tampar(pf[pf.length - 1], 1);
     return geo(pos, nor, uv, ind, tan);
   }
+  /* O seixo: a superfície abaulada, sem face plana (o corpo dos sensores). O perfil é uma curva [s, z]: s é a escala do
+     contorno (1 na borda, 0 no meio) e z a altura; a normal sai da conta. arco(alto, m, k) é o abaulado: m maior deixa
+     o meio mais plano, k maior deixa a borda mais cheia. */
+  const arco = (alto, m = 2.6, k = 2, de = 1, ate = 0, passos = 26) => { // só o trecho de s = de até s = ate
+    const t0 = Math.acos(Math.pow(de, m / 2)), t1 = Math.acos(Math.pow(ate, m / 2));
+    return Array.from({ length: passos + 1 }, (_, j) => { const t = t0 + (t1 - t0) * j / passos; return [Math.pow(Math.max(0, Math.cos(t)), 2 / m), alto * Math.pow(Math.max(0, Math.sin(t)), 2 / k)]; });
+  };
+  function seixo(contorno, curva, z0 = 0) {
+    const base = contorno(0), nv = base.length + 1, pos = [], nor = [], uv = [], tan = [], ind = [];
+    curva.forEach(([s, z], j) => {
+      const a = curva[Math.max(0, j - 1)], b = curva[Math.min(curva.length - 1, j + 1)], ds = a[0] - b[0], dz = b[1] - a[1];
+      for (let k = 0; k < nv; k++) {
+        const q = base[k % base.length], d = dz / Math.max(1e-6, q[0] * q[2] + q[1] * q[3]); let n = [q[2] * d, q[3] * d, ds];
+        if (s < 1e-4) n = [0, 0, 1]; const l = Math.hypot(...n) || 1;
+        pos.push(q[0] * s, q[1] * s, z0 + z); nor.push(n[0] / l, n[1] / l, n[2] / l); uv.push(q[0] * s, q[1] * s); tan.push(-q[3], q[2], 0, 1);
+      }
+      if (j) { const A = (j - 1) * nv, B = j * nv; for (let k = 0; k < nv - 1; k++) ind.push(A + k, A + k + 1, B + k + 1, A + k, B + k + 1, B + k); }
+    });
+    return geo(pos, nor, uv, ind, tan);
+  }
   // A face plana, com furos de verdade.
   function face(contorno, furos = [], z = 0, recuo = 0, sinal = 1) {
     const pt = (c, i) => { const s = []; for (const p of c(i)) { const u = s[s.length - 1]; if (!u || Math.hypot(u.x - p[0], u.y - p[1]) > 1e-4) s.push(new THREE.Vector2(p[0], p[1])); } if (s.length > 1 && s[0].distanceTo(s[s.length - 1]) < 1e-4) s.pop(); return s; };
@@ -153,14 +187,25 @@ export function criarKit(THREE) {
     const t = relevo(n, a, 0.9); t.repeat.set(1 / 9, 1 / 9); return t;
   })();
 
-  /* ---------- os materiais da linha ---------- */
+  /* ---------- os materiais da linha (DEC-253: tudo branco) ----------
+     O corpo é o branco fosco; o que encosta na mão ou na luz é o branco liso; as teclas e as tomadas, o vidro branco.
+     A junta é um cinza (a sombra da emenda). Só a lente, a tela, o furo, o contato e o LED têm o tom do material real.
+     O albedo fica em torno de 0,8, e não em 1: é o que deixa lugar para a sombra e para o brilho sem estourar. */
   const V2 = (x) => new THREE.Vector2(x, x);
   const F = (o) => new THREE.MeshPhysicalMaterial(o), S = (o) => new THREE.MeshStandardMaterial(o);
   const mat = {
+    branco: S({ color: 0xebebea, roughness: 0.5, normalMap: grao, normalScale: V2(0.07) }), // o corpo: plástico fosco
+    brancoLiso: F({ color: 0xececea, roughness: 0.27, clearcoat: 0.35, clearcoatRoughness: 0.22 }), // botões, tampas e miolos
+    vidroBranco: F({ color: 0xf0f1f0, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03, ior: 1.52 }),
+    bordaVidro: F({ color: 0xd3dcd9, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, ior: 1.52 }), // o vidro visto de topo: esverdeado
+    perola: S({ color: 0xc9cac9, roughness: 0.55, normalMap: grao, normalScale: V2(0.1) }), // o cinza claro: bases, bornes e pés
+    junta: S({ color: 0x77787a, roughness: 0.9 }), // a emenda entre duas peças
+    aluminio: S({ color: 0xd6d8da, metalness: 0.75, roughness: 0.4, normalMap: grao, normalScale: V2(0.12) }),
+    opala: F({ color: 0xf4f4f1, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.16, emissive: 0xf1f3f6, emissiveIntensity: 0.07 }), // a lente do infravermelho
+    papel: S({ color: 0xc4c6c0, roughness: 0.62 }), // o visor de papel eletrônico
     vidro: F({ color: 0x08090a, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02, ior: 1.52 }),
     borda: F({ color: 0x5b6466, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, ior: 1.52 }), // o vidro visto de topo: mais claro
     escovado: F({ color: 0xa9aaaf, metalness: 1, roughness: 0.3, normalMap: risco, normalScale: V2(0.45), anisotropy: 0.55 }),
-    tubo: S({ color: 0xa9aaaf, metalness: 1, roughness: 0.27, normalMap: risco, normalScale: V2(0.5) }),
     escuro: F({ color: 0x55565c, metalness: 1, roughness: 0.34, normalMap: risco, normalScale: V2(0.7), anisotropy: 0.5 }), // o escovado grafite
     anodizado: S({ color: 0x65666d, metalness: 1, roughness: 0.42, normalMap: grao, normalScale: V2(0.25) }),
     fosco: S({ color: 0x212226, roughness: 0.54, normalMap: grao, normalScale: V2(0.3) }),
@@ -178,13 +223,13 @@ export function criarKit(THREE) {
     rubro: F({ color: 0xb01a10, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0xDA291C, emissiveIntensity: 0.35 }),
     placa: S({ color: 0x0f1d19, metalness: 0.2, roughness: 0.5 }),
     chip: S({ color: 0x17181a, roughness: 0.42 }),
-    tecido: S({ color: 0xb9b2a5, roughness: 0.95, normalMap: trama, normalScale: V2(0.6), side: THREE.DoubleSide, vertexColors: true }),
+    tecido: S({ color: 0xe9e5dc, roughness: 0.95, normalMap: trama, normalScale: V2(0.6), side: THREE.DoubleSide, vertexColors: true }),
     led: new THREE.MeshBasicMaterial({ color: 0xDA291C, toneMapped: false }),
   };
 
   /* ---------- as gravações (a logo, os ícones, a tela): desenho nítido num plano rente à peça ---------- */
   const FONTE = 'Inter, "Helvetica Neue", Arial, sans-serif';
-  const COR = { claro: '#ECE8E1', medio: '#B6B2AA', discreto: '#8D8980', escuro: '#3a3a3e', avx: '#DA291C' };
+  const COR = { claro: '#ECE8E1', medio: '#B6B2AA', discreto: '#8D8980', escuro: '#3a3a3e', avx: '#DA291C', traco: '#77787c', fino: '#a2a3a6' }; // traco e fino: a gravação no branco
   function gravura(w, h, desenhar, pxmm = 10) {
     const c = document.createElement('canvas'); c.width = Math.round(w * pxmm); c.height = Math.round(h * pxmm);
     const g = c.getContext('2d'); g.scale(pxmm, pxmm); g.translate(w / 2, h / 2); g.lineCap = g.lineJoin = 'round';
@@ -242,5 +287,5 @@ export function criarKit(THREE) {
     };
     return M;
   }
-  return { TAU, poligono, ret, circ, em, varre, face, bloco, disco, furo, tubo, mat, COR, gravura, texto, desenharLogo, logo, led, montador };
+  return { TAU, poligono, ret, cont, circ, em, varre, seixo, arco, face, bloco, disco, furo, tubo, mat, COR, gravura, texto, desenharLogo, logo, led, montador };
 }

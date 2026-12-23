@@ -20,7 +20,7 @@ const botao = (texto, rotulo, extra = {}) => {
 
 /* ---------- o Início: a central que se monta com a rolagem (docs/fluxo/inicio.md, seção 2) ----------
    As peças se juntam conforme a pessoa rola até a seção; voltar a rolagem desfaz. Cada frase da marca acende quando
-   a peça dela encaixa. Toques: 0 (sem gesto, para nunca prender a rolagem). Com menos movimento, a central fica
+   a peça dela encaixa. O palco para na tela pelo tempo de um trilho (3d.css), e a página nunca trava. Toques: 0 (sem gesto, para nunca prender a rolagem). Com menos movimento, a central fica
    montada e parada, com as frases todas acesas. Antes do 3D (e sem ele), a imagem fixa da central montada. */
 const montagem = document.querySelector('.avx3d[data-avx3d-montar]');
 if (montagem) {
@@ -29,32 +29,41 @@ if (montagem) {
   const perto = new IntersectionObserver((entradas) => {
     if (!entradas.some((e) => e.isIntersecting)) return;
     perto.disconnect();
-    carregarMotor().then((m) => ligarMontagem(m, montagem, frases)).catch((erro) => console.warn('3D indisponível:', erro.message));
+    carregarMotor().then(async (m) => { await m.preparar(montagem.dataset.avx3d); ligarMontagem(m, montagem, frases); }).catch((erro) => { montagem.classList.add('avx3d--parada'); console.warn('3D indisponível:', erro.message); });
   }, { rootMargin: '200px' });
   perto.observe(secao);
 }
 function ligarMontagem(m, lugar, frases) {
   const palco = lugar.querySelector('.avx3d__palco');
-  const v = m.visor(palco, lugar.dataset.avx3d, { gestos: false });
-  // O quanto já montou: começa quando o alto do palco entra por baixo da tela e termina quando o meio dele chega a
-  // 45% da altura da tela.
+  const v = m.visor(palco, lugar.dataset.avx3d, { gestos: false, montagem: true });
+  // O quanto já montou. Com o trilho (3d.css), o palco fica parado na tela enquanto a página anda por ele: começa um
+  // pouco antes de ele prender e termina um pouco antes de soltar. Sem o trilho, começa quando o alto do palco entra por
+  // baixo da tela e termina quando o meio dele chega a 45% da altura.
   const progresso = () => {
-    const r = palco.getBoundingClientRect(), h = innerHeight;
-    const inicio = h, fim = h * 0.45 - r.height / 2;
-    return Math.min(1, Math.max(0, (inicio - r.top) / (inicio - fim)));
+    const r = palco.getBoundingClientRect(), h = innerHeight, t = lugar.getBoundingClientRect(), percurso = t.height - r.height;
+    if (percurso > h * 0.4) { const antes = h * 0.1, andou = (parseFloat(getComputedStyle(palco).top) || 0) - t.top; return Math.min(1, Math.max(0, (andou + antes) / (percurso * 0.9 + antes))); }
+    const fim = h * 0.45 - r.height / 2;
+    return Math.min(1, Math.max(0, (h - r.top) / (h - fim)));
   };
-  let pedido = false;
-  const atualizar = () => {
+  // A rolagem anda aos saltos (a roda do mouse, o quadro perdido); a montagem vai atrás dela com um atraso curto, e o
+  // movimento sai liso nos dois sentidos.
+  let pedido = false, mostrado = -1, antes = 0;
+  const atualizar = (agora) => {
     pedido = false;
-    const p = menosMovimento.matches ? 1 : progresso();
-    m.montar(v, p);
+    const parada = menosMovimento.matches, p = parada ? 1 : progresso();
+    if (mostrado < 0 || parada) mostrado = p; else mostrado += (p - mostrado) * (1 - Math.exp(-Math.min(200, agora - antes) / 80));
+    antes = agora;
+    if (Math.abs(p - mostrado) < 0.0008) mostrado = p;
+    m.montar(v, mostrado, mostrado !== p);
     lugar.dataset.montagem = p >= 1 ? 'montada' : 'montando';
-    frases.forEach((f) => f.classList.toggle('site-frase--apagada', p < +f.dataset.encaixe));
+    frases.forEach((f) => f.classList.toggle('site-frase--apagada', p < +f.dataset.encaixe - 0.002));
+    lugar.dataset.progresso = p.toFixed(4);
+    if (mostrado !== p) pedir(true);
   };
-  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
+  const pedir = (segue) => { if (pedido) return; pedido = true; if (segue !== true) antes = performance.now() - 16; requestAnimationFrame(atualizar); };
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
   menosMovimento.addEventListener?.('change', pedir);
-  atualizar();
+  atualizar(performance.now());
 }
 
 /* ---------- o Início: as sete categorias ---------- */
@@ -138,4 +147,5 @@ minis.forEach((mini) => {
 });
 
 // Para os testes de tela (scripts/3d_telas.mjs): o estado do motor, sem mexer em nada.
-window.avx3d = { motor: () => motor };
+// O carregar serve à demonstração do app (assets/app/gemeo.js), que desenha no mesmo contexto WebGL (DEC-257).
+window.avx3d = { motor: () => motor, carregar: carregarMotor };

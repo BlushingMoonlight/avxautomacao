@@ -264,7 +264,7 @@ resposta R-010.
 ### O app da AVX
 - id: R-025
 - resposta: O app da AVX aparece no site só como demonstração, na seção "A casa viva" do Início: uma casa simulada,
-  numa unidade tipo, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
+  num apartamento de demonstração, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
   é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
   mensalidade (R-011). É o app da AVX, configurado para cada casa.
 - site: não

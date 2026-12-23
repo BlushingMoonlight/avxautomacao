@@ -1,7 +1,7 @@
 /* O estilo do que é só do site (o topo, o menu e o rodapé, que valem também nos guias, na Política e nos Termos; as
    seções do Início, as perguntas, o formulário e o aviso de cookies), sobre os tokens (assets/design/tokens.css) e os
    componentes (assets/design/componentes.css). Vem da prancheta aprovada (prototipo/site/, DEC-231) e do plano do site
-   novo (docs/plano-site-novo.md, DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
+   novo (DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
    (scripts/verificar_design.mjs confere esta folha). */
 
 html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); }
@@ -52,9 +52,29 @@ img { max-width: 100%; display: block; }
 .site-bloco > p, .site-bloco > h1, .site-bloco > h2 { margin: 0; }
 .site-bloco > .regua { margin: 0; }
 .site-promessa { max-width: 40rem; }
+
+/* O ritmo do Início (DEC-259): onde uma parte termina e a outra começa. Entre duas seções escuras, uma linha de ponta a
+   ponta com o respiro dos dois lados; a faixa clara (data-faixa="clara", nos tokens) pinta a tela inteira, sem criar
+   rolagem para o lado. */
+.site-inicio { gap: var(--espaco-7); }
+@media (min-width: 64rem) { .site-inicio { gap: var(--espaco-8); } }
+.site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-7); border-top: var(--espessura-linha) solid; border-image: conic-gradient(var(--linha) 0 0) 1 / 1 / 0 100vmax; }
+@media (min-width: 64rem) { .site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-8); } }
+.site-inicio > [data-faixa="clara"] + .site-bloco { border-top: 0; padding-top: 0; }
+.site-inicio > .site-bloco[data-faixa="clara"] {
+  padding: var(--espaco-7) 0; border: 0; color: var(--texto); color-scheme: light;
+  border-image: conic-gradient(var(--fundo) 0 0) fill 0 / 0 / 0 100vmax;
+}
+@media (min-width: 64rem) { .site-inicio > .site-bloco[data-faixa="clara"] { padding: var(--espaco-8) 0; } }
+/* O título que quebra não deixa uma palavra só na última linha */
+.site-inicio .titulo, .site-categoria__titulo { text-wrap: pretty; }
+.site-inicio .titulo em { font-style: normal; color: var(--texto-2); }
+/* A última faixa encosta no rodapé, que já tem o respiro dele */
+.site-inicio:has(> [data-faixa="clara"]:last-child) { padding-bottom: 0; }
 .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
 
 /* A foto: do banco de imagens, sempre com a legenda "Imagem ilustrativa" */
+.site-promessa + .site-imagem, .site-categorias + .site-imagem { margin-top: var(--espaco-5); }
 .site-imagem { margin: 0; display: grid; gap: var(--espaco-2); }
 .site-imagem img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio-1); background: var(--superficie); }
 .site-imagem figcaption { font-size: var(--letra-rotulo); letter-spacing: var(--ls-rotulo); color: var(--texto-3); }
@@ -73,13 +93,23 @@ img { max-width: 100%; display: block; }
 @media (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 .site-categoria { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-5) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
 .site-categoria p { margin: 0; }
+/* A primeira (a Central), na largura toda: o texto de um lado e o aparelho do outro; as outras seis, aos pares */
+@media (min-width: 44rem) {
+  .site-categoria--larga { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--espaco-6); }
+  .site-categoria--larga > :not(.avx3d) { grid-column: 1; }
+  .site-categoria--larga > .avx3d { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+}
 .site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
-.site-categoria__titulo em, .site-principio em { font-style: normal; color: var(--texto-2); }
+.site-categoria__titulo em { font-style: normal; color: var(--texto-2); }
 
-/* A casa viva (DEC-239): a moldura do app AVX, já com a altura final, para a página não pular quando a demonstração
-   carrega (o app e o estilo dele ficam em assets/app/, carregados só quando a seção chega perto) */
-.site-app { height: min(calc(var(--alvo) * 16), calc(100svh - var(--navh) - var(--espaco-6))); min-height: calc(var(--alvo) * 12); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2); background: var(--fundo); }
-.site-app__espera { display: grid; place-content: center; height: 100%; padding: var(--espaco-5); text-align: center; color: var(--texto-3); font-size: var(--letra-pequena); }
+/* A casa viva (DEC-239, DEC-257): uma das faixas claras do Início (data-faixa="clara", ali em cima), para se ver onde o
+   site para e a demonstração começa. A moldura já tem o tamanho e o claro finais, para a página não pular
+   quando a demonstração carrega (o app, o 3D e o estilo deles ficam em assets/app/, carregados só quando a seção chega
+   perto). No celular, a própria moldura é o celular; do iPad em diante, é o palco da casa com o celular ao lado. */
+.site-app { box-sizing: border-box; position: relative; width: 100%; max-width: calc(var(--alvo) * 9.5); height: calc(var(--alvo) * 18); margin-inline: auto; border: var(--espaco-2) solid var(--ink); border-radius: var(--app-raio-celular); background: var(--paper); overflow: hidden; }
+.site-app > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.site-app > .site-app__espera { position: absolute; inset: auto 0 0; padding: var(--espaco-5); text-align: center; color: var(--ink); font-size: var(--letra-pequena); }
+@media (min-width: 48rem) { .site-app { max-width: none; height: calc(var(--alvo) * 16); border: var(--espessura-linha) solid var(--linha); border-radius: calc(var(--app-raio-celular) / 2); } }
 
 /* Pular para o conteúdo: aparece só no foco do teclado */
 .pular { position: absolute; left: var(--espaco-2); top: var(--espaco-2); z-index: 30; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); background: var(--acento); color: var(--texto-sobre-acento); }
@@ -101,7 +131,8 @@ img { max-width: 100%; display: block; }
 .site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
 .site-passo > b { font-weight: var(--peso-medio); }
 .site-passo > span { color: var(--texto-2); }
-@media (min-width: 44rem) { .site-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
+@media (min-width: 44rem) { .site-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-6); } }
+@media (min-width: 64rem) { .site-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* As perguntas frequentes (montadas pelo scripts/faq_montar.mjs; só o estilo é daqui) */
 .faq-lista { border-top: var(--espessura-linha) solid var(--linha); }
@@ -146,7 +177,7 @@ img { max-width: 100%; display: block; }
 .site-rodape li > span { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); overflow-wrap: anywhere; }
 .site-rodape__colunas { display: grid; gap: var(--espaco-5); }
 @media (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.2fr); } }
 .site-rodape h2 { margin: 0 0 var(--espaco-2); }
 .site-rodape .certs-lista li { display: grid; align-content: start; padding: var(--espaco-2) 0; color: var(--texto-2); }
 .site-rodape .certs-lista b { color: var(--texto); font-weight: var(--peso-medio); }
@@ -174,6 +205,18 @@ img { max-width: 100%; display: block; }
 .sim-ambientes .botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
 .sim-novo { display: grid; justify-items: start; gap: var(--espaco-4); margin: 0; }
 .sim-novo .campo { width: 100%; max-width: 28rem; }
+/* O ambiente novo: o campo e o "Criar" na mesma linha; a ajuda fica embaixo dos dois */
+@media (min-width: 30rem) {
+  .sim-novo { grid-template-columns: minmax(0, 28rem) auto; justify-content: start; }
+  .sim-novo > #sim-vazio { grid-column: 1 / -1; }
+  .sim-novo > .botao { align-self: start; margin-top: calc(var(--letra-rotulo) * var(--altura-linha) + var(--espaco-2)); }
+}
+.sim-atual { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3) var(--espaco-4); padding-top: var(--espaco-3); border-top: var(--espessura-linha) solid var(--linha); }
+.sim-atual p { margin: 0; overflow-wrap: anywhere; }
+.sim-atual b { color: var(--texto); font-weight: var(--peso-medio); }
+/* As categorias, em links: do alto da lista a qualquer uma num toque */
+.sim-atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-4); font-size: var(--letra-pequena); }
+@media (min-width: 44rem) { .sim-atalhos { display: flex; flex-wrap: wrap; column-gap: var(--espaco-5); } }
 .sim-novo .campo__entrada { width: 100%; }
 .sim-linha { display: grid; gap: var(--espaco-7); }
 .sim-categoria { display: grid; gap: var(--espaco-4); }
@@ -187,6 +230,16 @@ img { max-width: 100%; display: block; }
 .sim-item--tem { border-left: var(--regua-altura) solid var(--acento); padding-left: var(--espaco-3); }
 .sim-quantidade { display: flex; align-items: center; gap: var(--espaco-2); flex: none; }
 .sim-quantidade .botao { min-width: var(--alvo); padding: 0; }
+/* No celular, a linha do aparelho em duas partes: a foto com o nome inteiro, e embaixo o texto com a quantidade */
+@media (max-width: 43.99rem) {
+  .sim-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--espaco-2) var(--espaco-4); padding: var(--espaco-4) 0; }
+  .sim-item--tem { padding-left: var(--espaco-3); }
+  .sim-item > .lista__texto { display: contents; }
+  .sim-item > .avx3d-mini { grid-row: 1 / 3; }
+  .sim-item__nome { grid-column: 2 / -1; align-self: end; }
+  .sim-item__tecnico { grid-column: 2 / -1; align-self: start; }
+  .sim-item__texto { grid-column: 1 / 3; }
+}
 .sim-quantidade .numero { min-width: 3ch; text-align: center; font-weight: var(--peso-medio); }
 .sim-fim {
   position: sticky; bottom: 0; z-index: 5;
@@ -195,6 +248,13 @@ img { max-width: 100%; display: block; }
   border-top: var(--espessura-linha) solid var(--linha); background: var(--fundo);
 }
 .sim-fim p { margin: 0; }
+/* A barra do simulador: no celular, a conta (e a conversa) em cima, e o ambiente e o resumo na linha de baixo */
+.sim-barra { gap: var(--espaco-2) var(--espaco-4); }
+.sim-barra > p { flex: 1 1 auto; font-size: var(--letra-pequena); }
+.sim-barra__ambiente { flex: 1 1 8rem; min-width: 0; }
+.sim-barra__ambiente select { width: 100%; text-overflow: ellipsis; }
+@media (max-width: 43.99rem) { .sim-barra { padding: var(--espaco-3) 0 calc(var(--espaco-3) + var(--borda-segura-baixo)); } .sim-barra__ambiente { order: 1; } .sim-barra > .botao { order: 2; } .sim-barra > p { flex-basis: 60%; } }
+@media (min-width: 44rem) { .sim-barra__ambiente { order: -1; flex: 0 1 16rem; } }
 .sim-resumo .aviso, .sim .aviso { max-width: 48rem; }
 .sim-resumo__ambientes { display: grid; gap: var(--espaco-6); }
 .sim-resumo__ambientes h3 { margin: 0; }
