@@ -144,7 +144,7 @@ export function pedacos(escopo, { listar, ler, novos }) {
       const ts = []; (function andar(v) { if (typeof v === 'string') ts.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(andar); })(n.parameters);
       // O comentário de linha inteira do código e do SQL do nó não conta; o prompt e o texto contam.
       const texto = ts.join('\n').split('\n').map(l => (/^\s*(\/\/|--)/.test(l) ? '' : l)).join('\n');
-      return { onde: `${path.basename(f).slice(0, 2)}: ${n.name}`, arquivo: f, linha: 1, texto };
+      return { onde: `${path.basename(f).slice(0, 2)}: ${n.name}`, arquivo: f, linha: null, texto };
     }));
   }
   if (escopo.tipo === 'sql') {
@@ -173,7 +173,7 @@ export function procurar(cfg, repo) {
   for (const r of cfg.regras) for (const e of r.escopos) for (const p of doEscopo(e)) for (const m of p.texto.matchAll(new RegExp(r.procura, r.sinais ?? 'giu'))) {
     const achado = m[0].replace(/\s+/g, ' ').trim().toLowerCase();
     if ((cfg.permitidas || []).some(x => x.regra === r.id && new RegExp(x.onde, 'u').test(p.onde) && (!x.achado || x.achado === achado))) continue;
-    achados.push({ regra: r.id, onde: p.onde, achado, arquivo: p.arquivo, linha: p.linha + linhaDe(p.texto, m.index) - 1 });
+    achados.push({ regra: r.id, onde: p.onde, achado, arquivo: p.arquivo, lugar: p.linha === null ? `${p.arquivo}, no nó, linha ${linhaDe(p.texto, m.index)}` : `${p.arquivo}:${p.linha + linhaDe(p.texto, m.index) - 1}` });
   }
   return achados;
 }
@@ -188,7 +188,8 @@ export function listaDaProva(prova, cfg, repo) {
       : o.no ? pedacos({ tipo: 'n8n', caminhos: [o.arquivo] }, repo).find(p => p.onde.endsWith(`: ${o.no}`))?.texto : repo.ler(o.arquivo);
     const m = t?.match(new RegExp(o.lista, 'su'));
     if (!m) throw new Error(`não achei a lista em ${o.funcao || `${o.arquivo}${o.no ? `, ${o.no}` : ''}`}`);
-    for (const x of m[1].matchAll(/['"]([^'"]+)['"]/g)) itens.add(x[1]);
+    // Com o separador, a lista vem sem aspas (o array do Postgres: '{a,b}').
+    for (const x of prova.separador ? m[1].split(prova.separador) : [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map(y => y[1])) itens.add(x.trim());
   }
   return ordenar(itens);
 }
@@ -222,7 +223,7 @@ export function conferir({ cfg, conhecidas, repo, base }) {
   const regra = id => cfg.regras.find(r => r.id === id);
   for (const [k, n] of agora) if (n > (lista.get(k) || 0)) {
     const a = achados.filter(x => chaveDe(x) === k), r = regra(a[0].regra);
-    erros.push(`${a.map(x => `${x.arquivo}:${x.linha}`).join(', ')} (${a[0].onde}): "${a[0].achado}". ${r.porque} ${r.conserto}`);
+    erros.push(`${a.map(x => x.lugar).join(', ')} (${a[0].onde}): "${a[0].achado}". ${r.porque} ${r.conserto}`);
   }
   for (const [k, n] of lista) if ((agora.get(k) || 0) < n) avisos.push(`já saiu e continua na lista: ${k}. Rode "node scripts/fronteira.mjs --gravar"`);
   const antes = base?.ler('scripts/fronteira_conhecidas.json');
@@ -264,7 +265,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process
     console.log(`A lista ficou com ${nova.length} linhas (${nova.reduce((s, x) => s + x.vezes, 0)} achados).`); process.exit(0);
   }
   const { erros, avisos, achados } = conferir({ cfg, conhecidas: guardada.conhecidas || [], repo, base });
-  if (process.argv.includes('--lista')) for (const a of achados) console.log(`${a.regra} | ${a.onde} | ${a.achado} | ${a.arquivo}:${a.linha}`);
+  if (process.argv.includes('--lista')) for (const a of achados) console.log(`${a.regra} | ${a.onde} | ${a.achado} | ${a.lugar}`);
   if (!base) console.log('Aviso: sem a base (a origin/main não está no clone), não comparei o contrato nem a lista com os de antes.');
   for (const a of avisos) console.log(`Aviso: ${a}`);
   if (erros.length) { console.error(`\nA fronteira tem ${erros.length} problema(s):`); for (const e of erros) console.error(`- ${e}`); process.exit(1); }
