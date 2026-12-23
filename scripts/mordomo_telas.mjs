@@ -20,9 +20,6 @@ const require = createRequire(import.meta.url);
 let pw;
 try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// A captura é só para olhar, não é conferência: o Chromium da CI às vezes recusa uma ("Unable to capture screenshot"),
-// então tenta de novo, até 3 vezes; se continuar, o teste cai.
-const captura = async (alvo, o) => { for (let i = 1; ; i++) { try { return await alvo.screenshot(o); } catch (e) { if (i === 3 || !/Unable to capture screenshot/.test(e.message)) throw e; await new Promise(ok => setTimeout(ok, 500 * i)); } } };
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
 const FALSO = N8N + '/webhook/teste-do-mordomo';
 const CHAT = fs.readFileSync(path.join(raiz, 'assets/chat/chat.js'), 'utf8');
@@ -234,7 +231,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     }
     const f = await t.falar(CONTATO);
     if (visivel ? f !== CONFIRMA || t.pedidos.length !== 1 : !/formulário do site/.test(f) || t.pedidos.length) falha(`contato, ${l}, ${nome}: "${f}" (${t.pedidos.length} pedidos)`);
-    if (saida && ['no-ar', 'desligado'].includes(nome)) { await t.page.locator('.app-avx__pe').evaluate(x => x.scrollIntoView({ block: 'center' })); await captura(t.page, { path: path.join(saida, `demonstracao-${nome}-${l}.png`) }); }
+    if (saida && ['no-ar', 'desligado'].includes(nome)) { await t.page.locator('.app-avx__pe').evaluate(x => x.scrollIntoView({ block: 'center' })); await t.page.screenshot({ path: path.join(saida, `demonstracao-${nome}-${l}.png`) }); }
     if (t.erros.length) falha(`aviso de IA, ${l}, ${nome}: ${t.erros.join(' | ')}`);
     await t.ctx.close();
   }
@@ -339,7 +336,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
         return x;
       }, tela);
       if (m.length) falha(`tela ${tela}, ${l}: ${m.join('; ')}`);
-      if (saida) { await page.evaluate(() => window.g.agora()); await captura(page.locator('[data-app-avx]'), { path: path.join(saida, `casa-viva-${tela}-${l}.png`) }); }
+      if (saida) { await page.evaluate(() => window.g.agora()); await page.locator('[data-app-avx]').screenshot({ path: path.join(saida, `casa-viva-${tela}-${l}.png`) }); }
     }
     // A rolagem: começa em cada parte da seção, e a página anda
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });

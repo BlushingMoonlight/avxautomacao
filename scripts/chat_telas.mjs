@@ -15,9 +15,6 @@ const require = createRequire(import.meta.url);
 let pw;
 try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// A captura é só para olhar, não é conferência: o Chromium da CI às vezes recusa uma ("Unable to capture screenshot"),
-// então tenta de novo, até 3 vezes; se continuar, o teste cai.
-const captura = async (alvo, o) => { for (let i = 1; ; i++) { try { return await alvo.screenshot(o); } catch (e) { if (i === 3 || !/Unable to capture screenshot/.test(e.message)) throw e; await new Promise(ok => setTimeout(ok, 500 * i)); } } };
 const saida = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8);
 if (saida) fs.mkdirSync(saida, { recursive: true });
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
@@ -46,6 +43,8 @@ async function aba(endereco, responder, largura = 1024) {
   page.on('pageerror', e => erros.push(e.message));
   page.on('dialog', d => { erros.push('janela: ' + d.message()); d.dismiss(); });
   await page.route(u => !u.href.startsWith(BASE) && !u.href.startsWith(N8N), r => r.abort());
+  // Sem o 3D dos aparelhos (o teste dele é o 3d_telas.mjs): a CI não tem placa de vídeo, e o desenho por software trava a captura
+  await page.route(BASE + '/assets/3d/avx3d.js', r => r.abort());
   await page.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace(/const ENDERECO = '[^']*';/, `const ENDERECO = '${endereco}';`) }));
   await page.route(N8N + '/**', async r => {
     const corpo = JSON.parse(r.request().postData() || '{}'); pedidos.push({ corpo, cab: r.request().headers() });
@@ -58,7 +57,7 @@ async function aba(endereco, responder, largura = 1024) {
   const falar = async t => { const n = pedidos.length; await page.fill('#chat-entrada', t); await page.click('.chat-form .botao--principal');
     await page.waitForFunction(() => !document.querySelector('.chat-form [aria-busy="true"]')); return pedidos.slice(n).map(p => p.corpo); };
   const estreito = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  const foto = async nome => { if (saida) await captura(page, { path: path.join(saida, `${nome}-${largura}.png`) }); };
+  const foto = async nome => { if (saida) await page.screenshot({ path: path.join(saida, `${nome}-${largura}.png`) }); };
   return { ctx, page, erros, pedidos, ir, atalho, falar, estreito, foto };
 }
 const nada = async (t, nome) => {
