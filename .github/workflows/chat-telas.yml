@@ -61,7 +61,8 @@ jobs:
           key: playwright-conversa-${{ runner.os }}-${{ env.PLAYWRIGHT }}
       - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/chat_telas.mjs --saida=telas-conversa
+      - run: free -m; nproc; df -h /dev/shm
+      - run: DEBUG=pw:browser node scripts/chat_telas.mjs --saida=telas-conversa
       - run: node scripts/mordomo_telas.mjs --saida=telas-conversa
       - run: node scripts/simulador_telas.mjs --saida=telas-conversa
       - if: always()
