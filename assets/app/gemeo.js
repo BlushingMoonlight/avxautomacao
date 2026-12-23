@@ -63,7 +63,7 @@ export async function criarGemeo(palco, { reduzido, aoTocar, aoCair }) {
       for (const c of cantos) { const u = (c.dot(cima) - sobe) / (d - c.dot(frente)); alto = Math.max(alto, u); baixo = Math.min(baixo, u); }
       sobe += (alto + baixo) / 2 * d;
     }
-    const inteiro = Math.min(1, Math.max(0, (vista.perto - .4) / .6));
+    const inteiro = Math.min(1, Math.max(0, (vista.perto - .66) / .34));
     centro.set(vista.x, 0, vista.z).addScaledVector(cima, sobe * inteiro);
     camera.position.copy(centro).addScaledVector(frente, d * vista.perto); camera.lookAt(centro); camera.aspect = l / a; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   }
