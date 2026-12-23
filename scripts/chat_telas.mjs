@@ -66,7 +66,7 @@ const nada = async (t, nome) => {
 };
 // O botão não usa o nome da assistente, que o visitante não conhece (DEC-263), e o texto cabe em uma linha
 const nome = async (b, texto, onde) => {
-  const r = await b.evaluate(x => { const f = document.createRange(); f.selectNodeContents(x); return { texto: x.textContent, linhas: new Set([...f.getClientRects()].map(c => Math.round(c.top))).size }; });
+  const r = await b.evaluate(x => { const f = document.createRange(); f.selectNodeContents(x.querySelector('.chat-atalho__texto') || x); return { texto: x.textContent, linhas: new Set([...f.getClientRects()].map(c => Math.round(c.top))).size }; });
   if (r.texto !== texto || r.linhas !== 1) falha(`${onde}: "${r.texto}" em ${r.linhas} linha(s), esperado "${texto}" em uma`);
 };
 const estado = codigo => c => c.modo === 'estado' ? { status: 200, corpo: { codigo } } : null;
@@ -198,14 +198,14 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
     if (b.right > innerWidth || b.bottom > innerHeight || b.width < 44 || b.height < 44) r.push('fora da tela ou pequeno');
     // Só o que a pessoa toca ou lê no aplicativo; no celular, a folha guarda o canto para o balão
     const alvos = [...document.querySelectorAll('.app :is(button, input, p, .ctl), .cookie.show, .cookie.show *')], dentro = innerWidth < 700 ? alvos : [...alvos, document.querySelector('.app')];
-    for (const x of dentro) { const c = x.getBoundingClientRect(); if (c.width > 1 && c.height > 1 && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1) r.push('cobre ' + (x.className || x.tagName)); }
+    for (const x of dentro) { const k = x.getBoundingClientRect(), d = x.closest('.app__corpo')?.getBoundingClientRect(), c = d ? { left: k.left, right: k.right, top: Math.max(k.top, d.top), bottom: Math.min(k.bottom, d.bottom), width: k.width, height: Math.min(k.bottom, d.bottom) - Math.max(k.top, d.top) } : k; if (c.width > 1 && c.height > 1 && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1) r.push('cobre ' + (x.className || x.tagName)); }
     return r;
   });
   const conferir = async onde => { const r = await bate(); if (r.length) falha(`${l}, ${onde}: ${r.join('; ')}`); };
   await conferir('com os cookies'); await t.foto('inicio-cookies'); await t.page.click('#ck-decline');
   for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
     await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: 'instant' }); }, p);
-    await t.page.waitForFunction(i => window.avxCasa.atual() === i, p); await t.page.waitForTimeout(120); await conferir(p);
+    await t.page.waitForFunction(i => window.avxCasa.atual() === i, p).catch(async () => falha(`${l}: não chegou à parada ${p} (${await t.page.evaluate(() => `${window.avxCasa.atual()}, ${Math.round(scrollY)}`)})`)); await t.page.waitForTimeout(120); await conferir(p);
     if (l === 390) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); await conferir(p + ', folha aberta'); await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
   }
   for (const [onde, i] of [['no alto', 0], ['no formulário', 2]]) {

@@ -2,7 +2,7 @@
   "contrato": "1.0.0",
   "marca": "avx",
   "site": "https://avxautomacao.com.br",
-  "versao": "dedebcb482a3995a0f65a77151d713232015cde527acafe158ec036b8d477022",
+  "versao": "787f10b47e72407e72da5db80a84d19bb50016190d66b00ff6d960b09b20d66b",
   "frases_fechadas": [
     "instalação sem obras, em média 7 dias úteis",
     "5 anos de garantia com check-ups anuais inclusos",
@@ -120,7 +120,7 @@
     {
       "id": "R-025",
       "assunto": "O app da AVX",
-      "resposta": "O app da AVX aparece no site só como demonstração, na seção \"A casa viva\" do Início: uma casa simulada, num apartamento de demonstração, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra mensalidade (R-011). É o app da AVX, configurado para cada casa.",
+      "resposta": "O app da AVX aparece no site só como demonstração, no Início: uma casa simulada que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra mensalidade (R-011). É o app da AVX, configurado para cada casa.",
       "revisar_em": "2027-06-19"
     },
     {

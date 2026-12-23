@@ -12,13 +12,13 @@
 
 Sete categorias, um sistema (a lista completa está na página inicial):
 
-- [Central de Controle](https://avxautomacao.com.br/#linha): processamento 100% local — a casa funciona com ou sem internet.
-- [Iluminação](https://avxautomacao.com.br/#linha): keypads de vidro de cristal e cenas circadianas.
-- [Elétrica & Acabamentos](https://avxautomacao.com.br/#linha): tomadas em cristal que medem energia.
-- [Climatização](https://avxautomacao.com.br/#linha): sensores de temperatura e umidade que ajustam o ambiente.
-- [Cortinas & Persianas](https://avxautomacao.com.br/#linha): motorização silenciosa.
-- [Multimídia](https://avxautomacao.com.br/#linha): cinema e som em cada ambiente.
-- [AI Security](https://avxautomacao.com.br/#linha): radar de presença que ignora os pets, sensores e o suporte retrátil para câmera.
+- [Central de Controle](https://avxautomacao.com.br/#central): processamento 100% local — a casa funciona com ou sem internet.
+- [Iluminação](https://avxautomacao.com.br/#cozinha): keypads de vidro de cristal e cenas circadianas.
+- [Elétrica & Acabamentos](https://avxautomacao.com.br/#banheiro): tomadas em cristal que medem energia.
+- [Climatização](https://avxautomacao.com.br/#suite): sensores de temperatura e umidade que ajustam o ambiente.
+- [Cortinas & Persianas](https://avxautomacao.com.br/#living): motorização silenciosa.
+- [Multimídia](https://avxautomacao.com.br/#cinema): cinema e som em cada ambiente.
+- [AI Security](https://avxautomacao.com.br/#entrada): radar de presença que ignora os pets, sensores e o suporte retrátil para câmera.
 
 ## Portfólio
 

@@ -103,6 +103,7 @@ img { max-width: 100%; display: block; }
 .cookie .botao { width: 5.75rem; padding: 0; border-color: var(--ink); color: var(--ink); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
 .cookie .botao:hover { background: var(--ink); color: var(--paper); }
 .cookie :focus-visible { outline-color: var(--ink); }
+@media (max-width: 68.75rem) { .cookie { gap: var(--espaco-3); } .cookie .botao { width: 4.75rem; } }
 @media (max-width: 43.99rem) {
   .cookie { left: 0; right: 0; bottom: 0; justify-content: space-between; border-radius: 0; padding: var(--espaco-1) var(--espaco-4) calc(var(--espaco-1) + var(--borda-segura-baixo)) var(--espaco-5); }
   .cookie .botao { width: 4.5rem; }

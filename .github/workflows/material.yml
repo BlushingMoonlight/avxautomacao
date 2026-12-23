@@ -68,6 +68,8 @@ jobs:
             ~/.npm
             ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-1.63.0
+      # Maquete não vai ao ar (DEC-265): sem o render de verdade, o site que está no ar continua como está
+      - run: node scripts/casa.mjs --no-ar
       - run: npm install --no-save playwright@1.63.0 pdf-lib@1.17.1
       - run: npx playwright install --with-deps chromium
       - name: Copiar o site (sem o que não é página; os .md e as fontes dos guias ficam no GitHub, não no site)
