@@ -11,7 +11,7 @@ export const COMODOS3D = {
   sala: { ret: [0, 3.3, 6.8, 7.2], rotulo: [3.1, 5.9], foco: [3.6, 5.3], perto: .66 },
   cozinha: { ret: [0, 0, 3.2, 3.3], rotulo: [1.7, 1.55], foco: [1.7, 1.9], perto: .52 },
   banheiro: { ret: [4.6, 0, 6.8, 2.5], rotulo: [5.75, 1.45], foco: [5.6, 1.4], perto: .44 },
-  quarto: { ret: [6.8, 0, 11.4, 3.9], rotulo: [8.5, 2.35], foco: [9.1, 2], perto: .56 },
+  quarto: { ret: [6.8, 0, 11.4, 3.9], rotulo: [9.3, 2.5], foco: [9.1, 2], perto: .56 },
   suite: { ret: [6.8, 3.9, 11.4, 7.6], rotulo: [8.8, 5.2], foco: [9.3, 5.7], perto: .56 },
   varanda: { ret: [0, 7.2, 6.8, 8.8], rotulo: [3.4, 8.05], foco: [3.4, 7.9], perto: .6 },
 };

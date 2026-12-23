@@ -29,6 +29,7 @@
 .app-gemeo--pronto img { visibility: hidden; }
 .app-gemeo__rotulo { position: absolute; left: 0; top: 0; padding: var(--espessura-foco) var(--espaco-2); border-radius: var(--raio-total); background: color-mix(in srgb, var(--app-cartao) 88%, transparent); color: var(--ink); font-size: var(--letra-rotulo); font-weight: var(--peso-medio); white-space: nowrap; pointer-events: none; visibility: hidden; z-index: 1; }
 .app-gemeo--pronto .app-gemeo__rotulo { visibility: visible; }
+.app-gemeo--ambiente .app-gemeo__rotulo:not(.app-gemeo__rotulo--aberto) { visibility: hidden; }
 .app-gemeo__rotulo--aberto { background: var(--ink); color: var(--paper); }
 .app-gemeo__alto { position: absolute; z-index: 1; left: var(--espaco-3); right: var(--espaco-3); top: var(--espaco-3); display: flex; justify-content: space-between; gap: var(--espaco-2); pointer-events: none; }
 .app-gemeo__giro { position: absolute; z-index: 1; right: var(--espaco-3); bottom: var(--espaco-3); display: flex; gap: var(--espaco-2); }
@@ -114,7 +115,7 @@
 .app-avx__entrada { flex: 1; min-width: 0; min-height: var(--alvo); padding: 0 var(--espaco-3); border: var(--espessura-linha) solid var(--borda-controle); border-radius: var(--app-raio); background: var(--app-cartao); color: var(--texto); font: inherit; font-size: var(--letra-corpo); }
 .app-avx__entrada::placeholder { color: var(--texto-2); opacity: 1; }
 .app-avx .app-avx__enviar { min-height: var(--alvo); padding: 0 var(--espaco-3); border: 0; border-radius: var(--app-raio); background: var(--ink); color: var(--paper); font-size: var(--letra-pequena); font-weight: var(--peso-forte); }
-.app-avx__ia { font-size: var(--letra-rotulo); color: var(--texto-2); text-align: center; white-space: nowrap; }
+.app-avx__ia { font-size: var(--letra-rotulo); color: var(--texto-2); white-space: nowrap; }
 .app-avx__ia a { color: var(--texto); text-underline-offset: .2em; }
 
 /* ---------- As abas, no pé do celular ---------- */
@@ -142,5 +143,5 @@
   .app-cores { padding: 0; }
   .app-cena, .app-ambiente { min-height: calc(var(--alvo) * 1.45); }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) { .app-celular { width: calc(var(--alvo) * 7.3); margin-right: var(--espaco-4); } }
+@media (min-width: 48rem) and (max-width: 63.99rem) { .app-celular { margin-right: var(--espaco-4); } }
 @media (min-width: 75rem) { .app-celular { margin-right: var(--espaco-7); } }

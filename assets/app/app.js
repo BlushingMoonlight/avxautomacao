@@ -52,7 +52,7 @@ export function iniciarApp(raiz) {
       <div class="app-gemeo__par" role="group" aria-label="A hora lá fora">
         <button type="button" data-noite="0" aria-pressed="true">Dia</button><button type="button" data-noite="1" aria-pressed="false">Noite</button>
       </div>
-      <button class="app-gemeo__inteira" data-ref="inteira" type="button" hidden>Ver a casa toda</button>
+      <button class="app-gemeo__inteira" data-ref="inteira" type="button" hidden>Casa toda</button>
     </div>
     <div class="app-gemeo__giro" data-ref="giro" role="group" aria-label="Girar a casa">
       <button type="button" data-giro=".5" aria-label="Girar para a esquerda">${icone('volta')}</button><button type="button" data-giro="-.5" aria-label="Girar para a direita">${icone('vai')}</button>
@@ -246,7 +246,7 @@ export function iniciarApp(raiz) {
     raiz.querySelectorAll('.app-cena').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === estado.cena.id)));
     raiz.querySelectorAll('.app-ambiente').forEach(b => { const s = estado.salas[b.dataset.id]; b.classList.toggle('app-cartao--ligado', s.luz > 0); b.querySelector('.app-cartao__estado').textContent = s.luz ? `Luz ${s.luz}%` : 'Luz apagada'; b.setAttribute('aria-label', `${SALA[b.dataset.id].nome}. ${resumoSala(b.dataset.id)}. Abrir os controles`); });
     raiz.querySelectorAll('[data-rotulo]').forEach(r => { r.classList.toggle('app-gemeo__rotulo--aberto', r.dataset.rotulo === estado.aberta); });
-    $('inteira').hidden = !estado.aberta;
+    $('inteira').hidden = !estado.aberta; palco.classList.toggle('app-gemeo--ambiente', !!estado.aberta);
     if (estado.aberta) for (const p of pecas) p.atualizar();
     if (gemeo) gemeo.mostrar(paraO3D()); else mostrarImagem();
   }

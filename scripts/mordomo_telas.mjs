@@ -13,6 +13,8 @@
 //     sem a chave antiga do mordomo, e o mordomo não apaga as mensagens do chat;
 //   - o volume da música (DEC-243): o número que o 98 manda vira o volume (e deixa tocando), o 0 para; o intérprete
 //     local entende "volume 70" e "abaixa a música".
+//   - a casa em 3D e o app no celular, em 390, 820 e 1280 px (DEC-257): o toque no cômodo, a cena, os alvos de 44 px, nada
+//     cortado, a rolagem da página sobre o 3D, as faixas e a conversa, e a imagem no lugar do 3D quando ele não abre.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let pw;
@@ -57,6 +59,7 @@ try { browser = await pw.chromium.launch(process.env.CHROMIUM ? { executablePath
 catch (e) { console.log('Sem o Chromium nesta máquina: ' + e.message); process.exit(1); }
 
 // Abre o Início com o chat.js como está (endereco vazio) ou com o endereço trocado pelo do servidor falso.
+// Sem o 3D (o arquivo dele não chega): estes casos conferem também que o app inteiro funciona só com a imagem da casa.
 async function abrir(endereco, responder) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
@@ -66,6 +69,7 @@ async function abrir(endereco, responder) {
   // Nada sai para a internet no teste: o Google e o resto caem aqui
   await page.route(u => !u.href.startsWith(BASE) && !u.href.startsWith(N8N), r => r.abort());
   await page.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace(/const ENDERECO = '[^']*';/, `const ENDERECO = '${endereco}';`) }));
+  await page.route(BASE + '/assets/3d/avx3d.js', r => r.abort());
   await page.route(N8N + '/**', async r => {
     const q = r.request();
     // A pergunta do chat, se a conversa está no ar (DEC-249), fica fora da conta dos pedidos do mordomo
@@ -89,8 +93,8 @@ async function abrir(endereco, responder) {
   return { ctx, page, erros, pedidos, falar, sala };
 }
 
-const LOCAL_CINEMA = 'Sala de TV pronta para o filme: luz baixa, cortinas fechadas e ar em 22 °C.';
-const LOCAL_APAGA = 'Pronto, apaguei: living.';
+const LOCAL_CINEMA = 'Sala pronta para o filme: luz baixa, cortinas fechadas, TV ligada e ar em 22 °C.';
+const LOCAL_APAGA = 'Pronto, apaguei: sala.';
 
 // ---------- 1. O endereço vazio: o intérprete local, como antes, e nada ao n8n ----------
 {
@@ -98,7 +102,7 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   const f1 = await t.falar('cinema'); if (f1 !== LOCAL_CINEMA) falha(`vazio: a fala do "cinema" mudou: "${f1}"`);
   const cena = await t.page.evaluate(() => window.avxApp.estado.cena.id); if (cena !== 'cinema') falha(`vazio: a cena não virou cinema (${cena})`);
   const f2 = await t.falar('apaga a sala'); if (f2 !== LOCAL_APAGA) falha(`vazio: a fala do "apaga a sala" mudou: "${f2}"`);
-  if ((await t.sala('living')).luz !== 0) falha('vazio: a luz do living não apagou');
+  if ((await t.sala('sala')).luz !== 0) falha('vazio: a luz da sala não apagou');
   if (t.pedidos.length) falha(`vazio: ${t.pedidos.length} pedido(s) ao n8n com o endereço vazio`);
   if (t.erros.length) falha('vazio: erro na página: ' + t.erros.join(' | '));
   if (!falhas) ok('endereço vazio: o intérprete local, sem pedido ao n8n');
@@ -111,19 +115,19 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   const ID = '0b6c1f8e-3a2d-4c5e-9f10-1234567890ab';
   const t = await abrir(FALSO, (p, n) => ({ status: 200, corpo: {
     conversa: ID,
-    fala: n === 1 ? 'Deixei a cozinha em 40% e fechei as cortinas do lounge. <b>ok</b>' : 'Boa noite.',
+    fala: n === 1 ? 'Deixei a cozinha em 40% e fechei as cortinas do quarto. <b>ok</b>' : 'Boa noite.',
     acoes: n === 1
-      ? [{ tipo: 'luz', comodo: 'cozinha', valor: 40 }, { tipo: 'cortina', comodo: 'lounge', valor: 0 }, { tipo: 'clima', comodo: 'master', valor: 'desligado' },
-         { tipo: 'porta', comodo: 'hall', valor: 'abrir' }, { tipo: 'luz', comodo: 'garagem', valor: 50 }, { tipo: 'luz', comodo: 'tv', valor: 400 }]
+      ? [{ tipo: 'luz', comodo: 'cozinha', valor: 40 }, { tipo: 'cortina', comodo: 'quarto', valor: 0 }, { tipo: 'clima', comodo: 'suite', valor: 'desligado' },
+         { tipo: 'porta', comodo: 'hall', valor: 'abrir' }, { tipo: 'luz', comodo: 'garagem', valor: 50 }, { tipo: 'luz', comodo: 'suite', valor: 400 }]
       : [{ tipo: 'cena', valor: 'boa_noite' }]
   } }));
-  const f1 = await t.falar('deixa a cozinha mais clara e fecha a sala');
-  if (f1 !== 'Deixei a cozinha em 40% e fechei as cortinas do lounge. <b>ok</b>') falha(`servidor: a fala não entrou como texto: "${f1}"`);
+  const f1 = await t.falar('deixa a cozinha mais clara e fecha o quarto');
+  if (f1 !== 'Deixei a cozinha em 40% e fechei as cortinas do quarto. <b>ok</b>') falha(`servidor: a fala não entrou como texto: "${f1}"`);
   if (await t.page.locator('.app-avx__conversa b').count()) falha('servidor: a fala virou HTML');
   if ((await t.sala('cozinha')).luz !== 40) falha('servidor: a luz da cozinha não foi a 40%');
-  if ((await t.sala('lounge')).cortina !== 0) falha('servidor: a cortina do lounge não fechou');
-  if ((await t.sala('master')).clima.ligado !== false) falha('servidor: o ar da suíte master não desligou');
-  if ((await t.sala('tv')).luz === 400) falha('servidor: aplicou uma luz fora da faixa');
+  if ((await t.sala('quarto')).cortina !== 0) falha('servidor: a cortina do quarto não fechou');
+  if ((await t.sala('suite')).clima.ligado !== false) falha('servidor: o ar da suíte não desligou');
+  if ((await t.sala('suite')).luz === 400) falha('servidor: aplicou uma luz fora da faixa');
   const p = t.pedidos[0];
   if (!p) falha('servidor: nenhum pedido ao 98');
   else {
@@ -201,9 +205,9 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
 // ---------- 4.1 No máximo 10 ações por pedido: da 11ª em diante, a casa não muda ----------
 {
   const antes = falhas;
-  const t = await abrir(FALSO, () => ({ status: 200, corpo: { fala: 'Feito.', acoes: [...Array.from({ length: 10 }, (_, i) => ({ tipo: 'luz', comodo: 'living', valor: 21 + i })), { tipo: 'luz', comodo: 'living', valor: 77 }, { tipo: 'cortina', comodo: 'living', valor: 13 }] } }));
+  const t = await abrir(FALSO, () => ({ status: 200, corpo: { fala: 'Feito.', acoes: [...Array.from({ length: 10 }, (_, i) => ({ tipo: 'luz', comodo: 'sala', valor: 21 + i })), { tipo: 'luz', comodo: 'sala', valor: 77 }, { tipo: 'cortina', comodo: 'sala', valor: 13 }] } }));
   await t.falar('mexe em tudo');
-  const s = await t.sala('living');
+  const s = await t.sala('sala');
   if (s.luz !== 30 || s.cortina === 13) falha(`ações: passou de 10 (luz ${s.luz}, cortina ${s.cortina})`);
   if (falhas === antes) ok('ações: 12 pedidas, só as 10 primeiras mudam a casa');
   await t.ctx.close();
@@ -244,29 +248,29 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
 {
   const antes = falhas;
   const t = await abrir(FALSO, (p, n) => ({ status: 200, corpo: { fala: 'Feito.', acoes: n === 1
-    ? [{ tipo: 'musica', comodo: 'living', valor: 55 }, { tipo: 'musica', comodo: 'lounge', valor: 'desligado' }, { tipo: 'musica', comodo: 'living', valor: null }, { tipo: 'musica', comodo: 'living', valor: '' }]
-    : [{ tipo: 'musica', comodo: 'living', valor: 0 }] } }));
-  await t.falar('música no living no volume 55');
-  let s = await t.sala('living');
-  if (!s.musica.tocando || s.musica.volume !== 55) falha(`volume (98): o living não ficou tocando no 55, ou o valor vazio virou "parar" (${JSON.stringify(s.musica)})`);
-  if ((await t.sala('lounge')).musica.tocando) falha('volume (98): o "desligado" não parou a música do lounge');
-  await t.falar('para a música do living');
-  s = await t.sala('living');
+    ? [{ tipo: 'musica', comodo: 'sala', valor: 55 }, { tipo: 'musica', comodo: 'varanda', valor: 'desligado' }, { tipo: 'musica', comodo: 'sala', valor: null }, { tipo: 'musica', comodo: 'sala', valor: '' }]
+    : [{ tipo: 'musica', comodo: 'sala', valor: 0 }] } }));
+  await t.falar('música na sala no volume 55');
+  let s = await t.sala('sala');
+  if (!s.musica.tocando || s.musica.volume !== 55) falha(`volume (98): a sala não ficou tocando no 55, ou o valor vazio virou "parar" (${JSON.stringify(s.musica)})`);
+  if ((await t.sala('varanda')).musica.tocando) falha('volume (98): o "desligado" não parou a música da varanda');
+  await t.falar('para a música da sala');
+  s = await t.sala('sala');
   if (s.musica.tocando) falha('volume (98): o volume 0 não parou a música');
   await t.ctx.close();
 
   const l = await abrir('', null);
-  const musica = async () => (await l.sala('living')).musica;
-  // A suíte 2 não tem som: o número dela nunca vira volume, e nada muda na música
-  const lounge0 = JSON.stringify((await l.sala('lounge')).musica), living0 = JSON.stringify(await musica());
-  for (const frase of ['volume da suite 2', 'volume da suite 2 em 40', 'suite 2 volume 40']) {
+  const musica = async () => (await l.sala('sala')).musica;
+  // O quarto não tem som, e o número de um cômodo ("suite 2") nunca vira volume
+  const varanda0 = JSON.stringify((await l.sala('varanda')).musica), sala0 = JSON.stringify(await musica());
+  for (const frase of ['volume do quarto', 'volume do quarto em 40', 'quarto volume 40']) {
     const f = await l.falar(frase);
     if (/volume 2\b/.test(f) || !/não tem som/.test(f)) falha(`volume (local): "${frase}" respondeu "${f}"`);
   }
-  if (JSON.stringify(await musica()) !== living0 || JSON.stringify((await l.sala('lounge')).musica) !== lounge0) falha('volume (local): a música mudou com o número da suíte');
+  if (JSON.stringify(await musica()) !== sala0 || JSON.stringify((await l.sala('varanda')).musica) !== varanda0) falha('volume (local): a música mudou com o pedido do quarto');
   const f1 = await l.falar('volume 70 na sala');
   s = await musica();
-  if (!s.tocando || s.volume !== 70) falha(`volume (local): "volume 70 na sala" não deixou o living tocando no 70 (${JSON.stringify(s)}; "${f1}")`);
+  if (!s.tocando || s.volume !== 70) falha(`volume (local): "volume 70 na sala" não deixou a sala tocando no 70 (${JSON.stringify(s)}; "${f1}")`);
   await l.falar('aumenta o som da sala');
   s = await musica();
   if (!s.tocando || s.volume !== 90) falha(`volume (local): "aumenta o som" não subiu de 70 para 90 (${s.volume})`);
@@ -278,9 +282,9 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   await l.falar('volume da sala em 40');
   if ((await musica()).volume !== 40) falha('volume (local): "volume da sala em 40" não foi a 40');
   await l.falar('volume da sala em 55');
-  await l.falar('volume da master para 30');
-  if ((await l.sala('master')).musica.volume !== 30 || !(await l.sala('master')).musica.tocando) falha('volume (local): "volume da master para 30" não deixou a master tocando no 30');
-  if ((await musica()).volume !== 55) falha('volume (local): o volume da master mexeu no do living');
+  await l.falar('volume da varanda para 30');
+  if ((await l.sala('varanda')).musica.volume !== 30 || !(await l.sala('varanda')).musica.tocando) falha('volume (local): "volume da varanda para 30" não deixou a varanda tocando no 30');
+  if ((await musica()).volume !== 55) falha('volume (local): o volume da varanda mexeu no da sala');
   await l.falar('volume para 40 na sala');
   await l.falar('desliga o volume da sala');
   if ((await musica()).tocando) falha('volume (local): "desliga o volume" não parou a música');
@@ -289,6 +293,82 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (l.erros.length) falha('volume (local): erro na página: ' + l.erros.join(' | '));
   if (falhas === antes) ok('volume: o número do 98 vira o volume, o 0 para, e o intérprete local entende o volume');
   await l.ctx.close();
+}
+
+// ---------- 6. A casa em 3D, os controles e a rolagem, que nunca prende (DEC-257) ----------
+{
+  const antes = falhas;
+  const saida = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8); if (saida) fs.mkdirSync(saida, { recursive: true });
+  for (const [l, h, toque] of [[390, 844, true], [820, 1180, true], [1280, 800, false]]) {
+    const ctx = await browser.newContext({ viewport: { width: l, height: h }, hasTouch: toque, reducedMotion: 'reduce' });
+    await ctx.addInitScript(() => {
+      try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {}
+      window.contextos = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { const c = g.call(this, t, ...r); if (/webgl/.test(t) && c && !this.contado) { this.contado = true; window.contextos++; } return c; };
+    });
+    const page = await ctx.newPage(), erros = []; page.setDefaultTimeout(120000); page.on('pageerror', e => erros.push(e.message));
+    await page.route(u => !u.href.startsWith(BASE), r => r.abort());
+    await page.goto(BASE + '/index.html');
+    const noMeio = () => page.evaluate(() => document.querySelector('.app-gemeo, [data-app-avx]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await noMeio(); await page.waitForFunction(() => window.avxApp);
+    if (!await page.evaluate(async () => { window.g = await window.avxApp.noAr3D; return !!window.g; })) { falha(`3D, ${l}: não abriu`); await ctx.close(); continue; }
+    await page.waitForSelector('.app-gemeo--pronto');
+    const contextos = await page.evaluate(() => window.contextos); if (contextos !== 1) falha(`3D, ${l}: ${contextos} contextos WebGL na página (é um só)`);
+    // Um toque no cômodo, no 3D, abre os controles dele
+    await noMeio(); await page.evaluate(() => window.g.agora());
+    const [x, y] = await page.evaluate(() => window.g.pontoDe('cozinha'));
+    if (toque) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
+    await page.waitForFunction(() => window.avxApp.estado.aberta === 'cozinha', null, { timeout: 20000 }).catch(() => falha(`3D, ${l}: o toque na cozinha não abriu os controles dela`));
+    // Um controle e uma cena mudam o que o 3D mostra
+    await page.evaluate(() => { window.avxApp.abrir('sala'); [...document.querySelectorAll('.app-cartao__toque')].find(b => /^TV/.test(b.getAttribute('aria-label'))).click(); });
+    if (!await page.evaluate(() => window.avxApp.estado.salas.sala.tv)) falha(`controles, ${l}: a TV não ligou`);
+    const antesDaCena = await page.evaluate(() => { window.avxApp.abrir(null); window.g.agora(); return window.g.quadro(); });
+    await page.evaluate(() => document.querySelector('.app-cena[data-id="cheguei"]').click());
+    if (await page.evaluate(() => { window.g.agora(); return window.g.quadro(); }) === antesDaCena) falha(`3D, ${l}: a cena não mudou a casa`);
+    // Nada estoura, nada corta, e os alvos têm 44 px, em cada tela do app
+    for (const tela of ['casa', 'sala', 'suite', 'mordomo']) {
+      const m = await page.evaluate(t => {
+        if (t === 'mordomo') document.querySelector('.app-avx__aba[data-aba="mordomo"]').click(); else window.avxApp.abrir(t === 'casa' ? null : t);
+        const r = document.querySelector('[data-app-avx]'), x = [];
+        if (document.documentElement.scrollWidth > innerWidth) x.push('a página rola para o lado');
+        for (const e of r.querySelectorAll('button, input')) { const b = e.getBoundingClientRect(); if (b.width && (b.width < 43.9 || b.height < 43.9)) x.push(`alvo pequeno: ${e.getAttribute('aria-label') || e.textContent} (${Math.round(b.width)}×${Math.round(b.height)})`); }
+        for (const e of r.querySelectorAll('.app-avx__vista, .app-avx__conversa')) if (e.offsetHeight && e.scrollHeight > e.clientHeight + 1) x.push(`${e.className} rola por dentro`);
+        for (const e of r.querySelectorAll('.app-cartao__nome, .app-cartao__estado, .app-avx__sub, .app-avx__sugestao')) if (e.offsetWidth && e.scrollWidth > e.clientWidth + 1) x.push(`texto cortado: ${e.textContent}`);
+        return x;
+      }, tela);
+      if (m.length) falha(`tela ${tela}, ${l}: ${m.join('; ')}`);
+      if (saida) { await page.evaluate(() => window.g.agora()); await page.locator('[data-app-avx]').screenshot({ path: path.join(saida, `casa-viva-${tela}-${l}.png`) }); }
+    }
+    // A rolagem: começa em cada parte da seção, e a página anda
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+    const cdp = await ctx.newCDPSession(page);
+    for (const [onde, preparar] of [['.app-gemeo', null], ['.app-faixa', 'sala'], ['.app-avx__conversa', 'mordomo']]) {
+      await page.evaluate(p => { if (p === 'mordomo') document.querySelector('.app-avx__aba[data-aba="mordomo"]').click(); else window.avxApp.abrir(p); }, preparar);
+      const c = await page.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, rola: scrollY, theta: window.g.meta.theta, perto: window.g.meta.perto, luz: window.avxApp.estado.salas.sala.luz }; }, onde);
+      if (toque) await cdp.send('Input.synthesizeScrollGesture', { x: c.x, y: c.y, yDistance: -260, speed: 900, gestureSourceType: 'touch' });
+      else { await page.mouse.move(c.x, c.y); await page.mouse.wheel(0, 260); }
+      const andou = await page.waitForFunction(y => scrollY > y + 120, c.rola, { timeout: 15000 }).then(() => true, () => false);
+      if (!andou) falha(`rolagem, ${l}: sobre ${onde}, a página não andou`);
+      const d = await page.evaluate(() => ({ theta: window.g.meta.theta, perto: window.g.meta.perto }));
+      if (Math.abs(d.theta - c.theta) > .12 || d.perto !== c.perto) falha(`rolagem, ${l}: rolar sobre ${onde} girou ou aproximou a casa`);
+    }
+    // O arrasto para os lados gira, sem rolar
+    await page.evaluate(() => window.avxApp.abrir(null)); await noMeio();
+    const g0 = await page.evaluate(() => { const r = document.querySelector('.app-gemeo').getBoundingClientRect(); return { x: r.left + r.width * .3, y: r.top + r.height * .55, theta: window.g.meta.theta, rola: scrollY }; });
+    if (toque) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: g0.x, y: g0.y }] }); for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g0.x + i * 14, y: g0.y }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+    else { await page.mouse.move(g0.x, g0.y); await page.mouse.down(); for (let i = 1; i <= 8; i++) await page.mouse.move(g0.x + i * 14, g0.y); await page.mouse.up(); }
+    const g1 = await page.evaluate(() => ({ theta: window.g.meta.theta, rola: scrollY, aberta: window.avxApp.estado.aberta }));
+    if (Math.abs(g1.theta - g0.theta) < .3) falha(`giro, ${l}: o arrasto para os lados não girou a casa`);
+    if (Math.abs(g1.rola - g0.rola) > 2 || g1.aberta) falha(`giro, ${l}: o arrasto rolou a página ou abriu um cômodo`);
+    if (erros.length) falha(`3D, ${l}: erro na página: ${erros.join(' | ')}`);
+    await ctx.close();
+  }
+  // Sem o 3D: a imagem acompanha a cena
+  const t = await abrir('', null);
+  await t.page.waitForFunction(() => document.querySelector('[data-app-avx]').dataset.gemeo === 'imagem');
+  await t.page.evaluate(() => window.avxApp.cena('cinema'));
+  if (!/imagens\/cinema\.webp$/.test(await t.page.locator('[data-app-avx-imagem]').getAttribute('src'))) falha('sem o 3D: a imagem não acompanhou a cena');
+  await t.ctx.close();
+  if (falhas === antes) ok('a casa em 3D: um contexto só, o toque abre o cômodo, a cena muda a casa, a página rola por cima de tudo, e sem o 3D fica a imagem');
 }
 
 await browser.close(); servidor.close();
