@@ -66,8 +66,8 @@ img { max-width: 100%; display: block; }
   border-image: conic-gradient(var(--fundo) 0 0) fill 0 / 0 / 0 100vmax;
 }
 @media (min-width: 64rem) { .site-inicio > .site-bloco[data-faixa="clara"] { padding: var(--espaco-8) 0; } }
-/* O título que quebra divide a frase em linhas parecidas, sem deixar uma palavra só embaixo */
-.site-inicio .titulo, .site-categoria__titulo { text-wrap: balance; }
+/* O título que quebra não deixa uma palavra só na última linha */
+.site-inicio .titulo, .site-categoria__titulo { text-wrap: pretty; }
 .site-inicio .titulo em { font-style: normal; color: var(--texto-2); }
 /* A última faixa encosta no rodapé, que já tem o respiro dele */
 .site-inicio:has(> [data-faixa="clara"]:last-child) { padding-bottom: 0; }
