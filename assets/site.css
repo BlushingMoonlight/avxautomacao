@@ -1,7 +1,7 @@
 /* O estilo do que é só do site (o topo, o menu e o rodapé, que valem também nos guias, na Política e nos Termos; as
    seções do Início, as perguntas, o formulário e o aviso de cookies), sobre os tokens (assets/design/tokens.css) e os
    componentes (assets/design/componentes.css). Vem da prancheta aprovada (prototipo/site/, DEC-231) e do plano do site
-   novo (docs/plano-site-novo.md, DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
+   novo (DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
    (scripts/verificar_design.mjs confere esta folha). */
 
 html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); }
@@ -52,9 +52,27 @@ img { max-width: 100%; display: block; }
 .site-bloco > p, .site-bloco > h1, .site-bloco > h2 { margin: 0; }
 .site-bloco > .regua { margin: 0; }
 .site-promessa { max-width: 40rem; }
+
+/* O ritmo do Início (DEC-259): onde uma parte termina e a outra começa. Entre duas seções escuras, uma linha de ponta a
+   ponta com o respiro dos dois lados; a faixa clara (data-faixa="clara", nos tokens) pinta a tela inteira, sem criar
+   rolagem para o lado. */
+.site-inicio { gap: var(--espaco-7); }
+@media (min-width: 64rem) { .site-inicio { gap: var(--espaco-8); } }
+.site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-7); border-top: var(--espessura-linha) solid; border-image: conic-gradient(var(--linha) 0 0) 1 / 1 / 0 100vmax; }
+@media (min-width: 64rem) { .site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-8); } }
+.site-inicio > [data-faixa="clara"] + .site-bloco { border-top: 0; padding-top: 0; }
+.site-inicio > .site-bloco[data-faixa="clara"] {
+  padding: var(--espaco-7) 0; border: 0; color: var(--texto); color-scheme: light;
+  border-image: conic-gradient(var(--fundo) 0 0) fill 0 / 0 / 0 100vmax;
+}
+@media (min-width: 64rem) { .site-inicio > .site-bloco[data-faixa="clara"] { padding: var(--espaco-8) 0; } }
+.site-inicio .titulo em { font-style: normal; color: var(--texto-2); }
+/* A última faixa encosta no rodapé, que já tem o respiro dele */
+.site-inicio:has(> [data-faixa="clara"]:last-child) { padding-bottom: 0; }
 .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
 
 /* A foto: do banco de imagens, sempre com a legenda "Imagem ilustrativa" */
+.site-promessa + .site-imagem { margin-top: var(--espaco-5); }
 .site-imagem { margin: 0; display: grid; gap: var(--espaco-2); }
 .site-imagem img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio-1); background: var(--superficie); }
 .site-imagem figcaption { font-size: var(--letra-rotulo); letter-spacing: var(--ls-rotulo); color: var(--texto-3); }
@@ -73,8 +91,14 @@ img { max-width: 100%; display: block; }
 @media (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
 .site-categoria { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-5) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
 .site-categoria p { margin: 0; }
+/* A primeira (a Central), na largura toda: o texto de um lado e o aparelho do outro; as outras seis, aos pares */
+@media (min-width: 44rem) {
+  .site-categoria--larga { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--espaco-6); }
+  .site-categoria--larga > :not(.avx3d) { grid-column: 1; }
+  .site-categoria--larga > .avx3d { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+}
 .site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
-.site-categoria__titulo em, .site-principio em { font-style: normal; color: var(--texto-2); }
+.site-categoria__titulo em { font-style: normal; color: var(--texto-2); }
 
 /* A casa viva (DEC-239): a moldura do app AVX, já com a altura final, para a página não pular quando a demonstração
    carrega (o app e o estilo dele ficam em assets/app/, carregados só quando a seção chega perto) */
@@ -101,7 +125,8 @@ img { max-width: 100%; display: block; }
 .site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
 .site-passo > b { font-weight: var(--peso-medio); }
 .site-passo > span { color: var(--texto-2); }
-@media (min-width: 44rem) { .site-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
+@media (min-width: 44rem) { .site-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-6); } }
+@media (min-width: 64rem) { .site-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* As perguntas frequentes (montadas pelo scripts/faq_montar.mjs; só o estilo é daqui) */
 .faq-lista { border-top: var(--espessura-linha) solid var(--linha); }
@@ -146,7 +171,7 @@ img { max-width: 100%; display: block; }
 .site-rodape li > span { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); overflow-wrap: anywhere; }
 .site-rodape__colunas { display: grid; gap: var(--espaco-5); }
 @media (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.2fr); } }
 .site-rodape h2 { margin: 0 0 var(--espaco-2); }
 .site-rodape .certs-lista li { display: grid; align-content: start; padding: var(--espaco-2) 0; color: var(--texto-2); }
 .site-rodape .certs-lista b { color: var(--texto); font-weight: var(--peso-medio); }

@@ -7,7 +7,7 @@
 //     Analytics (só o www.googletagmanager.com) só onde ele existe (carregado só depois do aceite); o jsPDF (o
 //     endereço exato, e o catálogo o carrega com o integrity, SRI sha512, e o crossOrigin anonymous) só no simulador;
 //   - style: 'self' e o hash de cada <style> da página (só os protótipos têm); font: 'self';
-//   - img: 'self', o banco de imagens só onde a página usa, e o Google Analytics onde ele existe;
+//   - img: 'self' e o Google Analytics onde ele existe;
 //   - connect: o n8n da Maria onde o formulário, a conversa (assets/chat/) ou o mordomo (assets/app/) chamam; o IBGE
 //     onde o formulário busca as cidades; o Google Analytics onde ele existe; nada nas outras;
 //   - form-action: o n8n só onde o formulário manda para ele; nas outras, 'none'; base-uri 'none'.
@@ -19,7 +19,6 @@ const GA = { script: ['https://www.googletagmanager.com'], img: ['https://*.goog
   connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'] };
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const IBGE = 'https://servicodados.ibge.gov.br';
-const UNSPLASH = 'https://images.unsplash.com';
 const META = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">\n?/;
 
 const hash = (t) => `'sha256-${crypto.createHash('sha256').update(t, 'utf8').digest('base64')}'`;
@@ -39,7 +38,6 @@ export function regra(html) {
   const ga = tem('googletagmanager.com');
   if (ga) { script.push(...GA.script); img.push(...GA.img); }
   if (tem(JSPDF)) script.push(JSPDF);
-  if (tem(UNSPLASH)) img.push(UNSPLASH);
   const form = new RegExp(`<form[^>]*action="${N8N.replace(/[.]/g, '\\.')}`).test(s);
   if (form || tem('assets/chat/chat.js') || tem('assets/app/carregar.js')) connect.push(N8N);
   if (tem(IBGE)) connect.push(IBGE);

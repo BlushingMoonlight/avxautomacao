@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-TrOvh9hZDz/97xefqdpm4Mv0C7aQiw8gTo6iAtWqpNQ=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://images.unsplash.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://servicodados.ibge.gov.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-r50JbsEzBXKZ7W5CvGJaebQ9UU9E4H292gFP2i2+Pmk=' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://servicodados.ibge.gov.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -228,10 +228,8 @@
 }
 </script>
 
-<!-- A base do site novo (DEC-234, o PR 2 do plano em docs/plano-site-novo.md), a partir da prancheta aprovada em
-     prototipo/site/ (DEC-231): os tokens, os componentes e o estilo do site (assets/site.css). O simulador
-     (catalogo.html, PR 3) e o formulário (PR 4) já estão no visual novo; os guias ganham o dele num PR seguinte do plano. -->
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" imagesrcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" imagesizes="(min-width: 1320px) 1112px, 90vw" fetchpriority="high">
+<!-- O estilo: os tokens, os componentes e o do site (assets/site.css), da prancheta aprovada (DEC-231). -->
+<link rel="preload" as="image" href="assets/fotos/topo-1600.webp" imagesrcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" imagesizes="(min-width: 1320px) 1112px, 90vw" fetchpriority="high">
 <link rel="preload" href="assets/fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fontes/fontes.css">
 <link rel="stylesheet" href="assets/design/tokens.css">
@@ -256,7 +254,7 @@
   </div>
 </header>
 
-<main id="conteudo" class="miolo site-corpo">
+<main id="conteudo" class="miolo site-corpo site-inicio">
 
 <!-- ===================== A PROMESSA: uma ação principal só, no alto ===================== -->
 <section class="site-bloco" id="top" aria-labelledby="titulo-inicio">
@@ -265,10 +263,10 @@
     <h1 class="display" id="titulo-inicio"><span class="sr">AVX · Automação Residencial Bespoke. </span>A casa que age.</h1>
     <hr class="regua">
     <p class="texto-2">Iluminação, clima, cortinas, multimídia e segurança num sistema só, desenhado para a planta e a rotina de cada casa.</p>
-    <div class="site-acoes"><a class="botao botao--principal" href="catalogo.html">Montar meu projeto</a><a class="link link--alvo" href="#contato">Pedir proposta direto</a></div>
+    <div class="site-acoes"><a class="botao botao--principal" href="catalogo.html">Montar meu projeto</a><a class="link link--alvo" href="#contato">Pedir proposta</a></div>
   </div>
   <figure class="site-imagem">
-    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop" srcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" sizes="(min-width: 1320px) 1112px, 90vw" alt="Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade" width="1600" height="900" fetchpriority="high">
+    <img src="assets/fotos/topo-1600.webp" srcset="assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w" sizes="(min-width: 1320px) 1112px, 90vw" alt="Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade" width="1600" height="900" fetchpriority="high">
     <figcaption>Imagem ilustrativa</figcaption>
   </figure>
 </section>
@@ -292,18 +290,16 @@
   <p class="eyebrow">A linha AVX</p>
   <h2 class="titulo" id="titulo-linha">Sete categorias, um sistema.</h2>
   <div class="site-categorias">
-    <article class="site-categoria"><p class="rotulo">Central de Controle</p><h3 class="site-categoria__titulo">Funciona com ou <em>sem internet.</em></h3><p class="lista__detalhe">AVX-Pro-Server</p><div class="avx3d" data-avx3d="avx-pro-server"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-pro-server.webp" width="560" height="560" alt="AVX-Pro-Server, a central de controle" loading="lazy" decoding="async"></div></div></article>
+    <article class="site-categoria site-categoria--larga"><p class="rotulo">Central de Controle</p><h3 class="site-categoria__titulo">Funciona com ou <em>sem internet.</em></h3><p class="lista__detalhe">AVX-Pro-Server</p><div class="avx3d" data-avx3d="avx-pro-server"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-pro-server.webp" width="560" height="560" alt="AVX-Pro-Server, a central de controle" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">Iluminação</p><h3 class="site-categoria__titulo">A luz que <em>segue o sol.</em></h3><p class="lista__detalhe">AVX-Touchpad · AVX-Dimmer</p><div class="avx3d avx3d--teclas" data-avx3d="avx-touchpad-4" data-avx3d-teclas><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-touchpad-4.webp" width="560" height="560" alt="AVX-Touchpad 4, o keypad de vidro de 4 teclas" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">Elétrica &amp; Acabamentos</p><h3 class="site-categoria__titulo">Tomadas em cristal <em>que medem energia.</em></h3><p class="lista__detalhe">AVX-Socket</p><div class="avx3d" data-avx3d="avx-socket-2"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-socket-2.webp" width="560" height="560" alt="AVX-Socket 2, a tomada dupla de vidro" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">Climatização</p><h3 class="site-categoria__titulo">O conforto que <em>antecipa.</em></h3><p class="lista__detalhe">AVX-H&amp;T</p><div class="avx3d" data-avx3d="avx-ht"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-ht.webp" width="560" height="560" alt="AVX-H&amp;T, o sensor de temperatura e umidade" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">Cortinas &amp; Persianas</p><h3 class="site-categoria__titulo">Sombra e luz, <em>no horário certo.</em></h3><p class="lista__detalhe">AVX-Curtain</p><div class="avx3d" data-avx3d="avx-curtain"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-curtain.webp" width="560" height="560" alt="AVX-Curtain, o motor de cortina" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">Multimídia</p><h3 class="site-categoria__titulo">Cinema e som <em>em cada ambiente.</em></h3><p class="lista__detalhe">AVX-IP</p><div class="avx3d" data-avx3d="avx-ip"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-ip.webp" width="560" height="560" alt="AVX-IP, o módulo de áudio IP" loading="lazy" decoding="async"></div></div></article>
     <article class="site-categoria"><p class="rotulo">AI Security</p><h3 class="site-categoria__titulo">Sente sua presença. <em>Ignora seus pets.</em></h3><p class="lista__detalhe">AVX-MMWave · AVX-Suporte Retrátil</p><div class="avx3d" data-avx3d="avx-mmwave"><div class="avx3d__palco"><img src="assets/3d/imagens/grande/avx-mmwave.webp" width="560" height="560" alt="AVX-MMWave, o sensor de presença por radar" loading="lazy" decoding="async"></div></div></article>
-    <article class="site-categoria"><p class="rotulo">Controle por Voz · Compatibilidade</p><h3 class="site-categoria__titulo">Uma frase liga <em>a casa inteira.</em></h3></article>
   </div>
-  <p class="texto-3">As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.</p>
   <figure class="site-imagem">
-    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop" alt="Ambiente de casa contemporânea, com marcenaria e iluminação" width="1600" height="900" loading="lazy">
+    <img src="assets/fotos/sala-1600.webp" srcset="assets/fotos/sala-640.webp 640w, assets/fotos/sala-960.webp 960w, assets/fotos/sala-1280.webp 1280w, assets/fotos/sala-1600.webp 1600w" sizes="(min-width: 1320px) 1112px, 90vw" alt="Ambiente de casa contemporânea, com marcenaria e iluminação" width="1600" height="900" loading="lazy">
     <figcaption>Imagem ilustrativa</figcaption>
   </figure>
 </section>
@@ -323,8 +319,9 @@
 </section>
 
 <!-- ===================== AS MARCAS COMPATÍVEIS ===================== -->
-<section class="site-bloco" aria-label="Integração nativa">
-  <p class="eyebrow">Integração nativa</p>
+<section class="site-bloco" id="compatibilidade" aria-labelledby="titulo-compatibilidade">
+  <p class="eyebrow">Compatibilidade</p>
+  <h2 class="titulo" id="titulo-compatibilidade">Uma frase liga <em>a casa inteira.</em></h2>
   <div class="marquee"><ul class="site-marcas" aria-label="Marcas compatíveis">
     <li>Lutron</li><li>Crestron</li><li>Savant</li><li>Control4</li><li>KNX</li><li>Josh.ai</li><li>Sonos</li><li>Bang &amp; Olufsen</li><li>Bowers &amp; Wilkins</li><li>McIntosh</li><li>Harman Kardon</li><li>Bose</li><li>JBL</li><li>Denon</li><li>Marantz</li><li>Apple HomeKit</li><li>Google Home</li><li>Alexa</li><li>Philips Hue</li><li>WEG</li><li>Somfy</li><li>Hunter Douglas</li><li>Intelbras</li><li>Yale</li><li>Ring</li><li>Arlo</li><li>Ubiquiti</li><li>Starlink</li><li>Samsung SmartThings</li><li>LG ThinQ</li>
   </ul></div>
@@ -350,14 +347,16 @@
 </section>
 
 <!-- ===================== COMO FUNCIONA ===================== -->
-<section class="site-bloco" id="como-funciona" aria-labelledby="titulo-como">
+<section class="site-bloco" id="como-funciona" data-faixa="clara" aria-labelledby="titulo-como">
   <p class="eyebrow">Como funciona</p>
   <h2 class="titulo" id="titulo-como">Do projeto à casa pronta.</h2>
   <ol class="site-passos">
     <li class="site-passo"><b>Monte o projeto</b><span>No simulador, ambiente por ambiente, e baixe o resumo, se quiser.</span></li>
-    <li class="site-passo"><b>Peça a proposta</b><span>O resumo vai junto no formulário. A AVX responde pelo e-mail.</span></li>
+    <li class="site-passo"><b>Peça a proposta</b><span>O resumo vai junto no formulário. A AVX responde pelo telefone ou pelo e-mail.</span></li>
     <li class="site-passo"><b>Visita ou planta</b><span>Na casa pronta, uma visita; na casa em obra, a partir da planta.</span></li>
     <li class="site-passo"><b>A proposta</b><span>Com o projeto da sua casa, para você aprovar.</span></li>
+    <li class="site-passo"><b>A instalação</b><span>Instalação sem obras, em média 7 dias úteis, feita por parceiros credenciados pela AVX.</span></li>
+    <li class="site-passo"><b>A garantia</b><span>5 anos de garantia com check-ups anuais inclusos.</span></li>
   </ol>
 </section>
 
@@ -435,10 +434,10 @@
 </section>
 
 <!-- ===================== A CHAMADA FINAL E O FORMULÁRIO (F da prancheta: os mesmos campos, o mesmo envio à Maria) ===================== -->
-<section class="site-bloco" id="contato" aria-labelledby="titulo-contato">
+<section class="site-bloco" id="contato" data-faixa="clara" aria-labelledby="titulo-contato">
   <p class="eyebrow">Sem compromisso</p>
-  <h2 class="titulo" id="titulo-contato">Inicie seu projeto.</h2>
-  <p class="texto-2">Conte sobre sua casa. Retornamos para agendar a consultoria.</p>
+  <h2 class="titulo" id="titulo-contato">Peça sua proposta.</h2>
+  <p class="texto-2">Conte sobre sua casa. A equipe da AVX responde para marcar a reunião.</p>
   <div class="site-acoes"><a class="link link--alvo" href="catalogo.html">Montar meu projeto</a></div>
   <div class="aviso form-aviso" id="form-aviso" role="status" aria-live="polite" hidden><span class="selo" id="form-aviso-selo"></span><p class="aviso__texto" id="form-aviso-texto"></p></div>
   <form id="contact-form" class="form" action="https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-08fe6e0c197c19e207d3c921f263ffaabac1510176dd2b92" method="POST" novalidate>
@@ -491,15 +490,15 @@
     </div>
     <div class="form__fim">
       <div class="estado form-estado" id="form-err" role="alert" hidden>
-        <p class="estado__titulo"><span class="selo selo--alerta" id="form-err-selo">Não enviada</span> <span id="form-err-titulo">Não foi possível enviar agora.</span></p>
+        <p class="estado__titulo"><span class="selo selo--alerta" id="form-err-selo">Não enviado</span> <span id="form-err-titulo">Não foi possível enviar agora.</span></p>
         <p class="estado__texto" id="form-err-texto">Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.</p>
       </div>
-      <button type="submit" id="form-submit" class="botao botao--principal">Enviar mensagem</button>
+      <button type="submit" id="form-submit" class="botao botao--principal">Enviar pedido</button>
       <p class="privacy">Seus dados são tratados conforme a LGPD e usados apenas para contato sobre seu projeto, como diz a <a href="privacidade.html#formulario">Política de Privacidade</a>.</p>
     </div>
   </form>
   <div class="estado form-estado" id="form-ok" role="status" aria-live="polite" tabindex="-1" hidden>
-    <p class="estado__titulo"><span class="selo selo--ok">Enviada</span> Mensagem enviada.</p>
+    <p class="estado__titulo"><span class="selo selo--ok">Enviado</span> Pedido enviado.</p>
     <p class="estado__texto" id="form-ok-texto">Entraremos em contato em breve.</p>
     <a class="link link--alvo" href="#top">Voltar ao início</a>
   </div>
@@ -512,7 +511,8 @@
   <div><a class="site-logo" href="#top" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a><p class="texto-2">A casa que age.</p><p class="texto-3">Automação Residencial Bespoke. Sediada em Florianópolis (SC) e presente na maioria das cidades do Sul do Brasil.</p></div>
   <div class="site-rodape__colunas">
     <div><p class="rotulo">Site</p><ul>
-        <li><a href="catalogo.html">Catálogo e simulador</a></li>
+        <li><a href="catalogo.html">Simulador</a></li>
+        <li><a href="#projetos">Projetos</a></li>
         <li><a href="#duvidas">Perguntas frequentes</a></li>
         <li data-guias><a href="guias/">Guias</a></li>
       </ul></div>
@@ -617,7 +617,7 @@ function avxOrigemAgora(){
   REGRAS.forEach(([id,ajudaId])=>document.getElementById(id).addEventListener('input',()=>{ if(document.getElementById(id).closest('.campo--erro')) limparCampo(id,ajudaId); }));
 
   function falhou(semInternet,mensagem){
-    errSelo.textContent=semInternet?'Sem internet':'Não enviada';
+    errSelo.textContent=semInternet?'Sem internet':'Não enviado';
     errTitulo.textContent=semInternet?'Sem internet.':'Não foi possível enviar agora.';
     errTexto.textContent=mensagem||(semInternet?'O que você escreveu continua aqui. Envie quando a conexão voltar.':'Tente novamente em instantes. O que você escreveu continua aqui. Se preferir, escreva para sac@avxautomacao.com.br.');
     err.hidden=false; btn.textContent='Tentar de novo';
@@ -640,7 +640,7 @@ function avxOrigemAgora(){
       const resp=await res.json().catch(()=>({}));
       if(res.ok && resp.ok){
         const email=String(dados.email||'').trim();
-        okTexto.textContent=email?`Entraremos em contato em breve, pelo e-mail ${email}.`:'Entraremos em contato em breve.';
+        okTexto.textContent=email?`Entraremos em contato em breve, pelo ${String(dados.phone||'').trim()?'telefone ou pelo ':''}e-mail ${email}.`:'Entraremos em contato em breve.';
         form.reset(); if(window.__avxResetCity) window.__avxResetCity(); contar();
         form.hidden=true; aviso.hidden=true; ok.hidden=false; ok.focus();
         if(window.gtag) gtag('event','form_success_contact');
@@ -651,7 +651,7 @@ function avxOrigemAgora(){
       falhou(navigator.onLine===false);
     }finally{
       btn.disabled=false; btn.removeAttribute('aria-busy');
-      if(err.hidden) btn.textContent='Enviar mensagem';
+      if(err.hidden) btn.textContent='Enviar pedido';
     }
   });
 })();

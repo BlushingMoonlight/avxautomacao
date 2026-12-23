@@ -2,13 +2,11 @@
 // do PR), mede o LCP e o CLS das páginas principais no Chrome e tira as capturas a 390, 820 e 1024 px de cada uma.
 // Recusa o PR que piorar a velocidade além da margem fixa. Roda na Action "SEO e velocidade" (o artefato leva as capturas).
 //   node scripts/seo_velocidade.mjs --antes=pasta-da-base --depois=. --saida=capturas
-// Nada sai para a internet, fora as fotos do banco de imagens que a página mostra (a foto do topo é o LCP do Início):
-// o resto dos pedidos para fora do site é cortado (o Analytics só carrega depois do aceite, de todo jeito).
+// Nada sai para a internet: todo pedido para fora do site é cortado (o Analytics só carrega depois do aceite, de todo jeito).
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 
 // As páginas principais: o Início, o simulador, a lista dos guias, um guia, a Política e os Termos.
 export const PAGINAS = ['index.html', 'catalogo.html', 'guias/', 'guias/automacao-sem-obra/', 'privacidade.html', 'termos.html'];
-const FORA_PERMITIDO = /^https:\/\/images\.unsplash\.com\//;
 export const LARGURAS = [390, 820, 1024];
 // A regra: recusa o que piorar além da margem (o LCP, 25% e mais 300 ms; o CLS, 0,02: o ruído da máquina da Action) e
 // passar do limite "bom" da web.dev (LCP 2,5 s, CLS 0,1), e o CLS que subir mais de 0,05 em qualquer caso.
@@ -34,7 +32,7 @@ function servir(raiz) {
 
 async function medir(nav, base, pagina, largura) {
   const ctx = await nav.newContext({ viewport: { width: largura, height: largura < 768 ? 844 : 900 } });
-  await ctx.route(u => !u.href.startsWith(base) && !FORA_PERMITIDO.test(u.href), r => r.abort());
+  await ctx.route(u => !u.href.startsWith(base), r => r.abort());
   const page = await ctx.newPage();
   await page.addInitScript(() => {
     window.__lcp = 0; window.__cls = 0;

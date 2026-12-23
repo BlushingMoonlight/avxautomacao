@@ -11,7 +11,7 @@ prancheta aprovada (DEC-231) e do acabamento (DEC-238).
   sentir como é viver numa casa AVX, antes de pedir o projeto.
 - **O arquiteto e a incorporadora:** ver a linha e o acabamento dos aparelhos e como a casa se comporta, para indicar.
 
-O Início continua uma página de venda com **uma chamada principal** ("Iniciar Projeto", que leva ao formulário), antes
+O Início continua uma página de venda com **uma chamada principal** ("Montar meu projeto", que leva ao simulador), com o "Pedir proposta" ao lado, que leva direto ao formulário, antes
 da primeira rolagem. Nada aqui cria um segundo caminho de pedido: a conversa com a Maria é opcional e manda o contato
 para o mesmo lugar do formulário.
 
@@ -22,9 +22,9 @@ flowchart TD
   A["1. A promessa<br/>(o que a AVX é, em uma frase, e a chamada)"] --> B["2. O objeto 3D que se forma<br/>(acompanha a rolagem)"]
   B --> C["3. As sete categorias<br/>(nome, uma linha e o aparelho em 3D)"]
   C --> D["4. A casa viva<br/>(o app AVX numa unidade tipo do Millennium Palace)"]
-  D --> E["5. As marcas compatíveis"]
+  D --> E["5. A voz e as marcas compatíveis"]
   E --> F["6. Residências entregues"]
-  F --> G["7. Do projeto à casa pronta"]
+  F --> G["7. Do projeto à casa pronta<br/>(do simulador à garantia, em 6 passos)"]
   G --> H["8. Perguntas frequentes"]
   H --> I["9. A chamada final e o formulário"]
 ```
@@ -37,6 +37,12 @@ O que sai ou encolhe, a pedido do Jean (texto demais seguido):
   simulador, que já tem cada aparelho).
 
 Os claims que ficarem seguem a redação fechada do `CLAUDE.md`; nenhum texto novo promete resultado.
+
+## Onde uma parte termina e a outra começa (DEC-259)
+
+A pessoa percebe a mudança de assunto sem ler: as partes 4, 7 e 9 (a casa viva, do projeto à casa pronta e a chamada
+final) têm o fundo diferente das outras, nunca duas seguidas. A 1, a 2 e a 3, que mostram os aparelhos, ficam sempre no
+fundo escuro.
 
 ## 2. O objeto 3D que se forma
 
@@ -69,8 +75,7 @@ Cada categoria mostra o nome, uma linha e um aparelho que representa a categoria
 - No teclado: o aparelho recebe o foco e gira pelas setas; quem não vê ouve o nome do aparelho e a linha.
 - O AVX-Suporte Retrátil aparece pelo nome na linha de AI Security: a categoria tem um aparelho em 3D (o AVX-MMWave), e o 3D dele
   fica no simulador (DEC-240).
-- Sai daqui para o simulador só quem quiser, pelo link que já existe ("Montar meu projeto"); a chamada principal
-  continua a do formulário.
+- O controle por voz não é uma categoria: abre a parte das marcas compatíveis, com o aviso delas.
 
 ## 4. A casa viva: o app AVX no Millennium Palace
 
@@ -124,7 +129,7 @@ flowchart TD
 
 ## Os toques, do Início ao pedido
 
-Continuam **5** do Início até o pedido enviado pelo formulário (DEC-238): nada do 3D nem da casa viva entra no caminho.
+Continuam **5** do Início até o pedido enviado pelo formulário, pelo "Pedir proposta" (DEC-238): nada do 3D nem da casa viva entra no caminho.
 Pela conversa com a Maria, o pedido é o contato deixado no chat (o caminho em [`simulador.md`](simulador.md)).
 
 ## Decidido em 17/12/2026
