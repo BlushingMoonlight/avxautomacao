@@ -564,7 +564,7 @@
      }
     ],
     "titulos": [
-     "h1: Configure seu projeto.",
+     "h1: Monte seu projeto.",
      "h2: Central de Controle",
      "h3: AVX-Pro-Server",
      "h2: Iluminação",
@@ -661,7 +661,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 294.5
+   "pesoKB": 306.6
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -800,7 +800,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.8
+   "pesoKB": 92.7
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -939,7 +939,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.8
+   "pesoKB": 92.7
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -1078,7 +1078,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 85.9
+   "pesoKB": 91.8
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -1218,7 +1218,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 85.4
+   "pesoKB": 91.3
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1358,7 +1358,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.7
+   "pesoKB": 92.6
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1497,7 +1497,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 85.9
+   "pesoKB": 91.8
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1637,7 +1637,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.4
+   "pesoKB": 92.3
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1777,7 +1777,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 87.7
+   "pesoKB": 93.5
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1917,7 +1917,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86.5
+   "pesoKB": 92.3
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -2057,7 +2057,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 85.5
+   "pesoKB": 91.4
   },
   "guias/index.html": {
    "seo": {
@@ -2128,7 +2128,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 79.3
+   "pesoKB": 85.1
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2270,7 +2270,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 88.7
+   "pesoKB": 94.6
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2409,7 +2409,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 86
+   "pesoKB": 91.9
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2548,7 +2548,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 84.8
+   "pesoKB": 90.6
   },
   "index.html": {
    "seo": {
@@ -2804,12 +2804,12 @@
      "h3: Sombra e luz, no horário certo.",
      "h3: Cinema e som em cada ambiente.",
      "h3: Sente sua presença. Ignora seus pets.",
-     "h3: Uma frase liga a casa inteira.",
-     "h2: O app AVX, numa unidade tipo do Millennium Palace.",
+     "h2: Controle esta casa pelo app AVX.",
+     "h2: Uma frase liga a casa inteira.",
      "h2: Residências entregues.",
      "h2: Do projeto à casa pronta.",
      "h2: Perguntas frequentes.",
-     "h2: Inicie seu projeto.",
+     "h2: Peça sua proposta.",
      "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
@@ -2829,7 +2829,7 @@
      "carrega ao abrir só com o aceite guardado"
     ],
     "imagens": [
-     "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1600&auto=format&fit=crop versoes=\"assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w\" 1600x900 alt=\"Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade\"",
+     "assets/fotos/topo-1600.webp versoes=\"assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w\" 1600x900 alt=\"Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade\"",
      "assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"\"",
      "assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, a central de controle\"",
      "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad 4, o keypad de vidro de 4 teclas\"",
@@ -2838,10 +2838,11 @@
      "assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"AVX-Curtain, o motor de cortina\"",
      "assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"AVX-IP, o módulo de áudio IP\"",
      "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"AVX-MMWave, o sensor de presença por radar\"",
-     "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\""
+     "assets/fotos/sala-1600.webp versoes=\"assets/fotos/sala-640.webp 640w, assets/fotos/sala-960.webp 960w, assets/fotos/sala-1280.webp 1280w, assets/fotos/sala-1600.webp 1600w\" 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\"",
+     "assets/app/imagens/dia.webp 960x720 alt=\"Apartamento da demonstração visto de cima, em 3D: sala, cozinha, quarto, suíte, banheiro e varanda\""
     ]
    },
-   "pesoKB": 387
+   "pesoKB": 508.1
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2868,11 +2869,11 @@
     "imagens": [
      "../../assets/material/arquiteto-capa.jpg 1080x1080 alt=\"Casa contemporânea ao anoitecer, com as luzes de dentro acesas\"",
      "../../assets/material/arquiteto-sala.jpg 1080x1080 alt=\"Sala de estar com lareira, sofá curvo e luz baixa\"",
-     "../../assets/material/arquiteto-touchpad.jpg 1080x1080 alt=\"Teclas de toque na parede, ao lado da porta\"",
+     "../../assets/material/arquiteto-ambiente.jpg 1080x1080 alt=\"Sala com a parede de madeira, a marcenaria e os pontos de luz no forro\"",
      "../../assets/material/arquiteto-casa.jpg 1080x1080 alt=\"Casa contemporânea ao entardecer, com jardim na frente\""
     ]
    },
-   "pesoKB": 426.5
+   "pesoKB": 532.9
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2903,7 +2904,7 @@
      "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
     ]
    },
-   "pesoKB": 674.7
+   "pesoKB": 675.6
   },
   "material/ficha/index.html": {
    "seo": {
@@ -2926,12 +2927,12 @@
      "../../assets/material/ficha-capa.jpg 1080x1080 alt=\"Forro com spots embutidos de luz quente\""
     ]
    },
-   "pesoKB": 114.5
+   "pesoKB": 115.5
   },
   "privacidade.html": {
    "seo": {
     "titulo": "Política de Privacidade | AVX",
-    "descricao": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+    "descricao": "Como a AVX trata os dados de quem visita o site, usa o simulador e escreve pelo formulário de contato.",
     "canonical": "https://avxautomacao.com.br/privacidade.html",
     "robots": "index, follow",
     "og": {
@@ -2940,12 +2941,12 @@
      "og:site_name": "AVX",
      "og:url": "https://avxautomacao.com.br/privacidade.html",
      "og:title": "Política de Privacidade | AVX",
-     "og:description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+     "og:description": "Como a AVX trata os dados de quem visita o site, usa o simulador e escreve pelo formulário de contato.",
      "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
      "og:image:alt": "AVX — Automação Residencial Bespoke",
      "twitter:card": "summary_large_image",
      "twitter:title": "Política de Privacidade | AVX",
-     "twitter:description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+     "twitter:description": "Como a AVX trata os dados de quem visita o site, usa o simulador e escreve pelo formulário de contato.",
      "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
      "twitter:image:alt": "AVX — Automação Residencial Bespoke"
     },
@@ -2958,7 +2959,7 @@
         "@id": "https://avxautomacao.com.br/privacidade.html#pagina",
         "url": "https://avxautomacao.com.br/privacidade.html",
         "name": "Política de Privacidade",
-        "description": "Como a AVX trata os dados de quem visita o site, usa o catálogo e escreve pelo formulário de contato.",
+        "description": "Como a AVX trata os dados de quem visita o site, usa o simulador e escreve pelo formulário de contato.",
         "inLanguage": "pt-BR",
         "isPartOf": {
          "@id": "https://avxautomacao.com.br/#site"
@@ -2996,8 +2997,8 @@
      "h3: A assistente virtual",
      "h3: A prospecção de empresas",
      "h3: A conversa com a assistente virtual no site",
-     "h3: Os contatos guardados antes da versão 2026-12-v9",
-     "h2: 4. Catálogo de projeto",
+     "h3: Os registros de um projeto contratado",
+     "h2: 4. Simulador de projeto",
      "h2: 5. Com quem compartilhamos",
      "h2: 6. Transferência internacional de dados",
      "h2: 7. Por quanto tempo guardamos",
@@ -3015,12 +3016,12 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 164.3
+   "pesoKB": 176.4
   },
   "termos.html": {
    "seo": {
     "titulo": "Termos de Uso | AVX",
-    "descricao": "Regras de uso do site da AVX e do catálogo de projeto.",
+    "descricao": "Regras de uso do site da AVX e do simulador de projeto.",
     "canonical": "https://avxautomacao.com.br/termos.html",
     "robots": "index, follow",
     "og": {
@@ -3029,12 +3030,12 @@
      "og:site_name": "AVX",
      "og:url": "https://avxautomacao.com.br/termos.html",
      "og:title": "Termos de Uso | AVX",
-     "og:description": "Regras de uso do site da AVX e do catálogo de projeto.",
+     "og:description": "Regras de uso do site da AVX e do simulador de projeto.",
      "og:image": "https://avxautomacao.com.br/assets/og-avx.png",
      "og:image:alt": "AVX — Automação Residencial Bespoke",
      "twitter:card": "summary_large_image",
      "twitter:title": "Termos de Uso | AVX",
-     "twitter:description": "Regras de uso do site da AVX e do catálogo de projeto.",
+     "twitter:description": "Regras de uso do site da AVX e do simulador de projeto.",
      "twitter:image": "https://avxautomacao.com.br/assets/og-avx.png",
      "twitter:image:alt": "AVX — Automação Residencial Bespoke"
     },
@@ -3047,7 +3048,7 @@
         "@id": "https://avxautomacao.com.br/termos.html#pagina",
         "url": "https://avxautomacao.com.br/termos.html",
         "name": "Termos de Uso",
-        "description": "Regras de uso do site da AVX e do catálogo de projeto.",
+        "description": "Regras de uso do site da AVX e do simulador de projeto.",
         "inLanguage": "pt-BR",
         "isPartOf": {
          "@id": "https://avxautomacao.com.br/#site"
@@ -3081,7 +3082,7 @@
      "h2: Sumário",
      "h2: 1. Quem somos e aceitação",
      "h2: 2. O que é o site",
-     "h2: 3. Catálogo de projeto",
+     "h2: 3. Simulador de projeto",
      "h2: 4. Imagens e portfólio",
      "h2: 5. Marcas de terceiros",
      "h2: 6. Formulário de contato",
@@ -3100,7 +3101,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 134.4
+   "pesoKB": 145.1
   }
  }
 }

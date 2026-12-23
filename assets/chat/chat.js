@@ -21,7 +21,7 @@
   // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
   const ENDERECO = '';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v13';
+  const POLITICA = '2026-12-v15';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
@@ -142,7 +142,7 @@
   function desligar() {
     estado.desligado = true; salvar();
     atalho.remove(); painel.remove();
-    document.querySelectorAll('[data-chat-entrada]').forEach(e => { e.textContent = ''; e.hidden = true; });
+    document.querySelectorAll('[data-chat-entrada], [data-chat-barra]').forEach(e => { e.textContent = ''; e.hidden = true; });
   }
 
   async function pedir(corpo, espera) {
@@ -213,8 +213,12 @@
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
     // Nem um campo de formulário: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
     const a = atalho.getBoundingClientRect();
-    const cobre = a.height > 0 && [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
-      const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; });
+    // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-258); ali,
+    // a conversa abre pela barra do fim
+    const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
+    const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
+    const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
+      const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
     atalho.classList.toggle('chat-atalho--fora', cobre);
   }
   let quadro = 0;
@@ -229,6 +233,10 @@
     // No simulador: a entrada dentro da montagem, a mesma conversa
     document.querySelectorAll('[data-chat-entrada]').forEach(lugar => {
       const b = el('button', 'botao', 'Montar com a Maria'); b.type = 'button'; b.addEventListener('click', abrir);
+      lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
+    });
+    document.querySelectorAll('[data-chat-barra]').forEach(lugar => {
+      const b = el('button', 'link link--alvo chat-na-barra', 'Falar com a Maria'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
     });
   }

@@ -3,7 +3,7 @@
 //   - assets/3d/imagens/<aparelho>.webp: a miniatura do simulador (144 px, para 72 px na tela);
 //   - assets/3d/imagens/grande/<aparelho>.webp: o aparelho de cada categoria do Início (560 px).
 // As imagens ficam no repositório. Mudou um modelo, rode de novo e mande as imagens no mesmo PR:
-//   node scripts/3d_imagens.mjs        (precisa do Playwright: npm install --no-save playwright; usa o Chromium)
+//   node scripts/3d_imagens.mjs [--so=avx-pro-server]   (sem o --so, todas; precisa do Playwright: npm install --no-save playwright; usa o Chromium)
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let chromium;
@@ -44,12 +44,13 @@ page.on('pageerror', e => console.log('erro:', e.message));
 await page.goto(`http://127.0.0.1:${servidor.address().port}/__gerar.html`);
 await page.waitForFunction(() => window.pronto === true, null, { timeout: 30000 });
 const salvar = (arq, url) => { fs.mkdirSync(path.dirname(arq), { recursive: true }); fs.writeFileSync(arq, Buffer.from(url.split(',')[1], 'base64')); };
+const so = (process.argv.find((a) => a.startsWith('--so=')) || '').slice(5);
 let total = 0;
-for (const id of await page.evaluate(() => window.lista)) {
+for (const id of (await page.evaluate(() => window.lista)).filter((i) => !so || i === so)) {
   const url = await page.evaluate(([i, px]) => window.gerar(i, px), [id, 144]);
   if (!url.startsWith('data:image/webp')) throw new Error('o navegador não gerou WebP');
   salvar(path.join(raiz, 'assets/3d/imagens', id + '.webp'), url); total++;
 }
-for (const id of CATEGORIAS) { salvar(path.join(raiz, 'assets/3d/imagens/grande', id + '.webp'), await page.evaluate(([i, px]) => window.gerar(i, px), [id, 560])); total++; }
+for (const id of CATEGORIAS.filter((i) => !so || i === so)) { salvar(path.join(raiz, 'assets/3d/imagens/grande', id + '.webp'), await page.evaluate(([i, px]) => window.gerar(i, px), [id, 560])); total++; }
 console.log(`${total} imagens gravadas em assets/3d/imagens/.`);
 await browser.close(); servidor.close();

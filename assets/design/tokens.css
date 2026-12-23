@@ -27,6 +27,19 @@
   --estado-ok: #9FE0B4;
   --estado-neutro: #B6B2AA;
 
+  /* O app da demonstração (assets/app/, DEC-257): o cartão claro e a cor de cada tipo de aparelho ligado. São de
+     interface, não de marca: as mesmas das categorias do simulador, sempre com o ícone e a letra em --ink. */
+  --app-cartao: #FFFFFF;
+  --app-luz: #C0A87A;
+  --app-cortina: #9A8FAE;
+  --app-clima: #7FA6B8;
+  --app-tv: #76AFA5;
+  --app-porta: #8FA987;
+  --app-musica: #B88A9E;
+  --app-raio: 14px;
+  --app-raio-faixa: 10px;
+  --app-raio-celular: 46px;
+
   /* O modo escuro (o da marca), que vale quando nada diz outra coisa */
   --fundo: var(--ink);
   --superficie: var(--panel);
@@ -83,7 +96,6 @@
   --alvo-confortavel: 52px;
 
   /* Raio, linha e sombra: a marca é reta e sem sombra; o raio só arredonda o que se toca */
-  --raio-0: 0;
   --raio-1: 2px;
   --raio-2: 6px;
   --raio-total: 999px;
@@ -104,7 +116,6 @@
   --shell: clamp(1.25rem, 5vw, 6.5rem);
   --borda-segura-topo: env(safe-area-inset-top, 0px);
   --borda-segura-baixo: env(safe-area-inset-bottom, 0px);
-  --borda-segura-esquerda: env(safe-area-inset-left, 0px);
   --borda-segura-direita: env(safe-area-inset-right, 0px);
 
   /* O material de vendas (DEC-177): páginas de celular em pé, 1080 × 1920 px no PDF. Os tamanhos andam com a
@@ -130,6 +141,22 @@
 }
 
 /* Menos movimento: saem as animações, não o conteúdo */
+/* A faixa clara (DEC-259): o papel da marca, só numa seção marcada com data-faixa="clara", entre seções escuras, para se
+   ver onde uma parte termina e a outra começa. Não é um modo do site: a página continua escura, e aparelho branco nunca
+   entra numa faixa clara. Os mesmos nomes do escuro, com o contraste conferido pelo scripts/verificar_design.mjs. */
+[data-faixa="clara"] {
+  --fundo: var(--paper);
+  --superficie: #FFFFFF;
+  --superficie-2: #FFFFFF;
+  --texto: var(--ink);
+  --texto-2: rgba(11, 11, 12, .78);
+  --texto-3: rgba(11, 11, 12, .7);
+  --linha: rgba(11, 11, 12, .18);
+  --linha-suave: rgba(11, 11, 12, .1);
+  --borda-controle: rgba(11, 11, 12, .55);
+  --foco: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --tempo-curto: 0ms;

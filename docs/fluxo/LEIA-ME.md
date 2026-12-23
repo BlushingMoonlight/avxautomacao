@@ -25,13 +25,15 @@ fim de cada documento, nunca para o texto como se estivesse decidido.
 Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/2026, com todas as sugestões aceitas:
 
 - [`inicio.md`](inicio.md): o Início com menos texto, o objeto 3D que se forma na rolagem, um aparelho em 3D por
-  categoria e a casa viva (o app AVX numa unidade tipo do Millennium Palace, com o mordomo);
+  categoria e a casa viva (um apartamento inventado em 3D, comandado pelo app AVX num celular, com o mordomo; DEC-257);
 - [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
+
+O fluxo do que a AVX diz de si para fora, sem servidor (DEC-256), é o [`api.md`](api.md).
 
 Fora deles, o caminho de quem vai morar na casa e do arquiteto (o Início, o simulador e o formulário, que vai
 direto à Maria) é o da prancheta aprovada em `prototipo/site/` (DEC-231). A área do instalador e a página do AVX-Suporte Retrátil
-saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. A ordem do código está no
-[plano do site novo](../plano-site-novo.md). Uma página que a prancheta não tem passa por um fluxo aqui antes da
+saíram com a DEC-234: o produto entra só na categoria AI Security, como mais um da linha. O código já saiu inteiro (o resumo em
+[plano-site-novo.md](../plano-site-novo.md)). Uma página que a prancheta não tem passa por um fluxo aqui antes da
 prancheta e do código.
 
 ## O acabamento visual (DEC-238)
@@ -47,7 +49,7 @@ Google, o Analytics e o Ads leem em cada página (o Analytics continua só depoi
 mudar sem querer; a Política e os Termos mudam só de acabamento, sem mudar o texto. A 1 deixa o caminho igual e
 ajusta como ele se lê:
 
-- na seção do formulário, o "Montar meu projeto" é um link, com o mesmo texto e no mesmo lugar, e o "Enviar mensagem"
+- na seção do formulário, o "Montar meu projeto" é um link, com o mesmo texto e no mesmo lugar, e o "Enviar pedido"
   é a única ação principal dela;
 - o formulário é uma coluna, na ordem: nome, e-mail, telefone (opcional), tipo de projeto, estado e cidade (opcionais,
   lado a lado), mensagem; continuam 7 campos, 3 obrigatórios;
@@ -56,9 +58,9 @@ ajusta como ele se lê:
 
 A 2 fecha o acabamento, com os mesmos toques:
 
-- no guia, a chamada ("Iniciar Projeto") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
+- no guia, a chamada ("Pedir proposta") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
   abre, e o caminho é só "‹ Guias", que volta à lista;
-- no simulador, o "Excluir ambiente" fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
+- no simulador, o "Excluir" do ambiente atual fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
   confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;
 - vindo do link de um PDF, o formulário já chega com o tipo do pedido escolhido ("Parceria
   Arquiteto / Designer" pelo dos arquitetos); a pessoa pode trocar, e o resumo do simulador passa por cima;

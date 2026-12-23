@@ -34,7 +34,8 @@ const PAGINAS = ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
 let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); }; const ok = m => console.log('✓ ' + m);
 const grupo = async (nome, f) => { const antes = falhas; await f(); if (falhas === antes) ok(nome); };
 
-const browser = await pw.chromium.launch();
+// O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
+const browser = await pw.chromium.launch({ channel: 'chromium' });
 // Uma aba com o servidor falso: responder(corpo, n) devolve { status, corpo }, 'sem-rede', ou nada para a "ligado" do estado
 async function aba(endereco, responder, largura = 1024) {
   const ctx = await browser.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
@@ -60,7 +61,7 @@ async function aba(endereco, responder, largura = 1024) {
 }
 const nada = async (t, nome) => {
   if (await t.page.locator('.chat-atalho, .chat-painel, link[href*="chat.css"]').count()) falha(`${nome}: a conversa apareceu`);
-  if (await t.page.locator('[data-chat-entrada]:visible').count()) falha(`${nome}: a entrada do simulador apareceu`);
+  if (await t.page.locator('[data-chat-entrada]:visible, [data-chat-barra]:visible').count()) falha(`${nome}: a entrada do simulador apareceu`);
   if (t.erros.length) falha(`${nome}: erro na página: ${t.erros.join(' | ')}`);
 };
 const estado = codigo => c => c.modo === 'estado' ? { status: 200, corpo: { codigo } } : null;
@@ -153,6 +154,28 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
     await t.page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.page.waitForTimeout(100);
     if (p === 'index.html' && !(await t.atalho.isVisible())) falha(`${l}, ${p}: o atalho não voltou`);
   }
+  if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
+  await t.ctx.close();
+});
+
+// Nem de um botão de somar ou tirar do simulador (DEC-258); ali, a conversa abre pela barra do fim
+for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do simulador, ${l} px`, async () => {
+  const t = await aba(FALSO, null, l); await t.ir('catalogo.html'); await t.atalho.waitFor({ state: 'attached' });
+  await t.page.fill('#new-room-input', 'Sala'); await t.page.click('#create-room-btn');
+  const cobriu = await t.page.evaluate(async () => {
+    const a = document.querySelector('.chat-atalho'), bs = [...document.querySelectorAll('[data-acao]')]; let n = 0;
+    for (let y = 0; y < document.documentElement.scrollHeight - innerHeight; y += 97) {
+      scrollTo({ top: y, behavior: 'instant' }); await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      const b = a.getBoundingClientRect(); if (getComputedStyle(a).visibility === 'hidden') continue;
+      if (bs.some(x => { const c = x.getBoundingClientRect(); return c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) n++;
+    }
+    return n; });
+  if (cobriu) falha(`${l}: o atalho cobriu um botão do simulador em ${cobriu} posições`);
+  await t.page.locator('#categoria-4').evaluate(x => x.scrollIntoView({ behavior: 'instant' }));
+  const b = t.page.locator('[data-chat-barra] button'); if (!(await b.isVisible()) || (await b.boundingBox()).height < 44) falha(`${l}: sem a conversa na barra do fim`);
+  if (!(await t.estreito())) falha(`${l}: a barra faz a página rolar para o lado`);
+  await t.foto('simulador-lista'); await b.click(); if (!(await t.page.locator('.chat-painel').isVisible())) falha(`${l}: a barra não abriu a conversa`);
+  await t.page.keyboard.press('Escape'); if (!(await t.page.evaluate(() => !!document.activeElement.closest('[data-chat-barra]')))) falha(`${l}: o foco não voltou para a barra`);
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
 });

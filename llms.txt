@@ -5,7 +5,7 @@
 ## Site
 
 - [Página inicial](https://avxautomacao.com.br/): o que é a AVX, a linha de produtos, o portfólio, como funciona e as perguntas frequentes.
-- [Catálogo e simulador](https://avxautomacao.com.br/catalogo.html): defina os ambientes, escolha os dispositivos de automação e gere um resumo do seu projeto em PDF ou envie para a equipe da AVX.
+- [Simulador](https://avxautomacao.com.br/catalogo.html): defina os ambientes, escolha os aparelhos e gere um resumo do seu projeto em PDF ou envie para a equipe da AVX.
 - [Guias](https://avxautomacao.com.br/guias/): textos para entender a automação residencial antes de começar o projeto.
 
 ## A linha AVX
@@ -18,7 +18,7 @@ Sete categorias, um sistema (a lista completa está na página inicial):
 - [Climatização](https://avxautomacao.com.br/#linha): sensores de temperatura e umidade que ajustam o ambiente.
 - [Cortinas & Persianas](https://avxautomacao.com.br/#linha): motorização silenciosa.
 - [Multimídia](https://avxautomacao.com.br/#linha): cinema e som em cada ambiente.
-- [AI Security](https://avxautomacao.com.br/#linha): radar de alta precisão, sem câmeras, sem invasão.
+- [AI Security](https://avxautomacao.com.br/#linha): radar de presença que ignora os pets, sensores e o suporte retrátil para câmera.
 
 ## Portfólio
 

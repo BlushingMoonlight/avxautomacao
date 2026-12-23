@@ -75,7 +75,8 @@ for (const f of htmls) {
   // Nenhum script de fora carregado de saída (ícones dentro da página; o jsPDF só no "Baixar PDF")
   for (const m of s.matchAll(/<script[^>]*\bsrc="(https?:[^"]+)"/g)) erro(`${f}: script de fora carregado de saída (${m[1]})`);
   // Fotos do banco de imagens com a legenda "Imagem ilustrativa"
-  if (/images\.unsplash\.com/.test(s)) { const fotos = (s.match(/class="slide-bg/g) || []).length, legendas = (s.match(/>Imagem ilustrativa</g) || []).length; if (legendas < fotos) erro(`${f}: ${fotos} fotos do banco de imagens e só ${legendas} legendas "Imagem ilustrativa"`); }
+  if (/images\.unsplash\.com/.test(s)) erro(`${f}: foto do banco de imagens carregada de fora; ela mora em assets/fotos/ (DEC-259)`);
+  { const fotos = (s.match(/<figure class="(?:site-imagem|foto)\b/g) || []).length, legendas = (s.match(/>Imagem ilustrativa</g) || []).length; if (legendas < fotos) erro(`${f}: ${fotos} fotos do banco de imagens e só ${legendas} legendas "Imagem ilustrativa"`); }
   // Portfólio sem nome de construtora (decisão do Jean)
   if (/Construtora/.test(texto)) erro(`${f}: cita construtora (o portfólio não leva o nome das construtoras)`);
   // "Certificações" leva à lista, não a "#"
@@ -115,6 +116,13 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
   const s = fs.readFileSync(f, 'utf8');
   if (!/<details class="site-menu-m">\s*<summary class="botao site-abrir">/.test(s) || /id="menu-abrir"/.test(s)) erro(`${f}: o menu do celular é o details "site-menu-m" do site novo, o mesmo em todas as páginas`);
   for (const e of ['sac', 'privacidade']) if (!s.includes(`<a href="mailto:${e}@avxautomacao.com.br">${e}@avxautomacao.com.br</a>`)) erro(`${f}: o ${e}@ do rodapé é um link mailto`);
+}
+// O rodapé com os mesmos textos e os mesmos destinos em todas as páginas (DEC-259); os guias podem não ter o "Cookies".
+{
+  const rodape = f => { const m = fs.readFileSync(f, 'utf8').match(/<footer class="miolo site-rodape">([\s\S]*?)<\/footer>/); if (!m) return null;
+    return [...m[1].replace(/<!--[\s\S]*?-->/g, '').matchAll(/href="([^"]*)"|>([^<>]+)</g)].map(x => x[1] !== undefined ? x[1].replace(/^\/?(index\.html)?/, '').replace(/^#top$/, '') : x[2].trim()).filter(Boolean).join(' | '); };
+  const base = rodape('index.html');
+  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
 }
 // Estilos próprios em assets/ (fora a fonte) seguem a paleta e a escala
 for (const c of todos.filter(f => f.endsWith('.css') && !f.includes('fontes'))) {
