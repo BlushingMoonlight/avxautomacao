@@ -10,13 +10,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: A-integracao, ref: integracao-site-pronto, cmd: 'true' }
-          - { n: B-faixas-115, ref: site-faixas-e-politica, cmd: 'true' }
-          - { n: C-casa-112, ref: feat/casa-viva-gemeo-3d, cmd: 'true' }
-          - { n: D-simulador-113, ref: simulador-celular-e-pedido, cmd: 'true' }
-          - { n: E-main, ref: main, cmd: 'true' }
-          - { n: F-sem-pretty, ref: integracao-site-pronto, cmd: "sed -i 's/text-wrap: pretty/text-wrap: wrap/' assets/site.css" }
-          - { n: G-sem-border-image, ref: integracao-site-pronto, cmd: "sed -i 's/^  border-image: conic.*$//' assets/site.css" }
+          - { n: c0-b424fcd, ref: b424fcd9f9363c6e1af4bb3520e9ca95153354b8, cmd: 'true' }
+          - { n: c1-66a98e2, ref: 66a98e2d3f291276268c204133bf696507ca1cda, cmd: 'true' }
+          - { n: c2-15372e4, ref: 15372e46f2ce6dfdc3deb46539901b9c0976a390, cmd: 'true' }
+          - { n: c3-970c1dc, ref: 970c1dc0af1769d8f7544a4d3b85df2acd813554, cmd: 'true' }
+          - { n: c4-97f635f, ref: 97f635f5b54acce032bc1c2ea2a0390f7367e771, cmd: 'true' }
+          - { n: c5-8db86fd, ref: 8db86fd7c1b43a2c7f5b51aa944bb5b31518ecf6, cmd: 'true' }
+          - { n: c6-c203bc1, ref: c203bc100783d8f638da030ca8d4a3c4f6f404e6, cmd: 'true' }
+          - { n: c7-2023e86, ref: 2023e8659fd7a42f01991a790416fab8e471449b, cmd: 'true' }
+          - { n: X-sem-faixa-casa, ref: integracao-site-pronto, cmd: "sed -i 's/id=.casa-viva. data-faixa=.clara./id=\"casa-viva\"/' index.html" }
+          - { n: Y-sem-sem-foto, ref: integracao-site-pronto, cmd: "sed -i 's/, .site-categorias + .site-imagem//' assets/site.css" }
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false, ref: '${{ matrix.ref }}' }
@@ -24,4 +27,4 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: ${{ matrix.cmd }}
-      - run: for i in 1 2 3; do echo "volta $i"; node scripts/chat_telas.mjs --saida=t 2>&1 | grep -E "Unable|✗|Tudo certo|falha" || echo "sem linha"; done
+      - run: for i in 1 2; do echo "volta $i"; node scripts/chat_telas.mjs --saida=t 2>&1 | grep -E "Unable|✗|Tudo certo|falha" || echo "sem linha"; done
