@@ -661,7 +661,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 307.2
+   "pesoKB": 306.7
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -800,7 +800,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.4
+   "pesoKB": 91.8
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -939,7 +939,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.9
+   "pesoKB": 92.4
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -1078,7 +1078,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.1
+   "pesoKB": 91.6
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -1218,7 +1218,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91
+   "pesoKB": 90.5
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1358,7 +1358,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.4
+   "pesoKB": 91.9
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1497,7 +1497,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.9
+   "pesoKB": 91.4
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1637,7 +1637,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92
+   "pesoKB": 91.5
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1777,7 +1777,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.2
+   "pesoKB": 92.6
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1917,7 +1917,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.1
+   "pesoKB": 91.6
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -2057,7 +2057,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.1
+   "pesoKB": 90.6
   },
   "guias/index.html": {
    "seo": {
@@ -2128,7 +2128,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 84.8
+   "pesoKB": 84.3
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2270,7 +2270,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 94.3
+   "pesoKB": 93.8
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2409,7 +2409,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.1
+   "pesoKB": 91.6
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2548,7 +2548,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 90.6
+   "pesoKB": 90.1
   },
   "index.html": {
    "seo": {
@@ -2689,7 +2689,7 @@
           "name": "Qual é a garantia?",
           "acceptedAnswer": {
            "@type": "Answer",
-           "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito nos Termos."
+           "text": "São 5 anos de garantia com check-ups anuais inclusos. Cobre os aparelhos, a mão de obra da instalação e as atualizações testadas; o que fica fora vai escrito na proposta e no contrato."
           }
          },
          {
@@ -2842,92 +2842,221 @@
      "assets/app/imagens/dia.webp 960x720 alt=\"Apartamento da demonstração visto de cima, em 3D: sala, cozinha, quarto, suíte, banheiro e varanda\""
     ]
    },
-   "pesoKB": 508.9
+   "pesoKB": 508.4
   },
   "material/arquiteto/index.html": {
    "seo": {
     "titulo": "AVX para arquitetos",
-    "descricao": "A automação residencial Bespoke da AVX, para arquitetos e designers de interiores.",
+    "descricao": "O que a automação residencial da AVX pede de cada projeto, em que fase entra e quem responde por cada parte. Para arquitetos e designers de interiores.",
     "canonical": null,
     "robots": "noindex, nofollow",
     "og": {},
     "dados": [],
     "titulos": [
-     "h1: O que a automação pede do projeto, e em que fase da obra.",
-     "h2: No projeto executivo, antes do forro e da marcenaria.",
-     "h2: Onde a AVX entra em cada fase.",
-     "h2: Em cada ponto, o que deixar previsto.",
-     "h2: A base elétrica e de rede, pela norma.",
-     "h2: Entregas e responsabilidades.",
-     "h2: Quatro perguntas para qualquer proposta.",
-     "h2: Uma reunião com a equipe da AVX."
+     "h1: A automação no projeto de arquitetura",
+     "h2: Sumário",
+     "h3: Sobre este documento",
+     "h2: Um sistema desenhado para a planta, e não um conjunto de aparelhos",
+     "h2: A automação em cada fase do projeto",
+     "h3: Se o forro já fechou",
+     "h3: Se a casa já está pronta",
+     "h2: O que ela pede do elétrico e do luminotécnico",
+     "h2: O que ela pede do forro, da marcenaria e da rede",
+     "h2: As cenas nascem no projeto",
+     "h2: Quem responde por cada parte",
+     "h2: As categorias e o que especificar",
+     "h3: Central de ControleAVX-Pro-Server",
+     "h3: IluminaçãoAVX-Touchpad, AVX-Dimmer, AVX-RGBW, AVX-Plus, AVX-Pro-4",
+     "h3: Elétrica &amp; AcabamentosAVX-Socket, AVX-Socket &amp; Touch, USB, rede e TV",
+     "h3: ClimatizaçãoAVX-H&amp;T, AVX-RM",
+     "h2: Cortinas, som e segurança",
+     "h3: Cortinas &amp; PersianasAVX-Curtain, AVX-2PM",
+     "h3: MultimídiaAVX-IP",
+     "h3: PresençaAI Security: AVX-MMWave",
+     "h3: Sensores e sireneAI Security",
+     "h2: Integração e padrões abertos",
+     "h2: O que continua quando a internet cai",
+     "h3: Os dados da casa",
+     "h3: Por que isso pesa na escolha",
+     "h2: Entrega, documentação e garantia",
+     "h2: Perguntas frequentes",
+     "h3: Em que fase a AVX entra?",
+     "h3: E se o cliente quiser automatizar depois?",
+     "h3: Preciso de um projeto elétrico só para a automação?",
+     "h3: A instalação atrasa a obra?",
+     "h3: A casa depende do celular?",
+     "h3: Dá para usar o que o cliente já tem?",
+     "h3: As cenas podem mudar depois?",
+     "h3: Quanto custa?",
+     "h3: Há cobrança mensal?",
+     "h3: E num empreendimento?",
+     "h2: Uma reunião com a equipe da AVX, e a planta na mesa",
+     "h3: Leve para a reunião",
+     "h3: O que acontece depois",
+     "h3: Como marcar"
     ],
     "marcas": [],
     "eventos": [],
     "ids": [],
     "aceite": [],
     "imagens": [
-     "../../assets/material/arquiteto-capa.jpg 1080x1080 alt=\"Casa contemporânea ao anoitecer, com as luzes de dentro acesas\"",
-     "../../assets/material/arquiteto-sala.jpg 1080x1080 alt=\"Sala de estar com lareira, sofá curvo e luz baixa\"",
-     "../../assets/material/arquiteto-ambiente.jpg 1080x1080 alt=\"Sala com a parede de madeira, a marcenaria e os pontos de luz no forro\"",
-     "../../assets/material/arquiteto-casa.jpg 1080x1080 alt=\"Casa contemporânea ao entardecer, com jardim na frente\""
+     "../../assets/material/arquiteto-capa.jpg 1560x1333 alt=\"Casa contemporânea ao anoitecer, com as luzes de dentro acesas e uma árvore na frente\"",
+     "../../assets/material/arquiteto-sala.jpg 1080x1350 alt=\"Sala de estar com lareira, sofá curvo e luz baixa\"",
+     "../../assets/material/arquiteto-ambiente.jpg 1700x1156 alt=\"Sala com parede de madeira, marcenaria suspensa e pontos de luz no forro\"",
+     "../../assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad, AVX-Dimmer, AVX-RGBW, AVX-Plus, AVX-Pro-4, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-socket-2.webp 560x560 alt=\"AVX-Socket, AVX-Socket &amp; Touch, USB, rede e TV, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ht.webp 560x560 alt=\"AVX-H&amp;T, AVX-RM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"AVX-Curtain, AVX-2PM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"AVX-IP, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"AI Security: AVX-MMWave, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-smoke.webp 560x560 alt=\"AI Security, em desenho 3D\"",
+     "../../assets/material/arquiteto-cozinha.jpg 1700x1133 alt=\"Cozinha com ilha clara, pendentes pretos e marcenaria em madeira\""
     ]
    },
-   "pesoKB": 532.9
+   "pesoKB": 1152.5
   },
   "material/cliente/index.html": {
    "seo": {
     "titulo": "AVX para a sua casa",
-    "descricao": "A automação residencial Bespoke da AVX, para quem vai morar na casa.",
+    "descricao": "A automação residencial Bespoke da AVX para quem vai morar: o que a casa faz no dia a dia, o que acontece sem internet, o caminho do projeto à entrega e a garantia.",
     "canonical": null,
     "robots": "noindex, nofollow",
     "og": {},
     "dados": [],
     "titulos": [
      "h1: A casa que age.",
-     "h2: Três momentos de um dia comum.",
-     "h2: O que fica pronto, e quando.",
-     "h2: Uma tecla, uma cena ou uma frase.",
-     "h2: O que os estudos medem.",
-     "h2: O que continua e o que para.",
-     "h2: 5 anos de garantia com check-ups anuais inclusos.",
-     "h2: Uma reunião com a equipe da AVX."
+     "h2: Sumário",
+     "h3: Sobre este documento",
+     "h2: A tecnologia some na arquitetura; fica o resultado",
+     "h3: Feita para a sua casa",
+     "h3: Um sistema só",
+     "h3: Quem cuida",
+     "h2: Um dia na casa, do acordar ao dormir",
+     "h2: O que cada parte da casa faz",
+     "h3: Central de ControleAVX-Pro-Server",
+     "h3: IluminaçãoAVX-Touchpad, AVX-Dimmer, AVX-RGBW",
+     "h3: Elétrica &amp; AcabamentosAVX-Socket, USB, rede e TV",
+     "h3: ClimatizaçãoAVX-H&amp;T, AVX-RM",
+     "h3: Comece pelas rotinas",
+     "h3: Deixe pronto para crescer",
+     "h2: Cortinas, som e segurança",
+     "h3: Cortinas &amp; PersianasAVX-Curtain, AVX-2PM",
+     "h3: MultimídiaAVX-IP",
+     "h3: PresençaAI Security: AVX-MMWave",
+     "h3: Sensores e sireneAI Security",
+     "h2: Uma tecla, uma frase ou nada",
+     "h3: Para as visitas e as crianças",
+     "h3: Para quem já usa um assistente de voz",
+     "h2: Segurança, sem abrir mão da privacidade",
+     "h3: Se você quiser câmera",
+     "h3: O que a lei protege",
+     "h2: Sem internet e sem susto",
+     "h3: O acesso de fora de casa",
+     "h3: Por que perguntar isso a todos",
+     "h2: A casa pronta: automação sem obra",
+     "h3: O que a visita técnica confere",
+     "h3: O que pode mudar o plano",
+     "h2: Do primeiro contato à entrega",
+     "h3: O que ajuda na reunião",
+     "h3: Se há arquiteto no projeto",
+     "h2: Garantia, manutenção e custos",
+     "h3: Guarde com os papéis da casa",
+     "h3: As normas que seguimos",
+     "h2: Energia e valor do imóvel: o que se pode dizer",
+     "h2: Perguntas frequentes",
+     "h3: Preciso trocar tudo de uma vez?",
+     "h3: Funciona com o que eu já tenho?",
+     "h3: E se alguém não quiser usar o celular?",
+     "h3: Meu gato vai acender a luz?",
+     "h3: Vai fazer quebra-quebra?",
+     "h3: Atende a minha cidade?",
+     "h3: Quanto custa?",
+     "h3: Quem é o dono do sistema?",
+     "h2: Uma reunião com a equipe da AVX",
+     "h3: 1. Você escreve",
+     "h3: 2. A equipe responde",
+     "h3: 3. A proposta vem depois"
     ],
     "marcas": [],
     "eventos": [],
     "ids": [],
     "aceite": [],
     "imagens": [
-     "../../assets/material/cliente-capa.jpg 1080x1080 alt=\"Sala de estar ao entardecer, com a luz quente acesa\"",
-     "../../assets/material/cliente-jantar.jpg 1080x1080 alt=\"Mesa de jantar com pendentes acesos, ao anoitecer\"",
-     "../../assets/material/cliente-quarto.jpg 1080x1080 alt=\"Quarto à noite, com o abajur aceso e as cortinas\"",
-     "../../assets/material/cliente-casa.jpg 1080x1080 alt=\"Casa com piscina iluminada à noite\""
+     "../../assets/material/cliente-capa.jpg 1700x1700 alt=\"Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade\"",
+     "../../assets/material/cliente-cozinha.jpg 1700x1126 alt=\"Cozinha à noite, com pendentes e arandelas acesos e bancada de pedra clara\"",
+     "../../assets/material/cliente-estar.jpg 1700x1133 alt=\"Sala de estar com pé-direito duplo, lareira e poltronas claras\"",
+     "../../assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad, AVX-Dimmer, AVX-RGBW, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-socket-2.webp 560x560 alt=\"AVX-Socket, USB, rede e TV, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ht.webp 560x560 alt=\"AVX-H&amp;T, AVX-RM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"AVX-Curtain, AVX-2PM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"AVX-IP, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"AI Security: AVX-MMWave, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-door.webp 560x560 alt=\"AI Security, em desenho 3D\"",
+     "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 675.6
+   "pesoKB": 1541.8
   },
   "material/ficha/index.html": {
    "seo": {
     "titulo": "AVX: ficha técnica",
-    "descricao": "O que deixar previsto na obra para cada família de produto da AVX, para arquitetos e designers de interiores.",
+    "descricao": "A linha AVX por família: o que cada uma faz, o que deixar previsto na obra e o que se define no projeto.",
     "canonical": null,
     "robots": "noindex, nofollow",
     "og": {},
     "dados": [],
     "titulos": [
-     "h1: O que deixar previsto na obra.",
-     "h2: O que vale para todas as famílias.",
-     "h2: Uma reunião com a equipe da AVX."
+     "h1: A linha AVX, família por família",
+     "h2: Sumário",
+     "h3: Sobre este documento",
+     "h2: O que vale para toda a casa",
+     "h2: Central de Controle e Multimídia",
+     "h3: O nicho da Central",
+     "h3: O rack de som e TV",
+     "h2: Iluminação",
+     "h3: Conferir no luminotécnico",
+     "h3: Temperatura de cor de referência²",
+     "h2: Elétrica &amp; Acabamentos",
+     "h2: Climatização e Cortinas &amp; Persianas",
+     "h2: AI Security",
+     "h2: O que cada família pede da obra",
+     "h2: Cada família em cada etapa",
+     "h2: Normas, métodos e próximo passo",
+     "h2: Uma reunião com a equipe da AVX"
     ],
     "marcas": [],
     "eventos": [],
     "ids": [],
     "aceite": [],
     "imagens": [
-     "../../assets/material/ficha-capa.jpg 1080x1080 alt=\"Forro com spots embutidos de luz quente\""
+     "../../assets/material/ficha-capa.jpg 1080x720 alt=\"Forro com luminárias embutidas de luz quente\"",
+     "../../assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"AVX-IP, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-dimmer.webp 560x560 alt=\"AVX-Dimmer, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-rgbw.webp 560x560 alt=\"AVX-RGBW, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-plus-1.webp 560x560 alt=\"AVX-Plus, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-pro-4.webp 560x560 alt=\"AVX-Pro-4, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-socket-2.webp 560x560 alt=\"AVX-Socket, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-socket-touchpad-1.webp 560x560 alt=\"AVX-Socket &amp; Touch, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-usb-a-c.webp 560x560 alt=\"AVX-USB-A/C, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ethernet.webp 560x560 alt=\"AVX-Ethernet, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-ht.webp 560x560 alt=\"AVX-H&amp;T, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-rm.webp 560x560 alt=\"AVX-RM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"AVX-Curtain, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-2pm.webp 560x560 alt=\"AVX-2PM, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"AVX-MMWave, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-door.webp 560x560 alt=\"AVX-Door Window, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-motion.webp 560x560 alt=\"AVX-Motion, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-smoke.webp 560x560 alt=\"AVX-Smoke, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-gas.webp 560x560 alt=\"AVX-GasGLP, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-flood.webp 560x560 alt=\"AVX-Flood, em desenho 3D\"",
+     "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 115.5
+   "pesoKB": 455.9
   },
   "privacidade.html": {
    "seo": {
@@ -3016,7 +3145,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 177
+   "pesoKB": 176.5
   },
   "termos.html": {
    "seo": {
@@ -3101,7 +3230,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 145.7
+   "pesoKB": 145.2
   }
  }
 }

@@ -1,138 +1,187 @@
-/* O material de vendas da AVX (DEC-177 e DEC-226).
-   Páginas de celular em pé (9:16): na tela, uma pilha que cabe na largura do celular; no PDF, 1080 × 1920 px por página,
-   gerado pelo scripts/material_pdf.mjs. Só tokens (assets/design/tokens.css): os tamanhos andam com a largura da
-   página (cqw), e o máximo é o valor no PDF. Só o escuro da marca.
-   A grade é fixa (DEC-226): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
-   para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada.
-   O visual é o do site novo (a prancheta aprovada, DEC-231; DEC-234): o título em duas
-   vozes (a segunda parte, o <em>, em --texto-2), o h2 em peso 500 como o .titulo do site, os passos com o número à
-   esquerda, o número grande com o rótulo em cima (as três frases do Início), a foto dentro da margem, com o raio de
-   2 px e a legenda à esquerda, sem degradê, e a chamada como o botão principal do site. */
+/* O material de vendas da AVX (DEC-177, DEC-246 e DEC-264): documentos institucionais em A4 em pé. Na tela, 794 × 1123 px por
+   folha; no PDF, 210 × 297 mm, pelo scripts/material_pdf.mjs. Só tokens (assets/design/tokens.css).
+   O escuro da marca fica na capa, nas aberturas e onde há foto ou aparelho; as folhas de tabela e de consulta saem em
+   papel claro (data-faixa="clara"), porque vão à impressora e à prancheta. A grade é de 12 colunas, com margem de 64 px,
+   e o Vermelho AVX fica só na régua, no ponto do logo e na chamada. No celular, a página vira uma coluna só, e cada linha
+   de tabela vira um bloco com o nome da coluna antes do valor. */
+@page { size: 794px 1123px; margin: 0; }
 
-@page { size: 1080px 1920px; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--superficie-2); }
+body { color: var(--texto); font-family: var(--fonte); font-size: var(--letra-material-corpo); line-height: var(--altura-linha); font-weight: var(--peso-normal); font-feature-settings: var(--numeros-iguais); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+p, li, td { text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--texto-3); text-underline-offset: .2em; }
+a:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: var(--espaco-1); }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--fundo); color: var(--texto); }
-body { font-family: var(--fonte); font-size: var(--letra-corpo); line-height: var(--altura-linha); letter-spacing: var(--ls-texto); }
+/* A barra da tela (some no PDF) */
+.barra-material { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); max-width: var(--material-largura); margin: 0 auto; padding: var(--espaco-3) var(--espaco-4) 0; color: var(--texto-2); }
+.barra-material a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); border: var(--espessura-linha) solid var(--borda-controle); border-radius: var(--raio-1); color: var(--texto); font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-botao); text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 
-/* A barra da tela (some no PDF): o nome do material e o PDF */
-.barra-material {
-  display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; justify-content: space-between;
-  max-width: var(--material-largura); margin: 0 auto; padding: var(--espaco-4) var(--espaco-4) 0;
-}
-.barra-material p { margin: 0; color: var(--texto-2); font-size: var(--letra-pequena); }
-.barra-material a {
-  display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-5);
-  border: var(--espessura-linha) solid var(--borda-controle); color: var(--texto); text-decoration: none;
-  font-size: var(--letra-rotulo); letter-spacing: var(--ls-botao); text-transform: uppercase; font-weight: var(--peso-medio);
-}
-.barra-material a:focus-visible { outline: var(--espessura-foco) solid var(--foco); outline-offset: var(--espaco-1); }
+.pilha { display: flex; flex-direction: column; gap: var(--espaco-5); max-width: var(--material-largura); margin: 0 auto; padding: var(--espaco-4) 0; }
+.pagina { position: relative; display: flex; flex-direction: column; gap: var(--espaco-5); min-height: var(--material-altura); padding: 40px var(--material-margem) var(--espaco-6); background: var(--fundo); color: var(--texto); }
 
-.pilha { display: flex; flex-direction: column; gap: var(--espaco-5); max-width: var(--material-largura); margin: 0 auto; padding: var(--espaco-4); }
-
-/* Uma página: 9:16, a própria página é o contêiner dos tamanhos */
-.pagina {
-  container-type: inline-size; position: relative;
-  width: 100%; aspect-ratio: 9 / 16; background: var(--fundo);
-  display: flex; flex-direction: column;
-  border: var(--espessura-linha) solid var(--linha-suave);
-}
-/* O conteúdo dentro da página. Na tela, se a letra do celular (nunca abaixo de 12 px) pedir mais altura, a página
-   cresce em vez de cortar; no PDF, ela é fixa. */
-.folha { position: relative; flex: 1; display: flex; flex-direction: column; padding: var(--espaco-material-4); padding-bottom: var(--espaco-material-3); }
-
-/* O alto de toda página: o logo e o assunto, para cada página se entender sozinha; a altura fixa põe a régua em y≈215 */
-.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--espaco-material-2); min-height: var(--material-topo); }
-.logo { height: var(--letra-material-destaque); width: auto; overflow: visible; }
+/* O alto e o rodapé, discretos */
+.topo, .rodape { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); color: var(--texto-2); font-size: var(--letra-material-rotulo); }
+.topo { padding-bottom: var(--espaco-3); border-bottom: var(--espessura-linha) solid var(--linha); }
+.rodape { margin-top: auto; padding-top: var(--espaco-3); border-top: var(--espessura-linha) solid var(--linha); }
+.logo { display: block; width: auto; height: 18px; overflow: visible; }
 .logo text { fill: var(--texto); font-family: var(--fonte); font-weight: var(--peso-forte); letter-spacing: var(--ls-display); }
 .logo .logo__ponto { fill: var(--acento); }
-.eyebrow {
-  margin: 0; color: var(--texto-2); font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase; font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); text-align: right;
-}
 
-/* O texto: começa na régua, sempre na mesma altura; o que sobra da página fica embaixo */
-.miolo { display: flex; flex-direction: column; gap: var(--espaco-material-2); }
-.regua { width: var(--regua-material-largura); height: var(--regua-material-altura); background: var(--acento); border: 0; margin: 0; }
-h1, h2 {
-  margin: 0; font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: var(--altura-linha-titulo);
-}
+/* A abertura de cada página: a régua, o título em duas vozes e o resumo */
+.abertura { display: grid; gap: var(--espaco-4); padding-top: var(--espaco-2); }
+.regua { width: var(--regua-largura); height: var(--regua-altura); margin: 0; border: 0; background: var(--acento); }
+h1, h2 { font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: 1.15; text-wrap: balance; }
 h1 { font-size: var(--letra-material-display); }
-h2 { font-size: var(--letra-material-titulo); font-weight: var(--peso-medio); }
-/* O título em duas vozes, como no Início do site: a segunda parte em --texto-2 */
+h2 { font-size: var(--letra-material-titulo); }
 h1 em, h2 em { font-style: normal; color: var(--texto-2); }
-p { margin: 0; }
-.texto { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); }
-.destaque { font-size: var(--letra-material-destaque); font-weight: var(--peso-leve); line-height: var(--altura-linha-titulo); color: var(--texto); }
-.texto a, .itens a { color: var(--texto); text-decoration-color: var(--texto-3); text-underline-offset: .15em; }
+.num { margin-bottom: var(--espaco-2); color: var(--texto-2); font-size: var(--letra-material-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); }
+.intro { max-width: 600px; color: var(--texto-2); font-size: var(--letra-material-destaque); font-weight: var(--peso-normal); }
+h3 { margin-bottom: var(--espaco-2); font-size: var(--letra-material-sub); font-weight: var(--peso-medio); line-height: 1.3; }
+/* O nome da família não quebra no hífen */
+.junto { white-space: nowrap; }
+.nota { color: var(--texto-2); }
+.fonte { color: var(--texto-2); font-size: var(--letra-material-rotulo); line-height: 1.45; }
 
-/* As listas: passos numerados e itens (o título do item em peso 500; o texto em --texto-2, peso 400) */
-.passos, .itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-material-2); }
-.passos li, .itens li { display: flex; flex-direction: column; gap: var(--espaco-material-1); border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-material-2); }
-/* Os passos como os do site: o número numa coluna à esquerda, o título e o texto ao lado */
-.passos li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--espaco-material-3); align-items: baseline; }
-.passos li > :not(.numero) { grid-column: 2; }
-.passos .numero { grid-row: 1 / span 2; }
-.passos b, .itens b { font-size: var(--letra-material-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); color: var(--texto); }
-.passos span, .itens span { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
-.passos .numero { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-forte); letter-spacing: var(--ls-texto); font-feature-settings: var(--numeros-iguais); line-height: var(--altura-linha-titulo); }
 
-/* O espaço livre embaixo: a foto ou um número grande */
-.livre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
-.numero-grande { display: flex; flex-direction: column; gap: var(--espaco-material-1); margin-bottom: var(--espaco-material-3); padding-top: var(--espaco-material-2); border-top: var(--espessura-linha) solid var(--linha); }
-.numero-grande .rotulo { font-size: var(--letra-material-rotulo); color: var(--texto-2); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
-.numero-grande b { font-size: var(--letra-material-numero); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); line-height: 1; font-feature-settings: var(--numeros-iguais); }
-.numero-grande span { font-size: var(--letra-material-corpo); color: var(--texto-2); }
+/* A grade de 12 colunas */
+.grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--espaco-5); }
+.c3 { grid-column: span 3; }
+.c4 { grid-column: span 4; }
+.c5 { grid-column: span 5; }
+.c6 { grid-column: span 6; }
+.c7 { grid-column: span 7; }
+.c8 { grid-column: span 8; }
+.grade p { color: var(--texto-2); }
 
-/* A foto: uma por página, como a foto do site: dentro da margem, com o raio de 2 px e a legenda discreta à esquerda,
-   embaixo (sem caixa, sem degradê); o texto fica sempre sobre o preto, nunca sobre a foto */
-.foto { flex: 1 1 0; display: flex; flex-direction: column; gap: var(--espaco-material-1); min-height: var(--foto-material-minimo); margin: var(--espaco-material-3) 0 0; }
-.foto img { display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover; border-radius: var(--raio-1); background: var(--superficie); }
-.foto figcaption { text-align: left; font-size: var(--letra-material-legenda); letter-spacing: var(--ls-rotulo); color: var(--texto-2); }
+.lista { display: grid; gap: var(--espaco-2); color: var(--texto-2); }
+.lista li { position: relative; padding-left: var(--espaco-4); }
+.lista li::before { content: ''; position: absolute; top: .72em; left: 0; width: 7px; height: 1px; background: var(--texto-3); }
+.lista b { color: var(--texto); font-weight: var(--peso-medio); }
+.destaque { padding: var(--espaco-4) var(--espaco-5); border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); color: var(--texto-2); }
+.destaque b { color: var(--texto); font-weight: var(--peso-medio); }
 
-/* A chamada única, a sequência depois do formulário e a assinatura */
-.chamada {
-  display: inline-flex; align-items: center; align-self: flex-start; min-height: var(--alvo); /* 44 px também no celular (DEC-238) */
-  padding: var(--espaco-material-2) var(--espaco-material-3); background: var(--acento); color: var(--texto-sobre-acento); border-radius: var(--raio-1);
-  font-size: var(--letra-material-rotulo); letter-spacing: var(--ls-botao); text-transform: uppercase; font-weight: var(--peso-forte);
-  text-decoration: none;
+/* As tabelas */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--letra-material-tabela); line-height: 1.42; }
+caption { padding-bottom: var(--espaco-2); text-align: left; font-size: var(--letra-material-sub); font-weight: var(--peso-medio); line-height: 1.3; }
+th, td { padding: 8px var(--espaco-4) 8px 0; border-bottom: var(--espessura-linha) solid var(--linha); text-align: left; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { padding-top: 0; border-bottom-color: var(--borda-controle); color: var(--texto-2); font-size: var(--letra-material-rotulo); font-weight: var(--peso-medio); vertical-align: bottom; }
+tbody th { font-weight: var(--peso-medio); }
+tbody th small { display: block; color: var(--texto-2); font-size: var(--letra-material-rotulo); font-weight: var(--peso-normal); }
+td { color: var(--texto-2); }
+.solta :is(th, td) { padding-top: 11px; padding-bottom: 11px; }
+.justa :is(tbody th, td) { padding-top: 6px; padding-bottom: 6px; }
+.k1 { width: 8.33%; } .k2 { width: 16.66%; } .k3 { width: 25%; } .k4 { width: 33.33%; } .k5 { width: 41.66%; } .k6 { width: 50%; } .k7 { width: 58.33%; } .k8 { width: 66.66%; } .k9 { width: 75%; }
+.matriz .k2 { width: 12%; }
+.matriz .k3:last-child { width: 27%; }
+.matriz td { color: var(--texto); }
+.matriz .nao { color: var(--texto-3); }
+
+/* As fotos: de ponta a ponta da folha, com a legenda na margem */
+.foto { display: flex; flex-direction: column; gap: var(--espaco-2); margin: 0 calc(-1 * var(--material-margem)); }
+.foto img { display: block; width: 100%; height: 360px; object-fit: cover; }
+.foto--alta img { height: 440px; }
+.foto--baixa img { height: 290px; }
+.foto--alto img { object-position: 50% 30%; }
+.foto--piso img { object-position: 50% 78%; }
+.foto--meio img { object-position: 50% 62%; }
+.foto figcaption { padding: 0 var(--material-margem); }
+figcaption { color: var(--texto-2); font-size: var(--letra-material-rotulo); }
+
+/* A vitrine: os aparelhos em 3D (desenho), sempre no escuro */
+.vitrine { display: grid; gap: var(--espaco-3); margin: 0 calc(-1 * var(--material-margem)); padding: var(--espaco-5) var(--material-margem) var(--espaco-4); background: var(--superficie); color: var(--texto); }
+.pagina:not([data-faixa]) .vitrine { background: none; padding-top: 0; }
+.vitrine ul { display: flex; justify-content: space-between; gap: var(--espaco-2); }
+.vitrine li { display: grid; flex: 1; justify-items: center; gap: var(--espaco-2); min-width: 0; color: var(--texto-2); font-size: var(--letra-material-rotulo); text-align: center; }
+.vitrine img { display: block; width: 100%; max-width: 104px; height: auto; }
+/* As categorias, uma por linha, com o aparelho ao lado */
+.linhas { display: grid; }
+.linhas li { display: grid; grid-template-columns: 92px minmax(0, 3fr) minmax(0, 7fr); gap: var(--espaco-5); align-items: center; padding: var(--espaco-3) 0; border-top: var(--espessura-linha) solid var(--linha); }
+.linhas li:last-child { border-bottom: var(--espessura-linha) solid var(--linha); }
+.linhas img { display: block; width: 92px; height: 92px; object-fit: contain; }
+.linhas h3 { margin: 0; }
+.linhas small { display: block; margin-top: var(--espaco-1); color: var(--texto-2); font-size: var(--letra-material-rotulo); font-weight: var(--peso-normal); }
+.linhas p { color: var(--texto-2); }
+.linhas p + p { margin-top: var(--espaco-1); }
+.linhas b { color: var(--texto); font-weight: var(--peso-medio); }
+
+/* O diagrama da casa e da internet */
+.diagrama { display: block; width: 100%; height: auto; font-size: var(--letra-material-tabela); }
+.diagrama text { fill: var(--texto); text-anchor: middle; }
+.diagrama .menor { fill: var(--texto-2); font-size: var(--letra-material-rotulo); }
+.diagrama .casa { fill: var(--superficie); stroke: var(--borda-controle); }
+.diagrama .cx { fill: var(--superficie-2); stroke: var(--linha); }
+.diagrama .central { fill: var(--superficie-2); stroke: var(--texto); }
+.diagrama .fio { fill: none; stroke: var(--texto-2); }
+.diagrama .fora { fill: none; stroke: var(--texto-3); stroke-dasharray: 4 5; }
+
+/* A capa */
+.capa { gap: 0; padding-top: 0; }
+.capa .foto img { height: 620px; }
+.capa .foto { gap: var(--espaco-2); }
+.capa .foto figcaption { text-align: right; }
+.capa__marca { display: flex; justify-content: space-between; align-items: center; padding: var(--espaco-6) 0; color: var(--texto-2); font-size: var(--letra-material-rotulo); }
+.capa__marca .logo { height: 26px; }
+.capa__titulo { display: grid; gap: var(--espaco-4); margin: auto 0; }
+.capa__titulo h1 { max-width: 620px; }
+.capa__dados { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: var(--espaco-5); padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); font-size: var(--letra-material-tabela); }
+.capa__dados dt { margin-bottom: var(--espaco-1); color: var(--texto-2); font-size: var(--letra-material-rotulo); }
+
+.sumario a { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; padding: 7px 0; border-bottom: var(--espessura-linha) solid var(--linha); text-decoration: none; }
+.sumario .n { color: var(--texto-2); }
+.sumario .pg { color: var(--texto-2); text-align: right; }
+
+.perguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-6); }
+.perguntas h3 { margin-bottom: var(--espaco-1); font-size: var(--letra-material-corpo); }
+.perguntas p { color: var(--texto-2); }
+
+/* A valorização: a frase fechada, com a ressalva ao lado */
+.valor { align-items: center; padding: var(--espaco-4) 0; border-top: var(--espessura-linha) solid var(--borda-controle); border-bottom: var(--espessura-linha) solid var(--linha); }
+.valor .cifra { color: var(--texto); font-size: var(--letra-destaque); font-weight: var(--peso-leve); line-height: 1.3; }
+.valor p + p { margin-top: var(--espaco-2); }
+.abertura--junta { padding-top: 0; }
+
+/* A chamada única e a assinatura */
+.chamada { display: inline-flex; align-items: center; justify-self: start; align-self: flex-start; min-height: var(--alvo); padding: 0 var(--espaco-5); border-radius: var(--raio-1); background: var(--acento); color: var(--texto-sobre-acento); font-size: var(--letra-material-rotulo); font-weight: var(--peso-forte); letter-spacing: var(--ls-botao); text-transform: uppercase; text-decoration: none; }
+.assinatura { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-5); color: var(--texto-2); font-size: var(--letra-material-tabela); }
+.assinatura .logo { height: 26px; }
+
+/* No celular e no tablet em pé estreito: uma coluna */
+@media screen and (max-width: 793px) {
+  body, table { font-size: var(--letra-corpo); }
+  .pagina { min-height: 0; padding: var(--espaco-5) var(--espaco-4); }
+  .foto, .vitrine { margin-left: calc(-1 * var(--espaco-4)); margin-right: calc(-1 * var(--espaco-4)); }
+  .foto figcaption, .vitrine { padding-left: var(--espaco-4); padding-right: var(--espaco-4); }
+  .foto img, .capa .foto img { height: auto; aspect-ratio: 4 / 3; }
+  h2 { font-size: var(--letra-titulo); }
+  .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: 1 / -1; }
+  .perguntas, .capa__dados { grid-template-columns: minmax(0, 1fr); }
+  .capa__titulo { margin: var(--espaco-4) 0 var(--espaco-6); }
+  table, caption, tbody, tr, tbody th, td { display: block; width: auto; }
+  thead, colgroup { display: none; }
+  tr { padding: var(--espaco-3) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
+  .pagina table :is(tbody th, td) { padding: 1px 0; border: 0; }
+  td[data-r]::before { content: attr(data-r) ': '; color: var(--texto); font-weight: var(--peso-medio); }
+  .vitrine ul { flex-wrap: wrap; justify-content: center; }
+  .vitrine li { flex: 0 0 92px; }
+  .vitrine img { max-width: 80px; }
+  .linhas li { grid-template-columns: 64px minmax(0, 1fr); gap: var(--espaco-3) var(--espaco-4); }
+  .linhas img { width: 64px; height: 64px; }
+  .linhas li > div:last-child { grid-column: 1 / -1; }
+  .rolar { overflow-x: auto; }
+  .rolar .diagrama { width: 666px; }
+  .rolar + figcaption::after { content: ' Arraste para o lado para ver inteiro.'; }
+  .sumario a { align-items: center; min-height: var(--alvo); }
+  .assinatura { flex-direction: column; align-items: flex-start; gap: var(--espaco-2); }
+  .topo span:last-child, .rodape span:last-child { text-align: right; }
 }
-.assinatura { display: flex; flex-direction: column; gap: var(--espaco-material-1); margin-top: var(--espaco-material-3); padding-top: var(--espaco-material-2); border-top: var(--espessura-linha) solid var(--linha); }
-.assinatura .logo { align-self: flex-start; }
-.assinatura span { font-size: var(--letra-material-rotulo); color: var(--texto-2); letter-spacing: var(--ls-texto); }
 
-/* O rodapé: na capa, o nome do material e o número; nas outras, só o número */
-.rodape {
-  display: flex; justify-content: space-between; gap: var(--espaco-material-2); margin-top: auto;
-  padding-top: var(--espaco-material-2);
-  font-size: var(--letra-material-rotulo); color: var(--texto-3); letter-spacing: var(--ls-rotulo); text-transform: uppercase;
-  font-feature-settings: var(--numeros-iguais);
-}
-.rodape span:only-child { margin-left: auto; }
-.livre + .rodape, .foto + .rodape { margin-top: 0; }
-
-/* O PDF: cada página exatamente 1080 × 1920, sem a barra e sem os espaços da tela */
 @media print {
   .barra-material { display: none; }
   .pilha { display: block; max-width: none; padding: 0; }
-  .pagina { width: var(--material-largura); aspect-ratio: auto; height: 1920px; overflow: hidden; border: 0; break-after: page; break-inside: avoid; }
+  .pagina { width: var(--material-largura); height: var(--material-altura); min-height: 0; overflow: hidden; break-after: page; break-inside: avoid; }
   .pagina:last-child { break-after: auto; }
 }
-
-/* A ficha técnica (DEC-180 e DEC-226): uma matriz, família × o que deixar previsto na obra; só o que tem
-   valor de verdade, com o estado sempre em palavra */
-.matriz { width: 100%; border-collapse: collapse; font-size: var(--letra-material-corpo); line-height: var(--altura-linha-titulo); }
-.matriz thead th { font-size: var(--letra-material-rotulo); color: var(--texto-3); font-weight: var(--peso-medio); text-align: left; vertical-align: bottom; padding: 0 var(--espaco-material-1) var(--espaco-material-1) 0; }
-.matriz tbody th, .matriz td { text-align: left; vertical-align: top; padding: var(--espaco-material-2) var(--espaco-material-1) var(--espaco-material-2) 0; border-top: var(--espessura-linha) solid var(--linha); }
-.matriz tbody th { font-weight: var(--peso-medio); color: var(--texto); width: 34%; }
-.matriz .familia { font-weight: inherit; }
-/* No PDF, o nome da família não quebra no hífen ("AVX-Pro- / Server"); no celular, quebra para não rolar para o lado */
-@media print { .matriz .familia { white-space: nowrap; } }
-.matriz tbody th span { display: block; margin-top: var(--espaco-material-1); font-size: var(--letra-material-rotulo); font-weight: var(--peso-normal); color: var(--texto-2); }
-.matriz td { color: var(--texto); font-weight: var(--peso-normal); }
-.matriz .nao { color: var(--texto-3); }
-.matriz caption { caption-side: bottom; text-align: left; padding-top: var(--espaco-material-2); }
-.nota { font-size: var(--letra-material-corpo); color: var(--texto-2); line-height: var(--altura-linha-titulo); }
-
-/* A fonte dos números (DEC-246): todo número de fora leva a fonte na mesma página, no tamanho do rótulo */
-.fonte { font-size: var(--letra-material-rotulo); color: var(--texto-2); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-texto); }
