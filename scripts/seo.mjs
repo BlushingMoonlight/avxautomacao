@@ -68,8 +68,10 @@ export function ler(f) {
   const imagens = [...s.matchAll(/<img\b[^>]*>/gi)].map(m => ({ src: attr(m[0], 'src'), largura: attr(m[0], 'width'), altura: attr(m[0], 'height'), alt: attr(m[0], 'alt'), versoes: attr(m[0], 'srcset') }));
   // o peso: o HTML e o que ele carrega do próprio site (estilo, script, imagem, ícone e fonte pré-carregada; as fontes
   // do fontes.css contam pelo arquivo de estilo, não pelos .woff2, que o navegador baixa só os usados)
+  // de cada <picture>, o navegador baixa um arquivo só: conta o mais pesado
   const carrega = new Set();
-  for (const m of s.matchAll(/<(?:link|script|img|source)\b[^>]*>/gi)) {
+  const semPicture = s.replace(/<picture>([\s\S]*?)<\/picture>/g, (_, p) => { const v = [...p.matchAll(/(?:srcset|src)="([^"]+)"/g)].flatMap(m => m[1].split(',')).map(x => local(x.trim().split(/\s+/)[0], f)).filter(Boolean); if (v.length) carrega.add(v.sort((x, y) => fs.statSync(y).size - fs.statSync(x).size)[0]); return ' '; });
+  for (const m of semPicture.matchAll(/<(?:link|script|img|source)\b[^>]*>/gi)) {
     const t = m[0], rel = attr(t, 'rel') || '';
     if (/^<link/i.test(t) && !/stylesheet|preload|icon/.test(rel)) continue;
     for (const u of [attr(t, 'href'), attr(t, 'src')]) { const a = local(u, f); if (a) carrega.add(a); }

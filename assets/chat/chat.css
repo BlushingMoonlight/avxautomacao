@@ -5,10 +5,20 @@
   right: calc(var(--espaco-4) + var(--borda-segura-direita));
   bottom: calc(var(--espaco-4) + var(--borda-segura-baixo) + var(--chat-acima, 0px));
   background: var(--superficie);
+  font-size: var(--letra-nota); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none;
 }
+.chat-balao { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
 .chat-atalho[hidden], .chat-painel[hidden], .chat-fim[hidden], .chat-form[hidden] { display: none; }
-.cookie-aberto .chat-atalho { display: none; }
 .chat-atalho--fora { visibility: hidden; }
+/* O Início (DEC-265): embaixo do celular da demonstração, alinhado com ele; no celular da pessoa, o balão no canto direito da
+   folha do aplicativo, que guarda esse lugar (assets/inicio/inicio.css). Nunca cobre o aplicativo nem o texto da casa. */
+.inicio-novo .chat-atalho { right: max(var(--shell-cena), calc((100vw - var(--max-cena)) / 2 + var(--shell-cena))); }
+@media (max-width: 699px) {
+  .inicio-novo .chat-atalho { right: var(--espaco-4); bottom: calc(var(--espaco-6) + var(--borda-segura-baixo) + var(--chat-acima, 0px)); width: 60px; height: 60px; padding: 0; border-radius: var(--app-raio); }
+  .inicio-novo .chat-balao { width: 1.625rem; height: 1.625rem; }
+  .inicio-novo .chat-atalho__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .folha-aberta .inicio-novo .chat-atalho { bottom: calc(var(--espaco-1) + var(--borda-segura-baixo) + var(--chat-acima, 0px)); height: var(--alvo); }
+}
 /* A conversa na barra do fim do simulador, como link: a ação principal dela é o "Ver resumo" */
 .chat-na-barra { padding: 0; border: 0; background: transparent; font: inherit; font-size: var(--letra-pequena); cursor: pointer; }
 

@@ -1,200 +1,113 @@
 /* O estilo do que é só do site (o topo, o menu e o rodapé, que valem também nos guias, na Política e nos Termos; as
-   seções do Início, as perguntas, o formulário e o aviso de cookies), sobre os tokens (assets/design/tokens.css) e os
+   blocos do simulador e o aviso de cookies; o Início tem a folha dele, assets/inicio/inicio.css), sobre os tokens (assets/design/tokens.css) e os
    componentes (assets/design/componentes.css). Vem da prancheta aprovada (prototipo/site/, DEC-231) e do plano do site
    novo (DEC-234). Só tokens: nenhum valor solto de cor, letra, letter-spacing ou tempo
    (scripts/verificar_design.mjs confere esta folha). */
 
-html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); }
+html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); background: var(--fundo); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 img { max-width: 100%; display: block; }
 .miolo { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--shell); padding-right: var(--shell); }
 
-/* O topo: o logo, o menu e nenhuma ação principal */
+/* O topo, o mesmo em todas as páginas (DEC-265): o logo, três destinos e a ação, "Marcar a reunião", sempre com o mesmo nome
+   e só com a borda (a cheia, em vermelho, é a da página). No Início, ele some no céu da casa e ganha fundo depois:
+   o data-fundo vem do assets/app/casa.js. */
 .site-topo {
   position: sticky; top: 0; z-index: 10;
-  background: var(--fundo);
-  border-bottom: var(--espessura-linha) solid var(--linha-suave);
+  background: var(--fundo); color: var(--texto);
   padding-top: var(--borda-segura-topo);
 }
-.site-topo__linha { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); min-height: var(--navh); }
+.site-topo[data-fundo] { transition: background-color var(--tempo-medio) var(--easing), color var(--tempo-medio) var(--easing); }
+.vivo .site-topo { position: fixed; left: 0; right: 0; }
+.vivo .site-topo[data-fundo="casa"], .vivo .site-topo:not([data-fundo]) { background: transparent; }
+.site-topo__linha { display: flex; align-items: center; gap: var(--espaco-5); min-height: var(--navh); }
 .site-logo {
-  display: inline-flex; align-items: center; min-height: var(--alvo);
-  font-size: var(--letra-destaque); font-weight: var(--peso-forte); letter-spacing: var(--ls-display);
+  display: inline-flex; align-items: center; min-height: var(--alvo); margin-right: auto;
+  font-size: var(--letra-sub); font-weight: var(--peso-forte); letter-spacing: var(--ls-display);
   color: var(--texto); text-decoration: none;
 }
 .site-logo__ponto { color: var(--acento); }
 /* O logo do rodapé na mesma cor do topo (os links do rodapé são mais apagados) */
 .site-rodape a.site-logo, .site-rodape a.site-logo:hover { color: var(--texto); }
 .site-menu { display: none; gap: var(--espaco-5); }
-.site-menu a, .site-folha a { color: var(--texto-2); text-decoration: none; letter-spacing: var(--ls-texto); }
-.site-menu a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo); min-width: var(--alvo); font-size: var(--letra-pequena); }
-.site-menu a[aria-current="page"], .site-folha a[aria-current="page"] { color: var(--texto); }
-.site-menu a:hover, .site-folha a:hover { color: var(--texto); }
+.site-menu a, .site-folha a { color: var(--texto); text-decoration: none; }
+.site-menu a { display: inline-flex; align-items: center; min-height: var(--alvo); min-width: var(--alvo); font-size: var(--letra-nota); }
+.site-menu a:hover, .site-folha a:hover, .site-menu a[aria-current="page"], .site-folha a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
+.site-topo__acao { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); border: var(--espessura-linha) solid currentColor; border-radius: var(--raio-1); color: var(--texto); font-size: var(--letra-nota); text-decoration: none; white-space: nowrap; }
+.site-topo__acao:hover { background: var(--texto); color: var(--fundo); }
 .site-folha { display: grid; padding: 0 0 var(--espaco-5); }
-.site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); color: var(--texto); font-size: var(--letra-destaque); }
-@media (min-width: 44rem) {
-  .site-menu { display: flex; }
-  .site-folha { display: none; }
-}
+.site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); font-size: var(--letra-destaque); }
+@media (min-width: 44rem) { .site-menu { display: flex; } }
 /* O menu do celular, o mesmo em todas as páginas: um details, que abre e fecha sem JavaScript, com a folha por baixo
    do topo; aberto, o botão diz "Fechar". Onde a página tem script, ele só melhora (tocar um destino fecha; o Esc
    fecha e volta ao "Menu"). */
-.site-menu-m > summary { list-style: none; cursor: pointer; }
+.site-topo:has(.site-menu-m[open]) { background: var(--fundo) !important; }
+.site-menu-m > summary { list-style: none; cursor: pointer; padding: 0; border: 0; font-size: var(--letra-nota); font-weight: var(--peso-normal); letter-spacing: var(--ls-texto); text-transform: none; }
 .site-menu-m > summary::-webkit-details-marker { display: none; }
 .site-menu-m__fechar, .site-menu-m[open] .site-menu-m__abrir { display: none; }
 .site-menu-m[open] .site-menu-m__fechar { display: inline; }
 .site-menu-m > .site-folha { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--shell) var(--espaco-5); background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
 @media (min-width: 44rem) { .site-menu-m { display: none; } }
+@media (max-width: 43.99rem) { .site-topo__linha { gap: var(--espaco-4); } }
+@media (max-width: 21.99rem) { .site-topo__acao { display: none; } }
 
-/* O corpo do Início: os blocos, um embaixo do outro, na ordem da página de venda */
+/* O corpo do simulador: os blocos, um embaixo do outro */
 .site-corpo { display: grid; gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
 .site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
 .site-bloco > p, .site-bloco > h1, .site-bloco > h2 { margin: 0; }
 .site-bloco > .regua { margin: 0; }
 .site-promessa { max-width: 40rem; }
 
-/* O ritmo do Início (DEC-259): onde uma parte termina e a outra começa. Entre duas seções escuras, uma linha de ponta a
-   ponta com o respiro dos dois lados; a faixa clara (data-faixa="clara", nos tokens) pinta a tela inteira, sem criar
-   rolagem para o lado. */
-.site-inicio { gap: var(--espaco-7); }
-@media (min-width: 64rem) { .site-inicio { gap: var(--espaco-8); } }
-.site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-7); border-top: var(--espessura-linha) solid; border-image: conic-gradient(var(--linha) 0 0) 1 / 1 / 0 100vmax; }
-@media (min-width: 64rem) { .site-inicio > .site-bloco:not(:first-child) { padding-top: var(--espaco-8); } }
-.site-inicio > [data-faixa="clara"] + .site-bloco { border-top: 0; padding-top: 0; }
-.site-inicio > .site-bloco[data-faixa="clara"] {
-  padding: var(--espaco-7) 0; border: 0; color: var(--texto); color-scheme: light;
-  border-image: conic-gradient(var(--fundo) 0 0) fill 0 / 0 / 0 100vmax;
-}
-@media (min-width: 64rem) { .site-inicio > .site-bloco[data-faixa="clara"] { padding: var(--espaco-8) 0; } }
-/* O título que quebra não deixa uma palavra só na última linha */
-.site-inicio .titulo, .site-categoria__titulo { text-wrap: pretty; }
-.site-inicio .titulo em { font-style: normal; color: var(--texto-2); }
-/* A última faixa encosta no rodapé, que já tem o respiro dele */
-.site-inicio:has(> [data-faixa="clara"]:last-child) { padding-bottom: 0; }
 .site-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-4); }
-
-/* A foto: do banco de imagens, sempre com a legenda "Imagem ilustrativa" */
-.site-promessa + .site-imagem, .site-categorias + .site-imagem { margin-top: var(--espaco-5); }
-.site-imagem { margin: 0; display: grid; gap: var(--espaco-2); }
-.site-imagem img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio-1); background: var(--superficie); }
-.site-imagem figcaption { font-size: var(--letra-rotulo); letter-spacing: var(--ls-rotulo); color: var(--texto-3); }
-
-/* As três frases da marca, em fila no largo e uma embaixo da outra no estreito */
-.site-frases { display: grid; gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
-.site-frase { display: grid; gap: var(--espaco-2); align-content: start; padding-top: var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
-@media (min-width: 44rem) { .site-frases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* O princípio: a central que se monta (assets/3d/) ao lado das três frases, uma embaixo da outra */
-.site-principio__corpo { display: grid; gap: var(--espaco-5); align-items: center; }
-@media (min-width: 44rem) { .site-principio__corpo { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); }
-  .site-principio__corpo .site-frases { grid-template-columns: minmax(0, 1fr); } }
-
-/* A linha AVX, por categoria: o nome, uma linha e os produtos de cada uma */
-.site-categorias { display: grid; border-top: var(--espessura-linha) solid var(--linha); }
-@media (min-width: 44rem) { .site-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
-.site-categoria { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-5) 0; border-bottom: var(--espessura-linha) solid var(--linha); }
-.site-categoria p { margin: 0; }
-/* A primeira (a Central), na largura toda: o texto de um lado e o aparelho do outro; as outras seis, aos pares */
-@media (min-width: 44rem) {
-  .site-categoria--larga { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--espaco-6); }
-  .site-categoria--larga > :not(.avx3d) { grid-column: 1; }
-  .site-categoria--larga > .avx3d { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
-}
-.site-categoria__titulo { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
-.site-categoria__titulo em { font-style: normal; color: var(--texto-2); }
-
-/* A casa viva (DEC-239, DEC-257): uma das faixas claras do Início (data-faixa="clara", ali em cima), para se ver onde o
-   site para e a demonstração começa. A moldura já tem o tamanho e o claro finais, para a página não pular
-   quando a demonstração carrega (o app, o 3D e o estilo deles ficam em assets/app/, carregados só quando a seção chega
-   perto). No celular, a própria moldura é o celular; do iPad em diante, é o palco da casa com o celular ao lado. */
-.site-app { box-sizing: border-box; position: relative; width: 100%; max-width: calc(var(--alvo) * 9.5); height: calc(var(--alvo) * 18); margin-inline: auto; border: var(--espaco-2) solid var(--ink); border-radius: var(--app-raio-celular); background: var(--paper); overflow: hidden; }
-.site-app > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.site-app > .site-app__espera { position: absolute; inset: auto 0 0; padding: var(--espaco-5); text-align: center; color: var(--ink); font-size: var(--letra-pequena); }
-@media (min-width: 48rem) { .site-app { max-width: none; height: calc(var(--alvo) * 16); border: var(--espessura-linha) solid var(--linha); border-radius: calc(var(--app-raio-celular) / 2); } }
 
 /* Pular para o conteúdo: aparece só no foco do teclado */
 .pular { position: absolute; left: var(--espaco-2); top: var(--espaco-2); z-index: 30; transform: translateY(-200%); display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); background: var(--acento); color: var(--texto-sobre-acento); }
 .pular:focus { transform: none; }
 
-/* As marcas compatíveis: os nomes em texto, que quebram linha, sem logotipo */
-.site-marcas { display: flex; flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); margin: 0; padding: 0; list-style: none; color: var(--texto-2); font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); }
-
-/* O portfólio: os projetos entregues, sem construtora */
-.site-portfolio { display: grid; }
-.site-portfolio .lista__linha { align-items: flex-start; }
-@media (min-width: 44rem) { .site-portfolio { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
-@media (min-width: 64rem) { .site-portfolio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.site-numero { font-size: var(--letra-titulo); font-weight: var(--peso-leve); letter-spacing: var(--ls-display); }
-
-/* Como funciona: os passos, em ordem */
-.site-passos { display: grid; gap: var(--espaco-4); margin: 0; padding: 0; list-style: none; counter-reset: passo; }
-.site-passo { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: var(--espaco-1) var(--espaco-4); counter-increment: passo; }
-.site-passo::before { content: counter(passo); grid-row: span 2; font-weight: var(--peso-forte); color: var(--texto-2); font-feature-settings: var(--numeros-iguais); }
-.site-passo > b { font-weight: var(--peso-medio); }
-.site-passo > span { color: var(--texto-2); }
-@media (min-width: 44rem) { .site-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-6); } }
-@media (min-width: 64rem) { .site-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-/* As perguntas frequentes (montadas pelo scripts/faq_montar.mjs; só o estilo é daqui) */
-.faq-lista { border-top: var(--espessura-linha) solid var(--linha); }
-.faq-item { border-bottom: var(--espessura-linha) solid var(--linha); }
-.faq-item summary {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4);
-  min-height: var(--alvo-confortavel); padding: var(--espaco-3) 0;
-  cursor: pointer; list-style: none; font-weight: var(--peso-medio);
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; flex: none; color: var(--texto-2); font-size: var(--letra-destaque); font-weight: var(--peso-leve); transition: transform var(--tempo-curto) var(--easing); }
-.faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-item p { margin: 0 0 var(--espaco-5); max-width: 72ch; color: var(--texto-2); }
-.faq-mais { margin: var(--espaco-5) 0 0; color: var(--texto-2); }
-.faq-mais a, .privacy a { color: var(--texto); text-underline-offset: .2em; }
-
-/* O formulário de contato (F da prancheta): uma coluna só, na ordem da leitura; só o Estado e a Cidade lado a lado
-   (DEC-238) */
-.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-5) var(--espaco-4); max-width: 36rem; }
-.form > * { grid-column: 1 / -1; }
-@media (min-width: 30rem) { .form > .form__metade { grid-column: auto; } }
-.form .campo { min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.form .campo .rotulo { margin: 0; }
-.form .campo__entrada { width: 100%; max-width: 100%; }
-.form select.campo__entrada:disabled { opacity: .5; cursor: not-allowed; }
-.form textarea.campo__entrada { min-height: calc(var(--alvo) * 3); padding: var(--espaco-3) var(--espaco-4); resize: vertical; }
-.form__opcional { color: var(--texto-3); text-transform: none; letter-spacing: var(--ls-texto); }
-.form__fim { display: grid; justify-items: start; gap: var(--espaco-4); }
-.form__fim .botao--principal { min-width: 16rem; }
-.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-aviso[hidden], .form-estado[hidden], .form[hidden] { display: none; }
-.form-aviso, .form-estado { max-width: 48rem; }
-.form-estado .estado__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
-.privacy { margin: 0; color: var(--texto-3); font-size: var(--letra-pequena); }
-
-/* O rodapé */
-.site-rodape { border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-7); padding-bottom: calc(var(--espaco-7) + var(--borda-segura-baixo)); display: grid; gap: var(--espaco-6); }
-.site-rodape p { margin: 0; }
+/* O rodapé, o mesmo em todas as páginas (DEC-265): quatro colunas em letra normal e, embaixo, as normas */
+.site-rodape { border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-8); padding-bottom: calc(var(--espaco-7) + var(--espaco-7) + var(--borda-segura-baixo)); display: grid; gap: var(--espaco-7); color: var(--texto-2); font-size: var(--letra-nota); }
+.cobre > .site-rodape { border-top: 0; }
+.site-rodape p { margin: 0; color: var(--texto-2); font-size: var(--letra-nota); max-width: 34ch; }
+.site-rodape .rotulo { margin: 0 0 var(--espaco-2); color: var(--texto); font-size: var(--letra-nota); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
 .site-rodape ul { display: grid; margin: 0; padding: 0; list-style: none; }
-.site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; }
-.site-rodape a:hover { color: var(--texto); }
-.site-rodape li > span { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); overflow-wrap: anywhere; }
-.site-rodape__colunas { display: grid; gap: var(--espaco-5); }
-@media (min-width: 44rem) { .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 80rem) { .site-rodape__colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.2fr); } }
-.site-rodape h2 { margin: 0 0 var(--espaco-2); }
-.site-rodape .certs-lista li { display: grid; align-content: start; padding: var(--espaco-2) 0; color: var(--texto-2); }
-.site-rodape .certs-lista b { color: var(--texto); font-weight: var(--peso-medio); }
-@media (min-width: 44rem) { .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); } }
-@media (min-width: 64rem) { .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-/* O aviso de cookies: embaixo da página, com as duas respostas do mesmo peso e da mesma largura */
-.cookie {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: none; gap: var(--espaco-4);
-  padding: var(--espaco-5) var(--shell) calc(var(--espaco-5) + var(--borda-segura-baixo));
-  border-top: var(--espessura-linha) solid var(--linha); background: var(--superficie);
+.site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; overflow-wrap: anywhere; }
+.site-rodape a:hover { color: var(--texto); text-decoration: underline; }
+.site-rodape__colunas { display: grid; gap: var(--espaco-6); }
+.site-rodape .certs-lista li { padding: var(--espaco-2) 0; }
+.site-rodape .certs-lista b { display: block; color: var(--texto); font-weight: var(--peso-medio); }
+.site-rodape #normas { padding-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
+@media (min-width: 44rem) {
+  .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); }
 }
-.cookie.show { display: grid; }
-.cookie p { margin: 0; max-width: 60rem; }
-.cookie p a { color: var(--texto); text-underline-offset: .2em; }
-.cookie .site-acoes .botao { flex: 1; max-width: 16rem; }
+@media (min-width: 64rem) {
+  .site-rodape { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
+  .site-rodape__colunas { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.2fr); }
+  .site-rodape > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* O aviso de cookies: uma tira pequena, no papel claro, com as duas respostas do mesmo tamanho, do mesmo peso e da mesma
+   cor, na mesma linha (DEC-265) */
+.cookie {
+  position: fixed; z-index: 20; left: var(--shell); bottom: var(--espaco-4);
+  display: none; align-items: center; gap: var(--espaco-1) var(--espaco-4);
+  padding: var(--espaco-1) var(--espaco-1) var(--espaco-1) var(--espaco-4); border-radius: var(--raio-1);
+  background: var(--paper); color: var(--ink); font-size: var(--letra-pequena);
+}
+.cookie.show { display: flex; }
+.cookie p { margin: 0; }
+.cookie p { line-height: 1.35; }
+.cookie p a { color: inherit; text-underline-offset: .2em; white-space: nowrap; }
+.cookie .site-acoes { flex: none; flex-wrap: nowrap; gap: var(--espaco-1); }
+.cookie .botao { width: 5.75rem; padding: 0; border-color: var(--ink); color: var(--ink); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
+.cookie .botao:hover { background: var(--ink); color: var(--paper); }
+.cookie :focus-visible { outline-color: var(--ink); }
+@media (max-width: 43.99rem) {
+  .cookie { left: 0; right: 0; bottom: 0; justify-content: space-between; border-radius: 0; padding: var(--espaco-1) var(--espaco-4) calc(var(--espaco-1) + var(--borda-segura-baixo)) var(--espaco-5); }
+  .cookie .botao { width: 4.5rem; }
+  .cookie { gap: var(--espaco-2); }
+}
 
 /* O simulador (catalogo.html, a seção C da prancheta): os ambientes, a linha AVX por categoria, a conta embaixo e o
    resumo. A linha está escrita no HTML; a quantidade em número, com os botões de tirar e somar do mesmo tamanho. */

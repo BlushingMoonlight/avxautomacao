@@ -1,0 +1,535 @@
+{
+ "sobre": "O manifesto das imagens da casa do Início (DEC-265). As paradas: a ordem das camadas (a primeira é a base), o texto alternativo, o foco (o lado da imagem que fica à vista: deitada, celular e iPad em pé com a imagem deitada) e o aparelho, em % da imagem ('pe' é a posição na imagem em pé). Os arquivos: gerados pelo scripts/casa_imagens.py. Só 'render' vai ao ar.",
+ "paradas": {
+  "exterior": {
+   "camadas": [
+    "base",
+    "dentro",
+    "jardim"
+   ],
+   "foco": "50,72,66",
+   "alt": "Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina"
+  },
+  "entrada": {
+   "camadas": [
+    "base",
+    "luz"
+   ],
+   "foco": "50,58,50",
+   "alt": "Entrada da casa com a porta aberta para o jardim e o caminho aceso",
+   "aparelho": {
+    "nome": "AVX-MMWave",
+    "x": 58,
+    "y": 33
+   }
+  },
+  "living": {
+   "camadas": [
+    "aberta",
+    "fechada",
+    "sanca"
+   ],
+   "troca": "fechada",
+   "foco": "50,52,50",
+   "alt": "Sala de estar com janela do piso ao teto ao pôr do sol",
+   "aparelho": {
+    "nome": "AVX-Curtain",
+    "x": 48,
+    "y": 31
+   }
+  },
+  "cozinha": {
+   "camadas": [
+    "base",
+    "pend",
+    "jantar",
+    "bancada"
+   ],
+   "foco": "50,60,50",
+   "alt": "Cozinha com ilha de pedra, pendentes acesos e mesa de jantar",
+   "aparelho": {
+    "nome": "AVX-Touchpad",
+    "x": 60,
+    "y": 40
+   }
+  },
+  "cinema": {
+   "camadas": [
+    "base",
+    "sanca",
+    "tela"
+   ],
+   "foco": "50,66,50",
+   "alt": "Sala à noite, com a cortina fechada, a luz baixa e a tela acesa",
+   "aparelho": {
+    "nome": "AVX-IP",
+    "x": 63,
+    "y": 59
+   }
+  },
+  "suite": {
+   "camadas": [
+    "base",
+    "abajur",
+    "rodape"
+   ],
+   "foco": "50,58,50",
+   "alt": "Suíte à noite com os abajures acesos",
+   "aparelho": {
+    "nome": "AVX-H&T",
+    "x": 66,
+    "y": 47
+   }
+  },
+  "banheiro": {
+   "camadas": [
+    "base",
+    "espelho",
+    "noite"
+   ],
+   "foco": "50,60,50",
+   "alt": "Bancada do banheiro com o espelho iluminado e as tomadas de vidro branco",
+   "aparelho": {
+    "nome": "AVX-Socket",
+    "x": 70,
+    "y": 46
+   }
+  },
+  "central": {
+   "camadas": [
+    "base",
+    "nicho"
+   ],
+   "foco": "50,55,50",
+   "alt": "Nicho ventilado com a Central de Controle branca e a rede da casa",
+   "aparelho": {
+    "nome": "AVX-Pro-Server",
+    "x": 61,
+    "y": 53
+   }
+  },
+  "casa-viva": {
+   "camadas": [
+    "base",
+    "sala",
+    "cozinha",
+    "entrada",
+    "suite",
+    "banheiro",
+    "varanda"
+   ],
+   "foco": "50,50,50",
+   "alt": "A casa inteira vista de cima, sem o telhado, com cada ambiente aceso"
+  }
+ },
+ "arquivos": {
+  "banheiro-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 3529,
+      "webp": 3750
+     }
+    ]
+   }
+  },
+  "banheiro-espelho": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 6753,
+      "webp": 8968
+     }
+    ]
+   }
+  },
+  "banheiro-noite": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 2976,
+      "webp": 4536
+     }
+    ]
+   }
+  },
+  "casa-viva-banheiro": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 1521,
+      "webp": 2480
+     }
+    ]
+   }
+  },
+  "casa-viva-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 8012,
+      "webp": 8440
+     }
+    ]
+   }
+  },
+  "casa-viva-cozinha": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 2294,
+      "webp": 3598
+     }
+    ]
+   }
+  },
+  "casa-viva-entrada": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 1573,
+      "webp": 2686
+     }
+    ]
+   }
+  },
+  "casa-viva-sala": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 3959,
+      "webp": 5324
+     }
+    ]
+   }
+  },
+  "casa-viva-suite": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 2096,
+      "webp": 3138
+     }
+    ]
+   }
+  },
+  "casa-viva-varanda": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 4065,
+      "webp": 5756
+     }
+    ]
+   }
+  },
+  "central-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 4061,
+      "webp": 5134
+     }
+    ]
+   }
+  },
+  "central-nicho": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 4964,
+      "webp": 7690
+     }
+    ]
+   }
+  },
+  "cinema-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 1868,
+      "webp": 2528
+     }
+    ]
+   }
+  },
+  "cinema-sanca": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 5594,
+      "webp": 8028
+     }
+    ]
+   }
+  },
+  "cinema-tela": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 6346,
+      "webp": 7798
+     }
+    ]
+   }
+  },
+  "cozinha-bancada": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 354,
+      "webp": 1212
+     }
+    ]
+   }
+  },
+  "cozinha-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 4481,
+      "webp": 5240
+     }
+    ]
+   }
+  },
+  "cozinha-jantar": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 3949,
+      "webp": 5414
+     }
+    ]
+   }
+  },
+  "cozinha-pend": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 5707,
+      "webp": 7424
+     }
+    ]
+   }
+  },
+  "entrada-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 6418,
+      "webp": 7268
+     }
+    ]
+   }
+  },
+  "entrada-luz": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 8716,
+      "webp": 10492
+     }
+    ]
+   }
+  },
+  "exterior-base": {
+   "deitada": {
+    "origem": "derivada",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 720,
+      "avif": 31247,
+      "webp": 40982
+     },
+     {
+      "l": 1920,
+      "a": 1080,
+      "avif": 59165,
+      "webp": 79124
+     }
+    ]
+   }
+  },
+  "exterior-dentro": {
+   "deitada": {
+    "origem": "derivada",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 720,
+      "avif": 12085,
+      "webp": 18076
+     },
+     {
+      "l": 1920,
+      "a": 1080,
+      "avif": 21004,
+      "webp": 31704
+     }
+    ]
+   }
+  },
+  "exterior-jardim": {
+   "deitada": {
+    "origem": "derivada",
+    "tamanhos": [
+     {
+      "l": 1280,
+      "a": 720,
+      "avif": 8564,
+      "webp": 13694
+     },
+     {
+      "l": 1920,
+      "a": 1080,
+      "avif": 14480,
+      "webp": 24198
+     }
+    ]
+   }
+  },
+  "living-aberta": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 12523,
+      "webp": 16756
+     }
+    ]
+   }
+  },
+  "living-fechada": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 3827,
+      "webp": 4288
+     }
+    ]
+   }
+  },
+  "living-sanca": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 8725,
+      "webp": 12622
+     }
+    ]
+   }
+  },
+  "suite-abajur": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 5657,
+      "webp": 7352
+     }
+    ]
+   }
+  },
+  "suite-base": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 6306,
+      "webp": 7716
+     }
+    ]
+   }
+  },
+  "suite-rodape": {
+   "deitada": {
+    "origem": "maquete",
+    "tamanhos": [
+     {
+      "l": 1008,
+      "a": 630,
+      "avif": 782,
+      "webp": 1664
+     }
+    ]
+   }
+  }
+ }
+}

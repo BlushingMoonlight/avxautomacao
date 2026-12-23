@@ -37,9 +37,9 @@ const grupo = async (nome, f) => { const antes = falhas; await f(); if (falhas =
 // O Chromium inteiro, não o reduzido (chrome-headless-shell), que na CI para de entregar capturas depois de várias abas
 const browser = await pw.chromium.launch({ channel: 'chromium' });
 // Uma aba com o servidor falso: responder(corpo, n) devolve { status, corpo }, 'sem-rede', ou nada para a "ligado" do estado
-async function aba(endereco, responder, largura = 1024) {
-  const ctx = await browser.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
+async function aba(endereco, responder, largura = 1024, viva = false) {   // viva: com movimento (a casa presa atrás) e o aviso de cookies
+  const ctx = await browser.newContext({ viewport: { width: largura, height: largura < 500 ? 844 : 900 }, reducedMotion: viva ? 'no-preference' : 'reduce' });
+  if (!viva) await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
   const page = await ctx.newPage(), erros = [], pedidos = [];
   page.on('pageerror', e => erros.push(e.message));
   page.on('dialog', d => { erros.push('janela: ' + d.message()); d.dismiss(); });
@@ -61,7 +61,7 @@ async function aba(endereco, responder, largura = 1024) {
 }
 const nada = async (t, nome) => {
   if (await t.page.locator('.chat-atalho, .chat-painel, link[href*="chat.css"]').count()) falha(`${nome}: a conversa apareceu`);
-  if (await t.page.locator('[data-chat-entrada]:visible, [data-chat-barra]:visible').count()) falha(`${nome}: a entrada do simulador apareceu`);
+  if (await t.page.locator('[data-chat-entrada]:visible, [data-chat-barra]:visible, [data-chat-convite]:visible').count()) falha(`${nome}: a entrada do simulador ou o convite apareceu`);
   if (t.erros.length) falha(`${nome}: erro na página: ${t.erros.join(' | ')}`);
 };
 // O botão não usa o nome da assistente, que o visitante não conhece (DEC-263), e o texto cabe em uma linha
@@ -150,9 +150,9 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
       for (let y = Math.max(0, topo - innerHeight); y < topo + f.offsetHeight; y += 40) {
         scrollTo({ top: y, behavior: 'instant' }); await quadro();
         const b = a.getBoundingClientRect(); if (getComputedStyle(a).visibility === 'hidden') { sumiu++; continue; }
-        if ([...f.querySelectorAll('input:not([type="hidden"]), select, textarea, button')].some(x => { const c = x.getBoundingClientRect(); return c.width > 1 && c.height > 1 && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) cobriu++;
+        if ([...f.querySelectorAll('input:not([type="hidden"]), select, textarea, button, .toques span')].some(x => { const c = x.getBoundingClientRect(); return c.width > 1 && c.height > 1 && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) cobriu++;
       }
-      if (matchMedia('(max-width: 43.99rem)').matches && f.id === 'contact-form') { f.querySelector('textarea').scrollIntoView({ block: 'end', behavior: 'instant' }); await quadro(); }
+      if (matchMedia('(max-width: 43.99rem)').matches && f.id === 'contact-form') { f.querySelector('button').scrollIntoView({ block: 'end', behavior: 'instant' }); await quadro(); }
       return { cobriu, sumiu };
     });
     if (r.cobriu) falha(`${l}, ${p}: cobriu um campo em ${r.cobriu} posições`);
@@ -188,24 +188,32 @@ for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do si
   await t.ctx.close();
 });
 
-// Nem da casa viva, que se comanda com toques (DEC-252): no meio dela o atalho sai, e depois volta
-for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a casa viva, ${l} px`, async () => {
-  const t = await aba(FALSO, null, l); await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' });
-  const r = await t.page.evaluate(async () => {
-    const k = document.querySelector('[data-app-avx]'), a = document.querySelector('.chat-atalho'); let cobriu = 0, sumiu = 0;
-    const quadro = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
-    k.scrollIntoView({ block: 'start', behavior: 'instant' }); await new Promise(ok => setTimeout(ok, 1500)); // a demonstração carrega ao chegar perto
-    const topo = () => k.getBoundingClientRect().top + scrollY;
-    for (let y = Math.max(0, topo() - innerHeight); y < topo() + k.offsetHeight; y += 40) {
-      scrollTo({ top: y, behavior: 'instant' }); await quadro();
-      if (getComputedStyle(a).visibility === 'hidden') { sumiu++; continue; }
-      const b = a.getBoundingClientRect(), c = k.getBoundingClientRect(); if (c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top) cobriu++;
-    }
-    return { cobriu, sumiu };
+// No Início (DEC-265): à vista em toda parada, sem cobrir o aplicativo, o texto parado da casa nem o aviso de cookies; e o convite
+// perto da chamada e do formulário abre a mesma conversa e devolve o foco
+for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no Início, ${l} px`, async () => {
+  const t = await aba(FALSO, null, l, true); await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' });
+  const bate = () => t.page.evaluate(() => {
+    const b = document.querySelector('.chat-atalho').getBoundingClientRect(), v = getComputedStyle(document.querySelector('.chat-atalho')).visibility, r = [];
+    if (v === 'hidden' || !b.width) r.push('sumiu');
+    if (b.right > innerWidth || b.bottom > innerHeight || b.width < 44 || b.height < 44) r.push('fora da tela ou pequeno');
+    // Só o que a pessoa toca ou lê no aplicativo; no celular, a folha guarda o canto para o balão
+    const alvos = [...document.querySelectorAll('.app :is(button, input, p, .ctl), .cookie.show, .cookie.show *')], dentro = innerWidth < 700 ? alvos : [...alvos, document.querySelector('.app')];
+    for (const x of dentro) { const c = x.getBoundingClientRect(); if (c.width > 1 && c.height > 1 && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1) r.push('cobre ' + (x.className || x.tagName)); }
+    return r;
   });
-  if (r.cobriu || !r.sumiu) falha(`${l}: o atalho sobre a casa viva (cobriu em ${r.cobriu} posições, saiu da frente em ${r.sumiu})`);
-  await t.page.locator('#projetos').evaluate(x => x.scrollIntoView({ behavior: 'instant' })); await t.page.waitForTimeout(150);
-  if (!(await t.atalho.isVisible())) falha(`${l}: o atalho não voltou depois da casa viva`);
+  const conferir = async onde => { const r = await bate(); if (r.length) falha(`${l}, ${onde}: ${r.join('; ')}`); };
+  await conferir('com os cookies'); await t.foto('inicio-cookies'); await t.page.click('#ck-decline');
+  for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
+    await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: 'instant' }); }, p);
+    await t.page.waitForFunction(i => window.avxCasa.atual() === i, p); await t.page.waitForTimeout(120); await conferir(p);
+    if (l === 390) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); await conferir(p + ', folha aberta'); await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
+  }
+  for (const [onde, i] of [['no alto', 0], ['no formulário', 2]]) {
+    const b = t.page.locator('[data-chat-convite] button').nth(i); await b.evaluate(x => x.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.page.waitForTimeout(150);
+    if ((await b.textContent()) !== 'Só uma dúvida? Converse agora' || (await b.boundingBox()).height < 44) falha(`${l}, ${onde}: o convite`);
+    await b.click(); if (!(await t.page.locator('.chat-painel').isVisible())) falha(`${l}, ${onde}: o convite não abriu a conversa`);
+    await t.page.keyboard.press('Escape'); if (!(await b.evaluate(x => x === document.activeElement))) falha(`${l}, ${onde}: o foco não voltou ao convite`);
+  }
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
 });

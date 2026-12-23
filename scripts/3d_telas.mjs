@@ -1,14 +1,8 @@
 // Teste de tela do 3D dos aparelhos (DEC-239), no Chromium e, se houver, no WebKit (o motor do Safari):
 //   node scripts/3d_telas.mjs [--saida=pasta]   (padrão: ./telas-3d, no .gitignore; precisa do Playwright)
-// O que confere, em 390, 820 e 1024 px:
-//   - antes de a seção chegar perto, nenhum arquivo de 3D é baixado (só as imagens fixas, sem pular nada: CLS zero);
-//   - no Início, a central do princípio se monta com a rolagem (em peças antes, montada no meio da tela, desfaz ao
-//     voltar; as frases acendem conforme as peças encaixam) e, com menos movimento, fica montada direto;
-//   - no Início, as sete categorias viram 3D ao chegar perto; o seletor da Iluminação troca de 1 a 4 teclas;
-//     os botões têm 44 px; nada rola para o lado;
+// O do Início (um aparelho por parada) é o scripts/inicio_telas.mjs. O que confere, em 390, 820 e 1024 px:
 //   - no simulador, nada de 3D até o toque; o toque vira 3D no mesmo lugar e do mesmo tamanho, outro toque volta;
 //     o AVX-Suporte Retrátil tem imagem, 3D e quantidade, como os outros (DEC-247);
-//   - com menos movimento, nada gira sozinho;
 //   - com uma regra de segurança (CSP) que só deixa o 'self' no script (sem eval, sem WebAssembly, sem Worker, sem
 //     blob), o 3D abre igual; e nada é pedido fora do site pelo 3D.
 // As capturas ficam na pasta de saída.
@@ -54,80 +48,7 @@ for (const [nomeMotor, tipo] of motores) {
       page.on('console', m => { if (m.type() === 'error' && /3d|three|WebGL|Content Security/i.test(m.text()) && !(nomeMotor === 'webkit' && /Refused to apply a stylesheet/.test(m.text()))) erros.push(m.text()); });
       page.on('request', q => pedidos.push(q.url()));
       const rot = `${nomeMotor} ${w}px${reduzido ? ' (menos movimento)' : ''}`;
-      // ---------- o Início ----------
-      await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
-      // Na abertura em 390 px (o celular, onde a seção fica abaixo da dobra), nada de 3D pode ser baixado.
-      if (w === 390 && pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: o Início baixou o 3D na abertura, antes de a seção chegar perto`);
-      // ---------- a central que se monta com a rolagem ----------
-      const montar = page.locator('[data-avx3d-montar]');
-      const rolarPalco = (frac) => page.evaluate((f) => { const r = document.querySelector('[data-avx3d-montar] .avx3d__palco').getBoundingClientRect(); scrollBy({ top: r.top - innerHeight * f, behavior: 'instant' }); }, frac);
-      // o trilho: a fração 0 é o palco acabando de prender na tela; a 1, o fim do percurso dele
-      const noTrilho = (f) => page.evaluate((f) => { const l = document.querySelector('[data-avx3d-montar]'), p = l.querySelector('.avx3d__palco'), a = l.getBoundingClientRect(), b = p.getBoundingClientRect(); scrollBy({ top: a.top - (parseFloat(getComputedStyle(p).top) || (innerHeight - b.height) / 2) + (a.height - b.height) * f, behavior: 'instant' }); }, f);
-      // espera a montagem alcançar a rolagem: o quadro que se vê é o do ponto em que a página está
-      const parou = async () => { await page.waitForTimeout(200); await page.waitForFunction(() => { const l = document.querySelector('[data-avx3d-montar]'); return l.querySelector('.avx3d__palco').dataset.quadro === l.dataset.progresso; }, null, { timeout: 60000 }).catch(() => falha(`${rot}: a montagem não alcançou a rolagem em 60 s`)); };
-      await rolarPalco(0.95);
-      try { await page.waitForFunction(() => document.querySelector('[data-avx3d-montar] .avx3d__palco').classList.contains('avx3d--pronto'), null, { timeout: 20000 }); }
-      catch { falha(`${rot}: a central do princípio não virou 3D`); }
-      await page.waitForTimeout(150);
-      const estado = async () => page.evaluate(() => ({ m: document.querySelector('[data-avx3d-montar]').dataset.montagem, apagadas: document.querySelectorAll('.site-frase--apagada').length }));
-      const emPecas = await estado();
-      if (reduzido && (emPecas.m !== 'montada' || emPecas.apagadas)) falha(`${rot}: com menos movimento, a central não ficou montada direto (${JSON.stringify(emPecas)})`);
-      if (!reduzido && (emPecas.m !== 'montando' || emPecas.apagadas !== 3)) falha(`${rot}: antes da rolagem, a central não está em peças com as frases apagadas (${JSON.stringify(emPecas)})`);
-      // a montagem em cinco pontos: o quadro muda a cada um, o palco fica inteiro na tela, e a volta mostra o mesmo que a ida
-      if (!reduzido) {
-        const quadros = [], alturas = [];
-        // o quadro reduzido a 48 × 48: a comparação não depende da nitidez, que o motor baixa na máquina lenta
-        const amostra = () => montar.locator('canvas').evaluate((c) => { const r = document.createElement('canvas'); r.width = r.height = 48; const g = r.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, 48, 48); return { px: [...g.getImageData(0, 0, 48, 48).data], larg: c.width }; });
-        const longe = (a, b) => a.px.reduce((s, v, i) => s + Math.abs(v - b.px[i]), 0) / a.px.length;
-        for (const f of [0, 25, 50, 75, 100]) { await noTrilho(f / 100 * 0.9); alturas.push(await page.evaluate(() => scrollY)); await parou(); quadros.push(await amostra());
-          const caixa = await montar.locator('.avx3d__palco').boundingBox(); if (caixa.y < 0 || caixa.y + caixa.height > h + 1) falha(`${rot}: em ${f}% da montagem, o palco não está inteiro na tela`);
-          await page.screenshot({ path: path.join(saida, `${nomeMotor}-${w}-montagem-${f}.png`) }); }
-        if (quadros.some((q, i) => i && longe(q, quadros[i - 1]) < 8)) falha(`${rot}: a montagem não muda com a rolagem`);
-        await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), alturas[2]); await parou();
-        const volta = await amostra(), d = longe(volta, quadros[2]);
-        console.log(`  ${rot}: a volta difere ${d.toFixed(2)} da ida (nitidez ${quadros[2].larg} e ${volta.larg} px)`);
-        if (d > 5) falha(`${rot}: a volta não mostra o mesmo que a ida`);
-      }
-      await noTrilho(1);
-      await parou();
-      const montada = await estado();
-      if (montada.m !== 'montada' || montada.apagadas) falha(`${rot}: no fim do trilho, a central não montou (${JSON.stringify(montada)})`);
-      await page.locator('.site-principio').screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-central-montada.png`) });
-      if (!reduzido) {
-        await rolarPalco(0.95); await page.waitForTimeout(200);
-        if ((await estado()).m !== 'montando') falha(`${rot}: voltar a rolagem não desfez a montagem`);
-      }
-      await page.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: false }); }).catch(() => {});
-      await page.locator('#linha').scrollIntoViewIfNeeded();
-      try { await page.waitForFunction(() => document.querySelectorAll('#linha .avx3d__palco.avx3d--pronto').length === 7, null, { timeout: 20000 }); }
-      catch { falha(`${rot}: as sete categorias não viraram 3D (${await page.locator('#linha .avx3d--pronto').count()} de 7)`); }
-      const cls = await page.evaluate(() => window.__cls || 0);
-      if (cls > 0.01) falha(`${rot}: a página pulou quando o 3D chegou (CLS ${cls.toFixed(3)})`);
-      const pequenos = await page.$$eval('.avx3d__botao', bs => bs.filter(b => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().width < 44).length);
-      if (pequenos) falha(`${rot}: ${pequenos} botões do 3D com menos de 44 px`);
-      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) falha(`${rot}: o Início rola para o lado`);
-      const ilum = page.locator('.avx3d--teclas');
-      // a central (sticky) fica acima da Iluminação: rola a Iluminação para o meio da tela, longe do palco e do aviso
-      await ilum.evaluate(el => { const r = el.getBoundingClientRect(); scrollBy({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
-      await page.waitForTimeout(200);
-      await ilum.locator('button[aria-label="2 teclas"]').click({ timeout: 10000 });
-      if ((await ilum.locator('.avx3d__palco').getAttribute('aria-label')).indexOf('AVX-Touchpad 2') !== 0) falha(`${rot}: o seletor de teclas não trocou o aparelho`);
-      // espera o aparelho novo carregar e desenhar o primeiro quadro antes de comparar
-      try { await page.waitForFunction(() => { const p = document.querySelector('.avx3d--teclas .avx3d__palco'); return p && p.classList.contains('avx3d--pronto') && p.querySelector('canvas'); }, null, { timeout: 20000 }); } catch { falha(`${rot}: o aparelho novo não carregou`); }
-      await page.waitForTimeout(800);
-      // o giro sozinho: com menos movimento, o quadro não muda sem toque
-      const quadro = () => ilum.locator('canvas').evaluate(c => c.toDataURL().length + ':' + c.toDataURL().slice(-200));
-      const a = await quadro(); let b = a;
-      // sem placa de vídeo, os aparelhos na tela se revezam (um por quadro): espera a vez deste, até 6 s
-      for (let t = 0; t < 10 && a === b; t++) { await page.waitForTimeout(600); b = await quadro(); if (reduzido) break; }
-      if (reduzido && a !== b) falha(`${rot}: com menos movimento, o aparelho girou sozinho`);
-      if (!reduzido && a === b) falha(`${rot}: o aparelho não gira (nem sozinho)`);
-      await page.waitForTimeout(150);
-      await ilum.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-iluminacao.png`) });
-      await page.locator('#linha .avx3d').first().scrollIntoViewIfNeeded();
-      await page.screenshot({ path: path.join(saida, `${nomeMotor}-${w}${reduzido ? '-reduzido' : ''}-inicio-categorias.png`) });
       // ---------- o simulador ----------
-      pedidos.length = 0;
       await page.goto(BASE + '/catalogo.html'); await page.waitForLoadState('load');
       if (await page.locator('.avx3d-mini').count() !== 34) falha(`${rot}: o simulador não tem as 34 imagens`);
       if (await page.locator('#card-avx-suporte-retratil [data-acao]').count() !== 2) falha(`${rot}: o AVX-Suporte Retrátil está sem a quantidade, diferente dos outros (DEC-247)`);

@@ -1,0 +1,144 @@
+// Teste de tela do Início (DEC-265; docs/fluxo/inicio.md), no Chromium e no WebKit (o motor do Safari):
+//   node scripts/inicio_telas.mjs [--saida=pasta] [--motor=chromium|webkit]   (precisa do Playwright)
+// O que confere, em 390, 820, 1180 e 1440 px:
+//   - a rolagem é a do navegador e escolhe a parada; a casa age uma vez, e o que a pessoa mexeu fica; nada rola para o lado;
+//   - cada controle muda a camada da imagem; só a parada da vez e as vizinhas são baixadas; nenhuma imagem falta;
+//   - um aparelho em 3D por parada, um contexto WebGL só, e nada de 3D antes da primeira parada que tem aparelho;
+//   - a internet que cai na Central e volta ao sair; o teclado nas faixas e nas abas; os alvos de 44 px; nada cortado;
+//   - "reduzir movimento" e sem JavaScript: cada parada acesa, uma embaixo da outra, com o texto e o formulário;
+//   - o formulário: os campos que a Maria aceita, a mensagem escrita com os toques, o resumo do simulador, o tipo pelo link;
+//   - os cookies: nada do Google antes do aceite, e o Google permitido pela regra de segurança depois dele;
+//   - a regra de segurança (CSP) da própria página, sem nenhuma recusa. Nada sai para a internet.
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let pw; try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
+const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=')[1];
+const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), saida = arg('saida'); if (saida) fs.mkdirSync(saida, { recursive: true });
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.json': 'application/json' };
+const servidor = http.createServer((q, r) => {
+  let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0])); if (f.startsWith(raiz) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+}).listen(0, '127.0.0.1');
+await new Promise(ok => servidor.on('listening', ok));
+const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 390: 844, 820: 1180, 1180: 820, 1440: 900 };
+let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); };
+const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 'banheiro', 'central', 'casa-viva'];
+
+for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
+  let nav; try { nav = await pw[motor].launch(); } catch { console.log(`(sem ${motor} nesta máquina; pulei)`); continue; }
+  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null } = {}) => {
+    const ctx = await nav.newContext({ viewport: { width: l, height: ALTURA[l] }, reducedMotion: menos ? 'reduce' : 'no-preference', javaScriptEnabled: js, hasTouch: l < 1200 });
+    if (js) await ctx.addInitScript(([c, a]) => {
+      try { if (c && !localStorage.getItem('avxConsent')) localStorage.setItem('avxConsent', c); if (a) sessionStorage.setItem('avxProjectSummary', a); } catch (e) {}
+      window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective}: ${e.blockedURI}`));
+      window.__gl = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { const x = g.call(this, t, ...r); if (/webgl/.test(t) && x && !this.__c) { this.__c = 1; window.__gl++; } return x; };
+    }, [cookies, antes]);
+    const p = await ctx.newPage(), erros = [], pedidos = [], envios = []; p.setDefaultTimeout(30000);
+    p.on('pageerror', e => erros.push(e.message)); p.on('request', q => pedidos.push(q.url()));
+    p.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400) erros.push('falta ' + r.url()); });
+    await ctx.route(u => !u.href.startsWith(BASE), async r => {
+      const q = r.request(); if (!q.url().includes('/webhook/')) return r.abort();
+      const cab = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cab });
+      const c = JSON.parse(q.postData() || '{}'); if (c.modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"codigo":"ligado","mordomo":true}' });
+      envios.push({ c, cab: q.headers() }); return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"ok":true}' });
+    });
+    await p.goto(BASE + '/index.html'); await p.waitForLoadState('load');
+    const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : getComputedStyle(s).alignItems === 'flex-end' ? sobra : sobra / 2), behavior: 'instant' }); }, id);
+    // No WebKit, a captura do Playwright põe um <style> na página, que a CSP recusa: esse aviso é do teste
+    const fim = async nome => { if (js) { const c = (await p.evaluate(() => window.__csp)).filter(x => !(motor === 'webkit' && saida && /^style-src/.test(x))); if (c.length) erros.push('CSP ' + c[0]); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) erros.push('rola para o lado'); } if (erros.length) falha(`${nome}: ${erros.slice(0, 3).join(' | ')}`); await ctx.close(); };
+    return { ctx, p, erros, pedidos, envios, ate, fim };
+  };
+  const foto = async (t, nome) => { if (saida) await t.p.screenshot({ path: path.join(saida, `${motor}-${nome}.jpg`), type: 'jpeg', quality: 78 }); };
+  const v = (t, camada) => t.p.evaluate(c => +document.querySelector(`[data-camada="${c}"]`).style.getPropertyValue('--v'), camada);
+
+  // ---------- 1. A noite inteira, em cada largura ----------
+  for (const l of [390, 820, 1180, 1440]) {
+    const antes = falhas, t = await abrir(l), rot = `${motor} ${l}`; await t.p.waitForFunction(() => window.avxCasa);
+    if (t.pedidos.some(u => /casa\/(living|cozinha|suite|casa-viva)/.test(u))) falha(`${rot}: baixou uma parada distante na abertura`);
+    if (t.pedidos.some(u => /motor\.js|three\./.test(u))) falha(`${rot}: baixou o 3D na abertura`);
+    await t.p.waitForFunction(() => window.avxCasa.estado.exterior.dentro === 100); await t.p.waitForTimeout(1000); await foto(t, `${l}-exterior`);
+    for (const id of PARADAS.slice(1)) {
+      await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id);
+      const a = await t.p.evaluate(i => { const q = document.querySelector(`.quadro[data-cena="${i}"]`), c = getComputedStyle(q); return { agora: q.classList.contains('agora'), pos: c.position, outras: document.querySelectorAll('.quadro.agora').length }; }, id);
+      if (!a.agora || a.pos !== 'fixed' || a.outras !== 1) falha(`${rot}, ${id}: a imagem não é a da parada (${JSON.stringify(a)})`);
+      await t.p.waitForFunction(i => [...document.querySelectorAll(`.quadro[data-cena="${i}"] img`)].every(x => x.complete && x.naturalWidth), id).catch(() => falha(`${rot}, ${id}: uma imagem não carregou`));
+      if (id !== 'casa-viva') await t.p.waitForFunction(i => document.querySelector(`[data-parada="${i}"] .peca__giro`).classList.contains('avx3d--pronto'), id, { timeout: 60000 }).catch(() => falha(`${rot}, ${id}: o aparelho não virou 3D`));
+      const m = await t.p.evaluate(() => {
+        const r = [], app = document.querySelector('.app').getBoundingClientRect();
+        for (const e of document.querySelectorAll('.app :is(button, .ctl--faixa, .pedir input)')) { const b = e.getBoundingClientRect(); if (b.width && b.height && (b.height < 43.9 || b.width < 43.9)) r.push(`alvo pequeno: ${e.textContent}`); }
+        for (const e of document.querySelectorAll('.app :is(b, span, small, button, .app__titulo)')) if (e.offsetWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') r.push(`texto cortado: ${e.textContent}`);
+        const c = document.querySelector('.app__corpo'); if (innerWidth >= 700 && innerHeight >= 800 && c.scrollHeight > c.clientHeight + 1) r.push(`o aplicativo não cabe (${c.scrollHeight - c.clientHeight} px)`);
+        const h = document.querySelector('.abertura h1').getBoundingClientRect(); if (innerWidth > 1100 && h.right > app.left - 8 && document.querySelector('.abertura h1').scrollWidth) { const g = document.createRange(); g.selectNodeContents(document.querySelector('.abertura h1').lastChild); if (g.getBoundingClientRect().right > app.left - 8) r.push('o título encosta no aplicativo'); }
+        if (app.right > innerWidth + 1 || app.bottom > innerHeight + 1) r.push('o aplicativo saiu da tela');
+        return r;
+      });
+      if (m.length) falha(`${rot}, ${id}: ${m.slice(0, 3).join('; ')}`);
+      if (id === 'casa-viva') await t.p.waitForFunction(() => window.avxCasa.cena() === 'cheguei');
+      if (saida) { await t.p.waitForFunction(() => { const q = document.querySelector('.quadro.agora'); return [...q.querySelectorAll('[data-camada]')].every(x => Math.abs(getComputedStyle(x).opacity - x.style.getPropertyValue('--v')) < 0.02); }); await t.p.waitForTimeout(700); await foto(t, `${l}-${id}`); }
+    }
+    if (await t.p.evaluate(() => window.__gl) !== 1) falha(`${rot}: ${await t.p.evaluate(() => window.__gl)} contextos WebGL (é um só)`);
+    if (await t.p.locator('.peca__giro canvas').count() > 1) falha(`${rot}: mais de um aparelho girando ao mesmo tempo`);
+    // A casa inteira: a cena; a aba Casa leva ao ambiente; o que a pessoa mexeu fica
+    if (l === 390) await t.p.click('.app__alca');
+    await t.p.waitForFunction(() => window.avxCasa.cena() === 'cheguei');
+    await t.p.click('[data-cena="boa-noite"]'); if (await v(t, 'casa-viva-sala') !== 0 || await v(t, 'casa-viva-suite') !== 0.25) falha(`${rot}: a cena Boa noite não mudou a imagem`);
+    await t.p.click('[data-aba="casa"]'); await t.p.locator('.comodos button', { hasText: 'Living' }).click();
+    await t.p.waitForFunction(() => window.avxCasa.atual() === 'living').catch(() => falha(`${rot}: a aba Casa não levou ao living`));
+    await t.p.waitForTimeout(1200); await t.p.locator('.ctl--chave', { hasText: 'Cortina' }).click();
+    await t.ate('cozinha'); await t.p.waitForTimeout(1100); await t.ate('living'); await t.p.waitForTimeout(1100);
+    if (await v(t, 'living-fechada') !== 0) falha(`${rot}: a cortina que a pessoa abriu fechou sozinha na volta`);
+    await t.ate('central'); await t.p.waitForFunction(() => window.avxCasa.estado.central.internet === 0); if (await t.p.locator('[data-rede]').textContent() !== 'Sem internet') falha(`${rot}: a internet não caiu na Central`);
+    await t.ate('casa-viva'); await t.p.waitForFunction(() => window.avxCasa.estado.central.internet === 1).catch(() => falha(`${rot}: a internet não voltou`));
+    if (l === 390) await t.p.click('.app__alca');
+    await t.p.evaluate(() => document.getElementById('duvidas').scrollIntoView({ behavior: 'instant' })); await t.p.waitForTimeout(250);
+    if (!await t.p.evaluate(() => document.getElementById('app').inert && document.querySelector('.site-topo').dataset.fundo === 'claro')) falha(`${rot}: na manhã, o aplicativo ainda recebe o teclado ou o topo não clareou`);
+    for (const id of ['projetos', 'como-funciona', 'arquitetos', 'contato']) { await t.p.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), id); await t.p.waitForTimeout(400); await foto(t, `${l}-${id}`); }
+    await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: a noite inteira`);
+  }
+
+  // ---------- 2. O teclado e o dedo ----------
+  {
+    const antes = falhas, t = await abrir(1440); await t.ate('cozinha'); await t.p.waitForFunction(() => window.avxCasa.estado.cozinha.jantar === 90);
+    const f = t.p.locator('.ctl--faixa input').first(); await f.focus(); await t.p.keyboard.press('ArrowRight');
+    if (await v(t, 'cozinha-pend') !== 0.5 || await f.getAttribute('aria-valuetext') !== '50%') falha(`${motor}: a seta não ajustou a luz (${await v(t, 'cozinha-pend')})`);
+    const b = await t.p.locator('.ctl--faixa').nth(1).boundingBox(), y0 = await t.p.evaluate(() => scrollY);
+    await t.p.mouse.move(b.x + b.width * 0.9, b.y + 30); await t.p.mouse.down(); await t.p.mouse.move(b.x + b.width * 0.5, b.y + 30, { steps: 6 }); await t.p.mouse.move(b.x + b.width * 0.2, b.y + 30, { steps: 4 }); await t.p.mouse.up();
+    if (await v(t, 'cozinha-jantar') !== 0.2) falha(`${motor}: arrastar não levou a mesa a 20% (${await v(t, 'cozinha-jantar')})`);
+    await t.p.mouse.move(b.x + 40, b.y + 30); await t.p.mouse.wheel(0, 300); await t.p.waitForFunction(y => scrollY > y + 100, y0, { timeout: 5000 }).catch(() => falha(`${motor}: a roda sobre o aplicativo não rola a página`));
+    await t.p.locator('[role="tab"][data-aba="ambiente"]').focus(); await t.p.keyboard.press('ArrowRight'); if (!await t.p.evaluate(() => document.activeElement.dataset.aba === 'casa' && document.activeElement.getAttribute('aria-selected') === 'true')) falha(`${motor}: a seta não troca de aba`);
+    await t.fim(`${motor}, teclado`); if (falhas === antes) console.log(`✓ ${motor}: o teclado e o dedo`);
+  }
+
+  // ---------- 3. Reduzir movimento e sem JavaScript ----------
+  for (const [nome, op] of [['menos movimento', { menos: true }], ['sem JavaScript', { js: false }]]) for (const l of [390, 1440]) {
+    const antes = falhas, t = await abrir(l, op); if (op.menos) await t.p.waitForFunction(() => window.avxCasa);
+    const caixas = []; for (const id of PARADAS) { const c = await t.p.locator(`.quadro[data-cena="${id}"]`).boundingBox(); caixas.push(c); if (!c || c.height < 100 || !(await t.p.locator(`[data-parada="${id}"] :is(h1, h2)`).isVisible())) falha(`${motor}, ${nome}, ${l}: a parada ${id} não aparece`); }
+    if (caixas.some((c, i) => i && c.y <= caixas[i - 1].y)) falha(`${motor}, ${nome}, ${l}: as paradas não estão uma embaixo da outra`);
+    if (await t.p.locator('#app').isVisible() !== !!op.menos) falha(`${motor}, ${nome}, ${l}: o aplicativo`);
+    if (!(await t.p.locator('#form-submit').isVisible())) falha(`${motor}, ${nome}, ${l}: sem o formulário`);
+    if (op.menos && await t.p.locator('canvas').count()) falha(`${motor}, ${nome}: abriu o 3D`);
+    if (saida) { await t.p.locator('#entrada').scrollIntoViewIfNeeded(); await t.p.waitForTimeout(500); await foto(t, `${l}-${op.menos ? 'menos-movimento' : 'sem-js'}`); }
+    await t.fim(`${motor}, ${nome}, ${l}`); if (falhas === antes) console.log(`✓ ${motor}: ${nome}, ${l}`);
+  }
+
+  // ---------- 4. O formulário e os cookies ----------
+  {
+    const antes = falhas, t = await abrir(1440, { antes: 'Sala: 2 aparelhos', cookies: null });
+    if (!(await t.p.locator('#cookie-banner').isVisible()) || t.pedidos.some(u => /google/.test(u))) falha(`${motor}: os cookies não perguntaram, ou o Google veio antes do aceite`);
+    const [r, a] = [await t.p.locator('#ck-decline').boundingBox(), await t.p.locator('#ck-accept').boundingBox()], f = await t.p.locator('#cookie-banner').boundingBox();
+    if (r.width !== a.width || r.height !== a.height || r.y !== a.y || f.height > 56) falha(`${motor}: as respostas dos cookies não são iguais, ou a tira é alta (${f.height})`);
+    await t.p.click('#ck-accept'); await t.p.waitForTimeout(300); if (!t.pedidos.some(u => u.startsWith('https://www.googletagmanager.com/gtag/js'))) falha(`${motor}: o Google não foi pedido depois do aceite`);
+    if (await t.p.inputValue('#cf-message') !== 'Sala: 2 aparelhos' || !(await t.p.locator('#cf-message').isVisible())) falha(`${motor}: o resumo do simulador não entrou na mensagem`);
+    await t.p.click('#form-submit'); if (await t.p.locator('.campo--erro').count() !== 2 || t.envios.length) falha(`${motor}: sem nome e e-mail, o formulário não avisou os dois`);
+    await t.p.locator('[data-perfil]').click(); if (!(await t.p.locator('input[value="parceria-arquiteto"]').isChecked())) falha(`${motor}: o link do escritório não marcou o arquiteto`);
+    await t.p.locator('.toques label', { hasText: 'Outro' }).click(); await t.p.locator('.toques label', { hasText: 'Em obra' }).click();
+    await t.p.fill('#cf-name', 'Pessoa Teste'); await t.p.fill('#cf-email', 'pessoa.teste@exemplo.invalido'); await t.p.fill('#cf-city', 'Itapema'); await t.p.click('#form-submit'); await t.p.locator('#form-ok').waitFor({ state: 'visible' });
+    const e = t.envios[0]; if (!e || e.cab['x-avx-origem'] !== 'avx-site-2026') falha(`${motor}: o envio saiu sem a origem`);
+    else { const x = Object.keys(e.c).filter(k => !['name', 'email', 'phone', 'city', 'subject', 'message', 'website', 'origem'].includes(k)); if (x.length) falha(`${motor}: o envio leva ${x.join(', ')}, que a Maria recusa`);
+      if (e.c.subject !== 'outro' || e.c.message !== 'Quero marcar a reunião.\nO imóvel está em obra.\nSala: 2 aparelhos') falha(`${motor}: o envio: ${JSON.stringify(e.c)}`); }
+    await t.fim(`${motor}, formulário`); if (falhas === antes) console.log(`✓ ${motor}: o formulário e os cookies`);
+  }
+  await nav.close();
+}
+servidor.close(); console.log(falhas ? `\n${falhas} falha(s).` : '\nTudo certo.'); process.exit(falhas ? 1 : 0);

@@ -7,6 +7,7 @@ import { montar as montarFaq } from './faq_montar.mjs';
 import { montar as montarGuias, paginasExistentes } from './guias_montar.mjs';
 import { conferir as conferirSeo } from './seo.mjs';
 import { conferir as conferirCsp } from './csp.mjs';
+import { conferir as conferirCasa } from './casa.mjs';
 // O formulário vai direto à assistente virtual (a Maria Luísa, o workflow 95 do n8n dela; DEC-222): o
 // endereço é público por natureza; a proteção é o cabeçalho de origem, a armadilha contra robô e o limite por hora.
 const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
@@ -19,6 +20,8 @@ const todos = andar('.', f => f.startsWith('.') || f === 'node_modules' || f ===
 // As fontes dos guias (guias/_fonte/, o molde) não são página: ficam fora da publicação.
 const htmls = todos.filter(f => f.endsWith('.html') && !f.split(path.sep).join('/').startsWith('guias/_fonte/'));
 // Texto que aparece na tela: sem <script>, <style>, comentários e marcação.
+// A página com os scripts do próprio site que ela carrega: o Início não tem script escrito na página (DEC-265)
+const comScripts = f => { const s = fs.readFileSync(f, 'utf8'); return [s, ...[...s.matchAll(/<script[^>]*\ssrc="(?!https?:)\/?([^"]+)"/g)].map(m => m[1]).filter(a => fs.existsSync(a)).map(a => fs.readFileSync(a, 'utf8'))].join('\n'); };
 const visivel = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
 const MARCAS = /\b(Rolls-Royce|Patek Philippe|Tesla|Palantir|Anduril|SpaceX|Starlink)\b/g;
 const AVISO_MARCAS = 'A AVX não possui vínculo, parceria ou endosso oficial dessas marcas.';
@@ -26,7 +29,7 @@ const FONTE_VALORIZACAO = 'Média apurada em imóveis automatizados pela AVX e d
 // Faixa de compatíveis (decisão do Jean): marca citada como compatibilidade leva esta linha, não o aviso de inspiração.
 const LINHA_COMPATIBILIDADE = 'As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.';
 // Paleta (15.4) + cores de categoria e de estado (funcionais); #000 e #FFF só para máscara e texto sobre o vermelho.
-const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', '000', '000000', 'FFF', 'FFFFFF']);
+const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', /* o aplicativo da demonstração, de interface (DEC-265) */ '131315', '202023', '333337', '050506', 'E9C69A', '000', '000000', 'FFF', 'FFFFFF']);
 // Escala fechada de letter-spacing (15.5)
 const ESCALA = new Set(['-.025em', '.02em', '.1em', '.2em', '.26em']);
 for (const f of htmls) {
@@ -76,7 +79,7 @@ for (const f of htmls) {
   // Google Analytics em modo básico (decisão do Jean): nada carregado antes do aceite. O script do Google só entra pela
   // avxCarregarGA(), chamada no aceite.
   if (/<script[^>]*src="https:\/\/www\.googletagmanager\.com/.test(s)) erro(`${f}: o Google Analytics carrega antes do aceite (tire o <script src> do googletagmanager; use a avxCarregarGA)`);
-  if (/googletagmanager/.test(s) && !/function avxCarregarGA\(\)/.test(s)) erro(`${f}: o Google Analytics precisa passar pela avxCarregarGA() (só depois do aceite)`);
+  if (/googletagmanager/.test(s) && !/function avxCarregarGA\(\)/.test(comScripts(f))) erro(`${f}: o Google Analytics precisa passar pela avxCarregarGA() (só depois do aceite)`);
   // Nenhum script de fora carregado de saída (ícones dentro da página; o jsPDF só no "Baixar PDF")
   for (const m of s.matchAll(/<script[^>]*\bsrc="(https?:[^"]+)"/g)) erro(`${f}: script de fora carregado de saída (${m[1]})`);
   // Fotos do banco de imagens com a legenda "Imagem ilustrativa"
@@ -141,7 +144,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
 {
   const ix = fs.existsSync('index.html') ? visivel(fs.readFileSync('index.html', 'utf8')).replace(/\s+/g, ' ') : '';
   for (const c of ['instalação sem obras, em média 7 dias úteis', '5 anos de garantia com check-ups anuais inclusos', 'processamento 100% local — a casa funciona com ou sem internet'])
-    if (!ix.includes(c)) erro(`index.html: falta o claim com a redação fechada "${c}"`);
+    if (!ix.includes(c) && !ix.includes(c[0].toUpperCase() + c.slice(1))) erro(`index.html: falta o claim com a redação fechada "${c}"`);
   // O "2.500+ dispositivos compatíveis" saiu do site (decisão do Jean, 01/12/2026): nenhuma página o traz de volta,
   // nem no texto nem nos atributos (description, og:description).
   for (const f of htmls) {
@@ -175,18 +178,21 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
 {
   const ix = fs.existsSync('index.html') ? fs.readFileSync('index.html', 'utf8') : '';
   if (!ix.includes(`id="contact-form"`) || !ix.includes(`action="${FORMULARIO}"`)) erro(`index.html: o formulário de contato precisa apontar para ${FORMULARIO}`);
-  if (!ix.includes(`'x-avx-origem':'${ORIGEM}'`)) erro(`index.html: o envio do formulário precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
+  const envio = comScripts('index.html');
+  if (!envio.includes(`'x-avx-origem':'${ORIGEM}'`)) erro(`index.html: o envio do formulário precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
   if (!/name="website"/.test(ix)) erro('index.html: falta o campo escondido "website" do formulário');
   if (/avx-n8nwithpostgres/.test(ix)) erro('index.html: ainda cita o n8n da AVX, que saiu; o formulário vai à Maria');
   // Só os campos que o workflow 95 aceita: outro nome faz a Maria recusar o envio (400).
   const ACEITOS = ['name', 'email', 'phone', 'state', 'city', 'subject', 'message', 'website'];
   const form = (ix.match(/<form id="contact-form"[\s\S]*?<\/form>/) || [''])[0];
-  for (const m of form.matchAll(/\bname="([^"]+)"/g)) if (!ACEITOS.includes(m[1])) erro(`index.html: o campo "${m[1]}" do formulário não é aceito pela Maria (o workflow 95)`);
+  // O momento do imóvel fica fora do envio (form="fora") e entra na mensagem, em palavras (DEC-265).
+  for (const m of form.replace(/<input[^>]*\bform="fora"[^>]*>/g, '').matchAll(/\bname="([^"]+)"/g)) if (!ACEITOS.includes(m[1])) erro(`index.html: o campo "${m[1]}" do formulário não é aceito pela Maria (o workflow 95)`);
   // O que o JS acrescenta ao envio (dados.x=...) também tem de estar na lista do 95.
-  for (const m of ix.matchAll(/\bdados\.(\w+)\s*=/g)) if (![...ACEITOS, 'origem', 'formulario', 'campos'].includes(m[1])) erro(`index.html: o envio acrescenta "${m[1]}", que a Maria (o workflow 95) não aceita`);
+  if (!/value="outro"/.test(form)) erro('index.html: o formulário precisa do tipo "Outro" (uma das perguntas frequentes o cita)');
+  for (const m of envio.matchAll(/\bdados\.(\w+)\s*=(?!=)/g)) if (![...ACEITOS, 'origem', 'formulario', 'campos'].includes(m[1])) erro(`index.html: o envio acrescenta "${m[1]}", que a Maria (o workflow 95) não aceita`);
   // O produto é só residencial (DEC-005 e DEC-102): o tipo de projeto não oferece comercial nem industrial.
   for (const v of ['loja', 'escritorio', 'hospitalidade', 'industria', 'galpao-cd', 'silo-almoxarifado']) {
-    if (ix.includes(`<option value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
+    if (ix.includes(`value="${v}"`)) erro(`index.html: o formulário oferece o tipo "${v}"; a AVX é só residencial`);
   }
   const antigo = new RegExp('form' + 'spree', 'i');   // montado em pedaços para este arquivo não se acusar
   for (const f of andar('.', f => f === '.git' || f === 'node_modules')) {
@@ -206,7 +212,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     const end = c.match(/const ENDERECO = '([^']*)';/);
     if (!end) erro(`${CHAT}: falta a constante ENDERECO (o endereço do workflow 98, num lugar só)`);
     else if (end[1] && !end[1].startsWith(N8N + '/webhook/')) erro(`${CHAT}: o ENDERECO aponta para fora do n8n da Maria (${N8N}/webhook/...)`);
-    if ((c.match(/https?:\/\/[^'"\s)]+/g) || []).some(u => !u.startsWith(N8N))) erro(`${CHAT}: só o endereço do n8n da Maria pode aparecer no chat`);
+    if ((c.match(/https?:\/\/[^'"\s)]+/g) || []).some(u => !u.startsWith(N8N) && u !== 'http://www.w3.org/2000/svg')) erro(`${CHAT}: só o endereço do n8n da Maria pode aparecer no chat`);
     if (!/if \(!ENDERECO\) return;/.test(c)) erro(`${CHAT}: com o ENDERECO vazio, o chat para antes de desenhar ou chamar qualquer coisa ("if (!ENDERECO) return;")`);
     if (!c.includes(`const ORIGEM = '${ORIGEM}';`) || !c.includes(`'x-avx-origem': ORIGEM`)) erro(`${CHAT}: o envio precisa do cabeçalho x-avx-origem: ${ORIGEM}`);
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(c)) erro(`${CHAT}: o texto entra só por textContent, nunca como HTML`);
@@ -237,7 +243,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/window\.avxMaria/.test(m) || !/'x-avx-origem': m\.origem/.test(m) || !/politica_versao: m\.politica/.test(m)) erro(`${MORDOMO}: o endereço, a origem e a versão da Política vêm do window.avxMaria (o ${CHAT})`);
     const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
     if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
-    if (!/if \(m && mariaResponde\(\)\)/.test(m) || !/hidden = !mariaResponde\(\)/.test(fs.readFileSync('assets/app/app.js', 'utf8'))) erro(`${MORDOMO}: só fala com a Maria quando ela está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
+    if (!/if \(m && mariaResponde\(\)\)/.test(m) || !/ia\.hidden = !mariaResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com a Maria quando ela está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
     if (!/modo: 'mordomo'/.test(m)) erro(`${MORDOMO}: o mordomo vai no modo "mordomo"`);
     if (!/const LIMITE = 500;/.test(m)) erro(`${MORDOMO}: a mensagem tem até 500 letras (const LIMITE = 500;)`);
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(m)) erro(`${MORDOMO}: nada entra como HTML`);
@@ -257,7 +263,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
 }
 // A AVX fica só com o site (DEC-221): o painel técnico e a mensalidade saíram e não voltam; a demonstração antiga
 // (app.html) também não. A DEC-239 traz o app AVX e o mordomo de volta só como a demonstração da seção "A casa viva"
-// do Início (<section id="casa-viva" data-demonstracao-app>, com o código em assets/app/): fora dela, nenhuma página,
+// do Início (desde a DEC-265, a casa inteira, entre os marcadores "demonstracao:", com o código em assets/app/): fora dela, nenhuma página,
 // guia, material ou o FAQ cita esses nomes. Dentro dela e no código do app, nada de mensalidade nem da plataforma por
 // trás do app. Ficam de fora só os documentos que não viram página (docs/, DECISOES.md e os LEIA-ME).
 {
@@ -265,14 +271,14 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
   const SAIU = /App AVX|mordomo|mensalidade opcional|painel t[ée]cnico/i;
   const NA_DEMO = /mensalidade|painel t[ée]cnico|Home Assistant/i;
   const PLATAFORMA = /Home[\s-]?Assistant|Nabu Casa|home-assistant\.io/i;
-  const DEMO = /<section[^>]*\bid="casa-viva"[^>]*\bdata-demonstracao-app[^>]*>[\s\S]*?<\/section>/;
+  const DEMO = /<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/;   // a casa inteira, com o aplicativo (DEC-265)
   const onde = andar('.', f => f === '.git' || f === 'node_modules' || f === 'prototipo' || f === 'docs')
     .filter(f => /\.(html|md|json)$/.test(f) && !/^(CLAUDE|README|SECURITY|DECISOES)\.md$/.test(f) && !f.endsWith('LEIA-ME.md') && f !== path.join('scripts', 'seo_referencia.json'));
   for (const f of onde) {
     let s = fs.readFileSync(f, 'utf8');
     const demo = f === 'index.html' ? s.match(DEMO) : null;
     if (demo) { const m = demo[0].match(NA_DEMO); if (m) erro(`${f}: a demonstração do app cita "${m[0]}" (DEC-221, DEC-239)`); s = s.replace(demo[0], ' '); }
-    const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da seção "A casa viva" do Início (DEC-221, DEC-239)`);
+    const m = s.match(SAIU); if (m) erro(`${f}: cita "${m[0]}" fora da demonstração do Início (DEC-221, DEC-239, DEC-265)`);
     // O site nunca cita a plataforma de automação por trás do app (regra do Jean): nem nos guias (e nas fontes deles),
     // nem no material, nem no conhecimento da Maria.
     const pl = s.match(PLATAFORMA); if (pl) erro(`${f}: cita a plataforma por trás do app ("${pl[0]}"); o site nunca a cita`);
@@ -428,6 +434,9 @@ try {
     if (new Date(g.cab['revisado-em'] + 'T12:00:00Z') < seisMeses) aviso(`${g.arquivo}: revisado em ${g.cab['revisado-em']}, há mais de 6 meses; confira os números e as fontes e mude revisado-em`);
   }
 } catch (e) { erro(`guias: ${e.message}`); }
+// As imagens da casa do Início (DEC-265): o HTML igual ao manifesto e o peso; a que ainda não é o render de verdade só avisa
+// aqui, e barra no PR pronto para o Merge e na publicação (node scripts/casa.mjs --no-ar).
+{ const r = conferirCasa(); for (const m of r.erros) erro('casa: ' + m); for (const m of r.avisos) aviso(m); console.log('Casa, em KB: ' + JSON.stringify(r.medidas)); }
 // O conferidor de SEO (DEC-238): o que o Google, o Analytics e o Ads leem e o peso de cada página, iguais à referência
 // (scripts/seo_referencia.json); mudou de propósito, grave de novo (node scripts/seo.mjs --gravar) e diga no PR.
 // A regra de segurança (CSP) de cada página publicada: só o necessário, sem 'unsafe-eval' nem 'unsafe-inline' (scripts/csp.mjs).

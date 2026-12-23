@@ -8,8 +8,8 @@
 //     endereço exato, e o catálogo o carrega com o integrity, SRI sha512, e o crossOrigin anonymous) só no simulador;
 //   - style: 'self' e o hash de cada <style> da página (só os protótipos têm); font: 'self';
 //   - img: 'self' e o Google Analytics onde ele existe;
-//   - connect: o n8n da Maria onde o formulário, a conversa (assets/chat/) ou o mordomo (assets/app/) chamam; o IBGE
-//     onde o formulário busca as cidades; o Google Analytics onde ele existe; nada nas outras;
+//   - connect: o n8n da Maria onde o formulário, a conversa (assets/chat/) ou o mordomo (assets/app/) chamam; o Google
+//     Analytics onde ele existe; nada nas outras;
 //   - form-action: o n8n só onde o formulário manda para ele; nas outras, 'none'; base-uri 'none'.
 // Mudou um <script> escrito numa página: rode o --gravar (o hash muda) e mande no mesmo PR.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
@@ -18,7 +18,6 @@ const N8N = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io';
 const GA = { script: ['https://www.googletagmanager.com'], img: ['https://*.google-analytics.com', 'https://*.googletagmanager.com'],
   connect: ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'] };
 const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-const IBGE = 'https://servicodados.ibge.gov.br';
 const META = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">\n?/;
 
 const hash = (t) => `'sha256-${crypto.createHash('sha256').update(t, 'utf8').digest('base64')}'`;
@@ -35,12 +34,13 @@ export function regra(html) {
   const handlers = [...s.matchAll(/\son[a-z]+="([^"]*)"/g)].map((m) => hash(m[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')));
   if (handlers.length) script.push("'unsafe-hashes'", ...new Set(handlers));
   style.push(...[...s.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => hash(m[1])));
-  const ga = tem('googletagmanager.com');
+  // O Google também conta quando a chamada mora num script do próprio site (o assets/inicio/cabeca.js, DEC-265)
+  const doSite = [...s.matchAll(/<script[^>]*\bsrc="(?!https?:)\/?([^"]+)"/g)].map((m) => m[1]).filter((a) => fs.existsSync(a)).map((a) => fs.readFileSync(a, 'utf8')).join('\n');
+  const ga = tem('googletagmanager.com') || doSite.includes('googletagmanager.com');
   if (ga) { script.push(...GA.script); img.push(...GA.img); }
   if (tem(JSPDF)) script.push(JSPDF);
   const form = new RegExp(`<form[^>]*action="${N8N.replace(/[.]/g, '\\.')}`).test(s);
-  if (form || tem('assets/chat/chat.js') || tem('assets/app/carregar.js')) connect.push(N8N);
-  if (tem(IBGE)) connect.push(IBGE);
+  if (form || tem('assets/chat/chat.js') ) connect.push(N8N);
   if (ga) connect.push(...GA.connect);
   const partes = ["default-src 'none'"];
   if (script.length) partes.push('script-src ' + script.join(' '));

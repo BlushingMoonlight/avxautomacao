@@ -1,8 +1,7 @@
 name: Telas do 3D
 
 # O teste de tela do 3D dos aparelhos (scripts/3d_telas.mjs, DEC-239), no Chromium e no WebKit (o motor do Safari):
-# nada de 3D antes de a seção chegar perto, a central que se monta com a rolagem, o toque do simulador, o AVX-Suporte Retrátil
-# fora do projeto, menos movimento, a regra de segurança só com o 'self' e nada pedido fora do site, em 390, 820 e
+# nada de 3D antes do toque no simulador, o AVX-Suporte Retrátil como os outros, a regra de segurança só com o 'self' e nada pedido fora do site, em 390, 820 e
 # 1024 px. Roda só quando o PR mexe no 3D, no simulador ou no próprio script (ADR 0016, item 2), e só depois de a
 # conferência leve passar (item 3). As capturas ficam no artefato "telas-3d" do PR, por 7 dias.
 on:
@@ -10,7 +9,6 @@ on:
     paths:
       - 'assets/3d/**'
       - 'catalogo.html'
-      - 'index.html'
       - 'scripts/3d_telas.mjs'
       - '.github/workflows/3d-telas.yml'
   workflow_dispatch:
