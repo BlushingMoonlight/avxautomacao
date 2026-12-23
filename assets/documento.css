@@ -12,8 +12,6 @@ a{color:inherit}
 /* Cabeçalho do documento */
 .doc-topo{max-width:var(--max);margin:0 auto;padding:clamp(var(--espaco-7),9vh,calc(var(--espaco-8) * 1.5)) var(--shell) var(--espaco-6)}
 .doc-topo .eyebrow{font-weight:var(--peso-forte);color:var(--texto-3)}
-/* O ponto vermelho do "Legal." saiu (DEC-238): o eyebrow fica só com a palavra, sem mudar o documento */
-.doc-topo .eyebrow .dot{display:none}
 .doc-topo .regua{margin:var(--espaco-5) 0}
 .doc-topo h1{font-weight:var(--peso-normal);font-size:var(--letra-display);line-height:var(--altura-linha-titulo);letter-spacing:var(--ls-display)}
 .versao{margin-top:var(--espaco-4);color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing:var(--ls-texto)}
@@ -48,6 +46,24 @@ a{color:inherit}
 .doc th,.doc td{border-bottom:var(--espessura-linha) solid var(--linha-suave);padding:var(--espaco-3) var(--espaco-4);vertical-align:top;line-height:1.6}
 .doc td{color:var(--texto-2);font-weight:var(--peso-leitura)}
 .doc td:first-child{color:var(--texto);font-weight:var(--peso-normal)}
+
+/* No celular, cada linha da tabela vira um bloco, com o nome da coluna em cima do texto (DEC-259): nada fica escondido à
+   direita. Os nomes são os do cabeçalho de cada tabela. */
+@media (max-width:43.99rem){
+.doc table{min-width:0}
+.doc table,.doc tbody,.doc tr,.doc td{display:block}
+.doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doc td{border-bottom:0;padding:var(--espaco-2) var(--espaco-4)}
+.doc tr{padding:var(--espaco-3) 0;border-bottom:var(--espessura-linha) solid var(--linha)}
+.doc tr:last-child{border-bottom:0}
+.doc td:first-child{font-size:var(--letra-corpo);font-weight:var(--peso-medio)}
+.tabela--dados td:not(:first-child)::before,.tabela--quem td:not(:first-child)::before{display:block;color:var(--texto-3);font-size:var(--letra-rotulo);letter-spacing:var(--ls-rotulo);text-transform:uppercase}
+.tabela--dados td:nth-child(2)::before,.tabela--quem td:nth-child(3)::before{content:"Dados"}
+.tabela--dados td:nth-child(3)::before{content:"Finalidade"}
+.tabela--dados td:nth-child(4)::before{content:"Base legal"}
+.tabela--quem td:nth-child(2)::before{content:"Para quê"}
+.tabela--quem td:nth-child(4)::before{content:"Onde"}
+}
 
 /* Ponto que ainda precisa ser preenchido antes de publicar (o verificar_site.mjs avisa enquanto existir) */
 .confirmar{background:var(--superficie-2);border:var(--espessura-linha) dashed var(--acento);color:var(--texto);padding:0 var(--espaco-1);font-weight:var(--peso-medio)}

@@ -57,7 +57,7 @@ Cada peça abre com `:::nome` e fecha com `:::`, sozinhos na linha.
 | `:::para-conferir Legenda` | a lista para conferir (no projeto, na obra, na proposta), uma linha `- ` por item |
 | `:::imagem` | linhas `src:` (arquivo do site), `alt:`, `legenda:`, `largura:` e `altura:`; foto de banco de imagens com a legenda "Imagem ilustrativa" |
 | `:::perguntas` | vazia: usa as perguntas do cabeçalho |
-| `:::chamada` | vazia: o "Iniciar Projeto", que leva ao formulário do site |
+| `:::chamada` | vazia: o "Pedir proposta", que leva ao formulário do site |
 | `:::cartao-de-guia endereço` | o cartão de outro guia publicado |
 
 O topo, o rodapé e o HTML de cada peça ficam no `molde.html`. O topo e o rodapé são os mesmos do Início, com o estilo

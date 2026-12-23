@@ -4,7 +4,7 @@
    página (cqw), e o máximo é o valor no PDF. Só o escuro da marca.
    A grade é fixa (DEC-226): o logo e o eyebrow no alto, a régua e o título sempre em y≈215, e o espaço livre embaixo,
    para a foto ou um número grande. O vermelho só na régua, no ponto do logo e na chamada.
-   O visual é o do site novo (a prancheta aprovada, DEC-231; o PR 5 do docs/plano-site-novo.md): o título em duas
+   O visual é o do site novo (a prancheta aprovada, DEC-231; DEC-234): o título em duas
    vozes (a segunda parte, o <em>, em --texto-2), o h2 em peso 500 como o .titulo do site, os passos com o número à
    esquerda, o número grande com o rótulo em cima (as três frases do Início), a foto dentro da margem, com o raio de
    2 px e a legenda à esquerda, sem degradê, e a chamada como o botão principal do site. */
@@ -76,8 +76,6 @@ p { margin: 0; }
 .passos b, .itens b { font-size: var(--letra-material-corpo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); color: var(--texto); }
 .passos span, .itens span { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-normal); line-height: var(--altura-linha-titulo); }
 .passos .numero { font-size: var(--letra-material-corpo); color: var(--texto-2); font-weight: var(--peso-forte); letter-spacing: var(--ls-texto); font-feature-settings: var(--numeros-iguais); line-height: var(--altura-linha-titulo); }
-.itens--curtos { gap: var(--espaco-material-1); }
-.itens--curtos li { padding-top: var(--espaco-material-1); }
 
 /* O espaço livre embaixo: a foto ou um número grande */
 .livre { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
