@@ -436,7 +436,7 @@ export function criarCentral(THREE, K) {
       { o: memoria(E, true), a: [-24, PY - 8, z + 6.2], sobe: 88, giro: -0.42, trecho: [0.33, 0.56] },
       { o: dissipador(), a: [-14, PY + 21, z + 3.4], sobe: 104, trecho: [0.44, 0.7] },
       { o: presilhas(), a: [-14, PY + 21, z + 3.4], sobe: 124, trecho: [0.5, 0.76] },
-      { o: tampa, a: [0, 0, 0], sobe: 214, trecho: [0.6, 0.93] },
+      { o: tampa, a: [0, 0, 0], sobe: 238, trecho: [0.6, 0.93] },
       { o: parafusos(), a: [0, 0, PE], sobe: -44, trecho: [0.76, 1] },
     ];
     for (const p of pecas) if (p.o !== tampa) mesa.add(p.o);
