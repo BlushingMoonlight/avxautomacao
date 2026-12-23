@@ -1,11 +1,13 @@
 ---
 titulo: Casa inteligente funciona se a internet cair? O que muda com o processamento local
-descricao: O que acontece com a automação quando a internet ou a nuvem do fabricante cai, o que é processamento local e como escolher um sistema que continua funcionando.
+titulo-busca: Casa inteligente funciona sem internet? O que muda | AVX
+descricao: O que acontece com a automação quando a internet cai, o que é processamento local e como escolher um sistema que continua funcionando.
 endereco: casa-que-funciona-sem-internet
 tema: tecnologia
 pesquisa-alvo: casa inteligente funciona sem internet
 publicado-em: 2026-12-05
 revisado-em: 2026-12-17
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: matter-thread-zigbee-wifi, assistentes-de-voz-na-casa, cameras-seguranca-e-privacidade
 perguntas:

@@ -1,11 +1,13 @@
 ---
 titulo: Casa de praia e segunda residência: o que automatizar para cuidar à distância
-descricao: Maresia, umidade e mofo, vazamentos, raios e quedas de energia na casa que fica fechada: o que os sensores e a automação fazem e o que diz a norma e a ANEEL.
+titulo-busca: Automação para casa de praia: o que automatizar | AVX
+descricao: Maresia, mofo, vazamentos, raios e quedas de energia na casa de praia que fica fechada: o que os sensores e a automação fazem e o que diz a norma.
 endereco: casa-de-praia-e-segunda-residencia
 tema: casa
 pesquisa-alvo: automação para casa de praia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-09
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, climatizacao-e-energia, cameras-seguranca-e-privacidade
 perguntas:

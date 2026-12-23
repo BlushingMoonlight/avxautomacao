@@ -1,11 +1,13 @@
 ---
 titulo: Cortinas e persianas motorizadas: economia, segurança e o que prever na obra
-descricao: Quanto a cortina automatizada ajuda no calor e na conta de energia, como motorizar a cortina que você já tem, o que deixar pronto na obra e por que o cordão é um risco para crianças.
+titulo-busca: Cortinas e persianas motorizadas: o que prever | AVX
+descricao: Quanto a cortina automatizada ajuda no calor e na conta de luz, como motorizar a que você já tem, o que prever na obra e o risco do cordão para crianças.
 endereco: cortinas-e-persianas-motorizadas
 tema: casa
 pesquisa-alvo: cortina e persiana motorizada automatizada
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: iluminacao-cenas-dimerizacao, climatizacao-e-energia, automacao-sem-obra
 perguntas:

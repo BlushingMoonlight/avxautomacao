@@ -1,11 +1,13 @@
 ---
 titulo: Assistentes de voz na casa inteligente: o que eles ouvem, guardam e controlam
-descricao: Como os assistentes de voz da Amazon, do Google e da Apple tratam o que você fala, como apagar as gravações, como eles se ligam à automação pelo Matter e o que muda sem internet.
+titulo-busca: Assistente de voz na casa inteligente e privacidade | AVX
+descricao: O que os assistentes de voz da Amazon, do Google e da Apple guardam do que você fala, como apagar as gravações e o que muda sem internet.
 endereco: assistentes-de-voz-na-casa
 tema: tecnologia
 pesquisa-alvo: assistente de voz na casa inteligente e privacidade
 publicado-em: 2026-12-05
 revisado-em: 2026-12-09
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, cameras-seguranca-e-privacidade, matter-thread-zigbee-wifi
 perguntas:

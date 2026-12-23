@@ -1,11 +1,13 @@
 ---
 titulo: O que é automação residencial e o que ela faz no dia a dia
+titulo-busca: O que é automação residencial e como funciona | AVX
 descricao: O que a automação residencial controla numa casa, como as partes conversam entre si, o que muda entre o comando local e a nuvem e por onde começar.
 endereco: o-que-e-automacao-residencial
 tema: casa
 pesquisa-alvo: o que é automação residencial
 publicado-em: 2026-12-05
 revisado-em: 2026-12-17
+atualizado-em: 2026-12-23
 rascunho: não
 perguntas:
   - pergunta: O que é automação residencial?

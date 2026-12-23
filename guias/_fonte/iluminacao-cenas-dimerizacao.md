@@ -1,11 +1,13 @@
 ---
 titulo: Iluminação automatizada: cenas, dimerização de LED e temperatura de cor
-descricao: Para arquitetos e para quem vai morar: como montar cenas de luz, por que o LED pisca com o dímer, qual temperatura de cor usar em cada ambiente e o que a luz faz com o sono.
+titulo-busca: Dimerização de LED, cenas e temperatura de cor | AVX
+descricao: Como dimerizar LED sem piscar, montar cenas de luz e escolher a temperatura de cor de cada ambiente, para arquitetos e para quem vai morar.
 endereco: iluminacao-cenas-dimerizacao
 tema: arquitetos
 pesquisa-alvo: iluminação automatizada com cenas e dimerização de LED
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: automacao-no-projeto-de-arquitetura, cortinas-e-persianas-motorizadas, infraestrutura-eletrica-e-rede
 perguntas:

@@ -1,11 +1,13 @@
 ---
 titulo: Climatização automatizada: o ar-condicionado, a conta de luz e as tarifas
-descricao: Quanto o ar-condicionado pesa nas casas brasileiras, o que dizem a etiqueta do Inmetro e o Selo Procel, quanto recuar a temperatura economiza e como a automação usa as bandeiras e a Tarifa Branca.
+titulo-busca: Automação do ar-condicionado e a conta de luz | AVX
+descricao: Quanto o ar-condicionado pesa na conta de luz, o que dizem a etiqueta do Inmetro e o Selo Procel e como a automação usa as bandeiras e a Tarifa Branca.
 endereco: climatizacao-e-energia
 tema: casa
 pesquisa-alvo: automação do ar-condicionado e economia de energia
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: cortinas-e-persianas-motorizadas, casa-de-praia-e-segunda-residencia, o-que-e-automacao-residencial
 perguntas:

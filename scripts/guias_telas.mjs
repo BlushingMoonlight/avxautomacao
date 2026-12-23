@@ -128,7 +128,10 @@ async function enviar(page) {
     const q = r.request(), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST' };
     if (!/\/webhook\//.test(q.url())) return r.abort();
     if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
-    ok(JSON.parse(q.postData() || '{}'));
+    const corpo = JSON.parse(q.postData() || '{}');
+    // A conversa do site pergunta sozinha se está no ar (DEC-249): essa consulta não é o pedido do formulário.
+    if (corpo.modo === 'estado') return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '{"estado":"desligado"}' });
+    ok(corpo);
     return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '{"ok":true}' });
   }));
   await page.evaluate(() => { const c = document.getElementById('cookie-banner'); if (c) c.remove(); });

@@ -1,11 +1,13 @@
 ---
 titulo: Câmeras, segurança e privacidade em casa: o que diz a LGPD e o que vale saber
-descricao: Quando a LGPD vale para câmeras em casa, o que a Constituição e o Código Civil dizem sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa, e alternativas sem câmera.
+titulo-busca: Câmera de segurança em casa: o que diz a LGPD | AVX
+descricao: Quando a LGPD vale para câmera em casa, o que a lei diz sobre filmar a rua e os vizinhos, gravar na nuvem ou em casa e as alternativas sem câmera.
 endereco: cameras-seguranca-e-privacidade
 tema: casa
 pesquisa-alvo: câmera em casa e LGPD
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: casa-que-funciona-sem-internet, assistentes-de-voz-na-casa, casa-de-praia-e-segunda-residencia
 perguntas:

@@ -1,11 +1,13 @@
 ---
 titulo: Em que fase do projeto de arquitetura entra a automação residencial
-descricao: Para arquitetos e decoradores: em que etapa do projeto a automação entra, o que ela pede do elétrico, do luminotécnico e da marcenaria, e o que fica registrado.
+titulo-busca: Automação residencial no projeto de arquitetura | AVX
+descricao: Para arquitetos e decoradores: em que etapa a automação entra no projeto e o que ela pede do elétrico, do luminotécnico e da marcenaria.
 endereco: automacao-no-projeto-de-arquitetura
 tema: arquitetos
 pesquisa-alvo: automação residencial no projeto de arquitetura
 publicado-em: 2026-12-05
 revisado-em: 2026-12-05
+atualizado-em: 2026-12-23
 rascunho: não
 relacionados: infraestrutura-eletrica-e-rede, iluminacao-cenas-dimerizacao, cortinas-e-persianas-motorizadas
 perguntas:
