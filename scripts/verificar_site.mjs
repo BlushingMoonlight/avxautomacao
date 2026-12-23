@@ -23,7 +23,7 @@ const visivel = s => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/
 const MARCAS = /\b(Rolls-Royce|Patek Philippe|Tesla|Palantir|Anduril|SpaceX|Starlink)\b/g;
 const AVISO_MARCAS = 'A AVX não possui vínculo, parceria ou endosso oficial dessas marcas.';
 const FONTE_VALORIZACAO = 'Média apurada em imóveis automatizados pela AVX e decorados para venda no litoral de Santa Catarina';
-// Faixa de integrações (decisão do Jean): marca citada como compatibilidade leva esta linha, não o aviso de inspiração.
+// Faixa de compatíveis (decisão do Jean): marca citada como compatibilidade leva esta linha, não o aviso de inspiração.
 const LINHA_COMPATIBILIDADE = 'As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.';
 // Paleta (15.4) + cores de categoria e de estado (funcionais); #000 e #FFF só para máscara e texto sobre o vermelho.
 const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', '000', '000000', 'FFF', 'FFFFFF']);
@@ -51,11 +51,16 @@ for (const f of htmls) {
   // Valorização (15.2): só "valorização estimada de até 11,3%*", com a fonte na mesma página.
   for (const m of s.matchAll(/valoriza[çc][ãa]o.{0,40}/gi)) if (!/^valorização estimada de até 11,3%\*/i.test(m[0])) erro(`${f}: "valorização" fora da redação fechada ("valorização estimada de até 11,3%*"): ${m[0]}`);
   if (/valoriza[çc][ãa]o/i.test(s) && !s.includes(FONTE_VALORIZACAO)) erro(`${f}: cita a valorização sem a fonte do asterisco ("${FONTE_VALORIZACAO}")`);
-  // Marcas de referência (15.2): como inspiração, com o aviso de não vínculo. A faixa de integrações (.marquee) cita
+  // Marcas de referência (15.2): como inspiração, com o aviso de não vínculo. A faixa de compatíveis (.marquee) cita
   // marcas como compatibilidade e leva a linha de compatibilidade logo abaixo (decisão do Jean).
   let semFaixa = s;
   if (s.includes(LINHA_COMPATIBILIDADE)) semFaixa = s.replace(/<div class="marquee">[\s\S]*?<\/div>/, ' ');
-  else if (/<div class="marquee">/.test(s)) erro(`${f}: a faixa de integrações precisa da linha "${LINHA_COMPATIBILIDADE}"`);
+  else if (/<div class="marquee">/.test(s)) erro(`${f}: a faixa de compatíveis precisa da linha "${LINHA_COMPATIBILIDADE}"`);
+  // Das marcas de referência, só a Starlink é também compatível (DEC-260); e a faixa é "compatibilidade"
+  const foraDaFaixa = [...visivel((s.match(/<div class="marquee">[\s\S]*?<\/div>/) || [''])[0]).matchAll(MARCAS)].map(m => m[1]).filter(m => m !== 'Starlink');
+  if (foraDaFaixa.length) erro(`${f}: ${foraDaFaixa.join(', ')} na faixa de compatíveis; é só inspiração (DEC-260)`);
+  if (/integraç(ão|ões) nativas?/i.test(texto)) erro(`${f}: "integração nativa"; é "compatibilidade" (DEC-260)`);
+  if (/único app(?!licativo)/i.test(texto)) erro(`${f}: "um único App AVX"; é "app no celular, voz e toque no interruptor" (DEC-260)`);
   const marcas = [...new Set([...visivel(semFaixa).matchAll(MARCAS)].map(m => m[1]))];
   if (marcas.length && !texto.replace(/\s+/g, ' ').includes(AVISO_MARCAS)) erro(`${f}: cita ${marcas.join(', ')} sem o aviso "${AVISO_MARCAS}"`);
   // "Bespoke" com maiúscula (15.1)
