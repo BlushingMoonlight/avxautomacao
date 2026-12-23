@@ -93,6 +93,9 @@ flowchart TD
 
 ### O que vale na conversa
 
+- **Os botões (DEC-263):** antes de a conversa abrir, o visitante não sabe quem é a Maria, e nenhum botão usa o nome
+  dela: o atalho do canto e a barra do simulador dizem "Fale com a AVX", e a entrada da montagem, "Montar com ajuda".
+  Nenhum promete uma pessoa. O nome aparece com a conversa aberta.
 - **Quem é:** "Maria, assistente da AVX". Ela não se anuncia como robô a cada mensagem, mas, perguntada a sério se é
   pessoa ou IA, diz que é uma assistente virtual, uma IA da AVX, e segue ajudando.
 - **O contato:** ela pede o nome e um telefone ou e-mail logo depois da primeira ajuda útil; se a pessoa não quiser,
