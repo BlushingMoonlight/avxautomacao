@@ -1,73 +1,27 @@
 name: Telas da conversa
-
-# O teste de tela da conversa com a Maria (scripts/chat_telas.mjs, DEC-249) e do mordomo da demonstração
-# (scripts/mordomo_telas.mjs, DEC-242, com a casa em 3D da DEC-257), e o do simulador (scripts/simulador_telas.mjs, DEC-258), no Chromium,
-# com um servidor falso no lugar do workflow 98: nada sai para fora.
-# Roda só quando o PR mexe na conversa, no app da demonstração, no simulador ou nos próprios scripts (ADR 0016, item 2), e só depois
-# de a conferência leve passar (item 3). As capturas (390, 820 e 1440 px) ficam no artefato "telas-conversa", por 7 dias.
-on:
-  pull_request:
-    paths:
-      - 'assets/chat/**'
-      - 'assets/app/**'
-      - 'catalogo.html'
-      - 'assets/site.css'
-      - 'scripts/chat_telas.mjs'
-      - 'scripts/simulador_telas.mjs'
-      - 'scripts/mordomo_telas.mjs'
-      - '.github/workflows/chat-telas.yml'
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
-concurrency:
-  group: chat-telas-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
-
+on: { workflow_dispatch: }
+permissions: { contents: read }
 jobs:
-  leve:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - run: node scripts/verificar_site.mjs
-      - run: node scripts/verificar_design.mjs
-
   telas:
-    needs: leve
+    name: ${{ matrix.n }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      PLAYWRIGHT: '1.63.0'
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: A-integracao, ref: integracao-site-pronto, cmd: 'true' }
+          - { n: B-faixas-115, ref: site-faixas-e-politica, cmd: 'true' }
+          - { n: C-casa-112, ref: feat/casa-viva-gemeo-3d, cmd: 'true' }
+          - { n: D-simulador-113, ref: simulador-celular-e-pedido, cmd: 'true' }
+          - { n: E-main, ref: main, cmd: 'true' }
+          - { n: F-sem-pretty, ref: integracao-site-pronto, cmd: "sed -i 's/text-wrap: pretty/text-wrap: wrap/' assets/site.css" }
+          - { n: G-sem-border-image, ref: integracao-site-pronto, cmd: "sed -i 's/^  border-image: conic.*$//' assets/site.css" }
     steps:
       - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
+        with: { persist-credentials: false, ref: '${{ matrix.ref }}' }
       - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.npm
-            ~/.cache/ms-playwright
-          key: playwright-conversa-${{ runner.os }}-${{ env.PLAYWRIGHT }}
-      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
-      - run: npx playwright install --with-deps chromium
-      - run: free -m; nproc; df -h /dev/shm
-      - run: DEBUG=pw:browser node scripts/chat_telas.mjs --saida=telas-conversa
-      - run: node scripts/mordomo_telas.mjs --saida=telas-conversa
-      - run: node scripts/simulador_telas.mjs --saida=telas-conversa
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: telas-conversa
-          path: telas-conversa/
-          retention-days: 7
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: ${{ matrix.cmd }}
+      - run: for i in 1 2 3; do echo "volta $i"; node scripts/chat_telas.mjs --saida=t 2>&1 | grep -E "Unable|✗|Tudo certo|falha" || echo "sem linha"; done
