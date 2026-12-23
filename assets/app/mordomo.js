@@ -7,7 +7,8 @@
      assets/chat/chat.js (que os publica em window.avxMaria, congelados, antes de qualquer outra coisa). O pedido é um
      POST com o cabeçalho x-avx-origem e o corpo { conversa?, mensagem, modo: "mordomo", contexto: { hora: "HH:MM",
      comodos: [{ id, luz, cortina, clima, musica }], cenas: [...] }, politica_versao };
-   - o intérprete local: entende pedidos simples, sem rede. Vale com o endereço vazio, com a resposta "desligado" (pelo
+   - o intérprete local: entende pedidos simples, sem rede. Vale enquanto a Maria não diz que o mordomo está no ar (a
+     pergunta do chat.js, DEC-251: só então o app mostra que quem responde é uma IA), com o endereço vazio, com a resposta "desligado" (pelo
      resto da aba), com o limite da conversa ou do dia (também pelo resto da aba), com erro, demora ou sem rede, sem a
      pessoa perceber a troca.
    Das ações que voltam do 98, só as da lista fechada que esta casa conhece seguem (traduzidas para o vocabulário do
@@ -39,7 +40,7 @@ function ler() {
   const g = guardado();
   const fim = typeof g.fim === 'string' && PARADO.includes(g.fim);
   // O "desligado" que o chat viu também vale aqui: o mordomo só liga com a conversa do site ligada.
-  return { conversa: typeof g.conversa === 'string' ? g.conversa : '', parado: !!g.mordomoParado || !!g.desligado || fim };
+  return { conversa: typeof g.conversa === 'string' ? g.conversa : '', noAr: g.noAr === true && g.mordomoNoAr === true, parado: !!g.mordomoParado || !!g.desligado || fim };
 }
 // Grava só o que é do mordomo, sem apagar o que o chat guardou (as mensagens, o fim, o "desligado" dele).
 function gravar(e) {
@@ -50,7 +51,10 @@ function gravar(e) {
     g.mordomoParado = !!e.parado;
     sessionStorage.setItem(GUARDA, JSON.stringify(g));
   } catch (x) {}
+  window.dispatchEvent(new Event('avx-maria'));
 }
+// Se quem responde é a Maria, a IA: o app mostra o aviso ao lado do campo só com isto, e só com isto algo vai ao 98 (DEC-251).
+export function mariaResponde() { const e = ler(); return !!maria() && e.noAr && !e.parado; }
 
 // A chave curta que o 98 aceita (letras minúsculas, números e "_"): a cena "boa-noite" vai como "boa_noite".
 const paraChave = v => String(v).replace(/-/g, '_');
@@ -90,7 +94,6 @@ export function traduzirAcao(a, casa) {
 // Pergunta ao 98. Devolve { fala, acoes } quando ele respondeu de verdade; null para o local responder.
 async function perguntarAoServidor(m, mensagem, casa) {
   const e = ler();
-  if (e.parado) return null;
   const corpo = { mensagem, modo: 'mordomo', contexto: contextoDaCasa(casa), politica_versao: m.politica };
   if (e.conversa) corpo.conversa = e.conversa;
   const parar = new AbortController(), relogio = setTimeout(() => parar.abort(), ESPERA);
@@ -114,7 +117,7 @@ async function perguntarAoServidor(m, mensagem, casa) {
 export async function perguntarAoMordomo(texto, casa) {
   const mensagem = String(texto || '').slice(0, LIMITE);
   const m = maria();
-  if (m) { const r = await perguntarAoServidor(m, mensagem, casa); if (r) return r; }
+  if (m && mariaResponde()) { const r = await perguntarAoServidor(m, mensagem, casa); if (r) return r; }
   return interpretarLocal(mensagem, casa);
 }
 
@@ -143,7 +146,10 @@ function interpretarLocal(texto, casa) {
   const nome = id => id === 'todos' ? 'a casa toda' : casa.nome(id).toLowerCase();
   const negar = /\b(desliga|apaga|para|pare|pausa|fecha|tira)\b/.test(t);
 
-  if (/\b(robo|bot|ia|inteligencia artificial|humano|humana|pessoa de verdade|gente de verdade)\b|voce e real/.test(t)) {
+  if (/@\S+\.\S|(\d[\s().+-]*){10,}/.test(t)) {
+    // Um contato que a Maria não recebeu: a página não guarda nada, e o caminho é o formulário (a mesma frase do preço)
+    fala = 'Sobre o projeto da sua casa e os valores, quem cuida é a equipe da AVX. Pelo formulário do site, ela marca uma conversa sem compromisso.';
+  } else if (/\b(robo|bot|ia|inteligencia artificial|humano|humana|pessoa de verdade|gente de verdade)\b|voce e real/.test(t)) {
     fala = 'Sou a Maria, assistente da AVX: uma IA. Nesta demonstração, cuido só desta casa simulada. Se quiser falar com a equipe da AVX, é pelo formulário do site.';
   } else if (/preco|valor|quanto custa|orcamento|comprar|contratar|instala|ter isso|na minha casa|no meu apartamento/.test(t)) {
     fala = 'Sobre o projeto da sua casa e os valores, quem cuida é a equipe da AVX. Pelo formulário do site, ela marca uma conversa sem compromisso.';

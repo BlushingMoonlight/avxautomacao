@@ -20,7 +20,7 @@
   // O endereço do workflow 98: vazio até o PR que liga a conversa (o touch point avx.chat_site).
   const ENDERECO = '';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v12';
+  const POLITICA = '2026-12-v13';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
@@ -35,6 +35,8 @@
   const estado = { conversa: typeof inicial.conversa === 'string' ? inicial.conversa : '', msgs: Array.isArray(inicial.msgs) ? inicial.msgs : [],
     fim: typeof inicial.fim === 'string' ? inicial.fim : '', desligado: !!inicial.desligado };
   if (estado.desligado) return;
+  // O mordomo da demonstração (assets/app/mordomo.js) confere de novo se responde pela Maria (DEC-251)
+  const avisar = () => window.dispatchEvent(new Event('avx-maria'));
   const daAba = () => { if (!estado.conversa) { const g = guardado(); if (typeof g.conversa === 'string') estado.conversa = g.conversa; } };
   const salvar = () => {
     try {
@@ -42,6 +44,7 @@
       const g = guardado();
       sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(g, { conversa: estado.conversa, msgs: estado.msgs, fim: estado.fim, desligado: estado.desligado })));
     } catch (e) {}
+    avisar();
   };
 
   // O estilo só entra quando a conversa está no ar (no montar)
@@ -107,7 +110,10 @@
     estado.msgs.forEach(m => lista.append(linha(m)));
     if (estado.fim) {
       fimBloco.textContent = '';
-      fimBloco.append(el('p', 'aviso__texto', 'Não deu para enviar essa mensagem. ' + (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.'), formulario());
+      const aviso = el('p', 'aviso__texto', 'Não deu para enviar essa mensagem. ' + (FIM[estado.fim] || FIM.dia) + ' Se você já deixou o seu contato, a equipe da AVX entra em contato por ele. Se ainda não deixou, use o formulário.');
+      aviso.id = 'chat-fim-texto';
+      const link = formulario(); link.setAttribute('aria-describedby', aviso.id);
+      fimBloco.append(aviso, link);
       fimBloco.hidden = false; form.hidden = true;
     }
     lista.scrollTop = lista.scrollHeight;
@@ -232,7 +238,8 @@
       const { status: s, r } = await pedir({ modo: 'estado' }, 10000);
       if (s === 200 && r.codigo === 'desligado') { estado.desligado = true; salvar(); return; }
       if (s !== 200 || r.codigo !== 'ligado') return;
-      try { sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(guardado(), { noAr: true }))); } catch (e) {}
+      try { sessionStorage.setItem(GUARDA, JSON.stringify(Object.assign(guardado(), { noAr: true, mordomoNoAr: r.mordomo === true }))); } catch (e) {}
+      avisar();
     }
     montar();
   }

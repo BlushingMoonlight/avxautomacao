@@ -58,7 +58,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
       - run: npx playwright install --with-deps chromium
       - run: node scripts/chat_telas.mjs --saida=telas-conversa
-      - run: node scripts/mordomo_telas.mjs
+      - run: node scripts/mordomo_telas.mjs --saida=telas-conversa
       - if: always()
         uses: actions/upload-artifact@v4
         with:

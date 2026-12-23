@@ -1,5 +1,5 @@
 // Teste de tela do mordomo da demonstração do app (a seção "A casa viva" do Início; DEC-239, DEC-242), no Chromium:
-//   node scripts/mordomo_telas.mjs   (precisa do Playwright: npm install --no-save playwright)
+//   node scripts/mordomo_telas.mjs [--saida=pasta]   (precisa do Playwright: npm install --no-save playwright)
 // O que confere:
 //   - com o endereço do workflow 98 vazio (trocado no chat.js que o navegador recebe), o mordomo responde pelo intérprete local,
 //     como antes, e nada é pedido ao n8n;
@@ -50,6 +50,8 @@ function contextoAceito(c) {
   return new TextEncoder().encode(JSON.stringify(c)).length <= 4096;
 }
 
+// O que o 98 responde quando o site pergunta o que está no ar (DEC-249, DEC-251)
+let ESTADO = { codigo: 'ligado', mordomo: true };
 let browser;
 try { browser = await pw.chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}); }
 catch (e) { console.log('Sem o Chromium nesta máquina: ' + e.message); process.exit(1); }
@@ -57,6 +59,7 @@ catch (e) { console.log('Sem o Chromium nesta máquina: ' + e.message); process.
 // Abre o Início com o chat.js como está (endereco vazio) ou com o endereço trocado pelo do servidor falso.
 async function abrir(endereco, responder) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
   const page = await ctx.newPage();
   const erros = [], pedidos = [];
   page.on('pageerror', e => erros.push(e.message));
@@ -66,7 +69,7 @@ async function abrir(endereco, responder) {
   await page.route(N8N + '/**', async r => {
     const q = r.request();
     // A pergunta do chat, se a conversa está no ar (DEC-249), fica fora da conta dos pedidos do mordomo
-    if (JSON.parse(q.postData() || '{}').modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"codigo":"ligado"}' });
+    if (JSON.parse(q.postData() || '{}').modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(ESTADO) });
     pedidos.push({ url: q.url(), cab: q.headers(), corpo: JSON.parse(q.postData() || '{}') });
     const resposta = responder ? responder(pedidos[pedidos.length - 1], pedidos.length) : { status: 404, corpo: {} };
     if (resposta === 'sem-rede') return r.abort('internetdisconnected');
@@ -75,6 +78,7 @@ async function abrir(endereco, responder) {
   await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
   await page.evaluate(() => document.querySelector('[data-app-avx]').scrollIntoView({ block: 'center' }));
   await page.waitForFunction(() => window.avxApp && window.avxApp.estado, null, { timeout: 20000 });
+  if (endereco && ESTADO.codigo === 'ligado') await page.waitForSelector('#chat-entrada', { state: 'attached' });
   const falar = async texto => {
     const antes = await page.locator('.app-avx__msg--mordomo:not(.app-avx__msg--digitando)').count();
     await page.evaluate(t => window.avxApp.enviar(t), texto);
@@ -203,6 +207,37 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (s.luz !== 30 || s.cortina === 13) falha(`ações: passou de 10 (luz ${s.luz}, cortina ${s.cortina})`);
   if (falhas === antes) ok('ações: 12 pedidas, só as 10 primeiras mudam a casa');
   await t.ctx.close();
+}
+
+// ---------- 4.2 O aviso de IA junto do campo, só com a Maria no ar; o contato escrito ali (DEC-251) ----------
+{
+  const antes = falhas, NO_AR = ESTADO, CONTATO = 'Falem comigo: pessoa.teste@exemplo.invalido';
+  const saida = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8); if (saida) fs.mkdirSync(saida, { recursive: true });
+  const CONFIRMA = 'Obrigada. A equipe da AVX vai falar com você por esse contato.';
+  for (const l of [390, 820, 1440]) for (const [nome, estado, visivel] of [['no-ar', NO_AR, true], ['sem-mordomo', { codigo: 'ligado', mordomo: false }, false], ['desligado', { codigo: 'desligado', mordomo: false }, false], ['98-antigo', { codigo: 'ligado' }, false]]) {
+    ESTADO = estado;
+    const t = await abrir(FALSO, () => ({ status: 200, corpo: { conversa: '7d2e4a10-5b3c-4f6e-8a90-abcdef012345', fala: CONFIRMA, acoes: [] } }));
+    await t.page.setViewportSize({ width: l, height: l < 500 ? 844 : 900 }); await t.page.waitForTimeout(300);
+    const aba = t.page.locator('.app-avx__aba[data-aba="mordomo"]'); if (await aba.isVisible()) await aba.click();
+    const linha = t.page.locator('.app-avx__ia');
+    if (await linha.isVisible() !== visivel) falha(`aviso de IA, ${l}, ${nome}: ${visivel ? 'não apareceu' : 'apareceu'}`);
+    if (visivel) {
+      const m = await linha.evaluate(p => { const r = document.createRange(); r.selectNodeContents(p); const t = [...r.getClientRects()], c = p.closest('.app-avx__pe').getBoundingClientRect(); return { linhas: new Set(t.map(x => Math.round(x.bottom / 6))).size, cabe: Math.max(...t.map(x => x.right)) <= c.right - 8, para: p.querySelector('a').getAttribute('href') }; });
+      if (m.linhas !== 1 || !m.cabe || m.para !== '/privacidade.html#chat') falha(`aviso de IA, ${l}: ${JSON.stringify(m)}`);
+    }
+    const f = await t.falar(CONTATO);
+    if (visivel ? f !== CONFIRMA || t.pedidos.length !== 1 : !/formulário do site/.test(f) || t.pedidos.length) falha(`contato, ${l}, ${nome}: "${f}" (${t.pedidos.length} pedidos)`);
+    if (saida && ['no-ar', 'desligado'].includes(nome)) { await t.page.locator('.app-avx__pe').evaluate(x => x.scrollIntoView({ block: 'center' })); await t.page.screenshot({ path: path.join(saida, `demonstracao-${nome}-${l}.png`) }); }
+    if (t.erros.length) falha(`aviso de IA, ${l}, ${nome}: ${t.erros.join(' | ')}`);
+    await t.ctx.close();
+  }
+  // No limite, a Maria para de responder: o aviso sai junto
+  ESTADO = NO_AR;
+  const t = await abrir(FALSO, () => ({ status: 429, corpo: { codigo: 'verba' } }));
+  const f = await t.falar(CONTATO);
+  if (!/formulário do site/.test(f) || await t.page.locator('.app-avx__ia').isVisible()) falha(`aviso de IA no limite: "${f}"`);
+  await t.ctx.close();
+  if (falhas === antes) ok('aviso de IA junto do campo só com a Maria no ar, numa linha; o contato é confirmado por ela ou vai ao formulário');
 }
 
 // ---------- 5. O volume da música: o número do 98 e o intérprete local (DEC-243) ----------

@@ -224,6 +224,7 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/window\.avxMaria/.test(m) || !/'x-avx-origem': m\.origem/.test(m) || !/politica_versao: m\.politica/.test(m)) erro(`${MORDOMO}: o endereço, a origem e a versão da Política vêm do window.avxMaria (o ${CHAT})`);
     const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
     if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
+    if (!/if \(m && mariaResponde\(\)\)/.test(m) || !/hidden = !mariaResponde\(\)/.test(fs.readFileSync('assets/app/app.js', 'utf8'))) erro(`${MORDOMO}: só fala com a Maria quando ela está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
     if (!/modo: 'mordomo'/.test(m)) erro(`${MORDOMO}: o mordomo vai no modo "mordomo"`);
     if (!/const LIMITE = 500;/.test(m)) erro(`${MORDOMO}: a mensagem tem até 500 letras (const LIMITE = 500;)`);
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(m)) erro(`${MORDOMO}: nada entra como HTML`);
