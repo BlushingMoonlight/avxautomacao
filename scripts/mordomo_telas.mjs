@@ -300,7 +300,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   const antes = falhas;
   const saida = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8); if (saida) fs.mkdirSync(saida, { recursive: true });
   for (const [l, h, toque] of [[390, 844, true], [820, 1180, true], [1280, 800, false]]) {
-    const ctx = await browser.newContext({ viewport: { width: l, height: h }, hasTouch: toque, reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ viewport: { width: l, height: h }, hasTouch: toque, isMobile: toque, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => {
       try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {}
       window.contextos = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { const c = g.call(this, t, ...r); if (/webgl/.test(t) && c && !this.contado) { this.contado = true; window.contextos++; } return c; };
@@ -344,7 +344,10 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
     for (const [onde, preparar] of [['.app-gemeo', null], ['.app-faixa', 'sala'], ['.app-avx__conversa', 'mordomo']]) {
       await page.evaluate(p => { if (p === 'mordomo') document.querySelector('.app-avx__aba[data-aba="mordomo"]').click(); else window.avxApp.abrir(p); }, preparar);
       const c = await page.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, rola: scrollY, theta: window.g.meta.theta, perto: window.g.meta.perto, luz: window.avxApp.estado.salas.sala.luz }; }, onde);
-      if (toque) await cdp.send('Input.synthesizeScrollGesture', { x: c.x, y: c.y, yDistance: -260, speed: 900, gestureSourceType: 'touch' });
+      if (toque) { // o dedo sobe 260 px
+        const dedo = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: c.x, y }] });
+        await dedo('touchStart', c.y); for (let i = 1; i <= 13; i++) await dedo('touchMove', c.y - i * 20); await dedo('touchEnd');
+      }
       else { await page.mouse.move(c.x, c.y); await page.mouse.wheel(0, 260); }
       const andou = await page.waitForFunction(y => scrollY > y + 120, c.rola, { timeout: 15000 }).then(() => true, () => false);
       if (!andou) falha(`rolagem, ${l}: sobre ${onde}, a página não andou`);

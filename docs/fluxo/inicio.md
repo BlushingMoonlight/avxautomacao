@@ -21,7 +21,7 @@ para o mesmo lugar do formulário.
 flowchart TD
   A["1. A promessa<br/>(o que a AVX é, em uma frase, e a chamada)"] --> B["2. O objeto 3D que se forma<br/>(acompanha a rolagem)"]
   B --> C["3. As sete categorias<br/>(nome, uma linha e o aparelho em 3D)"]
-  C --> D["4. A casa viva<br/>(o app AVX numa unidade tipo do Millennium Palace)"]
+  C --> D["4. A casa viva<br/>(um apartamento em 3D, comandado pelo app AVX num celular)"]
   D --> E["5. As marcas compatíveis"]
   E --> F["6. Residências entregues"]
   F --> G["7. Do projeto à casa pronta"]
@@ -72,30 +72,53 @@ Cada categoria mostra o nome, uma linha e um aparelho que representa a categoria
 - Sai daqui para o simulador só quem quiser, pelo link que já existe ("Montar meu projeto"); a chamada principal
   continua a do formulário.
 
-## 4. A casa viva: o app AVX no Millennium Palace
+## 4. A casa viva: o app AVX comanda um apartamento em 3D
 
-A seção mostra o app AVX, o que o cliente AVX usa, funcionando numa unidade tipo do Millennium Palace (FG, Balneário
-Camboriú), em que a casa parece habitada. O nome do prédio e da FG pode aparecer (autorizado; DEC-239). A planta é a
-de divulgação pública da unidade tipo; o site não mostra apartamento de cliente nem foto de casa real.
+Refeita em 23/12/2026 (DEC-257), a pedido do Jean: antes, não se via onde o site acabava e o app começava, a planta não
+se entendia e a rolagem ora movia o app, ora o site. A seção mostra duas coisas que mudam juntas: um apartamento em 3D
+(o gêmeo digital) e um celular com o app AVX. O apartamento, a planta e os móveis são inventados; o site não mostra
+prédio real, apartamento de cliente nem foto de casa real.
 
 ```mermaid
 flowchart TD
-  V["A pessoa chega à seção"] --> S["O site sorteia um cenário da visita<br/>(hora de partida, quem está em casa, a rotina)"]
-  S --> R["A casa roda sozinha<br/>(o relógio anda; luzes, cortinas e clima mudam como se alguém usasse)"]
-  R --> T{"A pessoa toca num ambiente ou num comando?"}
-  T -- sim --> M["O comando muda a casa na hora<br/>(e o relógio continua)"]
-  T -- não --> R
-  R --> P{"A pessoa fala com o mordomo?"}
-  P -- sim --> C["A conversa com a Maria, a assistente da casa<br/>(o mesmo chat do simulador, no papel de mordomo)"]
-  C --> M
+  V["A pessoa rola até a seção<br/>(uma faixa separada do resto da página)"] --> R["Vê o apartamento de dia e o celular com 4 cenas e 6 ambientes<br/>(nada muda sozinho)"]
+  R --> C["Toca numa cena (1 toque)<br/>Bom dia, Cheguei, Cinema, Boa noite"]
+  R --> A["Toca num ambiente, no app ou no próprio 3D (1 toque)"]
+  R --> P["Escreve ao mordomo (a aba Mordomo)"]
+  A --> X["O 3D chega perto do ambiente, e o app mostra só os controles dele"]
+  X --> K["Muda a luz, a cor, a cortina, o ar, a TV, a porta ou a música (+1 toque)"]
+  C --> M["O apartamento muda na hora"]
+  K --> M
+  P --> M
+  M --> R
 ```
 
-- **O cenário da visita:** a cada visita, o site sorteia um começo (por exemplo: 19h40 de uma sexta, dois moradores,
-  jantar; ou 7h10 de uma terça, alguém saindo para o trabalho). O relógio anda segundo a segundo, num ritmo acelerado,
-  e a rotina sorteada acende e apaga luzes, abre e fecha cortinas e muda o clima nos ambientes. O sorteio é feito no
-  próprio navegador e não grava nada.
-- **O app:** a pessoa vê o que o morador vê no app: os ambientes, o que está ligado, as cenas e a temperatura. Um toque
-  num ambiente ou numa cena muda a casa na hora. Toques: **1** por comando; **0** para só assistir.
+- **O que a pessoa vê, em que ordem:** o título (o que fazer), o apartamento inteiro com o nome dos ambientes e o
+  celular aberto na casa: as cenas primeiro (a mudança maior com um toque só), depois os ambientes com o estado de cada
+  luz. No celular da pessoa, a demonstração inteira é um celular só: o 3D no alto da tela dele e os controles embaixo,
+  os dois à vista ao mesmo tempo.
+- **Os ambientes e o que cada um tem:**
+
+| Ambiente | Controles |
+| --- | --- |
+| Sala (com o jantar e a entrada) | luz e cor, cortina, ar, TV, porta de entrada, música |
+| Cozinha | luz, música |
+| Quarto | luz e cor, cortina, ar |
+| Suíte | luz e cor, cortina, ar, música |
+| Banheiro | luz |
+| Varanda | luz, música |
+
+- **As cenas:** "Bom dia" (de dia, cortinas abertas, luzes apagadas, música na cozinha); "Cheguei" (noite, porta
+  aberta, sala, cozinha e varanda acesas, ar e música na sala); "Cinema" (noite, luz baixa, cortinas fechadas, TV e ar);
+  "Boa noite" (cortinas fechadas, porta trancada, uma luz baixa na suíte, ar nos quartos). Mudar um controle depois
+  desmarca a cena.
+- **O dia e a noite:** a pessoa troca com um toque; de dia, o sol entra pelas janelas, e a cortina fechada o tira do piso.
+- **Nada muda sozinho:** saíram os moradores, a rotina sorteada e o relógio acelerado. Cada mudança é resposta a um
+  toque ou a um pedido, para a pessoa entender o que o app faz.
+- **A rolagem é sempre da página:** nenhuma parte da seção rola por dentro. Arrastar para cima ou para baixo sobre o 3D,
+  as faixas ou a conversa rola o site; arrastar para os lados gira a casa (há também dois botões e as setas do teclado);
+  a roda do mouse não aproxima. Da conversa, fica à vista o fim que cabe; só uma resposta maior que a tela rola.
+- **Toques:** 1 para uma cena; 2 para um controle (o ambiente e o controle); 1 para voltar à casa toda.
 - **O mordomo:** a pessoa escreve para a assistente da casa ("apaga a sala", "deixa o quarto pronto para dormir", "o
   que está ligado?"). Quem responde é a Maria, uma IA de verdade, no papel de mordomo da casa de demonstração: ela muda
   a casa simulada e explica o que fez. Toques: **1** para abrir a conversa, e cada mensagem é escrita.
@@ -118,7 +141,9 @@ flowchart TD
 - **Do mordomo à venda:** se a pessoa perguntar como ter isso em casa, a Maria segue como no simulador (ajuda a montar
   o projeto e pede o contato; o detalhe em [`simulador.md`](simulador.md)). A conversa é a mesma nas duas páginas.
 - **O limite:** a conversa com o mordomo conta no mesmo limite por pessoa do chat do simulador.
-- **Menos movimento (DEC-144):** a casa fica parada no cenário sorteado, e só muda pelo toque ou pelo mordomo.
+- **Menos movimento (DEC-144):** cada mudança aparece de uma vez, sem animação.
+- **Sem o 3D** (o navegador não abre ou o aparelho não acompanha): fica uma imagem do mesmo apartamento, que acompanha a
+  cena, e todos os controles e o mordomo continuam funcionando.
 - **O que o site nunca diz:** o nome da plataforma de automação por trás do app. É sempre "o app AVX".
 - O app e o mordomo aparecem só como a demonstração do que o cliente AVX usa, sem mensalidade (DEC-224, DEC-228).
 
@@ -135,17 +160,8 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
    lista das categorias.
 2. **Os modelos 3D:** o Claude modela cada aparelho, leve, a partir das fotos e das medidas públicas do fabricante, e
    o Jean confere nas capturas do PR; se a AVX tiver o arquivo 3D de algum, ele substitui.
-3. **A planta do Millennium Palace:** o Jean manda a planta de divulgação pública da unidade tipo; os ambientes e os
-   nomes saem dela, sem medida exata nem número de unidade.
-   A planta chegou em 17/12/2026 (a unidade tipo de 313 m²), e o esquema da demonstração foi redesenhado por ela, sem
-   copiar a imagem: as quatro suítes (a master com closet e banho, e as suítes 2, 3 e 4), o núcleo de escada,
-   elevadores e hall social, o living de três ambientes (o living da lareira, a sala de TV e o lounge, na fachada
-   curva) com o jantar, a sacada gourmet com a piscina, a cozinha e copa, a dependência, o serviço e o lavabo. A
-   unidade não tem escritório: o home office da rotina acontece no lounge. O aviso da seção diz "inspirada na planta de
-   divulgação da unidade tipo".
-4. **O ritmo do relógio:** 1 minuto da casa a cada segundo da página, para a pessoa ver a casa mudar em menos de um
-   minuto de visita.
-5. **Os cenários:** 6 cenários (manhã de semana, tarde de home office, fim de tarde, jantar, cinema, noite e casa
-   dormindo), sorteados a cada visita.
+3. **A planta, o ritmo do relógio e os cenários sorteados** (os itens 3, 4 e 5 daquele dia) saíram com a DEC-257: o
+   apartamento é inventado, e nada muda sozinho.
+
 6. **O nome do mordomo para fora:** "Maria, assistente da AVX", o mesmo nome no Início e no simulador, para a pessoa
    entender que é a mesma conversa.
