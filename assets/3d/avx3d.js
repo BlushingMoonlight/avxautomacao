@@ -57,7 +57,7 @@ function ligarMontagem(m, lugar, frases) {
     m.montar(v, mostrado, mostrado !== p);
     lugar.dataset.montagem = p >= 1 ? 'montada' : 'montando';
     frases.forEach((f) => f.classList.toggle('site-frase--apagada', p < +f.dataset.encaixe));
-    lugar.dataset.andando = mostrado !== p ? 'sim' : 'nao';
+    lugar.dataset.progresso = p.toFixed(4);
     if (mostrado !== p) pedir(true);
   };
   const pedir = (segue) => { if (pedido) return; pedido = true; if (segue !== true) antes = performance.now() - 16; requestAnimationFrame(atualizar); };

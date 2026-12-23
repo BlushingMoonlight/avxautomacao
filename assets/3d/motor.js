@@ -168,7 +168,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
   const ponto = new THREE.Vector3(), olho = new THREE.Vector3(), lado = new THREE.Vector3(), cima = new THREE.Vector3();
   const montar = (v, p, andando = false) => {
     const m = v.modelo; if (!m.explodir) return false;
-    p = Math.min(1, Math.max(0, p)); m.explodir(1 - p); v.suja = true; v.andando = andando;
+    p = Math.min(1, Math.max(0, p)); m.explodir(1 - p); v.suja = true; v.andando = andando; v.progresso = p;
     const { theta, phi } = m.camera(p), r = v.palco.getBoundingClientRect(), aspecto = r.height > 2 ? r.width / r.height : 1;
     olho.set(Math.sin(phi) * Math.sin(theta), Math.cos(phi), Math.sin(phi) * Math.cos(theta)); // do alvo para a câmera
     lado.set(Math.cos(theta), 0, -Math.sin(theta)); cima.crossVectors(olho, lado);
@@ -257,6 +257,7 @@ export async function criarMotor({ reduzido = () => false, fundo = null } = {}) 
     if (fundo) { v.ctx.fillStyle = fundo; v.ctx.fillRect(0, 0, w, h); }
     v.ctx.drawImage(tela, 0, tela.height - h, w, h, 0, 0, w, h);
     v.sujo = false; v.desenhado = true; // o primeiro quadro sai mesmo fora da tela: ao rolar, já é o 3D
+    if (v.montagem) v.palco.dataset.quadro = v.progresso.toFixed(4); // o quanto está montado no quadro que se vê (o teste espera por ele)
     v.palco.classList.add('avx3d--pronto');
     return true;
   }
