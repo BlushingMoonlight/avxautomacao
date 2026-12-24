@@ -234,6 +234,9 @@ html:not(.com-js) .so-com-js { display: none; }
 .form-estado .estado__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3); }
 .privacy { font-size: var(--letra-pequena); color: var(--texto-3); max-width: 60ch; }
 
+/* A tira de cookies na mesma margem do texto da casa */
+@media (min-width: 700px) { .inicio-novo .cookie { left: max(var(--shell-cena), calc((100vw - var(--max-cena)) / 2 + var(--shell-cena))); } }
+
 /* O iPad em pé: a casa em cima, a fala embaixo e o celular ao lado dela */
 @media (min-width: 700px) and (max-width: 1100px) {
   .vivo .app { width: var(--app-largura-ipad); }
