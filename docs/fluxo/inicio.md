@@ -46,7 +46,8 @@ flowchart TD
 - **Não anda de parada:** a pinça, Ctrl com a roda, o arrasto para os lados numa faixa do aplicativo e o que rola por dentro (a
   conversa, o menu, o aplicativo).
 - **Se o texto de uma parada não cabe na tela** (a letra ampliada, a janela baixa), nada encaixa: a rolagem é a comum. As
-  residências, quando passam da altura da tela, se leem até o fim antes de seguir.
+  residências, quando passam da altura da tela, se leem em trechos: um gesto, um trecho, até o fim delas.
+- **Girar a tela:** a pessoa continua na mesma parada, na hora.
 - **Menos movimento:** encaixa na hora, sem animação.
 
 ## Uma parada
@@ -84,9 +85,9 @@ diz o nome da plataforma por trás dele.
 | Living | A cortina, de 0 a 100%; a luz da sanca | A cortina corre em 1,2 s e inverte no meio; a luz |
 | Cozinha | Pendentes, mesa de jantar e bancada | A luz de cada um |
 | Cinema | A cena Cinema; a luz da sanca; a tela; a cortina (com os quadros do movimento) | A luz, a tela e a cortina |
-| Suíte | O ar; os abajures; a luz do rodapé | A temperatura do quarto caminha até a escolhida; a luz |
+| Suíte | O ar; os abajures; a luz do rodapé | A temperatura do quarto caminha até a escolhida, e o tom da luz vai junto (mais frio ou mais quente); a luz |
 | Banheiro | O espelho; a luz da noite | A luz |
-| Central | A internet; a luz do nicho | A internet cai, e a luz continua obedecendo |
+| Central | A internet; a luz do nicho | A luz da rede no aparelho (verde com a internet, vermelha sem ela); a luz do nicho continua obedecendo |
 | Casa inteira | Quatro cenas e os seis ambientes | A luz de cada ambiente |
 
 A porta e a cortina do cinema só aparecem quando os quadros do movimento estiverem na página: antes disso, não mudariam a casa.

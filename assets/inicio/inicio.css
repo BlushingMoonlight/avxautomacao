@@ -32,8 +32,18 @@
 .quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) 50%; }
 .quadro .luz { mix-blend-mode: screen; opacity: var(--v, 1); transition: opacity var(--tempo-luz) var(--easing); }
 .quadro .troca { opacity: var(--v, 1); }
-/* A cortina corre quadro a quadro (assets/app/casa.js), e a sanca do living vai com ela: aqui, sem transição própria */
-.quadro .luz[data-camada^="living-"] { transition: none; }
+/* O que se move corre quadro a quadro, com a luz junto (assets/app/casa.js e movimento.js): aqui, sem transição própria */
+.quadro[data-movel] .luz { transition: none; }
+.quadro .meio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) 50%; }
+.quadro .meio[hidden] { display: none; }
+/* O tom do quarto com o ar: só escurece (multiply), e o texto continua legível */
+.quadro[data-cena="suite"] .cena::before, .quadro[data-cena="suite"] .cena::after { content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; pointer-events: none; }
+.quadro[data-cena="suite"] .cena::before { background: var(--app-cor-ar); opacity: calc(var(--frio, 0) * .7); }
+.quadro[data-cena="suite"] .cena::after { background: var(--app-luz); opacity: calc(var(--quente, 0) * .9); }
+/* A luz da rede na Central: verde com a internet, vermelha sem ela */
+.quadro[data-internet] .marca i { transition: background-color var(--tempo-medio) var(--easing); }
+.quadro[data-internet="1"] .marca i { background: var(--app-cor-porta); }
+.quadro[data-internet="0"] .marca i { background: var(--acento); }
 .na-mao .quadro .luz { transition-duration: var(--tempo-curto); }
 /* O aparelho no lugar real dele: um ponto com o nome, que o texto ao lado repete */
 .marca { position: absolute; z-index: 2; display: none; width: var(--espaco-3); height: var(--espaco-3); margin: calc(var(--espaco-3) / -2) 0 0 calc(var(--espaco-3) / -2); pointer-events: none; }
@@ -197,6 +207,8 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .secao { padding-block: clamp(6rem, 13vw, 12rem); scroll-margin-top: calc(-1 * (var(--navh) + var(--espaco-4))); }
 /* As residências cobrem a tela inteira: a casa só volta com a próxima parada */
 .vivo #projetos { min-height: 100svh; padding-block: calc(var(--navh) + var(--espaco-5)) var(--espaco-6); display: grid; align-items: center; } .inicio-novo.inicio-novo main .residencias { margin-top: min(4vw, 5svh); } .vivo .valor { margin-top: min(5vw, 6svh); }
+@media (max-height: 760px) { .vivo #projetos { padding-block: calc(var(--navh) + var(--espaco-2)) var(--espaco-6); } .vivo #projetos .grande { line-height: 1; } }
+@media (max-height: 700px) { .vivo #projetos .residencias li { padding: .45svh 0; } .inicio-novo.inicio-novo main .residencias { margin-top: 2svh; } .vivo .valor { margin-top: 2.5svh; gap: var(--espaco-1); } }
 .residencias { display: grid; }
 .inicio-novo main .residencias { margin-top: clamp(2.5rem, 5vw, 5rem); }
 .residencias li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--espaco-5); padding: var(--espaco-2) 0; }
@@ -288,6 +300,8 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .parada:not(.abertura) { align-items: flex-start; }
   .vivo .parada:not(.abertura) .fala { height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
   .vivo .parada:not(.abertura) .fala__bloco { position: relative; }
+  /* O texto não cabe numa tela (a letra ampliada): a parada cresce com ele, e a rolagem é a comum */
+  .vivo:not(.por-parada) .parada .fala { height: auto; min-height: 100svh; padding-top: calc(var(--navh) + var(--espaco-5)); }
 }
 /* O celular: a casa no alto, a fala sobre o fundo escuro e o aplicativo como uma folha embaixo */
 @media (max-width: 699px) {

@@ -7,18 +7,26 @@
    - Não mexe em: pinça e Ctrl com a roda (zoom), arrasto para os lados (os controles do aplicativo), o que rola por dentro (o
      aplicativo, a conversa, o menu), e puxar para recarregar no alto da página.
    - Se o texto de uma parada não cabe na tela (letra ampliada, janela baixa), nada encaixa: a rolagem é a comum. */
-const DURA = 800, CALMA = 200, raiz = document.documentElement;
+const DURA = 800, CALMA = 200, FOLGA = 32, raiz = document.documentElement;
 const menos = matchMedia('(prefers-reduced-motion: reduce)');
 const pontos = [...document.querySelectorAll('.parada, #projetos, .cobre.claro')];
-const alto = e => Math.round(e.getBoundingClientRect().top + scrollY);
-let anima = null, fim = 0;
+// Um ponto é uma seção ou uma posição (o próximo trecho de uma seção mais alta que a tela)
+const alto = e => typeof e === 'number' ? e : Math.round(e.getBoundingClientRect().top + scrollY);
+let anima = null, fim = 0, pico = 0, vale = 0;
 
 // A curva da marca, cubic-bezier(.4, 0, 0, 1), resolvida por bisseção
 const curva = t => { let a = 0, z = 1, u = t; for (let i = 0; i < 22; i++) { u = (a + z) / 2; const x = 3 * (1 - u) * (1 - u) * u * .4 + u * u * u; if (x < t) a = u; else z = u; } return 3 * (1 - u) * u * u + u * u * u; };
 
+// O que passa da altura da tela; até FOLGA é só o respiro de baixo da seção, e ela conta como inteira
+const sobra = e => { const n = e.offsetHeight - innerHeight; return n > FOLGA ? n : 0; };
+// O texto da parada cabe entre o topo do site e o pé dela? (com a letra ampliada, ele cresce dentro da altura fixa)
+function cabe(e) {
+  if (e.offsetHeight > innerHeight + 4) return false;
+  const r = e.getBoundingClientRect(), b = e.querySelector('.fala__bloco').getBoundingClientRect(), h = e.querySelector('h1')?.getBoundingClientRect();
+  return b.top >= r.top + 48 && b.bottom <= r.bottom + 2 && (!h || h.bottom <= b.top + 6);
+}
 export function encaixar() {
-  const cabe = raiz.classList.contains('vivo') && pontos.every(e => !e.matches('.parada') || e.offsetHeight <= innerHeight + 4);
-  raiz.classList.toggle('por-parada', cabe);
+  raiz.classList.toggle('por-parada', raiz.classList.contains('vivo') && pontos.every(e => !e.matches('.parada') || cabe(e)));
 }
 export const indo = () => anima && anima.alvo;
 
@@ -36,9 +44,11 @@ function proxima(dir) {
   const y = scrollY, ult = pontos.length - 1; let i = 0; pontos.forEach((e, k) => { if (alto(e) <= y + 2) i = k; });
   const topo = alto(pontos[i]), fora = y > topo + 2;
   if (i === ult) return dir < 0 && !fora ? pontos[ult - 1] : null;
-  const altura = pontos[i].offsetHeight;
-  if (altura > innerHeight + 4 && (dir > 0 ? y + innerHeight < topo + altura - 2 : fora)) return null;   // mais alta que a tela: lê primeiro
-  return pontos[dir > 0 ? i + 1 : fora ? i : i - 1] || null;
+  // Mais alta que a tela: um gesto, um trecho, até o fim dela
+  const resta = sobra(pontos[i]), trecho = Math.round(innerHeight * .85);
+  if (resta && dir > 0 && y < topo + resta - 2) return Math.min(topo + resta, y + trecho);
+  if (resta && dir < 0 && fora) return Math.max(topo, y - trecho);
+  return pontos[dir > 0 ? i + 1 : fora ? i : i - 1] ?? null;
 }
 const ativo = () => raiz.classList.contains('por-parada') && !(window.visualViewport && visualViewport.scale > 1.01) && !document.querySelector('.site-menu-m[open]');
 function rolaPorDentro(e, dir) {
@@ -50,18 +60,18 @@ function rolaPorDentro(e, dir) {
 }
 
 // ---------- A roda e o trackpad ----------
-let ultimo = 0, forca = 0, preso = false;
+// A inércia só cai: "vale" é o ponto mais baixo dela desde o último pico, e um gesto novo é a força que volta a subir dali
+let ultimo = 0, preso = false;
 addEventListener('wheel', e => {
   if (!ativo() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
   const dir = e.deltaY > 0 ? 1 : -1, agora = e.timeStamp, f = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-  // Gesto novo: depois de uma pausa ou, com a inércia ainda correndo, quando a força volta a subir de verdade
-  const novo = agora - ultimo > 180 || (!anima && agora - fim > CALMA && f > forca * 1.4 + 8);
-  ultimo = agora; forca = f;
+  const pausa = agora - ultimo > 180, novo = pausa || (!anima && f > vale * 1.8 + 6);
+  ultimo = agora; if (novo || f > pico) pico = vale = f; else vale = Math.min(vale, f);
   if (anima) { e.preventDefault(); return; }
   if (novo) preso = false; else if (preso) { e.preventDefault(); return; }
   if (rolaPorDentro(e.target, dir)) return;
   const alvo = proxima(dir);
-  if (alvo) { e.preventDefault(); preso = true; andar(alvo); return; }
+  if (alvo != null) { e.preventDefault(); preso = true; andar(alvo); return; }
   // Subindo da manhã: para no alto dela; o próximo gesto volta para a casa
   const manha = pontos.at(-1), t = alto(manha); if (dir < 0 && scrollY > t && scrollY - f < t) { e.preventDefault(); preso = true; scrollTo({ top: t, behavior: 'instant' }); }
 }, { passive: false });
@@ -72,10 +82,15 @@ addEventListener('touchstart', e => { dedo = e.touches.length === 1 ? { x: e.tou
 addEventListener('touchmove', e => {
   if (!dedo || e.touches.length > 1 || !ativo()) return;
   const dy = dedo.y - e.touches[0].clientY, dx = dedo.x - e.touches[0].clientX, dir = dy > 0 ? 1 : -1;
-  if (!dedo.eixo) { if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return; dedo.eixo = Math.abs(dx) > Math.abs(dy) ? 'x' : !dedo.feito && (rolaPorDentro(dedo.alvo, dir) || !proxima(dir)) ? 'livre' : 'y'; dedo.dir = dir; }
+  if (!dedo.eixo) {
+    const emPe = Math.abs(dy) >= Math.abs(dx), nossa = dy !== 0 && (dedo.feito || (!rolaPorDentro(dedo.alvo, dir) && proxima(dir) != null));
+    // Segura desde o primeiro evento: se ele passar, o Safari começa a rolar sozinho e não devolve mais o gesto
+    if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { if (emPe && nossa && e.cancelable) e.preventDefault(); return; }
+    dedo.eixo = !emPe ? 'x' : nossa ? 'y' : 'livre'; dedo.dir = dir;
+  }
   if (dedo.eixo !== 'y') return;
   if (e.cancelable) e.preventDefault();
-  if (!dedo.feito && Math.abs(dy) > 22) { dedo.feito = true; const alvo = proxima(dir); if (alvo) andar(alvo); }
+  if (!dedo.feito && Math.abs(dy) > 22) { dedo.feito = true; const alvo = proxima(dir); if (alvo != null) andar(alvo); }
 }, { passive: false });
 for (const n of ['touchend', 'touchcancel']) addEventListener(n, () => { dedo = null; }, { passive: true });
 
@@ -86,26 +101,37 @@ addEventListener('keydown', e => {
   const t = e.target instanceof Element ? e.target : document.body;
   if (t.closest('input, textarea, select, [contenteditable], [role="tab"], .chat-painel') || (e.key === ' ' && t.closest('button, a, summary')) || rolaPorDentro(t, dir)) return;
   if (anima) { e.preventDefault(); return; }
-  const alvo = proxima(dir); if (alvo) { e.preventDefault(); andar(alvo); }
+  const alvo = proxima(dir); if (alvo != null) { e.preventDefault(); andar(alvo); }
 });
 
 // ---------- O que chega sem gesto (a barra de rolagem, o leitor de tela, a volta da manhã) ----------
-let quieto = 0, subiu = false, naManha = false;
+let quieto = 0, subiu = false, naManha = false, encaixada = null, tela = '';
+const medida = () => innerWidth + '×' + innerHeight;
 addEventListener('touchmove', () => { subiu = !!dedo && dedo.eixo === 'livre' && dedo.dir < 0; }, { passive: true });
 addEventListener('click', () => { subiu = false; }, true);
 function conferir() {
+  if (tela && tela !== medida()) return;   // a tela girou: quem cuida é o resize
   const manha = alto(pontos.at(-1)), antes = naManha; naManha = scrollY > manha + 2;
   // O impulso do dedo subindo a manhã para no alto dela; o próximo arrasto volta para a casa
   if (antes && !naManha && subiu && !anima && scrollY < manha - 2) { subiu = false; scrollTo({ top: manha, behavior: 'instant' }); }
+  if (naManha) encaixada = null; else if (!anima) encaixada = pontos.find(e => Math.abs(alto(e) - scrollY) <= 2) || encaixada;
   clearTimeout(quieto); if (!naManha && !anima) { const y = scrollY; quieto = setTimeout(() => { quieto = setTimeout(() => { if (scrollY === y) assentar(); }, 120); }, 320); }
 }
 // Parou na metade: vai à parada mais perto (menos quando está lendo uma seção mais alta que a tela)
 function assentar() {
   if (!ativo() || anima || dedo || naManha) return;
-  const lendo = pontos.some(e => { const r = e.getBoundingClientRect(); return r.height > innerHeight + 4 && r.top <= 2 && r.bottom >= innerHeight - 2; }); if (lendo) return;
+  if (pontos.some(e => { const n = sobra(e), t = alto(e); return n && scrollY >= t - 2 && scrollY <= t + n + 2; })) return;
   const perto = pontos.reduce((a, e) => Math.abs(e.getBoundingClientRect().top) < Math.abs(a.getBoundingClientRect().top) ? e : a);
   if (Math.abs(perto.getBoundingClientRect().top) > 1.5) andar(perto);
 }
 addEventListener('scroll', conferir, { passive: true });
 
-addEventListener('resize', () => { encaixar(); conferir(); }); encaixar(); conferir();
+// Girar ou redimensionar: a pessoa continua na mesma parada, na hora. No quadro seguinte, de novo: o celular deitado troca o jeito da página
+function voltar() { const e = anima && typeof anima.alvo !== 'number' ? anima.alvo : encaixada; if (anima) { cancelAnimationFrame(anima.q); anima = null; } encaixar(); if (e && e !== pontos.at(-1)) { scrollTo({ top: alto(e), behavior: 'instant' }); encaixada = e; } }
+addEventListener('resize', () => {
+  if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(innerWidth);
+  if (!larga && anima) { tela = medida(); encaixar(); return; }   // só a barra do navegador que entrou ou saiu
+  voltar(); tela = medida(); requestAnimationFrame(() => { voltar(); conferir(); });
+});
+new ResizeObserver(() => encaixar()).observe(document.querySelector('#entrada .fala__bloco'));   // a letra ampliada sem mudar a tela
+encaixar(); tela = medida(); conferir();

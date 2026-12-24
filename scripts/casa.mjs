@@ -41,7 +41,8 @@ function preload(m) {
 function bloco(m, parada) {
   const p = m.paradas[parada], a = p.aparelho;
   const ponto = a ? `\n<div class="marca" aria-hidden="true" data-x="${a.x}" data-y="${a.y}"${a.pe ? ` data-x-pe="${a.pe.x}" data-y-pe="${a.pe.y}"` : ''}><i></i><span>${esc(a.nome)}</span></div>` : '';
-  return `\n<div class="cena" data-foco="${p.foco}">\n${p.camadas.map((c, i) => imagem(m, parada, c, i)).join('\n')}${ponto}\n</div>\n`;
+  const v = m.movimento?.[parada], move = v ? ` data-movimento="${v.quadros};${v.camadas.join(',')}"` : '';   // os quadros do que se move (assets/app/movimento.js)
+  return `\n<div class="cena" data-foco="${p.foco}"${move}>\n${p.camadas.map((c, i) => imagem(m, parada, c, i)).join('\n')}${ponto}\n</div>\n`;
 }
 export function montar(html = fs.readFileSync('index.html', 'utf8'), m = JSON.parse(fs.readFileSync(MANIFESTO, 'utf8'))) {
   for (const parada of ['preload', ...Object.keys(m.paradas)]) {
@@ -73,6 +74,13 @@ export function conferir({ noAr = false } = {}) {
       soma[onde] += f.tamanhos.at(-1).webp / 1024; if (parada === 'exterior') heroi[onde] += f.tamanhos.at(-1).avif / 1024;
     }
   });
+  // Os quadros do que se move: todos no lugar, com o peso anotado, e nada sobrando
+  const MOVE = `${PASTA}/movimento`, quadros = new Set();
+  for (const [parada, v] of Object.entries(m.movimento || {})) for (const [forma, onde] of [['deitada', 'computador'], ['em-pe', 'celular']]) {
+    let bytes = 0; for (const c of v.camadas) for (let n = 1; n <= v.quadros; n++) { const f = `${parada}${FIM[forma]}-${c}-${String(n).padStart(2, '0')}.avif`; quadros.add(f); if (fs.existsSync(`${MOVE}/${f}`)) bytes += fs.statSync(`${MOVE}/${f}`).size; else erros.push(`${MOVE}/${f}: falta este quadro`); }
+    if (bytes !== v.bytes[forma]) erros.push(`${MOVE}: o peso de ${parada} (${forma}) não bate com o manifesto; rode o scripts/casa_imagens.py --movimento`); soma[onde] += bytes / 1024;
+  }
+  if (fs.existsSync(MOVE)) { usados.add(MOVE); for (const f of fs.readdirSync(MOVE)) if (!quadros.has(f)) erros.push(`${MOVE}/${f}: sobra; nenhum movimento usa`); }
   for (const f of fs.readdirSync(PASTA)) if (!usados.has(`${PASTA}/${f}`)) erros.push(`${PASTA}/${f}: sobra; nenhuma parada usa`);
   for (const k of ['computador', 'celular']) if (soma[k] > TETO[k]) erros.push(`a casa pesa ${Math.round(soma[k])} KB no ${k}; o teto é ${TETO[k]} KB`);
   // A primeira tela: o que a abertura baixa, com o texto comprimido
