@@ -38,7 +38,8 @@ export function carregarQuadros(quadro, parada, emPe, pontas, abertos, avisar) {
     t.baixados.catch(() => { t.falhou = true; });
   }
   const t = tocadores[parada]; if (!abertos || t.abriu) return; t.abriu = true;
-  t.baixados.then(() => Promise.all(Object.values(t.camadas).map(async x => {
+  // Um respiro ao chegar: a inércia do gesto acaba antes de começar a abrir
+  t.baixados.then(() => new Promise(ok => setTimeout(ok, 300))).then(() => Promise.all(Object.values(t.camadas).map(async x => {
     x.fila = await Promise.all(x.partes.map(b => abrir(t, async () => { await b.decode(); await new Promise(ok => setTimeout(ok)); const i = await createImageBitmap(b); if (tocadores[parada] === t) t.guardados.push(i); else i.close(); return i; }))); x.partes = null;
   }))).then(() => { t.imagens = []; t.pronto = true; }, () => { t.falhou = true; }).then(() => { if (tocadores[parada] === t) avisar(); });
 }
