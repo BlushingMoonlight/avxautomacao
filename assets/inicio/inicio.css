@@ -181,7 +181,7 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .claro { color-scheme: light; }
 .secao { padding-block: clamp(6rem, 13vw, 12rem); scroll-margin-top: calc(-1 * (var(--navh) + var(--espaco-4))); }
 /* As residências cobrem a tela inteira: a casa só volta com a próxima parada */
-@media (min-width: 700px) { .vivo #projetos { min-height: calc(100svh + 6rem); } }
+@media (min-width: 700px) { .vivo #projetos { min-height: calc(100svh + 6rem); display: grid; align-items: center; } }
 .residencias { display: grid; }
 .inicio-novo main .residencias { margin-top: clamp(2.5rem, 5vw, 5rem); }
 .residencias li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--espaco-5); padding: var(--espaco-2) 0; }
