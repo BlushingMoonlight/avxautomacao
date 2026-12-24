@@ -26,6 +26,7 @@ for (const [l, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900], [1920, 
     await p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, id);
     await p.waitForFunction(i => window.avxCasa.atual() === i, id); await p.waitForTimeout(950);
     await p.waitForFunction(i => [...document.querySelectorAll(`.quadro[data-cena="${i}"] img`)].every(x => x.complete && x.naturalWidth), id);
+    await p.evaluate(i => Promise.all([...document.querySelectorAll(`.quadro[data-cena="${i}"] img`)].map(x => x.decode())), id);
     const textos = await p.evaluate(i => {
       const r = [], cor = e => getComputedStyle(e).color.match(/[\d.]+/g).map(Number);
       for (const e of document.querySelectorAll(`[data-parada="${i}"] :is(h1, h2, .hora > *, .texto-cena, .elo, .peca p, .peca b, .ilustrativa), .site-topo :is(.site-logo, .site-menu a, .site-topo__acao, summary)`)) {
@@ -36,7 +37,8 @@ for (const [l, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900], [1920, 
     }, id);
     for (const [estado, v, cortina] of [['luz no máximo', 1, 1], ['luz apagada', 0, 1], ...(id === 'living' ? [['cortina aberta, luz no máximo', 1, 0], ['cortina aberta, luz apagada', 0, 0]] : [])]) {
       await p.evaluate(([i, v, c]) => { document.documentElement.classList.add('sem-texto'); for (const x of document.querySelectorAll(`.quadro[data-cena="${i}"] [data-camada]`)) { const n = x.dataset.camada; x.style.setProperty('--v', n === 'living-fechada' ? c : n === 'living-sanca' ? (c ? 0 : v) : n === 'living-fechada-sanca' ? (c ? v : 0) : v); } }, [id, v, cortina]);
-      await p.waitForTimeout(60); const foto = (await p.screenshot({ type: 'png' })).toString('base64');
+      // A foto só vale quando a tela para de mudar: duas seguidas iguais (a imagem grande demora a pintar)
+      let foto = '', antes; do { antes = foto; await p.waitForTimeout(150); foto = (await p.screenshot({ type: 'png' })).toString('base64'); } while (foto !== antes);
       const razoes = await leitor.evaluate(async ([foto, textos]) => {
         const im = new Image(); im.src = 'data:image/png;base64,' + foto; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
         const lin = x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4, lum = (r, v, b) => .2126 * lin(r) + .7152 * lin(v) + .0722 * lin(b);

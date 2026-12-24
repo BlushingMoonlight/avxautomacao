@@ -97,6 +97,8 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 /* Atrás do título da cozinha fica a bancada acesa: o véu vai um pouco além */
 .vivo .quadro[data-cena="cozinha"] { --veu-mais: 13%; }
 .vivo .quadro:is([data-cena="central"], [data-cena="banheiro"]) { --veu-mais: 5%; }
+/* A casa inteira: o título passa sobre a suíte acesa */
+.vivo .quadro[data-cena="casa-viva"] { --veu-mais: 12%; }
 .vivo .abertura .quadro::after { background: linear-gradient(90deg, var(--veu-leve), var(--veu-nada) 50%), linear-gradient(0deg, var(--veu-forte) 0, var(--veu-medio) 30%, var(--veu-nada) 56%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
 .vivo .marca { display: block; }
 .vivo .parada { min-height: 165svh; scroll-margin-top: calc(-32.5svh - var(--navh) - var(--espaco-4)); display: flex; align-items: center; pointer-events: none; }
