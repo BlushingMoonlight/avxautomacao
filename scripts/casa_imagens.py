@@ -47,7 +47,8 @@ def main():
                 for velho in m['arquivos'].get(nome, {}).get(forma, {}).get('tamanhos', []):
                     for x in ('avif', 'webp', 'jpg'):
                         (SAIDA / f'{nome}{fim}-{velho["l"]}.{x}').unlink(missing_ok=True)
-                larguras = [l for l in LARGURAS[forma] if l < im.width * .9] + ([im.width] if im.width <= LARGURAS[forma][0] else [])
+                maior = min(im.width, LARGURAS[forma][0])   # o render maior que o teto entra reduzido a ele
+                larguras = [l for l in LARGURAS[forma] if l < maior * .9] + [maior]
                 tamanhos = []
                 for l in sorted(set(larguras)):
                     r = im if l == im.width else im.resize((l, round(im.height * l / im.width)), Image.LANCZOS)
