@@ -29,7 +29,7 @@ for (const [l, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900], [1920, 
     const textos = await p.evaluate(i => {
       const r = [], cor = e => getComputedStyle(e).color.match(/[\d.]+/g).map(Number);
       for (const e of document.querySelectorAll(`[data-parada="${i}"] :is(h1, h2, .hora > *, .texto-cena, .elo, .peca p, .peca b, .ilustrativa), .site-topo :is(.site-logo, .site-menu a, .site-topo__acao, summary)`)) {
-        const f = document.createRange(); f.selectNodeContents(e); if (!e.offsetWidth || getComputedStyle(e).visibility === 'hidden') continue;
+        const f = document.createRange(); f.selectNodeContents(e.querySelector('.sr') ? e.lastChild : e); if (!e.offsetWidth || getComputedStyle(e).visibility === 'hidden') continue;
         for (const c of f.getClientRects()) if (c.width > 4 && c.height > 4 && c.top >= 0 && c.bottom <= innerHeight) r.push({ x: c.left, y: c.top, w: c.width, h: c.height, cor: cor(e), t: e.textContent.trim().slice(0, 28) });
       }
       return r;

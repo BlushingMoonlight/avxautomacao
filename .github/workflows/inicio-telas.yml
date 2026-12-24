@@ -15,6 +15,7 @@ on:
       - 'assets/design/**'
       - 'assets/site.css'
       - 'scripts/inicio_telas.mjs'
+      - 'scripts/inicio_contraste.mjs'
       - '.github/workflows/inicio-telas.yml'
   workflow_dispatch:
 
@@ -67,6 +68,9 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/inicio_telas.mjs --motor=${{ matrix.motor }} --saida=telas-inicio
+      # O texto sobre as imagens da casa: 4,5:1 com as luzes no máximo e apagadas (só no Chromium, uma vez)
+      - if: matrix.motor == 'chromium'
+        run: node scripts/inicio_contraste.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:
