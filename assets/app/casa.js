@@ -71,10 +71,10 @@ const aberta = () => app.dataset.aberta === '1';
 const fechadaNoCelular = () => vivo() && celular.matches && !aberta();
 
 function faixa(p, i) {
-  const v = estado[p][i.id], c = el('div', 'ctl ctl--faixa'), r = document.createElement('input'), a = linha(i.nome, luz(v)), b = linha(i.nome, luz(v), 'ctl__linha--sobre');
-  a.setAttribute('aria-hidden', 'true'); b.setAttribute('aria-hidden', 'true');
+  const v = estado[p][i.id], c = el('div', 'ctl ctl--faixa'), r = document.createElement('input'), a = linha(i.nome, luz(v));
+  a.setAttribute('aria-hidden', 'true');
   r.type = 'range'; r.min = 0; r.max = 100; r.step = 5; r.value = v; r.setAttribute('aria-label', i.nome); r.setAttribute('aria-valuetext', luz(v)); c.style.setProperty('--n', v);
-  const por = x => { r.value = x; mudar(p, i.id, +r.value); c.style.setProperty('--n', r.value); a.lastChild.textContent = b.lastChild.textContent = luz(r.value); r.setAttribute('aria-valuetext', luz(r.value));
+  const por = x => { r.value = x; mudar(p, i.id, +r.value); c.style.setProperty('--n', r.value); a.lastChild.textContent = luz(r.value); r.setAttribute('aria-valuetext', luz(r.value));
     const e = um('.app__estado', corpo); if (e) e.textContent = resumo(p); todos('.cenas button', corpo).forEach(x => x.setAttribute('aria-pressed', 'false')); };
   r.addEventListener('input', () => por(r.value));
   // O dedo: arrastar para os lados ajusta, o toque põe no lugar tocado, e arrastar para cima ou para baixo rola a página
@@ -88,7 +88,7 @@ function faixa(p, i) {
   });
   const soltar = e => { if (de && !de.segue && e.type === 'pointerup') por(Math.max(0, Math.min(100, em(e)))); if (de && e.type === 'pointerup') r.focus({ preventScroll: true, focusVisible: false }); de = null; raiz.classList.remove('na-mao'); };
   c.addEventListener('pointerup', soltar); c.addEventListener('pointercancel', soltar);
-  c.append(a, b, r); return c;
+  c.append(a, r); return c;
 }
 function controle(p, i) {
   const v = estado[p][i.id];
@@ -110,8 +110,8 @@ function resumo(p) {
   const l = CASA[p].itens.filter(i => i.t === 'faixa' && estado[p][i.id] > 0).length;
   return l ? (l === 1 ? '1 luz acesa' : l + ' luzes acesas') : 'Luzes apagadas';
 }
-// Até a parada, com o texto dela à vista: no meio (o texto ao lado da casa) ou no fim (o texto embaixo, no celular e no iPad em pé)
-const ir = p => { const s = um(`[data-parada="${p}"]`), t = s.getBoundingClientRect(), sobra = t.height - innerHeight; scrollTo({ top: t.top + scrollY + (!vivo() || p === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: menos.matches ? 'auto' : 'smooth' }); };
+// Até a parada, com o texto dela à vista: no meio da parada
+const ir = p => { const s = um(`[data-parada="${p}"]`), t = s.getBoundingClientRect(), sobra = t.height - innerHeight; scrollTo({ top: t.top + scrollY + (!vivo() || p === 'exterior' ? 0 : sobra / 2), behavior: menos.matches ? 'auto' : 'smooth' }); };
 function porCena(id) { cena = id; Object.assign(estado[TODA], CENAS[id].luz); mexeu[TODA] = true; pintar(TODA); }
 function aplicarCena(id) { porCena(id); if (vivo() && atual !== TODA) ir(TODA); desenhar(); }
 
@@ -172,7 +172,7 @@ addEventListener('avx-maria', () => { const ia = um('.app__ia', corpo); if (ia) 
 
 function desenhar() {
   const c = CASA[atual]; corpo.replaceChildren(); corpo.dataset.vista = aba; corpo.dataset.parada = atual;
-  um('[data-hora]').textContent = c.hora; um('[data-rede]').textContent = estado.central.internet ? 'Em casa' : 'Sem internet'; um('[data-titulo]').textContent = c.nome;
+  um('[data-hora]').textContent = c.hora; um('[data-rede]').textContent = estado.central.internet ? 'Em casa' : 'Sem internet'; um('[data-titulo]').textContent = fechadaNoCelular() || aba === 'ambiente' ? c.nome : aba === 'casa' ? 'Minha casa' : 'Maria';
   abas.forEach(b => { const s = b.dataset.aba === aba; b.setAttribute('aria-selected', String(s)); b.tabIndex = s ? 0 : -1; });
   const cab = (t, s) => { const e = el('div', 'app__cabeca'); e.append(el('p', 'app__titulo', t), el('p', 'app__estado', s)); return e; };
   // No celular, com a folha fechada: só o primeiro controle, ao alcance do dedo
@@ -215,7 +215,7 @@ function escolher() {
   if (id !== atual || !relogio) {
     if (id !== atual) {
       if (atual === 'central' && !mexeu.central) { estado.central.internet = 1; agiu.central = false; }
-      atual = id; if (aba === 'casa') aba = 'ambiente'; if (!(aba === 'maria' && !fechadaNoCelular())) desenhar(); else { um('[data-hora]').textContent = CASA[id].hora; um('[data-titulo]').textContent = CASA[id].nome; }
+      atual = id; if (aba === 'casa') aba = 'ambiente'; if (!(aba === 'maria' && !fechadaNoCelular())) desenhar(); else { um('[data-hora]').textContent = CASA[id].hora;  }
     }
     clearTimeout(relogio); relogio = setTimeout(() => { agir(id); if (carregada) girar(id); }, 800); marcar();
   }

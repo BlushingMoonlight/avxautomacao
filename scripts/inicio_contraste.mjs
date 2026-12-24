@@ -23,7 +23,7 @@ for (const [l, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900], [1920, 
   // O CSS do teste entra pela folha da própria página, que a regra de segurança deixa
   await p.evaluate(() => { const f = [...document.styleSheets].find(x => /inicio\.css/.test(x.href || '')); for (const r of ['.quadro, .quadro .cena, .quadro img { transition: none !important; }', '.sem-texto .fala *, .sem-texto .site-topo * { color: transparent !important; text-decoration-color: transparent !important; border-color: transparent !important; }', '.sem-texto .marca, .sem-texto .peca__giro { opacity: 0 !important; }']) f.insertRule(r, f.cssRules.length); });
   for (const id of await p.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
-    await p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: 'instant' }); }, id);
+    await p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, id);
     await p.waitForFunction(i => window.avxCasa.atual() === i, id); await p.waitForTimeout(950);
     await p.waitForFunction(i => [...document.querySelectorAll(`.quadro[data-cena="${i}"] img`)].every(x => x.complete && x.naturalWidth), id);
     const textos = await p.evaluate(i => {

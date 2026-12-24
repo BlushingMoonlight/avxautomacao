@@ -106,9 +106,12 @@ img { max-width: 100%; display: block; }
 @media (max-width: 68.75rem) { .cookie { gap: var(--espaco-3); } .cookie .botao { width: 4.75rem; } }
 @media (max-width: 43.99rem) {
   .cookie { left: 0; right: 0; bottom: 0; justify-content: space-between; border-radius: 0; padding: var(--espaco-1) var(--espaco-4) calc(var(--espaco-1) + var(--borda-segura-baixo)) var(--espaco-5); }
-  .cookie .botao { width: 4.5rem; }
-  .cookie { gap: var(--espaco-2); }
+  .cookie .botao { width: 4.25rem; }
+  .cookie { gap: var(--espaco-2); padding-left: var(--espaco-4); }
+  .cookie p { text-wrap: pretty; }
 }
+
+@media (max-width: 22.5rem) { .cookie { font-size: var(--letra-rotulo); } }
 
 /* O simulador (catalogo.html, a seção C da prancheta): os ambientes, a linha AVX por categoria, a conta embaixo e o
    resumo. A linha está escrita no HTML; a quantidade em número, com os botões de tirar e somar do mesmo tamanho. */

@@ -7,6 +7,7 @@
 //   - a internet que cai na Central e volta ao sair; o teclado nas faixas e nas abas; os alvos de 44 px; nada cortado;
 //   - "reduzir movimento" e sem JavaScript: cada parada acesa, uma embaixo da outra, com o texto e o formulário;
 //   - o nome do aparelho nunca cortado nem atrás do aplicativo; a abertura inteira na primeira tela, também com o celular deitado;
+//   - em 344, 384 e 820 px: nenhum botão, aba ou etiqueta quebra linha nem é cortado, e cada parada cabe inteira na tela;
 //   - o formulário: os campos que a Maria aceita, a mensagem escrita com os toques, o resumo do simulador, o tipo pelo link;
 //   - os cookies: nada do Google antes do aceite, e o Google permitido pela regra de segurança depois dele;
 //   - a regra de segurança (CSP) da própria página, sem nenhuma recusa. Nada sai para a internet.
@@ -22,7 +23,7 @@ const servidor = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 }).listen(0, '127.0.0.1');
 await new Promise(ok => servidor.on('listening', ok));
-const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 390: 844, 844: 390, 820: 1180, 1180: 820, 1440: 900 };
+const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 344: 882, 384: 832, 390: 844, 844: 390, 820: 1180, 1180: 820, 1440: 900 };
 let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); };
 const js = op => op.js !== false;
 const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 'banheiro', 'central', 'casa-viva'];
@@ -46,7 +47,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       envios.push({ c, cab: q.headers() }); return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"ok":true}' });
     });
     await p.goto(BASE + '/index.html'); await p.waitForLoadState('load');
-    const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : /end/.test(getComputedStyle(s).alignItems) ? sobra : sobra / 2), behavior: 'instant' }); }, id);
+    const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, id);
     // No WebKit, a captura do Playwright põe um <style> na página, que a CSP recusa: esse aviso é do teste
     const fim = async nome => { if (js) { const c = (await p.evaluate(() => window.__csp)).filter(x => !(motor === 'webkit' && saida && /^style-src/.test(x))); if (c.length) erros.push('CSP ' + c[0]); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) erros.push('rola para o lado'); } if (erros.length) falha(`${nome}: ${erros.slice(0, 3).join(' | ')}`); await ctx.close(); };
     return { ctx, p, erros, pedidos, envios, ate, fim };
@@ -99,6 +100,34 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.p.waitForFunction(() => document.getElementById('app').inert && document.querySelector('.site-topo').dataset.fundo === 'claro', null, { timeout: 5000 }).catch(() => falha(`${rot}: na manhã, o aplicativo ainda recebe o teclado ou o topo não clareou`));
     for (const id of ['projetos', 'como-funciona', 'arquitetos', 'contato']) { await t.p.evaluate(i => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), id); await t.p.waitForTimeout(400); await foto(t, `${l}-${id}`); }
     await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: a noite inteira`);
+  }
+
+  // ---------- 1.1 Nada quebra linha: botão, aba, etiqueta e controle em uma linha e inteiros; título em até duas ----------
+  for (const l of [344, 384, 820]) {
+    const antes = falhas, t = await abrir(l), ver = async onde => {
+      const r = await t.p.evaluate(inicio => {
+        const x = [], linhas = e => { const f = document.createRange(); f.selectNodeContents(e); let n = 0, u = -99; for (const y of [...f.getClientRects()].filter(c => c.width > 2 && c.height > 6).map(c => (c.top + c.bottom) / 2).sort((a, b) => a - b)) if (y - u > 9) { n++; u = y; } return n; };
+        for (const e of document.querySelectorAll('button, .botao, .acao, .elo, .site-topo a, .site-topo summary, .app b, .app span, .app small, .toques span, .marca span, .hora')) {
+          if (!e.offsetWidth || getComputedStyle(e).visibility === 'hidden' || !e.textContent.trim() || e.closest('details:not([open]) > :not(summary)') || e.closest('.chat-atalho') || e.querySelector('small, .ctl__linha')) continue;
+          const nome = e.textContent.trim().slice(0, 40), k = e.getBoundingClientRect();
+          if (linhas(e) > 1) x.push(`"${nome}" em ${linhas(e)} linhas`);
+          if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') x.push(`"${nome}" cortado`);
+          if (k.right > innerWidth + 1 || k.left < -1) x.push(`"${nome}" fora da tela`);
+        }
+        if (inicio) for (const e of document.querySelectorAll('h1, h2')) { const n = e.offsetWidth ? linhas(e.querySelector('.sr') ? e.lastChild : e) : 0; if (n > 2) x.push(`o título "${e.textContent.trim()}" em ${n} linhas`); }
+        if (inicio && innerWidth >= 384 && innerWidth < 700) for (const e of document.querySelectorAll('main .texto-cena')) if (linhas(e) > 3) x.push(`o apoio "${e.textContent.trim().slice(0, 40)}" em ${linhas(e)} linhas`);
+        return [...new Set(x)];
+      }, !/html|guias/.test(onde)); if (r.length) falha(`${motor} ${l}, ${onde}: ${r.slice(0, 4).join('; ')}`);
+    };
+    for (const id of PARADAS) {
+      await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id); await ver(id);
+      // A parada inteira na tela: o título, o texto e o que vem embaixo dele, acima do aplicativo do celular
+      const c = await t.p.evaluate(i => { const b = document.querySelector(`[data-parada="${i}"] .fala__bloco`).getBoundingClientRect(), a = document.querySelector('.app').getBoundingClientRect(); return { alto: b.top, baixo: b.bottom, limite: innerWidth < 700 ? a.top : innerHeight }; }, id);
+      if (c.alto < 60 || c.baixo > c.limite + 1) falha(`${motor} ${l}, ${id}: o texto da parada não cabe inteiro na tela (${JSON.stringify(c)})`);
+      if (l < 700) await t.p.click('.app__alca'); for (const a of ['casa', 'maria', 'ambiente']) { await t.p.click(`.app__abas [data-aba="${a}"]`); await ver(`${id}, aba ${a}`); } if (l < 700) { await t.p.click('.app__alca'); await t.p.waitForTimeout(350); }
+    }
+    for (const u of ['catalogo.html', 'privacidade.html', 'guias/automacao-sem-obra/']) { await t.p.goto(`${BASE}/${u}`); await ver(u); }
+    await t.ctx.close(); if (falhas === antes) console.log(`✓ ${motor} ${l}: tudo em uma linha, e cada parada inteira na tela`);
   }
 
   // ---------- 2. O teclado e o dedo ----------

@@ -77,8 +77,9 @@
   --letra-cartaz: clamp(3.5rem, 15vw - 4.5rem, 11rem);     /* só o h1 */
   --letra-cartaz-baixo: clamp(3.5rem, 9vw, 7rem);   /* o h1 na tela baixa */
   --letra-cartaz-em-pe: clamp(2.5rem, 13vw, 8rem);  /* o h1 no celular e no iPad em pé */
-  --letra-cena: clamp(2.375rem, 4.5vw, 4.5rem);     /* o título de cada parada e de cada seção */
-  --letra-nome: clamp(1.75rem, 4.6vw, 4.25rem);     /* os nomes das residências */
+  --letra-cena: clamp(2.375rem, 3.6vw, 3.75rem);    /* o título de cada parada e de cada seção: até 2 linhas */
+  --letra-cena-celular: clamp(1.75rem, 8.4vw, 2.375rem);
+  --letra-nome: clamp(1.625rem, 4vw, 4rem);     /* os nomes das residências */
   --letra-valor: clamp(1.5rem, 2.4vw, 2.25rem);
   --letra-sub: 1.375rem;
   --letra-fala: clamp(1.0625rem, 1.25vw, 1.25rem);  /* o parágrafo ao lado da cena */
