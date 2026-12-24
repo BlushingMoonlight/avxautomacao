@@ -105,13 +105,7 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 .vivo .quadro[data-cena="casa-viva"] { --veu-mais: 12%; }
 .vivo .abertura .quadro::after { background: linear-gradient(90deg, var(--veu-leve), var(--veu-nada) 50%), linear-gradient(0deg, var(--veu-forte) 0, var(--veu-medio) 30%, var(--veu-nada) 56%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
 .vivo .marca { display: block; }
-/* Uma parada, uma tela: um gesto leva à próxima, e ela encaixa exata (DEC-266). O encaixe é o do navegador; a classe "por-parada" e
-   o que ele não resolve (um gesto = uma parada, a duração) estão no assets/app/rolagem.js */
-/* "proximity", e não "mandatory": com o obrigatório, o Safari devolve ao começo da manhã quem pula para o fim da página. Na
-   manhã (a classe "livre"), nada encaixa: é para ler e preencher. */
-html.por-parada:not(.livre) { scroll-snap-type: y proximity; }
-.por-parada :is(.parada, #projetos, .cobre.claro) { scroll-snap-align: start; scroll-snap-stop: always; }
-.vivo .cobre.claro { scroll-margin-top: calc(-1 * (var(--navh) + var(--espaco-4))); }
+/* Uma parada, uma tela: um gesto leva à próxima, e ela encaixa exata (DEC-266, assets/app/rolagem.js) */
 .vivo .parada { min-height: 100svh; scroll-margin-top: calc(-1 * (var(--navh) + var(--espaco-4))); display: flex; align-items: center; overflow: clip; pointer-events: none; }
 .vivo .parada .fala { width: 100%; padding-block: 0; }
 .vivo .parada .fala__bloco > *, .vivo .abertura h1 { pointer-events: auto; }

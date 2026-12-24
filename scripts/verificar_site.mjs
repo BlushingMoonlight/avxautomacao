@@ -29,7 +29,7 @@ const FONTE_VALORIZACAO = 'Média apurada em imóveis automatizados pela AVX e d
 // Faixa de compatíveis (decisão do Jean): marca citada como compatibilidade leva esta linha, não o aviso de inspiração.
 const LINHA_COMPATIBILIDADE = 'As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.';
 // Paleta (15.4) + cores de categoria e de estado (funcionais); #000 e #FFF só para máscara e texto sobre o vermelho.
-const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', /* o aplicativo da demonstração, de interface (DEC-265) */ '131315', '202023', '333337', '050506', 'E9C69A', '000', '000000', 'FFF', 'FFFFFF']);
+const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', /* o aplicativo da demonstração, de interface (DEC-265) */ '131315', '202023', '333337', '050506', 'B9A7E0', '8FC3E8', '9CCFA6', '8FB4F0', 'E9C69AE9C69A', '000', '000000', 'FFF', 'FFFFFF']);
 // Escala fechada de letter-spacing (15.5)
 const ESCALA = new Set(['-.025em', '.02em', '.1em', '.2em', '.26em']);
 for (const f of htmls) {
@@ -243,15 +243,18 @@ for (const a of ['assets/fontes/fontes.css', 'assets/fontes/inter-variavel.woff2
     if (!/window\.avxMaria/.test(m) || !/'x-avx-origem': m\.origem/.test(m) || !/politica_versao: m\.politica/.test(m)) erro(`${MORDOMO}: o endereço, a origem e a versão da Política vêm do window.avxMaria (o ${CHAT})`);
     const pub = c.indexOf("Object.defineProperty(window, 'avxMaria'"), para = c.indexOf('if (!ENDERECO) return;');
     if (pub < 0 || para < 0 || pub > para || !/Object\.freeze\(\{ endereco: ENDERECO, origem: ORIGEM, politica: POLITICA \}\)/.test(c)) erro(`${CHAT}: publica o window.avxMaria (congelado, com o ENDERECO, a ORIGEM e a POLITICA) antes do "if (!ENDERECO) return;"`);
-    if (!/if \(m && mariaResponde\(\)\)/.test(m) || !/ia\.hidden = !mariaResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com a Maria quando ela está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
-    if (!/modo: 'mordomo'/.test(m)) erro(`${MORDOMO}: o mordomo vai no modo "mordomo"`);
+    if (!/if \(m && servidorResponde\(\)\)/.test(m) || !/ia\.hidden = !servidorResponde\(\)/.test(fs.readFileSync('assets/app/casa.js', 'utf8'))) erro(`${MORDOMO}: só fala com o servidor quando ele está no ar, com o aviso de IA e a Política junto do campo (DEC-251)`);
+    if (!/modo: 'mordomo', assistente: quem/.test(m)) erro(`${MORDOMO}: o pedido vai no modo "mordomo", com o nome de quem atende (assistente)`);
+    // A Maria é a assistente comercial da AVX: não mora na casa do cliente (DEC-266)
+    const casa = (fs.readFileSync('index.html', 'utf8').match(/<!-- demonstracao: começo -->[\s\S]*?<!-- demonstracao: fim -->/) || [''])[0].replace(/<!--[\s\S]*?-->/g, '');
+    for (const [f, t] of [['index.html (a casa)', casa], [MORDOMO, m], ['assets/app/casa.js', fs.readFileSync('assets/app/casa.js', 'utf8')]]) if (/\bMaria\b/.test(t)) erro(`${f}: a Maria não aparece na casa nem no aplicativo; ali quem atende é o Mordomo ou a Ava (DEC-266)`);
     if (!/const LIMITE = 500;/.test(m)) erro(`${MORDOMO}: a mensagem tem até 500 letras (const LIMITE = 500;)`);
     if (/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(m)) erro(`${MORDOMO}: nada entra como HTML`);
     if (/gtag|googletagmanager|dataLayer/.test(m)) erro(`${MORDOMO}: o mordomo não manda nada ao Google Analytics`);
     if (/localStorage|document\.cookie/.test(m)) erro(`${MORDOMO}: a conversa fica só na aba (sessionStorage), sem cookie`);
     if (/whatsapp|wa\.me|\btel:/i.test(m)) erro(`${MORDOMO}: WhatsApp ou telefone não pode aparecer no site`);
-    // Uma conversa só (DEC-243): o mordomo e o chat guardam a conversa na mesma chave da aba
-    if (!/const GUARDA = 'avxChat';/.test(m) || !/const GUARDA = 'avxChat';/.test(c)) erro(`${MORDOMO} e ${CHAT}: uma conversa só, na mesma chave da aba (const GUARDA = 'avxChat';)`);
+    // Duas conversas, cada uma na sua chave da aba (DEC-266)
+    if (!/const GUARDA = 'avxCasa';/.test(m) || !/const GUARDA = 'avxChat';/.test(c)) erro(`${MORDOMO} e ${CHAT}: a conversa da casa (avxCasa) é separada da do site (avxChat)`);
   }
 }
 // O design é em HTML (ADR 0004): nenhum arquivo cita a ferramenta de design de terceiros, nem nos metadados das imagens.

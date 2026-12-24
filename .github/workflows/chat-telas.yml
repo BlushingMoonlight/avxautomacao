@@ -1,7 +1,7 @@
 name: Telas da conversa
 
 # O teste de tela da conversa com a Maria (scripts/chat_telas.mjs, DEC-249) e do mordomo da demonstração
-# (scripts/mordomo_telas.mjs, DEC-242, a aba Maria do aplicativo), e o do simulador (scripts/simulador_telas.mjs, DEC-258), no Chromium (a conversa, também no WebKit),
+# (scripts/mordomo_telas.mjs, DEC-242, a aba Assistente do aplicativo), e o do simulador (scripts/simulador_telas.mjs, DEC-258), no Chromium (a conversa, também no WebKit),
 # com um servidor falso no lugar do workflow 98: nada sai para fora.
 # Roda só quando o PR mexe na conversa, no app da demonstração, no simulador ou nos próprios scripts (ADR 0016, item 2), e só depois
 # de a conferência leve passar (item 3). As capturas (390, 820 e 1440 px) ficam no artefato "telas-conversa", por 7 dias.

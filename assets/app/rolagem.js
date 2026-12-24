@@ -1,9 +1,9 @@
 /* A rolagem por parada do Início (DEC-266; docs/fluxo/inicio.md): um gesto leva à próxima parada, que encaixa exata.
-   - A base é o encaixe do navegador (scroll-snap, no assets/inicio/inicio.css); o que ele deixar na metade (a barra de rolagem, o
-     leitor de tela), a função assentar leva à parada mais perto.
-   - Este arquivo completa o que ele não resolve: um gesto = uma parada (a inércia do trackpad e os arrastos seguidos não pulam
-     duas), com a mesma duração e a curva da marca. A roda, o dedo e o teclado passam por aqui só da abertura até o fim da casa;
-     depois, a rolagem é a de sempre.
+   - A roda, o trackpad, o dedo e o teclado: um gesto = uma parada (a inércia e os arrastos seguidos não pulam duas), sempre com a
+     mesma duração e a curva da marca. Só da abertura até o fim da casa; depois, a rolagem é a de sempre.
+   - O que chega sem gesto e para na metade (a barra de rolagem, o leitor de tela) assenta na parada mais perto.
+   - O encaixe do navegador (scroll-snap) ficou de fora: não deixa escolher a duração, a roda precisa de vários cliques, três
+     arrastos andam três paradas e, no Safari, pular para o fim da página devolvia a pessoa ao começo da manhã.
    - Não mexe em: pinça e Ctrl com a roda (zoom), arrasto para os lados (os controles do aplicativo), o que rola por dentro (o
      aplicativo, a conversa, o menu), e puxar para recarregar no alto da página.
    - Se o texto de uma parada não cabe na tela (letra ampliada, janela baixa), nada encaixa: a rolagem é a comum. */
@@ -25,9 +25,8 @@ export const indo = () => anima && anima.alvo;
 export function andar(alvo) {
   if (anima) cancelAnimationFrame(anima.q);
   const de = scrollY, para = alto(alvo), inicio = performance.now(), este = anima = { alvo, q: 0 };
-  const chegar = () => { scrollTo({ top: alto(alvo), behavior: 'instant' }); anima = null; fim = performance.now(); raiz.style.scrollSnapType = ''; dispatchEvent(new Event('scroll')); };
+  const chegar = () => { scrollTo({ top: alto(alvo), behavior: 'instant' }); anima = null; fim = performance.now(); dispatchEvent(new Event('scroll')); };
   if (menos.matches || Math.abs(para - de) < 2) return chegar();
-  raiz.style.scrollSnapType = 'none';   // o encaixe do navegador disputaria cada quadro da animação
   const passo = agora => { if (anima !== este) return; const t = Math.min(1, (agora - inicio) / DURA); if (t === 1) return chegar(); scrollTo({ top: de + (para - de) * curva(Math.max(0, t)), behavior: 'instant' }); este.q = requestAnimationFrame(passo); };
   este.q = requestAnimationFrame(passo); dispatchEvent(new Event('scroll'));
 }
@@ -91,19 +90,18 @@ addEventListener('keydown', e => {
 });
 
 // ---------- O que chega sem gesto (a barra de rolagem, o leitor de tela, a volta da manhã) ----------
-let quieto = 0, subiu = false;
+let quieto = 0, subiu = false, naManha = false;
 addEventListener('touchmove', () => { subiu = !!dedo && dedo.eixo === 'livre' && dedo.dir < 0; }, { passive: true });
 addEventListener('click', () => { subiu = false; }, true);
 function conferir() {
-  const manha = alto(pontos.at(-1)), eraLivre = raiz.classList.contains('livre'), livre = scrollY > manha + 2;
+  const manha = alto(pontos.at(-1)), antes = naManha; naManha = scrollY > manha + 2;
   // O impulso do dedo subindo a manhã para no alto dela; o próximo arrasto volta para a casa
-  if (eraLivre && !livre && subiu && !anima && scrollY < manha - 2) { subiu = false; scrollTo({ top: manha, behavior: 'instant' }); }
-  raiz.classList.toggle('livre', livre);
-  clearTimeout(quieto); if (!livre && !anima) quieto = setTimeout(assentar, 420);
+  if (antes && !naManha && subiu && !anima && scrollY < manha - 2) { subiu = false; scrollTo({ top: manha, behavior: 'instant' }); }
+  clearTimeout(quieto); if (!naManha && !anima) { const y = scrollY; quieto = setTimeout(() => { quieto = setTimeout(() => { if (scrollY === y) assentar(); }, 120); }, 320); }
 }
 // Parou na metade: vai à parada mais perto (menos quando está lendo uma seção mais alta que a tela)
 function assentar() {
-  if (!ativo() || anima || dedo || raiz.classList.contains('livre')) return;
+  if (!ativo() || anima || dedo || naManha) return;
   const lendo = pontos.some(e => { const r = e.getBoundingClientRect(); return r.height > innerHeight + 4 && r.top <= 2 && r.bottom >= innerHeight - 2; }); if (lendo) return;
   const perto = pontos.reduce((a, e) => Math.abs(e.getBoundingClientRect().top) < Math.abs(a.getBoundingClientRect().top) ? e : a);
   if (Math.abs(perto.getBoundingClientRect().top) > 1.5) andar(perto);
