@@ -8,7 +8,7 @@
    - A aba Assistente é o Mordomo ou a Ava, da casa de demonstração (mordomo.js), e não a conversa do site (assets/chat/).
    Nada daqui comanda uma casa de verdade, e nada vai ao Google Analytics. */
 import { perguntarAoMordomo, servidorResponde } from './mordomo.js';
-import { andar, indo, encaixar } from './rolagem.js';
+import { andar, indo, encaixar, emGesto } from './rolagem.js';
 import { carregarQuadros, soltarQuadros, desenharQuadro, esconderQuadros, quadrosVindo, quadrosProntos } from './movimento.js';
 
 const raiz = document.documentElement, menos = matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,7 +88,7 @@ function correr(p) {
   let antes = performance.now(); const pediu = antes;
   const move = passo => {
     const alvo = metaDoMovel(p), naPonta = c.agora === 0 || c.agora === 100; if (c.agora === alvo) return;
-    if (naPonta) { if (quadrosVindo(p) && antes - pediu < ESPERA) return; c.funde = !quadrosProntos(p); }
+    if (naPonta) { if (emGesto()) return; if (quadrosVindo(p) && antes - pediu < ESPERA) return; c.funde = !quadrosProntos(p); }
     c.agora = ate(c.agora, alvo, passo);
   };
   const ate = (v, alvo, passo) => Math.abs(alvo - v) <= passo ? alvo : v + Math.sign(alvo - v) * passo;

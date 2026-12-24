@@ -8,6 +8,7 @@
    - Só baixa quando a parada está perto e as imagens paradas, dela e da que está à vista, já chegaram; 4 por vez e primeiro os da
      parada à vista, para não segurar o resto da página na rede lenta. Só abre os da parada à vista, e solta quando ela se afasta.
      Se um quadro faltar ou o navegador não abrir avif, funde. */
+import { emGesto } from './rolagem.js';
 const tocadores = {};
 const chegou = i => new Promise(ok => { if (i.complete && i.currentSrc) return ok(); i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); });
 // Duas filas para os três movimentos: a dos downloads, e a de abrir o avif, um quadro por vez e com folga entre eles, para nada travar na rolagem
@@ -38,9 +39,8 @@ export function carregarQuadros(quadro, parada, emPe, pontas, abertos, avisar) {
     t.baixados.catch(() => { t.falhou = true; });
   }
   const t = tocadores[parada]; if (!abertos || t.abriu) return; t.abriu = true;
-  // Um respiro ao chegar: a inércia do gesto acaba antes de começar a abrir
-  t.baixados.then(() => new Promise(ok => setTimeout(ok, 300))).then(() => Promise.all(Object.values(t.camadas).map(async x => {
-    x.fila = await Promise.all(x.partes.map(b => abrir(t, async () => { await b.decode(); await new Promise(ok => setTimeout(ok)); const i = await createImageBitmap(b); if (tocadores[parada] === t) t.guardados.push(i); else i.close(); return i; }))); x.partes = null;
+  t.baixados.then(() => Promise.all(Object.values(t.camadas).map(async x => {
+    x.fila = await Promise.all(x.partes.map(b => abrir(t, async () => { do await new Promise(ok => setTimeout(ok, emGesto() ? 100 : 0)); while (emGesto()); await b.decode(); const i = await createImageBitmap(b); if (tocadores[parada] === t) t.guardados.push(i); else i.close(); return i; }))); x.partes = null;
   }))).then(() => { t.imagens = []; t.pronto = true; }, () => { t.falhou = true; }).then(() => { if (tocadores[parada] === t) avisar(); });
 }
 export function soltarQuadros(parada) {

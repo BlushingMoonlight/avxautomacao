@@ -61,15 +61,16 @@ function rolaPorDentro(e, dir) {
 
 // ---------- A roda e o trackpad ----------
 // A inércia só cai: "vale" é o ponto mais baixo dela desde o último pico, e um gesto novo é a força que volta a subir dali.
-// No aparelho ocupado, o navegador soma os eventos atrasados num só, colado no anterior, ou os entrega
-// com um buraco no meio: nem a soma, medida pelo tempo que levou, nem o resto da inércia são um gesto novo
+// No aparelho ocupado, o navegador entrega a inércia com um buraco no meio, ou soma os eventos atrasados num só, colado no
+// anterior: nem o resto fraco dela nem essa soma são um gesto novo
 let ultimo = 0, preso = false;
+// A inércia ainda corre? O que se move na casa espera por ela (casa.js e movimento.js), para não atrasar a leitura do gesto
+export const emGesto = () => performance.now() - ultimo < 250;
 addEventListener('wheel', e => {
   if (!ativo() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
   const dir = e.deltaY > 0 ? 1 : -1, agora = e.timeStamp, f = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-  const d = agora - ultimo, junto = d < 6, sobe = !junto && f / Math.max(1, d / 30) > vale * 1.8 + 6;
-  const pausa = d > 400 || (d > 180 && (f >= pico * .95 || sobe)), novo = pausa || (!anima && sobe);
-  ultimo = agora; if (novo || (!junto && f > pico)) pico = vale = f; else vale = Math.min(vale, f);
+  const d = agora - ultimo, pausa = d > 400 || (d > 180 && (f > vale || f >= 50)), novo = pausa || (!anima && d >= 6 && f > vale * 1.8 + 6);
+  ultimo = agora; if (novo || f > pico) pico = vale = f; else vale = Math.min(vale, f);
   if (anima) { e.preventDefault(); return; }
   if (novo) preso = false; else if (preso) { e.preventDefault(); return; }
   if (rolaPorDentro(e.target, dir)) return;
