@@ -212,7 +212,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   for (const l of [390, 820, 1440]) for (const [nome, estado, visivel] of [['no-ar', NO_AR, true], ['sem-mordomo', { codigo: 'ligado', mordomo: false }, false], ['desligado', { codigo: 'desligado', mordomo: false }, false], ['98-antigo', { codigo: 'ligado' }, false]]) {
     ESTADO = estado;
     const t = await abrir(FALSO, () => ({ status: 200, corpo: { conversa: '7d2e4a10-5b3c-4f6e-8a90-abcdef012345', fala: CONFIRMA, acoes: [] } }));
-    await t.page.setViewportSize({ width: l, height: l < 500 ? 844 : 900 }); await t.page.waitForTimeout(300);
+    await t.page.setViewportSize({ width: l, height: l < 500 ? 844 : 900 }); await t.page.waitForTimeout(300); if (l < 700) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
     
     const linha = t.page.locator('.app__ia');
     if (await linha.isVisible() !== visivel) falha(`aviso de IA, ${l}, ${nome}: ${visivel ? 'não apareceu' : 'apareceu'}`);

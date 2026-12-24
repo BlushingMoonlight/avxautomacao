@@ -45,6 +45,7 @@ for (const motor of arg ? [arg] : ['chromium', 'webkit']) {
       for (let n = 0; n < 4; n++) {   // uma seção mais alta que a tela (as residências no celular pequeno) se lê antes de passar
         await gesto(s); await t.parar(); const o = await t.onde(); if (o === alvo) break;
         const lendo = await t.p.evaluate(() => { const e = document.getElementById('projetos'), r = e.getBoundingClientRect(); return e.offsetHeight > innerHeight + 4 && r.top < 2 && r.bottom > innerHeight - 2; });
+        if (lendo && motor === 'webkit' && nome === 'dedo') await t.p.evaluate(d => scrollBy({ top: d, behavior: 'instant' }), s * 200);   // o toque disparado na página não rola sozinho
         if (!lendo || n === 3) { falha(`${motor}, ${nome}: ${s > 0 ? 'para baixo' : 'para cima'}, esperava ${alvo} e parou em ${o} (${await t.p.evaluate(() => scrollY)})`); return; }
       }
     }
