@@ -1,5 +1,5 @@
 {
- "sobre": "O manifesto das imagens da casa do Início (DEC-265). As paradas: a ordem das camadas (a primeira é a base), o texto alternativo, o foco (o lado da imagem que fica à vista: deitada, celular e iPad em pé com a imagem deitada) e o aparelho, em % da imagem ('pe' é a posição na imagem em pé). Os arquivos: gerados pelo scripts/casa_imagens.py. Só 'render' vai ao ar.",
+ "sobre": "O manifesto das imagens da casa do Início (DEC-265). As paradas: a ordem das camadas (a primeira é a base), o texto alternativo, o foco (o lado da imagem deitada que fica à vista: deitada, celular e iPad em pé, onde não houver a imagem em pé) e o aparelho, em % da imagem ('pe' é a posição na imagem em pé). Os arquivos: gerados pelo scripts/casa_imagens.py. Só 'render' vai ao ar.",
  "paradas": {
   "exterior": {
    "camadas": [
@@ -16,11 +16,15 @@
     "luz"
    ],
    "foco": "50,58,50",
-   "alt": "Entrada da casa com a porta aberta para o jardim e o caminho aceso",
+   "alt": "Entrada da casa com um banco diante do painel de madeira e a porta aberta para o jardim",
    "aparelho": {
     "nome": "AVX-MMWave",
     "x": 53.8,
-    "y": 24.8
+    "y": 24.8,
+    "pe": {
+     "x": 51.1,
+     "y": 27.6
+    }
    }
   },
   "living": {
@@ -32,11 +36,15 @@
    ],
    "troca": "fechada",
    "foco": "50,52,50",
-   "alt": "Sala de estar ao pôr do sol, com janelas do piso ao teto e a sala de jantar ao fundo",
+   "alt": "Sala de estar ao entardecer, com janelas do piso ao teto e a sala de jantar ao fundo",
    "aparelho": {
     "nome": "AVX-Curtain",
     "x": 51.7,
-    "y": 30.0
+    "y": 30.0,
+    "pe": {
+     "x": 45.4,
+     "y": 27.5
+    }
    }
   },
   "cozinha": {
@@ -47,11 +55,15 @@
     "bancada"
    ],
    "foco": "50,60,50",
-   "alt": "Cozinha com ilha de pedra, pendentes acesos e mesa de jantar",
+   "alt": "Cozinha com ilha de pedra e pendentes acesos, aberta para a mesa de jantar",
    "aparelho": {
     "nome": "AVX-Touchpad",
-    "x": 74.5,
-    "y": 42.2
+    "x": 47.5,
+    "y": 40.8,
+    "pe": {
+     "x": 47.5,
+     "y": 33.7
+    }
    }
   },
   "cinema": {
@@ -65,7 +77,11 @@
    "aparelho": {
     "nome": "AVX-IP",
     "x": 70.5,
-    "y": 62.4
+    "y": 62.4,
+    "pe": {
+     "x": 61.3,
+     "y": 43.7
+    }
    }
   },
   "suite": {
@@ -75,11 +91,15 @@
     "rodape"
    ],
    "foco": "50,58,50",
-   "alt": "Suíte à noite com os abajures acesos",
+   "alt": "Suíte à noite, com os abajures e a luz embaixo da cama acesos",
    "aparelho": {
     "nome": "AVX-H&T",
     "x": 74.4,
-    "y": 38.8
+    "y": 38.8,
+    "pe": {
+     "x": 71.6,
+     "y": 33.4
+    }
    }
   },
   "banheiro": {
@@ -89,11 +109,15 @@
     "noite"
    ],
    "foco": "50,60,50",
-   "alt": "Bancada do banheiro com o espelho iluminado e as tomadas de vidro branco",
+   "alt": "Bancada do banheiro com duas cubas, o espelho iluminado e as teclas e tomadas de vidro branco na parede",
    "aparelho": {
     "nome": "AVX-Socket",
     "x": 65.8,
-    "y": 48.2
+    "y": 48.2,
+    "pe": {
+     "x": 61.5,
+     "y": 40.6
+    }
    }
   },
   "central": {
@@ -102,11 +126,15 @@
     "nicho"
    ],
    "foco": "50,55,50",
-   "alt": "Nicho ventilado com a Central de Controle branca e a rede da casa",
+   "alt": "Nicho ventilado de madeira, com a Central de Controle branca e a rede da casa",
    "aparelho": {
     "nome": "AVX-Pro-Server",
     "x": 59.0,
-    "y": 46.1
+    "y": 46.1,
+    "pe": {
+     "x": 51.2,
+     "y": 37.4
+    }
    }
   },
   "casa-viva": {
@@ -120,162 +148,438 @@
     "varanda"
    ],
    "foco": "50,50,50",
-   "alt": "A casa inteira vista de cima, sem o telhado, com cada ambiente aceso"
+   "alt": "A casa inteira vista de cima, sem o telhado, com cada ambiente e a piscina acesos"
   }
  },
  "arquivos": {
   "banheiro-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 3529,
-      "webp": 3750
+      "l": 1280,
+      "a": 800,
+      "avif": 9748,
+      "webp": 9826
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 13318,
+      "webp": 14072
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7504,
+      "webp": 8020
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 9145,
+      "webp": 9950
      }
     ]
    }
   },
   "banheiro-espelho": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 6753,
-      "webp": 8968
+      "l": 1280,
+      "a": 800,
+      "avif": 8145,
+      "webp": 9674
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 10833,
+      "webp": 13476
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6827,
+      "webp": 8214
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 8080,
+      "webp": 9976
      }
     ]
    }
   },
   "banheiro-noite": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 2976,
-      "webp": 4536
+      "l": 1280,
+      "a": 800,
+      "avif": 7846,
+      "webp": 8528
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 10534,
+      "webp": 12290
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7212,
+      "webp": 7836
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 8489,
+      "webp": 9682
      }
     ]
    }
   },
   "casa-viva-banheiro": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 1521,
-      "webp": 2480
+      "l": 1280,
+      "a": 800,
+      "avif": 912,
+      "webp": 2440
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 1141,
+      "webp": 3678
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 838,
+      "webp": 2008
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 895,
+      "webp": 2502
      }
     ]
    }
   },
   "casa-viva-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 8012,
-      "webp": 8440
+      "l": 1280,
+      "a": 800,
+      "avif": 10401,
+      "webp": 10788
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 14106,
+      "webp": 15416
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9162,
+      "webp": 9294
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 10934,
+      "webp": 11534
      }
     ]
    }
   },
   "casa-viva-cozinha": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 2294,
-      "webp": 3598
+      "l": 1280,
+      "a": 800,
+      "avif": 4797,
+      "webp": 7132
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 6324,
+      "webp": 9826
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 3740,
+      "webp": 5478
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 4222,
+      "webp": 6670
      }
     ]
    }
   },
   "casa-viva-entrada": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 1573,
-      "webp": 2686
+      "l": 1280,
+      "a": 800,
+      "avif": 2173,
+      "webp": 3932
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 2764,
+      "webp": 5758
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 1869,
+      "webp": 3180
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 2017,
+      "webp": 3984
      }
     ]
    }
   },
   "casa-viva-sala": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 3959,
-      "webp": 5324
+      "l": 1280,
+      "a": 800,
+      "avif": 4665,
+      "webp": 6592
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 6087,
+      "webp": 9254
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 3681,
+      "webp": 5266
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 4234,
+      "webp": 6408
      }
     ]
    }
   },
   "casa-viva-suite": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 2096,
-      "webp": 3138
+      "l": 1280,
+      "a": 800,
+      "avif": 2505,
+      "webp": 4428
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 3212,
+      "webp": 6418
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 2125,
+      "webp": 3708
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 2340,
+      "webp": 4574
      }
     ]
    }
   },
   "casa-viva-varanda": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 4065,
-      "webp": 5756
+      "l": 1280,
+      "a": 800,
+      "avif": 7094,
+      "webp": 8558
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 9477,
+      "webp": 12056
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 6399,
+      "webp": 7672
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 7553,
+      "webp": 9268
      }
     ]
    }
   },
   "central-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 4061,
-      "webp": 5134
+      "l": 1280,
+      "a": 800,
+      "avif": 18209,
+      "webp": 20966
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 25209,
+      "webp": 31148
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 15817,
+      "webp": 17278
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 19258,
+      "webp": 22106
      }
     ]
    }
   },
   "central-nicho": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 4964,
-      "webp": 7690
+      "l": 1280,
+      "a": 800,
+      "avif": 16645,
+      "webp": 25488
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 23329,
+      "webp": 35610
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 11865,
+      "webp": 17522
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 14512,
+      "webp": 22124
      }
     ]
    }
@@ -395,14 +699,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 6547,
-      "webp": 7822
+      "avif": 5372,
+      "webp": 6708
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 8823,
-      "webp": 11222
+      "avif": 7368,
+      "webp": 9638
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 3609,
+      "webp": 4552
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 4034,
+      "webp": 5602
      }
     ]
    }
@@ -414,14 +735,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 16120,
-      "webp": 17556
+      "avif": 16268,
+      "webp": 18366
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 21897,
-      "webp": 24156
+      "avif": 21915,
+      "webp": 25214
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 11902,
+      "webp": 12818
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 14112,
+      "webp": 15696
      }
     ]
    }
@@ -433,14 +771,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 14451,
-      "webp": 18732
+      "avif": 14343,
+      "webp": 18262
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 19336,
-      "webp": 24922
+      "avif": 18836,
+      "webp": 23730
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 10019,
+      "webp": 12298
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 11533,
+      "webp": 14824
      }
     ]
    }
@@ -452,40 +807,103 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 13895,
-      "webp": 15642
+      "avif": 11600,
+      "webp": 13012
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 18490,
-      "webp": 21798
+      "avif": 15369,
+      "webp": 18108
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7530,
+      "webp": 8744
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 8748,
+      "webp": 10548
      }
     ]
    }
   },
   "entrada-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 6418,
-      "webp": 7268
+      "l": 1280,
+      "a": 800,
+      "avif": 10647,
+      "webp": 12194
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 14791,
+      "webp": 17520
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 8648,
+      "webp": 9724
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 10244,
+      "webp": 12256
      }
     ]
    }
   },
   "entrada-luz": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 8716,
-      "webp": 10492
+      "l": 1280,
+      "a": 800,
+      "avif": 13808,
+      "webp": 16120
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 18714,
+      "webp": 22450
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 12757,
+      "webp": 13780
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 15234,
+      "webp": 16328
      }
     ]
    }
@@ -605,14 +1023,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 26829,
-      "webp": 34796
+      "avif": 27286,
+      "webp": 34834
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 36060,
-      "webp": 46218
+      "avif": 36950,
+      "webp": 46864
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 17991,
+      "webp": 23456
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 21217,
+      "webp": 27266
      }
     ]
    }
@@ -624,14 +1059,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 14682,
-      "webp": 18240
+      "avif": 13360,
+      "webp": 16424
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 19571,
-      "webp": 24002
+      "avif": 18189,
+      "webp": 21776
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9351,
+      "webp": 11828
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 11109,
+      "webp": 14050
      }
     ]
    }
@@ -643,14 +1095,31 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 11253,
-      "webp": 14226
+      "avif": 11277,
+      "webp": 14258
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 14891,
-      "webp": 19732
+      "avif": 15009,
+      "webp": 19874
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 8515,
+      "webp": 10676
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 10166,
+      "webp": 12794
      }
     ]
    }
@@ -662,53 +1131,139 @@
      {
       "l": 1280,
       "a": 800,
-      "avif": 9222,
-      "webp": 12010
+      "avif": 9249,
+      "webp": 12098
      },
      {
       "l": 1600,
       "a": 1000,
-      "avif": 12121,
-      "webp": 16666
+      "avif": 12305,
+      "webp": 16636
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 7325,
+      "webp": 9448
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 8540,
+      "webp": 11162
      }
     ]
    }
   },
   "suite-abajur": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 5657,
-      "webp": 7352
+      "l": 1280,
+      "a": 800,
+      "avif": 14462,
+      "webp": 18216
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 19917,
+      "webp": 25998
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 9525,
+      "webp": 11812
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 11502,
+      "webp": 14390
      }
     ]
    }
   },
   "suite-base": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 6306,
-      "webp": 7716
+      "l": 1280,
+      "a": 800,
+      "avif": 14072,
+      "webp": 15846
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 19891,
+      "webp": 22882
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 11495,
+      "webp": 11886
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 13780,
+      "webp": 14704
      }
     ]
    }
   },
   "suite-rodape": {
    "deitada": {
-    "origem": "maquete",
+    "origem": "render",
     "tamanhos": [
      {
-      "l": 1008,
-      "a": 630,
-      "avif": 782,
-      "webp": 1664
+      "l": 1280,
+      "a": 800,
+      "avif": 8136,
+      "webp": 9834
+     },
+     {
+      "l": 1600,
+      "a": 1000,
+      "avif": 11080,
+      "webp": 14140
+     }
+    ]
+   },
+   "em-pe": {
+    "origem": "render",
+    "tamanhos": [
+     {
+      "l": 800,
+      "a": 1067,
+      "avif": 5592,
+      "webp": 6924
+     },
+     {
+      "l": 900,
+      "a": 1200,
+      "avif": 6857,
+      "webp": 8402
      }
     ]
    }
