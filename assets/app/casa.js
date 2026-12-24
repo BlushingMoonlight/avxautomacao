@@ -305,7 +305,7 @@ function escolher() {
   if (!vivo()) return;
   // Baixa a parada em que a pessoa está e as vizinhas; na abertura, só a primeira, até a página acabar de carregar
   paradas.forEach((s, i) => { const q = quadros[s.dataset.parada]; q.classList.toggle('perto', i === k || (carregada && Math.abs(i - k) === 1)); q.classList.toggle('agora', i === k); q.classList.toggle('longe', i === 0 && k > 1); });
-  if (carregada) for (const p of Object.keys(MOVEIS)) if (quadros[p].classList.contains('perto')) carregarQuadros(quadros[p], p, emPe.matches, MOVEIS[p].pontas, () => { if (cortinas[p]) mostrarMovel(p); }); else soltarQuadros(p);
+  if (carregada) for (const p of Object.keys(MOVEIS)) if (quadros[p].classList.contains('perto')) carregarQuadros(quadros[p], p, emPe.matches, MOVEIS[p].pontas, quadros[p].classList.contains('agora') && !indo(), () => { if (cortinas[p]) mostrarMovel(p); }); else soltarQuadros(p);
   // O nome do aparelho na imagem sai quando o texto da parada chega nele (o celular e o iPad em pé)
   const m = um('.marca', quadros[id]), h = m && um('.hora', paradas[k]).getBoundingClientRect(), n = m && um('span', m).getBoundingClientRect();
   if (m) m.classList.toggle('marca--fora', emPe.matches && h.top < n.bottom + 12);

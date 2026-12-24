@@ -291,7 +291,7 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .quadro { height: 74lvh; }
   .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 16%, var(--veu-nada) 36%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 18%, var(--veu-nada) 44%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
-  .vivo .app { --alto: min(612px, 54svh); top: auto; bottom: 88px; }
+  .vivo .app { --alto: min(620px, 54svh); top: auto; bottom: 88px; }
   .vivo .parada .fala__bloco { max-width: calc(100vw - var(--app-largura-ipad) - 3 * var(--shell-cena)); }
   .vivo .parada .fala { padding-bottom: 88px; }
   .vivo .app__estado { font-size: var(--letra-rotulo); }

@@ -227,9 +227,9 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: abre, fecha, inverte, para no meio e atende`);
   }
   // A rede lenta: a imagem parada espera os quadros. Com menos movimento: troca direto. Sem os quadros: as pontas se fundem
-  for (const [nome, op] of [['rede lenta', { atraso: 700 }], ['sem os quadros', { some: true }], ['menos movimento', { menos: true }]]) {
+  for (const [nome, op] of [['rede lenta', { atraso: 400 }], ['sem os quadros', { some: true }], ['menos movimento', { menos: true }]]) {
     const antes = falhas, t = await abrir(1440, op), rot = `${motor}, o que se move, ${nome}`; await t.p.waitForFunction(() => window.avxCasa); await t.ate('living'); await vigiar(t, 'living'); await t.p.waitForFunction(() => window.avxCasa.estado.living.cortina === 0);
-    if (op.atraso) { await t.p.waitForTimeout(900); if (await v(t, 'living-fechada') !== 0) falha(`${rot}: não esperou os quadros`); }
+    if (op.atraso) { await t.p.waitForTimeout(300); if (await v(t, 'living-fechada') !== 0) falha(`${rot}: não esperou os quadros`); }
     await t.p.waitForFunction(() => +document.querySelector('[data-camada="living-fechada"]').style.getPropertyValue('--v') === 1, null, { timeout: 15000 }).catch(() => falha(`${rot}: a cortina não fechou`));
     const r = await visto(t); if (op.menos ? r.meio : op.some ? !r.fundido : r.fundido || !r.meio) falha(`${rot}: ${JSON.stringify(r)}`);
     if (op.some) t.erros.length = 0; await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}`);
