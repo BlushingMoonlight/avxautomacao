@@ -34,6 +34,11 @@
   --app-botao: #333337;
   --app-corpo: #050506;
   --app-luz: #E9C69A;
+  /* A cor do ícone de cada tipo de aparelho, aceso (DEC-266) */
+  --app-cor-cortina: #B9A7E0;
+  --app-cor-ar: #8FC3E8;
+  --app-cor-porta: #9CCFA6;
+  --app-cor-tela: #8FB4F0;
   --app-raio: 16px;
   --app-raio-celular: 44px;
   --app-raio-folha: 22px;
@@ -79,7 +84,7 @@
   --letra-cartaz-em-pe: clamp(2.5rem, 13vw, 8rem);  /* o h1 no celular e no iPad em pé */
   --letra-cena: clamp(2.375rem, 3.6vw, 3.75rem);    /* o título de cada parada e de cada seção: até 2 linhas */
   --letra-cena-celular: clamp(1.75rem, 8.4vw, 2.375rem);
-  --letra-nome: clamp(1.625rem, 4vw, 4rem);     /* os nomes das residências */
+  --letra-nome: clamp(1.625rem, min(4vw, 6.4svh), 4rem);     /* os nomes das residências: a lista cabe numa tela */
   --letra-valor: clamp(1.5rem, 2.4vw, 2.25rem);
   --letra-sub: 1.375rem;
   --letra-fala: clamp(1.0625rem, 1.25vw, 1.25rem);  /* o parágrafo ao lado da cena */
