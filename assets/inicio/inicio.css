@@ -204,7 +204,7 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .inicio-novo main :is(.passos, .oficio) p { margin-top: var(--espaco-2); }
 .oficio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-6) var(--espaco-7); margin: clamp(2.5rem, 5vw, 4.5rem) 0 var(--espaco-6); }
 .marcas { margin-top: var(--espaco-6); border-top: 1px solid var(--linha); }
-.marcas summary, .faq-item summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding-block: var(--espaco-2); cursor: pointer; font-size: var(--letra-fala); font-weight: var(--peso-normal); list-style: none; }
+.marcas summary, .faq-item summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding-block: var(--espaco-2); cursor: pointer; font-size: var(--letra-fala); font-weight: var(--peso-normal); list-style: none; text-wrap: balance; }
 .marcas summary::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
 .marcas summary::after, .faq-item summary::after { content: "+"; flex: none; font-weight: var(--peso-leve); font-size: var(--letra-titulo); }
 .marcas[open] summary::after, .faq-item[open] summary::after { content: "−"; }

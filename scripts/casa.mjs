@@ -13,7 +13,7 @@ export const TETO = { computador: 12 * 1024, celular: 5 * 1024, primeiraTela: 40
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const EM_PE = '(orientation: portrait)';
 // A largura com que a imagem aparece: ela cobre a tela inteira (deitada) ou o alto dela (em pé)
-const SIZES = { deitada: r => `max(100vw, ${Math.ceil(r * 100)}vh)`, 'em-pe': r => `max(60vw, ${Math.ceil(r * 74 * 0.6)}vh)` };   // em pé, 60% da largura: na tela densa do celular a cena escura não perde nada, e a rede lenta ganha
+const SIZES = { deitada: r => `max(100vw, ${Math.ceil(r * 100)}vh)`, 'em-pe': r => `(min-width: 700px) max(100vw, ${Math.ceil(r * 74)}vh), max(60vw, ${Math.ceil(r * 74 * 0.6)}vh)` };   // em pé, o iPad recebe a largura inteira; o celular, 60% dela: na tela densa a cena escura não perde nada, e a rede lenta ganha
 const FIM = { deitada: '', 'em-pe': '-pe' };
 
 function imagem(m, parada, camada, i) {

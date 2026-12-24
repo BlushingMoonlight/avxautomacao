@@ -39,6 +39,8 @@
     border: var(--espessura-linha) solid var(--linha); border-radius: var(--raio-2);
   }
   .chat-painel .chat-titulo { font-size: var(--letra-destaque); }
+  /* No Início, na mesma linha do botão e do celular da demonstração */
+  .inicio-novo .chat-painel { right: max(var(--shell-cena), calc((100vw - var(--max-cena)) / 2 + var(--shell-cena))); }
 }
 .chat-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaco-3); }
 .chat-topo .rotulo { margin: 0; }

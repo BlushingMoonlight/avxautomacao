@@ -8,15 +8,26 @@ computador e do celular, e anota tudo no manifesto (scripts/casa.json). Para que
 A pasta tem um arquivo por camada, com o nome "parada-camada" (os nomes estão no manifesto, em "paradas"): png, webp ou jpg.
   living-aberta.png       deitada, 16:10 ou 16:9 (o computador e o iPad deitado)
   living-aberta-pe.png    em pé, 3:4 (o celular e o iPad em pé); é opcional: sem ela, o celular usa a deitada
-Só troca o que estiver na pasta; o resto fica como está. Nunca amplia. Precisa do Pillow 11.3 ou mais novo (com avif)."""
+O tamanho do render: 2400 px de largura na deitada e 1350 px na em pé (menor também serve). O navegador escolhe a versão pela
+tela: o celular fica nas menores, e a maior vai só para o iPad em pé e a tela densa.
+Só troca o que estiver na pasta; o resto fica como está. Nunca amplia. Precisa do numpy e do Pillow 11.3 ou mais novo (com avif)."""
 import json, sys
 from pathlib import Path
+import numpy as np
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA, MANIFESTO = RAIZ / 'assets/casa', RAIZ / 'scripts/casa.json'
-LARGURAS = {'deitada': [2560, 1920, 1280], 'em-pe': [1200, 800]}
+LARGURAS = {'deitada': [2400, 1920, 1280], 'em-pe': [1350, 1080, 800]}
 JPEG = 1280  # a reserva, só da base: quem não abre webp também não soma as camadas de luz
+
+def sem_verde(im):
+    """O codificador de avif trunca a cor em vez de arredondar: sem isto, cada camada puxa meio passo para o verde, em qualquer
+    qualidade, e as camadas de luz somam o desvio. Compensa antes, com um grão fixo; o preto puro das luzes não muda."""
+    a = np.asarray(im, float)
+    grao = np.random.default_rng(7).random(a.shape[:2])[..., None]
+    b = np.clip(np.floor(a + np.array([.70, -.53, .89]) + grao), 0, 255)
+    return Image.fromarray(np.where(a.max(-1, keepdims=True) == 0, 0, b).astype('uint8'))
 
 def main():
     pasta = Path(sys.argv[1])
@@ -42,7 +53,7 @@ def main():
                     r = im if l == im.width else im.resize((l, round(im.height * l / im.width)), Image.LANCZOS)
                     base = p['camadas'].index(camada) == 0
                     arq = SAIDA / f'{nome}{fim}-{l}'
-                    r.save(f'{arq}.avif', quality=58 if base else 50, speed=5)
+                    sem_verde(r).save(f'{arq}.avif', quality=58 if base else 50, speed=5)
                     r.save(f'{arq}.webp', quality=78 if base else 70, method=6)
                     t = {'l': l, 'a': r.height, 'avif': Path(f'{arq}.avif').stat().st_size, 'webp': Path(f'{arq}.webp').stat().st_size}
                     tamanhos.append(t)

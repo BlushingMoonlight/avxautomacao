@@ -73,7 +73,7 @@ img { max-width: 100%; display: block; }
 .site-rodape p { margin: 0; color: var(--texto-2); font-size: var(--letra-nota); max-width: 34ch; }
 .site-rodape .rotulo { margin: 0 0 var(--espaco-2); color: var(--texto); font-size: var(--letra-nota); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
 .site-rodape ul { display: grid; margin: 0; padding: 0; list-style: none; }
-.site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; overflow-wrap: anywhere; }
+.site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; white-space: nowrap; }
 .site-rodape a:hover { color: var(--texto); text-decoration: underline; }
 .site-rodape__colunas { display: grid; gap: var(--espaco-6); }
 .site-rodape .certs-lista li { padding: var(--espaco-2) 0; }
@@ -85,10 +85,12 @@ img { max-width: 100%; display: block; }
 }
 @media (min-width: 64rem) {
   .site-rodape { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); }
-  .site-rodape__colunas { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.2fr); }
   .site-rodape > :nth-child(n + 3) { grid-column: 1 / -1; }
   .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* As quatro colunas na largura do conteúdo: o e-mail nunca quebra. Abaixo disso, duas a duas */
+@media (min-width: 75rem) { .site-rodape__colunas { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 
 /* O aviso de cookies: uma tira pequena, no papel claro, com as duas respostas do mesmo tamanho, do mesmo peso e da mesma
    cor, na mesma linha (DEC-265) */

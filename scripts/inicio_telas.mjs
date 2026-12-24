@@ -23,7 +23,7 @@ const servidor = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 }).listen(0, '127.0.0.1');
 await new Promise(ok => servidor.on('listening', ok));
-const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 344: 882, 384: 832, 390: 844, 844: 390, 820: 1180, 1180: 820, 1440: 900 };
+const BASE = `http://127.0.0.1:${servidor.address().port}`, ALTURA = { 344: 882, 384: 832, 390: 844, 844: 390, 820: 1180, 1180: 820, 1440: 900, 1600: 900, 1680: 1050, 1728: 1117, 1920: 1080 };
 let falhas = 0; const falha = m => { falhas++; console.log('✗ ' + m); };
 const js = op => op.js !== false;
 const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 'banheiro', 'central', 'casa-viva'];
@@ -135,6 +135,25 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     const t = await abrir(l); await t.p.goto(`${BASE}/${u}`); await t.p.waitForTimeout(300); await t.p.click('.site-menu-m > summary');
     const r = await t.p.evaluate(() => { const f = document.querySelector('.site-folha'), k = f.getBoundingClientRect(), y = scrollY; scrollBy(0, 400); return { alto: k.bottom - innerHeight, largo: k.width - innerWidth, fundo: getComputedStyle(f).backgroundColor, topo: getComputedStyle(document.querySelector('.site-topo')).backgroundColor, emCima: [.15, .5, .97].every(v => document.elementFromPoint(innerWidth / 2, innerHeight * v)?.closest('.site-topo')), rolou: getComputedStyle(document.documentElement).overflowY !== 'hidden' }; });
     if (Math.abs(r.alto) > 1 || Math.abs(r.largo) > 1 || /rgba\(.*, ?0?(\.\d+)?\)$/.test(r.fundo + r.topo) || !r.emCima || r.rolou) falha(`${motor} ${l}, ${u || 'Início'}: o menu aberto não cobre a tela (${JSON.stringify(r)})`);
+    await t.ctx.close();
+  }
+
+  // ---------- 1.3 O cartaz não cruza o aplicativo, o rodapé não quebra o e-mail e a conversa abre na linha do botão ----------
+  for (const l of [1180, 1440, 1600, 1680, 1728, 1920]) {
+    const t = await abrir(l); await t.p.waitForFunction(() => window.avxCasa); await t.p.evaluate(() => document.fonts.ready);
+    const h = await t.p.evaluate(() => { const f = document.createRange(); f.selectNodeContents(document.querySelector('.abertura h1').lastChild); return document.querySelector('.app').getBoundingClientRect().left - f.getBoundingClientRect().right; });
+    if (h < 16) falha(`${motor} ${l}: o h1 cruza o .app (sobram ${Math.round(h)} px)`);
+    await t.p.locator('.chat-atalho').waitFor({ state: 'visible' }); const d = await t.p.evaluate(() => { const x = s => document.querySelector(s).getBoundingClientRect().right, a = x('.chat-atalho'); document.querySelector('.chat-atalho').click(); return a - x('.chat-painel'); });
+    if (Math.abs(d) > 1) falha(`${motor} ${l}: a conversa abre fora da linha do botão (${d} px)`);
+    await t.ctx.close();
+  }
+  for (const l of [344, 384, 820, 1180, 1440, 1920]) {
+    const t = await abrir(l, { menos: true });
+    for (const u of ['', 'catalogo.html', 'privacidade.html', 'termos.html', 'guias/automacao-sem-obra/']) {
+      await t.p.goto(`${BASE}/${u}`); await t.p.evaluate(() => document.fonts.ready);
+      const r = await t.p.evaluate(() => { const x = [], c = [...document.querySelectorAll('.site-rodape__colunas > div')].map(e => e.getBoundingClientRect()); for (const a of document.querySelectorAll('.site-rodape a:not(.site-logo)')) { const f = document.createRange(); f.selectNodeContents(a); const k = a.getBoundingClientRect(); if (f.getClientRects().length > 1) x.push(`"${a.textContent}" quebrou`); if (k.right > innerWidth || c.some(q => q.left > k.left && k.right > q.left && k.top < q.bottom && k.bottom > q.top)) x.push(`"${a.textContent}" invade`); } if (document.documentElement.scrollWidth > innerWidth) x.push('rola para o lado'); return x; });
+      if (r.length) falha(`${motor} ${l}, ${u || 'Início'}: o rodapé: ${r.join('; ')}`);
+    }
     await t.ctx.close();
   }
 
