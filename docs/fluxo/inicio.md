@@ -31,49 +31,87 @@ flowchart TD
 
 É uma noite na mesma casa, e a hora é o fio. Cada parada mostra uma categoria, com um aparelho no lugar real dele.
 
+## A rolagem: um gesto, uma parada (DEC-266)
+
+```mermaid
+flowchart TD
+  G["Um gesto: 1 a 3 arrastos rápidos, a roda, o trackpad ou uma tecla"] --> Q{"Onde a pessoa está?"}
+  Q -- "da abertura até Agora a casa é sua, com as residências no meio" --> P["Vai sozinha à parada seguinte (ou à anterior) e encaixa exata"]
+  P --> F["O resto do mesmo gesto não anda outra vez"]
+  Q -- "da manhã em diante" --> L["A rolagem comum: ler e preencher, sem prender"]
+  L -- "subiu até o alto da manhã" --> T["Para ali; o próximo gesto volta para a casa"]
+```
+
+- **Nunca para na metade.** O que chega sem gesto (a barra de rolagem, o leitor de tela) assenta na parada mais perto.
+- **Não anda de parada:** a pinça, Ctrl com a roda, o arrasto para os lados numa faixa do aplicativo e o que rola por dentro (a
+  conversa, o menu, o aplicativo).
+- **Se o texto de uma parada não cabe na tela** (a letra ampliada, a janela baixa), nada encaixa: a rolagem é a comum. As
+  residências, quando passam da altura da tela, se leem em trechos: um gesto, um trecho, até o fim delas.
+- **Girar a tela:** a pessoa continua na mesma parada, na hora.
+- **Menos movimento:** encaixa na hora, sem animação.
+
 ## Uma parada
 
 ```mermaid
 flowchart TD
-  R["A pessoa rola (a rolagem é sempre a do navegador)"] --> N["A parada chega: a imagem troca, e o aplicativo mostra o ambiente"]
-  N --> Q{"A pessoa já mexeu neste ambiente?"}
-  Q -- "não" --> X["A casa age uma vez (a luz, a cortina, a porta)"]
+  R["A parada chega: a imagem troca, e o aplicativo mostra o ambiente"] --> Q{"A pessoa já mexeu neste ambiente?"}
+  Q -- "não" --> X["A casa age uma vez (a luz, a cortina, o ar)"]
   Q -- "sim" --> Y["Fica como ela deixou"]
   X --> T["O aplicativo muda a imagem na hora"]
   Y --> T
 ```
 
-- **Toques:** **0** para ver a noite inteira; **1** para mudar uma luz, a cortina ou a tela. No celular, o primeiro controle de
-  cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto.
+- **Toques:** **0** para ver a noite inteira; **1** para mudar uma luz, a cortina, a tela ou uma cena. No celular, o primeiro cartão
+  de cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto.
 - **A casa age uma vez** ao chegar na parada; depois, só a pessoa. Na Central, a internet cai e volta quando a pessoa
   segue adiante, a não ser que ela tenha mexido.
-- **O aplicativo**, com três abas: *Ambiente* (segue a parada), *Casa* (1 toque leva a página ao ambiente) e *Maria*. É uma
-  demonstração: nada dali comanda uma casa de verdade, e o site nunca diz o nome da plataforma por trás dele.
 - **O 3D:** um aparelho pequeno por parada, girando devagar; arrastar gira. Nenhum botão.
 - **O que é baixado:** a parada da vez e as vizinhas. O 3D só entra quando chega a primeira parada que tem aparelho.
-- **Menos movimento (DEC-144), sem JavaScript ou no celular deitado:** cada parada é uma imagem comum, já acesa, com o texto
-  embaixo. Com JavaScript, o aplicativo é um bloco no fim da casa; sem ele, não aparece.
+- **Menos movimento (DEC-144):** a mesma casa, trocando direto, sem 3D. **Sem JavaScript ou no celular deitado:** cada parada é
+  uma imagem comum, já acesa, com o texto embaixo; com JavaScript, o aplicativo é um bloco no fim da casa.
 - **Sem o 3D:** fica a imagem fixa do aparelho.
 
-## A Maria em dois lugares, que não se confundem
+## O aplicativo: um cartão por aparelho (DEC-266)
+
+Três abas: *Ambiente* (segue a parada), *Casa* (1 toque leva a página ao ambiente) e *Assistente*. Cada cartão tem o ícone, que
+acende quando está ligado, o nome e o estado; o toque liga e desliga, e o que regula tem uma faixa embaixo. **Tudo o que aparece
+se usa, e a casa muda:** não há linha que só informa. É uma demonstração: nada dali comanda uma casa de verdade, e o site nunca
+diz o nome da plataforma por trás dele.
+
+| Parada | O que a pessoa usa | O que muda na casa |
+| --- | --- | --- |
+| Fachada | Luzes da casa; varanda e piscina | A luz de cada parte |
+| Entrada | A cena Cheguei; a luz do caminho; a porta (com os quadros do movimento) | A luz; a porta abre |
+| Living | A cortina, de 0 a 100%; a luz da sanca | A cortina corre em 1,2 s e inverte no meio; a luz |
+| Cozinha | Pendentes, mesa de jantar e bancada | A luz de cada um |
+| Cinema | A cena Cinema; a luz da sanca; a tela; a cortina (com os quadros do movimento) | A luz, a tela e a cortina |
+| Suíte | O ar; os abajures; a luz do rodapé | A temperatura do quarto caminha até a escolhida, e o tom da luz vai junto (mais frio ou mais quente); a luz |
+| Banheiro | O espelho; a luz da noite | A luz |
+| Central | A internet; a luz do nicho | A luz da rede no aparelho (verde com a internet, vermelha sem ela); a luz do nicho continua obedecendo |
+| Casa inteira | Quatro cenas e os seis ambientes | A luz de cada ambiente |
+
+A porta e a cortina do cinema só aparecem quando os quadros do movimento estiverem na página: antes disso, não mudariam a casa.
+
+## Dois atendentes, que não se confundem
 
 | Onde | Quem é ali | O que faz |
 | --- | --- | --- |
-| A aba *Maria*, dentro do aplicativo | A assistente da casa de demonstração | Muda a luz, a cortina, o ar e as cenas da casa da página |
-| O botão "Fale com a AVX", no canto da casa e, abaixo de 1024 px, também no menu, e o convite "Só uma dúvida? Converse agora" | A assistente da AVX | Tira dúvidas e passa o contato à equipe |
+| A aba *Assistente*, dentro do aplicativo | O **Mordomo** ou a **Ava**: a pessoa escolhe (1 toque), e o começo é o Mordomo | Cuida da casa de demonstração: a luz, a cortina, o ar e as cenas |
+| O botão "Fale com a AVX", no canto da casa e, abaixo de 1024 px, também no menu, e o convite "Só uma dúvida? Converse agora" | A **Maria**, assistente da AVX | Tira dúvidas e passa o contato à equipe |
 
+- **A Maria é da AVX e não mora na casa do cliente:** o nome dela não aparece no aplicativo nem na casa.
 - **O botão do canto fica à vista em toda parada**, embaixo do aplicativo; no celular, é um balão no canto da folha do
   aplicativo. Nunca cobre o aplicativo, o aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite
   fica ao lado).
 - **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário. Toques: **1** para abrir a conversa.
-- **Quem responde, dito com todas as letras:** na hora, a Maria, que é assistente virtual; a equipe da AVX continua a conversa
-  quando a pessoa pede. O site não promete atendente ao vivo.
+- **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, que é assistente virtual; a equipe continua quando a
+  pessoa pede. Na casa, o Mordomo ou a Ava se apresenta como assistente virtual. O site não promete atendente ao vivo.
 - **Fora do ar (DEC-249):** nem o botão nem o convite aparecem.
-- **A aba Maria** fala com o workflow 98, no modo mordomo, só com a Maria no ar, e então mostra que é uma IA e a Política
-  (DEC-251). Sem ela, responde o intérprete da página, só sobre o que esta casa tem: as luzes, a cortina do living, o ar da
-  suíte, a porta, a tela e as cenas. Um contato escrito ali com a Maria no ar vai à equipe; sem ela, a resposta indica o
-  formulário.
-- **É uma conversa só (DEC-243)**, com o mesmo identificador, só na aba do navegador.
+- **O assistente da casa** fala com o workflow 98, no modo mordomo, dizendo quem atende, só com esse modo no ar, e então mostra que
+  é uma IA e a Política (DEC-251). Sem ele, na recusa, no erro, ou se a resposta vier com o nome da Maria, responde o intérprete
+  da página, só sobre o que esta casa tem. Um contato escrito ali com o servidor no ar vai à equipe; sem ele, a resposta indica
+  o formulário.
+- **São duas conversas separadas**, cada uma com o seu identificador, só na aba do navegador.
 
 ## A chamada: uma só
 

@@ -1,4 +1,4 @@
-// Teste de tela do mordomo da demonstração do app (a aba Maria do aplicativo, no Início; DEC-239, DEC-242, DEC-265), no Chromium:
+// Teste de tela do mordomo da demonstração do app (a aba Assistente do aplicativo, no Início: o Mordomo ou a Ava; DEC-242, DEC-265, DEC-266), no Chromium:
 //   node scripts/mordomo_telas.mjs [--saida=pasta]   (precisa do Playwright: npm install --no-save playwright)
 // O que confere:
 //   - com o endereço do workflow 98 vazio (trocado no chat.js que o navegador recebe), o mordomo responde pelo intérprete local,
@@ -9,8 +9,8 @@
 //     ignorado); a segunda mensagem leva o id da conversa;
 //   - com "desligado", com erro (503) e sem rede, volta o intérprete local, sem aviso de quebra; depois do "desligado",
 //     nada mais é pedido ao 98 nesta aba;
-//   - uma conversa só (DEC-243): o chat do site e o mordomo levam o mesmo id, guardado na mesma chave da aba (avxChat),
-//     sem a chave antiga do mordomo, e o mordomo não apaga as mensagens do chat;
+//   - duas conversas (DEC-266): a do site e a da casa têm cada uma o seu id e a sua chave da aba (avxChat e avxCasa); o pedido leva
+//     quem atende ("mordomo" ou "ava"); a recusa (422) e a fala com o nome da assistente comercial caem no intérprete local;
 // A casa, as paradas e a rolagem são o scripts/inicio_telas.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -79,7 +79,7 @@ async function abrir(endereco, responder) {
   await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
   await page.waitForFunction(() => window.avxCasa, null, { timeout: 20000 });
   if (endereco && ESTADO.codigo === 'ligado') await page.waitForSelector('#chat-entrada', { state: 'attached' });
-  await page.locator('[data-aba="maria"]').click();
+  await page.locator('[data-aba="assistente"]').click();
   const falar = async texto => {
     const antes = await page.locator('.conversa p').count();
     await page.fill('#app-pedido', texto); await page.locator('.pedir button').click();
@@ -123,7 +123,7 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   if (f1 !== 'Deixei a cozinha em 40% e fechei a cortina da sala. <b>ok</b>') falha(`servidor: a fala não entrou como texto: "${f1}"`);
   if (await t.page.locator('.conversa b').count()) falha('servidor: a fala virou HTML');
   if ((await t.casa())['casa-viva'].cozinha !== 40) falha('servidor: a luz da cozinha não foi a 40%');
-  if ((await t.casa()).living.cortina !== 1) falha('servidor: a cortina da sala não fechou');
+  if ((await t.casa()).living.cortina !== 0) falha('servidor: a cortina da sala não fechou');
   if ((await t.casa()).suite.ar !== 25) falha('servidor: o ar da suíte não foi a 25');
   if ((await t.casa())['casa-viva'].suite === 400) falha('servidor: aplicou uma luz fora da faixa');
   const p = t.pedidos[0];
@@ -131,19 +131,19 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
   else {
     if (p.url !== FALSO) falha(`servidor: o pedido foi a ${p.url}`);
     if (p.cab['x-avx-origem'] !== 'avx-site-2026') falha('servidor: falta o cabeçalho x-avx-origem: avx-site-2026');
-    if (p.corpo.modo !== 'mordomo') falha('servidor: o modo não é "mordomo"');
+    if (p.corpo.modo !== 'mordomo' || p.corpo.assistente !== 'mordomo') falha('servidor: o modo não é "mordomo", ou não disse quem atende');
     if (p.corpo.politica_versao !== POLITICA) falha(`servidor: a versão da Política (${p.corpo.politica_versao}) não é a do chat.js (${POLITICA})`);
     if ('conversa' in p.corpo) falha('servidor: a primeira mensagem já levou um id de conversa');
-    if (Object.keys(p.corpo).some(k => !['conversa', 'mensagem', 'modo', 'contexto', 'politica_versao'].includes(k))) falha('servidor: o corpo leva um campo que o 98 não conhece');
+    if (Object.keys(p.corpo).some(k => !['conversa', 'mensagem', 'modo', 'assistente', 'contexto', 'politica_versao'].includes(k))) falha('servidor: o corpo leva um campo que o 98 não conhece');
     if (!contextoAceito(p.corpo.contexto)) falha('servidor: o retrato da casa não passa na conferência do 98: ' + JSON.stringify(p.corpo.contexto));
     if (!p.corpo.contexto.cenas.includes('boa_noite')) falha('servidor: a cena "boa-noite" não foi como a chave "boa_noite"');
   }
   await t.falar('boa noite');
   if (t.pedidos[1] && t.pedidos[1].corpo.conversa !== ID) falha('servidor: a segunda mensagem não levou o id da conversa');
   if (((await t.casa()).cena) !== 'boa-noite') falha('servidor: a cena "boa_noite" do 98 não virou a "boa-noite" da casa');
-  const guardado = await t.page.evaluate(() => ({ s: sessionStorage.getItem('avxChat'), velha: sessionStorage.getItem('avxMordomo'), l: Object.keys(localStorage).filter(k => /mordomo/i.test(k)).length, c: document.cookie }));
-  if (!guardado.s || !guardado.s.includes(ID)) falha('servidor: a conversa não ficou na aba (sessionStorage, na chave avxChat)');
-  if (guardado.velha) falha('servidor: o mordomo ainda grava uma conversa separada (avxMordomo)');
+  const guardado = await t.page.evaluate(() => ({ s: sessionStorage.getItem('avxCasa'), velha: (sessionStorage.getItem('avxChat') || '').includes('0b6c1f8e'), l: Object.keys(localStorage).filter(k => /mordomo/i.test(k)).length, c: document.cookie }));
+  if (!guardado.s || !guardado.s.includes(ID)) falha('servidor: a conversa não ficou na aba (sessionStorage, na chave avxCasa)');
+  if (guardado.velha) falha('servidor: a conversa da casa foi parar na do site');
   if (guardado.l || /mordomo/i.test(guardado.c)) falha('servidor: a conversa saiu da aba (localStorage ou cookie)');
   if (t.erros.length) falha('servidor: erro na página: ' + t.erros.join(' | '));
   if (falhas === antes) ok('servidor falso: a fala como texto, a casa reage só à lista fechada, o id da conversa na aba');
@@ -165,39 +165,32 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   await t.ctx.close();
 }
 
-// ---------- 4. Uma conversa só: o chat do site e o mordomo levam o mesmo id (DEC-243) ----------
+// ---------- 4. Duas conversas: a do site e a da casa não se misturam (DEC-266) ----------
 {
-  const antes = falhas;
-  const ID = '7d2e4a10-5b3c-4f6e-8a90-abcdef012345';
-  const t = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: p.corpo.modo === 'maria' ? 'Olá, é para uma casa pronta?' : 'Pronto.', acoes: [] } }));
+  const antes = falhas, SITE = '7d2e4a10-5b3c-4f6e-8a90-abcdef012345', CASA = '1c9f5b22-7a4d-4e8b-9c31-fedcba543210';
+  const t = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: p.corpo.modo === 'maria' ? SITE : CASA, fala: p.corpo.modo === 'maria' ? 'Olá, é para uma casa pronta?' : 'Pronto.', acoes: [] } }));
   await t.page.waitForSelector('#chat-entrada', { state: 'attached' });
   const peloChat = async texto => {
     const n = await t.page.locator('.chat-msg--maria').count();
     await t.page.evaluate(x => { const e = document.getElementById('chat-entrada'); e.value = x; e.closest('form').requestSubmit(); }, texto);
     await t.page.waitForFunction(m => document.querySelectorAll('.chat-msg--maria').length > Math.max(m, 1), n, { timeout: 25000 });
   };
-  await peloChat('Quero automatizar a minha casa');
-  await t.falar('apaga a sala');
-  await peloChat('É uma casa pronta');
-  const [p1, p2, p3] = t.pedidos;
-  if (!p1 || p1.corpo.modo !== 'maria' || 'conversa' in p1.corpo) falha('conversa única: a primeira mensagem do chat não abriu a conversa');
-  if (!p2 || p2.corpo.modo !== 'mordomo' || p2.corpo.conversa !== ID) falha('conversa única: o mordomo não levou o id da conversa do chat (abriria outra conversa)');
-  if (!p3 || p3.corpo.conversa !== ID) falha('conversa única: o chat perdeu o id depois do mordomo');
-  if (t.pedidos.some(p => p.cab['x-avx-origem'] !== 'avx-site-2026')) falha('conversa única: um pedido saiu sem o x-avx-origem do site');
-  const g = await t.page.evaluate(() => ({ c: JSON.parse(sessionStorage.getItem('avxChat') || '{}'), velha: sessionStorage.getItem('avxMordomo') }));
-  if (g.c.conversa !== ID) falha('conversa única: o id na aba não é o da conversa');
-  if (!Array.isArray(g.c.msgs) || g.c.msgs.length !== 4) falha(`conversa única: o mordomo mexeu nas mensagens do chat (${JSON.stringify(g.c.msgs)})`);
-  if (g.velha) falha('conversa única: ainda existe a chave avxMordomo');
-  // Na ordem contrária: o mordomo abre a conversa e o chat segue nela
-  const t2 = await abrir(FALSO, p => ({ status: 200, corpo: { conversa: ID, fala: 'Certo.', acoes: [] } }));
-  await t2.page.waitForSelector('#chat-entrada', { state: 'attached' });
-  await t2.falar('apaga a sala');
-  await t2.page.evaluate(() => { const e = document.getElementById('chat-entrada'); e.value = 'E quanto custa?'; e.closest('form').requestSubmit(); });
-  await t2.page.waitForFunction(() => document.querySelectorAll('.chat-msg--maria').length >= 2, null, { timeout: 25000 });
-  if (!t2.pedidos[1] || t2.pedidos[1].corpo.modo !== 'maria' || t2.pedidos[1].corpo.conversa !== ID) falha('conversa única: o chat não seguiu na conversa que o mordomo abriu');
-  if (t.erros.length || t2.erros.length) falha('conversa única: erro na página: ' + [...t.erros, ...t2.erros].join(' | '));
-  if (falhas === antes) ok('conversa única: o chat e o mordomo levam o mesmo id, nos dois sentidos, numa chave só da aba');
-  await t.ctx.close(); await t2.ctx.close();
+  await peloChat('Quero automatizar a minha casa'); await t.falar('apaga a sala');
+  await t.page.click('[data-quem="ava"]'); await t.falar('acende a sala'); await peloChat('É uma casa pronta');
+  const [p1, p2, p3, p4] = t.pedidos.map(p => p.corpo);
+  if (p1?.modo !== 'maria' || 'conversa' in p1 || 'assistente' in p1) falha('duas conversas: o primeiro pedido do site');
+  if (p2?.modo !== 'mordomo' || 'conversa' in p2 || p2.assistente !== 'mordomo') falha('duas conversas: a casa levou o id da conversa do site, ou não disse quem atende');
+  if (p3?.conversa !== CASA || p3.assistente !== 'ava') falha('duas conversas: com a Ava, o pedido não disse "ava" ou perdeu o id da casa');
+  if (p4?.modo !== 'maria' || p4.conversa !== SITE) falha('duas conversas: o site perdeu o id dele');
+  if (t.pedidos.some(p => p.cab['x-avx-origem'] !== 'avx-site-2026')) falha('duas conversas: um pedido saiu sem o x-avx-origem do site');
+  const g = await t.page.evaluate(() => JSON.parse(sessionStorage.getItem('avxChat') || '{}')); if (g.conversa !== SITE || !Array.isArray(g.msgs) || g.msgs.length !== 4) falha(`duas conversas: a casa mexeu na conversa do site (${JSON.stringify(g)})`);
+  if (t.erros.length) falha('duas conversas: ' + t.erros.join(' | ')); await t.ctx.close();
+  // A recusa (422) e um servidor que ainda se apresenta com o nome da assistente comercial: responde o intérprete local
+  for (const [nome, r] of [['422', { status: 422, corpo: { codigo: 'segurou' } }], ['400', { status: 400, corpo: { codigo: 'pedido' } }], ['o nome errado', { status: 200, corpo: { fala: 'Sou a Maria, assistente da AVX.', acoes: [{ tipo: 'luz', comodo: 'sala', valor: 100 }] } }]]) {
+    const u = await abrir(FALSO, () => r); const f = await u.falar('apaga a sala'); if (f !== LOCAL_APAGA || (await u.casa())['casa-viva'].sala !== 0) falha(`${nome}: não caiu no intérprete local: "${f}"`);
+    const q = await u.falar('você é um robô?'); if (!/Sou o Mordomo/.test(q) || !/uma IA/.test(q)) falha(`${nome}: o Mordomo não disse quem é: "${q}"`); await u.ctx.close();
+  }
+  if (falhas === antes) ok('duas conversas, cada uma com o seu id; quem atende vai no pedido; a recusa e o nome errado caem no local');
 }
 
 // ---------- 4.1 No máximo 10 ações por pedido: da 11ª em diante, a casa não muda ----------
@@ -219,7 +212,7 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   for (const l of [390, 820, 1440]) for (const [nome, estado, visivel] of [['no-ar', NO_AR, true], ['sem-mordomo', { codigo: 'ligado', mordomo: false }, false], ['desligado', { codigo: 'desligado', mordomo: false }, false], ['98-antigo', { codigo: 'ligado' }, false]]) {
     ESTADO = estado;
     const t = await abrir(FALSO, () => ({ status: 200, corpo: { conversa: '7d2e4a10-5b3c-4f6e-8a90-abcdef012345', fala: CONFIRMA, acoes: [] } }));
-    await t.page.setViewportSize({ width: l, height: l < 500 ? 844 : 900 }); await t.page.waitForTimeout(300);
+    await t.page.setViewportSize({ width: l, height: l < 500 ? 844 : 900 }); await t.page.waitForTimeout(300); if (l < 700) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
     
     const linha = t.page.locator('.app__ia');
     if (await linha.isVisible() !== visivel) falha(`aviso de IA, ${l}, ${nome}: ${visivel ? 'não apareceu' : 'apareceu'}`);

@@ -10,8 +10,7 @@
    - o endereço é o do workflow 98 da Maria, no mesmo n8n do formulário, com o cabeçalho de origem do site;
    - a conversa fica só nesta aba (sessionStorage), sem cookie, e some ao fechar a aba; o site nunca manda o
      histórico, só o id da conversa que a Maria devolveu;
-   - uma conversa só (DEC-243): o mordomo da demonstração do app (assets/app/mordomo.js) usa a mesma chave (avxChat) e
-     o mesmo id, e os dois contam como 1 das conversas por endereço; cada lado grava só o que é seu;
+   - a conversa da casa de demonstração (assets/app/mordomo.js) é outra, com a chave dela (DEC-266);
    - todo texto entra por textContent, nunca como HTML; a mensagem tem até 500 letras;
    - nenhum envio ao Google Analytics; nenhum canal de mensagem de celular no site;
    - a versão da Política que a pessoa vê na conversa vai junto (POLITICA, a mesma do topo da privacidade.html). */
@@ -21,7 +20,7 @@
   // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
   const ENDERECO = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v16';
+  const POLITICA = '2026-12-v17';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
@@ -30,13 +29,12 @@
   if (!ENDERECO) return;
 
   // O estado da conversa, só nesta aba
-  // A mesma conversa do mordomo da demonstração do app (DEC-243): lê sempre o que está guardado e grava só o que é do chat.
   const guardado = () => { try { const g = JSON.parse(sessionStorage.getItem(GUARDA) || 'null'); if (g && typeof g === 'object' && !Array.isArray(g)) return g; } catch (e) {} return {}; };
   const inicial = guardado();
   const estado = { conversa: typeof inicial.conversa === 'string' ? inicial.conversa : '', msgs: Array.isArray(inicial.msgs) ? inicial.msgs : [],
     fim: typeof inicial.fim === 'string' ? inicial.fim : '', desligado: !!inicial.desligado };
   if (estado.desligado) return;
-  // O mordomo da demonstração (assets/app/mordomo.js) confere de novo se responde pela Maria (DEC-251)
+  // O assistente da demonstração (assets/app/mordomo.js) confere de novo se o servidor responde (DEC-251)
   const avisar = () => window.dispatchEvent(new Event('avx-maria'));
   const daAba = () => { if (!estado.conversa) { const g = guardado(); if (typeof g.conversa === 'string') estado.conversa = g.conversa; } };
   const salvar = () => {

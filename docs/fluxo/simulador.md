@@ -90,7 +90,7 @@ flowchart TD
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
   aberta, sem mudar o site.
-- **A aba Maria do aplicativo**, no Início, é a assistente da casa de demonstração, na mesma conversa ([`inicio.md`](inicio.md)).
+- **A aba Assistente do aplicativo**, no Início, é outra: o Mordomo ou a Ava, da casa de demonstração, numa conversa separada ([`inicio.md`](inicio.md)).
 
 ### O que vale na conversa
 
@@ -139,7 +139,7 @@ O Jean aprovou este fluxo e aceitou todas as sugestões (DEC-239):
 3. **A Maria mexe no projeto?** Ela só sugere ("quer que eu some 2 AVX-Touchpad 3 na sala?") e a pessoa confirma com
    1 toque; ela nunca muda o projeto sem a confirmação.
 4. **Como ela diz que a equipe chama depois:** "a equipe da AVX entra em contato pelo telefone que você deixar".
-5. **O limite:** 20 mensagens por conversa, somando a Maria do simulador e o mordomo do Início, e um número pequeno de conversas por dia vindas do mesmo aparelho; o número exato fica com a Maria, que confere do lado dela.
+5. **O limite:** 20 mensagens por conversa (a da Maria e a do assistente da casa de demonstração contam cada uma a sua), e um número pequeno de conversas por dia vindas do mesmo aparelho; o número exato fica com a Maria, que confere do lado dela.
 6. **Quando ela pede o contato:** depois da primeira resposta útil (na segunda ou na terceira mensagem), e de novo uma
    única vez, como na regra acima.
 7. **A primeira mensagem:** ela cumprimenta quando a pessoa abre a conversa, com uma pergunta simples ("É para uma casa

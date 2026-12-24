@@ -16,6 +16,7 @@ on:
       - 'assets/site.css'
       - 'scripts/inicio_telas.mjs'
       - 'scripts/inicio_contraste.mjs'
+      - 'scripts/rolagem_telas.mjs'
       - '.github/workflows/inicio-telas.yml'
   workflow_dispatch:
 
@@ -68,6 +69,9 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/inicio_telas.mjs --motor=${{ matrix.motor }} --saida=telas-inicio
+      # A rolagem por parada, com gestos de verdade (DEC-266); roda também se o de cima falhar
+      - if: ${{ !cancelled() }}
+        run: node scripts/rolagem_telas.mjs --motor=${{ matrix.motor }}
       # O texto sobre as imagens da casa: 4,5:1 com as luzes no máximo e apagadas (só no Chromium, uma vez)
       - if: matrix.motor == 'chromium'
         run: node scripts/inicio_contraste.mjs

@@ -18,7 +18,7 @@ try { if (localStorage.getItem('avxConsent') === 'granted') avxCarregarGA(); } c
 (function () {
   var raiz = document.documentElement;
   raiz.classList.add('com-js');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.CSS || !CSS.supports('height', '100svh')) return;
+  if (!window.CSS || !CSS.supports('height', '100svh')) return;
   raiz.classList.add('vivo');
   addEventListener('load', function () { if (!window.avxCasa) raiz.classList.remove('vivo'); });
 })();
