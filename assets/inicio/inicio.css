@@ -94,8 +94,11 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 .vivo .cena { transform: scale(1.07); transition: transform var(--tempo-assentar) var(--easing-assentar); }
 .vivo .agora .cena, .vivo .abertura .cena { transform: none; }
 .vivo .quadro::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--veu-forte) 0, var(--veu-medio) calc(25% + var(--veu-mais, 0%)), var(--veu-leve) calc(38% + var(--veu-mais, 0%)), var(--veu-nada) calc(51% + var(--veu-mais, 0%))), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
-/* Atrás do título da cozinha fica a bancada acesa: o véu vai um pouco além */
-.vivo .quadro[data-cena="cozinha"] { --veu-mais: 13%; }
+/* A parede escura à esquerda da cozinha já dá o contraste: o véu fica mais curto, para a ilha e a mesa aparecerem inteiras */
+.vivo .quadro[data-cena="cozinha"] { --veu-mais: -9%; }
+@media (min-width: 1560px) { .vivo .quadro[data-cena="cozinha"] { --veu-mais: -2%; } }
+/* De 1024 a 1100 px, a coluna do texto ocupa mais da tela: o véu acompanha */
+@media (max-width: 1100px) { .vivo .quadro[data-cena="cozinha"] { --veu-mais: -2%; } .vivo .quadro:is([data-cena="suite"], [data-cena="cinema"]) { --veu-mais: 12%; } }
 .vivo .quadro:is([data-cena="central"], [data-cena="banheiro"]) { --veu-mais: 5%; }
 /* A casa inteira: o título passa sobre a suíte acesa */
 .vivo .quadro[data-cena="casa-viva"] { --veu-mais: 12%; }
