@@ -18,7 +18,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA, MANIFESTO = RAIZ / 'assets/casa', RAIZ / 'scripts/casa.json'
-LARGURAS = {'deitada': [2400, 1920, 1280], 'em-pe': [1350, 1080, 800]}
+LARGURAS = {'deitada': [2400, 1920, 1280], 'em-pe': [1350, 1120, 800]}
 JPEG = 1280  # a reserva, só da base: quem não abre webp também não soma as camadas de luz
 
 def sem_verde(im):
