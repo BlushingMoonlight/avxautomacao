@@ -101,7 +101,7 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 .vivo .parada .fala__bloco > *, .vivo .abertura h1 { pointer-events: auto; }
 .vivo .parada .fala__bloco { max-width: min(38rem, 43vw); }
 .vivo .abertura { min-height: 118svh; scroll-margin-top: 0; align-items: flex-start; }
-.vivo .abertura .fala { height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: calc(var(--navh) + var(--espaco-7)) calc(var(--espaco-7) + var(--espaco-6)); }
+.vivo .abertura .fala { height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: calc(var(--navh) + var(--espaco-7)) calc(var(--espaco-7) + var(--espaco-7)); }
 .vivo .abertura .fala__bloco { max-width: min(46rem, 60vw); }
 .vivo .fim-da-noite { min-height: 150svh; scroll-margin-top: calc(-25svh - var(--navh) - var(--espaco-4)); }
 

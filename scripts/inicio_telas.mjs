@@ -107,7 +107,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     const antes = falhas, t = await abrir(l), ver = async onde => {
       const r = await t.p.evaluate(inicio => {
         const x = [], linhas = e => { const f = document.createRange(); f.selectNodeContents(e); let n = 0, u = -99; for (const y of [...f.getClientRects()].filter(c => c.width > 2 && c.height > 6).map(c => (c.top + c.bottom) / 2).sort((a, b) => a - b)) if (y - u > 9) { n++; u = y; } return n; };
-        for (const e of document.querySelectorAll('button, .botao, .acao, .elo, .site-topo a, .site-topo summary, .app b, .app span, .app small, .toques span, .marca span, .hora')) {
+        for (const e of document.querySelectorAll('button, .botao, .acao, .elo, .site-topo a, .site-topo summary, .app b, .app span, .app small, .toques span, .marca span, .hora, .junto')) {
           if (!e.offsetWidth || getComputedStyle(e).visibility === 'hidden' || !e.textContent.trim() || e.closest('details:not([open]) > :not(summary)') || e.closest('.chat-atalho') || e.querySelector('small, .ctl__linha')) continue;
           const nome = e.textContent.trim().slice(0, 40), k = e.getBoundingClientRect();
           if (linhas(e) > 1) x.push(`"${nome}" em ${linhas(e)} linhas`);
