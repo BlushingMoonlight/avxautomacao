@@ -150,9 +150,9 @@ button.cartao__topo { cursor: pointer; }
 .ctl--faixa::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: clamp(6px, var(--n, 0) * 1% - 10px, 100% - 10px); width: 4px; border-radius: var(--raio-total); background: var(--bone); pointer-events: none; }
 .ctl--faixa input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .ctl--faixa:has(input:focus-visible) { outline: var(--espessura-foco) solid var(--bone); outline-offset: 2px; }
-.graus { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-1); border-radius: var(--raio-total); background: var(--app-botao); }
+.graus { display: flex; align-items: center; justify-content: space-between; border-radius: var(--raio-total); background: var(--app-botao); }
 .graus button { width: var(--alvo-confortavel); height: var(--alvo); border: 0; border-radius: var(--raio-total); background: none; color: inherit; font: inherit; font-size: var(--letra-destaque); cursor: pointer; }
-.graus output { min-width: 2.4rem; text-align: center; font-size: var(--letra-fala); font-weight: var(--peso-medio); }
+.graus output { min-width: 2.1rem; text-align: center; font-size: var(--letra-fala); font-weight: var(--peso-medio); }
 .pequenos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
 .cartao--pequeno { padding: var(--espaco-1); }
 .cartao--pequeno .cartao__topo { gap: var(--espaco-2); min-height: 52px; font-size: var(--letra-pequena); }
@@ -318,7 +318,7 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .app:not([data-aberta="1"]) .cartao { min-height: 60px; }
   .vivo .app:not([data-aberta="1"]) .cartao:has(.ctl--faixa, .graus) { grid-template-columns: auto minmax(5rem, 1fr); align-items: center; gap: var(--espaco-3); }
   .vivo .app:not([data-aberta="1"]) .cartao__topo { gap: var(--espaco-2); }
-  .vivo .app:not([data-aberta="1"]) .cartao:has(.graus) { grid-template-columns: minmax(0, 1fr) 8.5rem; gap: 0; }
+  .vivo .app:not([data-aberta="1"]) .cartao:has(.graus) { grid-template-columns: minmax(0, 1fr) 7.75rem; gap: 0; }
   .vivo .app:not([data-aberta="1"]) .graus button { width: var(--alvo); }
   .vivo .app:not([data-aberta="1"]) .cenas { grid-template-columns: repeat(3, 1fr); }
   .vivo .app:not([data-aberta="1"]) .cenas button { min-height: 60px; padding: 0; text-align: center; font-size: var(--letra-pequena); letter-spacing: var(--ls-display); }

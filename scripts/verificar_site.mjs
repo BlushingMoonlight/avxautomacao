@@ -29,7 +29,7 @@ const FONTE_VALORIZACAO = 'Média apurada em imóveis automatizados pela AVX e d
 // Faixa de compatíveis (decisão do Jean): marca citada como compatibilidade leva esta linha, não o aviso de inspiração.
 const LINHA_COMPATIBILIDADE = 'As marcas citadas pertencem aos seus donos. Compatibilidade, sem vínculo oficial.';
 // Paleta (15.4) + cores de categoria e de estado (funcionais); #000 e #FFF só para máscara e texto sobre o vermelho.
-const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', /* o aplicativo da demonstração, de interface (DEC-265) */ '131315', '202023', '333337', '050506', 'B9A7E0', '8FC3E8', '9CCFA6', '8FB4F0', 'E9C69AE9C69A', '000', '000000', 'FFF', 'FFFFFF']);
+const CORES = new Set(['0B0B0C', '141416', '111113', 'F0EDE7', 'ECE8E1', 'B6B2AA', '8D8980', 'DA291C', 'C1241A', '76AFA5', 'C0A87A', '8FA987', '7FA6B8', '9A8FAE', 'B88A9E', '9FE0B4', 'F0A89F', /* o aplicativo da demonstração, de interface (DEC-265) */ '131315', '202023', '333337', '050506', 'B9A7E0', '8FC3E8', '9CCFA6', '8FB4F0', 'E9C69A', '000', '000000', 'FFF', 'FFFFFF']);
 // Escala fechada de letter-spacing (15.5)
 const ESCALA = new Set(['-.025em', '.02em', '.1em', '.2em', '.26em']);
 for (const f of htmls) {
