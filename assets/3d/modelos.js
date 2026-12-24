@@ -6,7 +6,7 @@
    (DEC-193). As formas e os materiais: kit.js.
 
    Uso: const M = criarModelos(THREE); const m = M.criar('avx-touchpad', { teclas: 3 });
-   m.grupo é o Object3D; m.vista, o ângulo de vitrine; m.explodir(p) (só a central) separa as peças (0 montada, 1 separada);
+   m.grupo é o Object3D; m.vista, o ângulo de vitrine;
    m.agir(s), onde existe, mostra o que o aparelho faz no segundo s (em 0, é a imagem fixa); m.mexe diz que a forma muda. */
 import { criarKit } from './kit.js';
 import { criarCentral } from './central.js';

@@ -79,17 +79,18 @@ flowchart TD
 - **No simulador:** a conversa vem junto do projeto. A Maria vê o que a pessoa já somou (os ambientes e os aparelhos)
   e pode sugerir o que falta; a pessoa continua somando pela lista. A Maria não soma nem tira aparelho sozinha: ela
   sugere, e a pessoa decide (item 3 do fim).
-- **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
-  principal nem o formulário (enquanto um campo passa por baixo dele, o atalho some), e não abre sozinho.
+- **Em qualquer página:** no computador, um atalho discreto no canto abre a mesma conversa. Ele sai da frente do texto,
+  da chamada e do formulário que passam por baixo dele, e não abre sozinho. Abaixo de 1024 px (o celular e o iPad em pé), fora
+  da casa do Início não há atalho: a conversa abre pelo "Fale com a AVX" do menu (2 toques) e pelos convites.
 - **Na lista do simulador (DEC-258):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
   ali, a conversa abre pela barra que acompanha a lista.
-- **Na casa viva (DEC-252):** o atalho também sai da frente da demonstração, que se comanda com toques; ali, quem responde
-  é a Maria, no papel de mordomo.
+- **No Início (DEC-265):** o atalho fica à vista em toda parada da casa, embaixo do aplicativo (no celular, um balão no canto da
+  folha dele), e o convite "Só uma dúvida? Converse agora", perto da chamada e do formulário, abre a mesma conversa.
 - **Só quando está no ar (DEC-249):** ao abrir a primeira página, o site pergunta à Maria, uma vez por aba e sem mandar
   nada da pessoa, se a conversa está no ar. Desligada, no limite, sem resposta ou sem rede, o atalho e a entrada do
   simulador não aparecem, e o caminho é o formulário, como sempre. Ligada do lado da Maria, ela aparece na próxima aba
   aberta, sem mudar o site.
-- **No Início:** a mesma conversa é a do mordomo da casa viva ([`inicio.md`](inicio.md)).
+- **A aba Maria do aplicativo**, no Início, é a assistente da casa de demonstração, na mesma conversa ([`inicio.md`](inicio.md)).
 
 ### O que vale na conversa
 

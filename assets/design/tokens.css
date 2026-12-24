@@ -27,18 +27,19 @@
   --estado-ok: #9FE0B4;
   --estado-neutro: #B6B2AA;
 
-  /* O app da demonstração (assets/app/, DEC-257): o cartão claro e a cor de cada tipo de aparelho ligado. São de
-     interface, não de marca: as mesmas das categorias do simulador, sempre com o ícone e a letra em --ink. */
-  --app-cartao: #FFFFFF;
-  --app-luz: #C0A87A;
-  --app-cortina: #9A8FAE;
-  --app-clima: #7FA6B8;
-  --app-tv: #76AFA5;
-  --app-porta: #8FA987;
-  --app-musica: #B88A9E;
-  --app-raio: 14px;
-  --app-raio-faixa: 10px;
-  --app-raio-celular: 46px;
+  /* O aplicativo da demonstração (assets/app/, DEC-265), na versão noturna, ao lado da casa: são cores de interface, não
+     de marca. O âmbar é a luz acesa (a faixa de cada luz), sempre com a letra em --ink. */
+  --app-fundo: #131315;
+  --app-cartao: #202023;
+  --app-botao: #333337;
+  --app-corpo: #050506;
+  --app-luz: #E9C69A;
+  --app-raio: 16px;
+  --app-raio-celular: 44px;
+  --app-raio-folha: 22px;
+  --app-largura: 300px;
+  --app-largura-ipad: 272px;
+  --app-folha: 148px;
 
   /* O modo escuro (o da marca), que vale quando nada diz outra coisa */
   --fundo: var(--ink);
@@ -72,10 +73,24 @@
   --letra-destaque: 1.25rem; /* 20 px */
   --letra-titulo: clamp(1.5rem, 4vw, 2rem);
   --letra-display: clamp(2.4rem, 7vw, 4.6rem);
+  /* O cartaz e a cena (DEC-265): só no Início, sobre a imagem na tela inteira */
+  --letra-cartaz: clamp(3.5rem, 15vw - 4.5rem, 10rem);     /* só o h1; o teto não deixa o ponto chegar no aplicativo */
+  --letra-cartaz-baixo: clamp(3.5rem, 9vw, 7rem);   /* o h1 na tela baixa */
+  --letra-cartaz-em-pe: clamp(2.5rem, 13vw, 8rem);  /* o h1 no celular e no iPad em pé */
+  --letra-cena: clamp(2.375rem, 3.6vw, 3.75rem);    /* o título de cada parada e de cada seção: até 2 linhas */
+  --letra-cena-celular: clamp(1.75rem, 8.4vw, 2.375rem);
+  --letra-nome: clamp(1.625rem, 4vw, 4rem);     /* os nomes das residências */
+  --letra-valor: clamp(1.5rem, 2.4vw, 2.25rem);
+  --letra-sub: 1.375rem;
+  --letra-fala: clamp(1.0625rem, 1.25vw, 1.25rem);  /* o parágrafo ao lado da cena */
+  --letra-nota: .9375rem;
+  --altura-linha-cena: 1.02;
   --altura-linha: 1.5;
   --altura-linha-titulo: 1.1;
   /* O letter-spacing só na escala fechada da marca */
   --ls-display: -.025em;
+  --ls-cena: -.04em;         /* só o título grande do Início (DEC-265) */
+  --ls-cartaz: -.055em;      /* só o h1 do Início (DEC-265) */
   --ls-texto: .02em;
   --ls-botao: .1em;
   --ls-rotulo: .2em;
@@ -109,9 +124,21 @@
   --easing: cubic-bezier(.4, 0, 0, 1);
   --tempo-curto: 160ms;
   --tempo-medio: 280ms;
+  /* A casa do Início (DEC-265): a luz que acende, a cortina que corre, a troca de parada e a imagem que assenta */
+  --tempo-luz: 900ms;
+  --tempo-cortina: 1400ms;
+  --tempo-cena: 700ms;
+  --tempo-assentar: 2600ms;
+  --easing-assentar: cubic-bezier(.16, 1, .3, 1);
 
   /* O layout */
   --max: 1320px;
+  --max-cena: 1560px;        /* o Início, sobre a imagem na tela inteira (DEC-265) */
+  /* O véu escuro entre a imagem e o texto: o --ink em cada força (DEC-265) */
+  --veu-forte: rgba(11, 11, 12, .86);
+  --veu-medio: rgba(11, 11, 12, .66);
+  --veu-leve: rgba(11, 11, 12, .4);
+  --veu-nada: rgba(11, 11, 12, 0);
   --navh: 64px;
   --shell: clamp(1.25rem, 5vw, 6.5rem);
   --borda-segura-topo: env(safe-area-inset-top, 0px);
@@ -131,9 +158,8 @@
   --letra-material-display: 2.125rem;   /* 25,5 pt: o título da capa */
 }
 
-/* Menos movimento: saem as animações, não o conteúdo */
-/* A faixa clara (DEC-259): o papel da marca, só numa seção marcada com data-faixa="clara", entre seções escuras, para se
-   ver onde uma parte termina e a outra começa. Não é um modo do site: a página continua escura, e aparelho branco nunca
+/* A faixa clara (DEC-259, DEC-265): o papel da marca. No Início, um bloco só, no fim (data-faixa="clara"): a manhã,
+   depois da noite na casa. No material, a folha de tabela. Não é um modo do site: a página continua escura, e aparelho branco nunca
    entra numa faixa clara. Os mesmos nomes do escuro, com o contraste conferido pelo scripts/verificar_design.mjs. */
 [data-faixa="clara"] {
   --fundo: var(--paper);
@@ -162,9 +188,14 @@
   --foco: var(--bone);
 }
 
+/* Menos movimento: saem as animações, não o conteúdo */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --tempo-curto: 0ms;
     --tempo-medio: 0ms;
+    --tempo-luz: 0ms;
+    --tempo-cortina: 0ms;
+    --tempo-cena: 0ms;
+    --tempo-assentar: 0ms;
   }
 }

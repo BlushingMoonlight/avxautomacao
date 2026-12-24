@@ -24,8 +24,8 @@ fim de cada documento, nunca para o texto como se estivesse decidido.
 
 Os fluxos das mudanças de 17/12/2026 (DEC-239), aprovados pelo Jean em 17/12/2026, com todas as sugestões aceitas:
 
-- [`inicio.md`](inicio.md): o Início com menos texto, o objeto 3D que se forma na rolagem, um aparelho em 3D por
-  categoria e a casa viva (um apartamento inventado em 3D, comandado pelo app AVX num celular, com o mordomo; DEC-257);
+- [`inicio.md`](inicio.md): o Início em que a casa conta a página, refeito e aprovado em 23/12/2026 (DEC-265): uma noite na
+  mesma casa, em nove paradas, com o aplicativo ao lado, e a reunião como chamada única;
 - [`simulador.md`](simulador.md): o 3D ao lado de cada aparelho do simulador e a Maria conversando dentro do site.
 
 O fluxo do que a AVX diz de si para fora, sem servidor (DEC-256), é o [`api.md`](api.md).
@@ -41,24 +41,21 @@ prancheta e do código.
 O acabamento não muda o fluxo: as mesmas páginas, as mesmas seções na mesma ordem, os mesmos textos e os mesmos toques.
 O que o método contou, a 390 e a 1024 px, e que continua valendo: uma ação principal em cada página; a chamada do Início
 antes da primeira rolagem; a ordem de página de venda (promessa, prova, como funciona, perguntas e chamada final, sem
-preço); o formulário com 7 campos, 3 obrigatórios; 5 toques do Início, de um guia ou de um PDF até o pedido enviado (8 a
-9 pelo simulador, que é opcional).
+preço); o formulário com dois toques e quatro campos, só o nome e o e-mail obrigatórios; 4 toques do Início, de um guia ou de um
+PDF até o pedido enviado (o simulador é opcional). O fluxo do Início mudou com a DEC-265 ([`inicio.md`](inicio.md)).
 
 As três etapas estão concluídas. A 0 não mexe no que a pessoa faz: o conferidor de SEO e velocidade guarda o que o
 Google, o Analytics e o Ads leem em cada página (o Analytics continua só depois do aceite dos cookies) e recusa o que
 mudar sem querer; a Política e os Termos mudam só de acabamento, sem mudar o texto. A 1 deixa o caminho igual e
 ajusta como ele se lê:
 
-- na seção do formulário, o "Montar meu projeto" é um link, com o mesmo texto e no mesmo lugar, e o "Enviar pedido"
-  é a única ação principal dela;
-- o formulário é uma coluna, na ordem: nome, e-mail, telefone (opcional), tipo de projeto, estado e cidade (opcionais,
-  lado a lado), mensagem; continuam 7 campos, 3 obrigatórios;
+- na seção do formulário, "Marcar a reunião" é a única ação principal (DEC-265);
 - com o aviso de cookies aberto ou a barra do fim do simulador na tela, o campo com foco rola para cima deles; o aviso
   e a escolha dos cookies não mudam.
 
 A 2 fecha o acabamento, com os mesmos toques:
 
-- no guia, a chamada ("Pedir proposta") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
+- no guia, a chamada ("Marcar a reunião") vem antes das Fontes, com o mesmo texto; no celular, o "Neste guia" mostra que
   abre, e o caminho é só "‹ Guias", que volta à lista;
 - no simulador, o "Excluir" do ambiente atual fica no fim do grupo dos ambientes, depois do "Criar ambiente", com a mesma
   confirmação; o pedido sem aparelhos não sai, e a pessoa lê o porquê;

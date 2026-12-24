@@ -661,7 +661,7 @@
      "assets/3d/imagens/avx-suporte-retratil.webp 72x72 alt=\"\""
     ]
    },
-   "pesoKB": 306.7
+   "pesoKB": 292.5
   },
   "guias/assistentes-de-voz-na-casa/index.html": {
    "seo": {
@@ -800,7 +800,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.8
+   "pesoKB": 87.2
   },
   "guias/automacao-no-projeto-de-arquitetura/index.html": {
    "seo": {
@@ -939,7 +939,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.4
+   "pesoKB": 87.7
   },
   "guias/automacao-sem-obra/index.html": {
    "seo": {
@@ -1078,7 +1078,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.6
+   "pesoKB": 86.9
   },
   "guias/cameras-seguranca-e-privacidade/index.html": {
    "seo": {
@@ -1218,7 +1218,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 90.5
+   "pesoKB": 85.9
   },
   "guias/casa-de-praia-e-segunda-residencia/index.html": {
    "seo": {
@@ -1358,7 +1358,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.9
+   "pesoKB": 87.2
   },
   "guias/casa-que-funciona-sem-internet/index.html": {
    "seo": {
@@ -1497,7 +1497,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.4
+   "pesoKB": 86.8
   },
   "guias/climatizacao-e-energia/index.html": {
    "seo": {
@@ -1637,7 +1637,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.5
+   "pesoKB": 86.9
   },
   "guias/como-escolher-empresa-de-automacao/index.html": {
    "seo": {
@@ -1777,7 +1777,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 92.6
+   "pesoKB": 88
   },
   "guias/cortinas-e-persianas-motorizadas/index.html": {
    "seo": {
@@ -1917,7 +1917,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.6
+   "pesoKB": 86.9
   },
   "guias/iluminacao-cenas-dimerizacao/index.html": {
    "seo": {
@@ -2057,7 +2057,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 90.6
+   "pesoKB": 85.9
   },
   "guias/index.html": {
    "seo": {
@@ -2128,7 +2128,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 84.3
+   "pesoKB": 79.6
   },
   "guias/infraestrutura-eletrica-e-rede/index.html": {
    "seo": {
@@ -2270,7 +2270,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 93.8
+   "pesoKB": 89.2
   },
   "guias/matter-thread-zigbee-wifi/index.html": {
    "seo": {
@@ -2409,7 +2409,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 91.6
+   "pesoKB": 86.9
   },
   "guias/o-que-e-automacao-residencial/index.html": {
    "seo": {
@@ -2548,7 +2548,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 90.1
+   "pesoKB": 85.4
   },
   "index.html": {
    "seo": {
@@ -2795,21 +2795,27 @@
     ],
     "titulos": [
      "h1: AVX · Automação Residencial Bespoke. A casa que age.",
-     "h2: A AVX não conecta aparelhos. Constrói sistemas.",
-     "h2: Sete categorias, um sistema.",
-     "h3: Funciona com ou sem internet.",
-     "h3: A luz que segue o sol.",
-     "h3: Tomadas em cristal que medem energia.",
-     "h3: O conforto que antecipa.",
-     "h3: Sombra e luz, no horário certo.",
-     "h3: Cinema e som em cada ambiente.",
-     "h3: Sente sua presença. Ignora seus pets.",
-     "h2: Controle esta casa pelo app AVX.",
-     "h2: Uma frase liga a casa inteira.",
+     "h2: A casa percebe que você chegou.",
+     "h2: O sol baixa. A cortina fecha.",
+     "h2: Uma luz para cozinhar. Outra para jantar.",
      "h2: Residências entregues.",
-     "h2: Do projeto à casa pronta.",
+     "h2: A sala vira cinema.",
+     "h2: O quarto já está na temperatura.",
+     "h2: O acabamento também trabalha.",
+     "h2: A internet caiu. A casa não percebeu.",
+     "h2: Agora a casa é sua.",
+     "h2: Tudo começa numa conversa.",
+     "h3: A reunião",
+     "h3: A visita ou a planta",
+     "h3: A proposta",
+     "h3: A instalação",
+     "h3: A entrega",
+     "h2: Para quem projeta.",
+     "h3: No executivo",
+     "h3: Antes de fechar o forro",
+     "h3: Do começo ao fim",
      "h2: Perguntas frequentes.",
-     "h2: Peça sua proposta.",
+     "h2: Marque a reunião.",
      "h2: Certificações",
      "h2: Normas e métodos que seguimos"
     ],
@@ -2829,20 +2835,47 @@
      "carrega ao abrir só com o aceite guardado"
     ],
     "imagens": [
-     "assets/fotos/topo-1600.webp versoes=\"assets/fotos/topo-640.webp 640w, assets/fotos/topo-960.webp 960w, assets/fotos/topo-1280.webp 1280w, assets/fotos/topo-1600.webp 1600w\" 1600x900 alt=\"Quarto amplo, com abajures e lustre acesos, cortinas e janelas para a cidade\"",
+     "assets/casa/exterior-base-1280.jpg 1920x1200 alt=\"Casa térrea ao entardecer, com a sala e a cozinha acesas atrás do vidro e refletidas na piscina\"",
+     "assets/casa/exterior-dentro-1280.webp 1920x1200 alt=\"\"",
+     "assets/casa/exterior-jardim-1280.webp 1920x1200 alt=\"\"",
+     "assets/casa/entrada-base-1280.jpg 1600x1000 alt=\"Entrada da casa com um banco diante do painel de madeira e a porta aberta para o jardim\"",
+     "assets/casa/entrada-luz-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"\"",
+     "assets/casa/living-aberta-1280.jpg 1600x1000 alt=\"Sala de estar ao entardecer, com janelas do piso ao teto e a sala de jantar ao fundo\"",
+     "assets/casa/living-fechada-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/living-sanca-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/living-fechada-sanca-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"\"",
+     "assets/casa/cozinha-base-1280.jpg 1600x1000 alt=\"Cozinha com ilha de pedra e pendentes acesos, aberta para a mesa de jantar\"",
+     "assets/casa/cozinha-pend-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cozinha-jantar-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cozinha-bancada-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"\"",
+     "assets/casa/cinema-base-1280.jpg 1600x1000 alt=\"Sala à noite, com a luz baixa e a tela acesa\"",
+     "assets/casa/cinema-sanca-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/cinema-tela-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"\"",
+     "assets/casa/suite-base-1280.jpg 1600x1000 alt=\"Suíte à noite, com os abajures e a luz embaixo da cama acesos\"",
+     "assets/casa/suite-abajur-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/suite-rodape-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-ht.webp 560x560 alt=\"\"",
+     "assets/casa/banheiro-base-1280.jpg 1600x1000 alt=\"Bancada do banheiro com duas cubas, o espelho iluminado e as teclas e tomadas de vidro branco na parede\"",
+     "assets/casa/banheiro-espelho-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/banheiro-noite-1280.webp 1600x1000 alt=\"\"",
+     "assets/3d/imagens/grande/avx-socket-2.webp 560x560 alt=\"\"",
+     "assets/casa/central-base-1280.jpg 1600x1000 alt=\"Nicho ventilado de madeira, com a Central de Controle branca e a rede da casa\"",
+     "assets/casa/central-nicho-1280.webp 1600x1000 alt=\"\"",
      "assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"\"",
-     "assets/3d/imagens/grande/avx-pro-server.webp 560x560 alt=\"AVX-Pro-Server, a central de controle\"",
-     "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"AVX-Touchpad 4, o keypad de vidro de 4 teclas\"",
-     "assets/3d/imagens/grande/avx-socket-2.webp 560x560 alt=\"AVX-Socket 2, a tomada dupla de vidro\"",
-     "assets/3d/imagens/grande/avx-ht.webp 560x560 alt=\"AVX-H&amp;T, o sensor de temperatura e umidade\"",
-     "assets/3d/imagens/grande/avx-curtain.webp 560x560 alt=\"AVX-Curtain, o motor de cortina\"",
-     "assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"AVX-IP, o módulo de áudio IP\"",
-     "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"AVX-MMWave, o sensor de presença por radar\"",
-     "assets/fotos/sala-1600.webp versoes=\"assets/fotos/sala-640.webp 640w, assets/fotos/sala-960.webp 960w, assets/fotos/sala-1280.webp 1280w, assets/fotos/sala-1600.webp 1600w\" 1600x900 alt=\"Ambiente de casa contemporânea, com marcenaria e iluminação\"",
-     "assets/app/imagens/dia.webp 960x720 alt=\"Apartamento da demonstração visto de cima, em 3D: sala, cozinha, quarto, suíte, banheiro e varanda\""
+     "assets/casa/casa-viva-base-1280.jpg 1600x1000 alt=\"A casa inteira vista de cima, sem o telhado, com cada ambiente e a piscina acesos\"",
+     "assets/casa/casa-viva-sala-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/casa-viva-cozinha-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/casa-viva-entrada-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/casa-viva-suite-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/casa-viva-banheiro-1280.webp 1600x1000 alt=\"\"",
+     "assets/casa/casa-viva-varanda-1280.webp 1600x1000 alt=\"\""
     ]
    },
-   "pesoKB": 508.4
+   "pesoKB": 1244.7
   },
   "material/arquiteto/index.html": {
    "seo": {
@@ -2914,7 +2947,7 @@
      "../../assets/material/arquiteto-cozinha.jpg 1700x1133 alt=\"Cozinha com ilha clara, pendentes pretos e marcenaria em madeira\""
     ]
    },
-   "pesoKB": 1152.5
+   "pesoKB": 1154.1
   },
   "material/cliente/index.html": {
    "seo": {
@@ -2997,7 +3030,7 @@
      "../../assets/material/cliente-casa.jpg 1700x1275 alt=\"Casa contemporânea com piscina, deck e fechamento em madeira\""
     ]
    },
-   "pesoKB": 1541.8
+   "pesoKB": 1543.4
   },
   "material/ficha/index.html": {
    "seo": {
@@ -3056,7 +3089,7 @@
      "../../assets/3d/imagens/grande/avx-siren.webp 560x560 alt=\"AVX-Siren, em desenho 3D\""
     ]
    },
-   "pesoKB": 455.9
+   "pesoKB": 457.5
   },
   "privacidade.html": {
    "seo": {
@@ -3145,7 +3178,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 176.5
+   "pesoKB": 172.6
   },
   "termos.html": {
    "seo": {
@@ -3230,7 +3263,7 @@
     "aceite": [],
     "imagens": []
    },
-   "pesoKB": 145.2
+   "pesoKB": 141.3
   }
  }
 }

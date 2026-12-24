@@ -21,7 +21,7 @@ a{color:inherit}
 @media (min-width:1000px){.doc-grade{grid-template-columns:260px minmax(0,1fr);gap:var(--espaco-8)}}
 .sumario{align-self:start;border-top:var(--espessura-linha) solid var(--linha);padding-top:var(--espaco-5)}
 @media (min-width:1000px){.sumario{position:sticky;top:calc(var(--navh) + var(--espaco-5))}}
-.sumario h2{font-size:var(--letra-rotulo);font-weight:var(--peso-forte);letter-spacing:var(--ls-rotulo);text-transform:uppercase;color:var(--texto);margin-bottom:var(--espaco-2)}
+.sumario h2{font-size:var(--letra-pequena);font-weight:var(--peso-forte);letter-spacing: var(--ls-texto);color:var(--texto);margin-bottom:var(--espaco-2)}
 .sumario ol{list-style:none}
 .sumario a{display:flex;align-items:center;min-height:var(--alvo);padding:var(--espaco-1) 0;color:var(--texto-3);font-size:var(--letra-pequena);text-decoration:none;line-height:1.4}
 .sumario a:hover{color:var(--texto)}
@@ -42,7 +42,7 @@ a{color:inherit}
 .resumo p{margin:0;color:var(--texto)}
 .tabela{overflow-x:auto;margin:var(--espaco-4) 0;border:var(--espessura-linha) solid var(--linha)}
 .doc table{width:100%;min-width:34rem;border-collapse:collapse;font-size:var(--letra-pequena)}
-.doc th{background:var(--superficie);text-align:left;font-weight:var(--peso-forte);color:var(--texto);font-size:var(--letra-rotulo);letter-spacing:var(--ls-rotulo);text-transform:uppercase}
+.doc th{background:var(--superficie);text-align:left;font-weight:var(--peso-forte);color:var(--texto);font-size:var(--letra-pequena);letter-spacing: var(--ls-texto);}
 .doc th,.doc td{border-bottom:var(--espessura-linha) solid var(--linha-suave);padding:var(--espaco-3) var(--espaco-4);vertical-align:top;line-height:1.6}
 .doc td{color:var(--texto-2);font-weight:var(--peso-leitura)}
 .doc td:first-child{color:var(--texto);font-weight:var(--peso-normal)}
@@ -57,7 +57,7 @@ a{color:inherit}
 .doc tr{padding:var(--espaco-3) 0;border-bottom:var(--espessura-linha) solid var(--linha)}
 .doc tr:last-child{border-bottom:0}
 .doc td:first-child{font-size:var(--letra-corpo);font-weight:var(--peso-medio)}
-.tabela--dados td:not(:first-child)::before,.tabela--quem td:not(:first-child)::before{display:block;color:var(--texto-3);font-size:var(--letra-rotulo);letter-spacing:var(--ls-rotulo);text-transform:uppercase}
+.tabela--dados td:not(:first-child)::before,.tabela--quem td:not(:first-child)::before{display:block;color:var(--texto-3);font-size:var(--letra-pequena);letter-spacing: var(--ls-texto);}
 .tabela--dados td:nth-child(2)::before,.tabela--quem td:nth-child(3)::before{content:"Dados"}
 .tabela--dados td:nth-child(3)::before{content:"Finalidade"}
 .tabela--dados td:nth-child(4)::before{content:"Base legal"}

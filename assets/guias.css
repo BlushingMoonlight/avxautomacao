@@ -27,12 +27,12 @@ a { color: inherit; }
 .faixa-rascunho { margin: var(--espaco-4) 0 0; padding: var(--espaco-3) var(--espaco-4); border-left: var(--regua-altura) solid var(--estado-alerta); background: var(--superficie); color: var(--texto); font-size: var(--letra-pequena); }
 .guia-grade { display: grid; gap: var(--espaco-6); margin-top: var(--espaco-6); }
 .indice { display: none; }
-.indice-tit, .cartao-lateral__tit, .p-rotulo { margin: 0 0 var(--espaco-3); font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--texto-2); }
+.indice-tit, .cartao-lateral__tit, .p-rotulo { margin: 0 0 var(--espaco-3); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }
 .indice ol, .indice-m ol { list-style: none; margin: 0; padding: 0; display: grid; }
 .indice a, .indice-m a { display: flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); border-left: var(--espessura-linha) solid var(--linha); padding-left: var(--espaco-3); }
 .indice a:hover, .indice-m a:hover { color: var(--texto); border-left-color: var(--acento); }
 .indice-m { margin: var(--espaco-5) 0; border-top: var(--espessura-linha) solid var(--linha); border-bottom: var(--espessura-linha) solid var(--linha); }
-.indice-m > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); min-height: var(--alvo); cursor: pointer; list-style: none; font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--texto-2); }
+.indice-m > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); min-height: var(--alvo); cursor: pointer; list-style: none; font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }
 /* O "Neste guia" mostra que abre (DEC-238): a seta para baixo, que vira para cima aberto. Só nele; as perguntas ficam
    com o "+". */
 .indice-m > summary::-webkit-details-marker { display: none; }
@@ -68,7 +68,7 @@ a { color: inherit; }
 .p-resposta-curta > :last-child, .p-na-avx > :last-child, .p-aviso > :last-child { margin-bottom: 0; }
 .p-passos { list-style: none; counter-reset: passo; padding: 0 !important; margin: var(--espaco-5) 0; display: grid; gap: var(--espaco-3); }
 .p-passos li { counter-increment: passo; display: grid; grid-template-columns: var(--alvo) 1fr; gap: var(--espaco-3); align-items: start; margin: 0 !important; padding: var(--espaco-3) 0; border-top: var(--espessura-linha) solid var(--linha); }
-.p-passos li::before { content: counter(passo, decimal-leading-zero); color: var(--acento); font-weight: var(--peso-medio); font-feature-settings: var(--numeros-iguais); letter-spacing: var(--ls-rotulo); font-size: var(--letra-pequena); padding-top: var(--espaco-1); }
+.p-passos li::before { content: counter(passo, decimal-leading-zero); color: var(--acento); font-weight: var(--peso-medio); font-feature-settings: var(--numeros-iguais); letter-spacing: var(--ls-texto); font-size: var(--letra-pequena); padding-top: var(--espaco-1); }
 .p-tabela { margin: var(--espaco-6) 0; overflow-x: auto; border: var(--espessura-linha) solid var(--linha); }
 .p-tabela:focus-visible { outline: var(--espessura-foco) solid var(--foco); }
 .p-tabela table { width: 100%; border-collapse: collapse; font-size: var(--letra-pequena); }
@@ -78,7 +78,7 @@ a { color: inherit; }
 .p-tabela td { color: var(--texto-2); font-weight: var(--peso-leitura); }
 .p-aviso { margin: var(--espaco-6) 0; padding: var(--espaco-4) var(--espaco-5); border: var(--espessura-linha) solid var(--borda-controle); }
 .p-conferir { margin: var(--espaco-6) 0; padding: var(--espaco-5); border: var(--espessura-linha) solid var(--linha); }
-.p-conferir figcaption { margin: 0 0 var(--espaco-3); font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--texto-2); }
+.p-conferir figcaption { margin: 0 0 var(--espaco-3); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }
 .p-conferir ul { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: var(--espaco-2); }
 .p-conferir li { display: grid; grid-template-columns: var(--espaco-5) 1fr; gap: var(--espaco-2); margin: 0 !important; }
 .p-conferir li::before { content: "□"; color: var(--texto-3); }
@@ -99,7 +99,7 @@ a { color: inherit; }
 @media (min-width: 720px) { .cartoes { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); } }
 .p-cartao { display: grid; gap: var(--espaco-2); align-content: start; min-height: var(--alvo); padding: var(--espaco-5); border: var(--espessura-linha) solid var(--linha); text-decoration: none !important; transition: border-color var(--tempo-curto) var(--easing); }
 .p-cartao:hover { border-color: var(--borda-controle); }
-.p-cartao__tema { font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--texto-3); }
+.p-cartao__tema { font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-3); }
 .p-cartao__tit { color: var(--texto); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); }
 .p-cartao__desc { color: var(--texto-2); font-size: var(--letra-pequena); font-weight: var(--peso-leve); }
 .relacionados { margin-top: var(--espaco-7); }
@@ -108,7 +108,7 @@ a { color: inherit; }
 .guias-cab { max-width: 60ch; }
 .guias-cab p { color: var(--texto-2); font-weight: var(--peso-leve); }
 .temas ul { list-style: none; margin: var(--espaco-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-.temas a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); border: var(--espessura-linha) solid var(--borda-controle); text-decoration: none; font-size: var(--letra-rotulo); font-weight: var(--peso-medio); letter-spacing: var(--ls-botao); text-transform: uppercase; }
+.temas a { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 var(--espaco-4); border: var(--espessura-linha) solid var(--borda-controle); text-decoration: none; font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); }
 .tema { margin-top: var(--espaco-7); }
 .tema h2 { margin: 0; font-size: var(--letra-destaque); font-weight: var(--peso-medio); }
 .guias-pagina .p-chamada { max-width: 72ch; }

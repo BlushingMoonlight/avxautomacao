@@ -21,7 +21,7 @@
   // (o touch point avx.chat_site): desligada, ela responde "desligado", e nada aparece (DEC-252).
   const ENDERECO = 'https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io/webhook/ml-e0578516518afbc1014cd6d9179855bf38c496c2088a89c1';
   const ORIGEM = 'avx-site-2026';
-  const POLITICA = '2026-12-v15';
+  const POLITICA = '2026-12-v16';
   const LIMITE = 500;
   const GUARDA = 'avxChat';
   // Um lugar só (DEC-242): o mordomo da demonstração do app (assets/app/mordomo.js) lê daqui o endereço, a origem e a
@@ -73,7 +73,13 @@
   const formulario = () => { const a = el('a', 'link link--alvo', 'Ir ao formulário'); a.href = '/#contato'; a.addEventListener('click', () => { painel.hidden = true; atalho.hidden = false; atalho.setAttribute('aria-expanded', 'false'); }); return a; };
 
   // O atalho, no canto
-  const atalho = el('button', 'botao chat-atalho', 'Fale com a AVX');
+  // O texto, sempre; no Início pelo celular ele vira só o balão, no canto da folha do aplicativo (chat.css), e o leitor de
+  // tela continua ouvindo o nome (DEC-265)
+  const atalho = el('button', 'botao chat-atalho');
+  const balao = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), traco = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  balao.setAttribute('viewBox', '0 0 24 24'); balao.setAttribute('aria-hidden', 'true'); balao.setAttribute('class', 'chat-balao');
+  traco.setAttribute('d', 'M4 4.75h16v11.5h-8.5L7 20v-3.75H4z'); balao.append(traco);
+  atalho.append(balao, el('span', 'chat-atalho__texto', 'Fale com a AVX'));
   atalho.type = 'button'; atalho.setAttribute('aria-expanded', 'false'); atalho.setAttribute('aria-controls', 'chat-painel');
 
   // A conversa
@@ -143,6 +149,8 @@
     estado.desligado = true; salvar();
     atalho.remove(); painel.remove();
     document.querySelectorAll('[data-chat-entrada], [data-chat-barra]').forEach(e => { e.textContent = ''; e.hidden = true; });
+    document.querySelectorAll('[data-chat-convite]').forEach(e => { e.hidden = true; });
+    document.querySelectorAll('[data-chat-menu]').forEach(e => e.remove());
   }
 
   async function pedir(corpo, espera) {
@@ -211,18 +219,20 @@
     let h = 0;
     document.querySelectorAll('.cookie.show, .sim-fim').forEach(x => { const r = x.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 1) h = Math.max(h, innerHeight - r.top); });
     document.documentElement.style.setProperty('--chat-acima', h + 'px');
-    // Nem um campo de formulário: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
+    // Nem um campo de formulário, a mensagem de erro dele ou o aviso do envio: enquanto um passa por baixo dele, o atalho sai da frente (DEC-250)
     const a = atalho.getBoundingClientRect();
     // No simulador, também sai da frente da lista inteira: os botões de somar e tirar ficam embaixo dele (DEC-258); ali,
     // a conversa abre pela barra do fim
     const lista = document.querySelector('.sim-linha'), l = lista && lista.getBoundingClientRect();
     const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
-    // Nem da casa viva: o celular e a casa em 3D são tocados ali, e a Maria já responde dentro dela (DEC-252)
-    const casa = document.querySelector('[data-app-avx]'), k = casa && casa.getBoundingClientRect();
-    const naCasa = !!k && k.height > 0 && k.left < a.right && k.right > a.left && k.top < a.bottom && k.bottom > a.top;
-    const cobre = a.height > 0 && (naLista || naCasa || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label)')].some(x => {
+    const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label, p), .form-aviso, .form-estado')].some(x => {
       const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
-    atalho.classList.toggle('chat-atalho--fora', cobre);
+    // Fora da casa do Início (DEC-265): abaixo de 1024 px o atalho não existe (a conversa fica no menu e nos convites); no
+    // computador, ele sai da frente dos blocos de texto que passam por baixo dele
+    const embaixo = s => [...document.querySelectorAll(s)].some(x => { const r = x.getBoundingClientRect(); return r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; });
+    const casa = document.documentElement.classList.contains('vivo') && document.querySelector('.quadro');
+    const texto = innerWidth < 1024 ? !casa || embaixo('.cobre') : embaixo('.cobre :is(h2, .residencias, .valor, .passos, .oficio, .marcas, .faq-item, .faq-mais, .elo), .site-rodape__colunas, #normas, .doc, .sumario');
+    atalho.classList.toggle('chat-atalho--fora', cobre || texto);
   }
   let quadro = 0;
   const depois = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; acima(); }); };
@@ -231,7 +241,7 @@
     folha.addEventListener('load', depois);
     document.head.appendChild(folha);
     document.body.append(atalho, painel); acima();
-    addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois);
+    addEventListener('scroll', depois, { passive: true }); addEventListener('resize', depois); addEventListener('avx-cookies', depois);
     new MutationObserver(depois).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     // No simulador: a entrada dentro da montagem, a mesma conversa
     document.querySelectorAll('[data-chat-entrada]').forEach(lugar => {
@@ -242,6 +252,13 @@
       const b = el('button', 'link link--alvo chat-na-barra', 'Fale com a AVX'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
     });
+    // No menu do celular e do iPad em pé (DEC-265)
+    document.querySelectorAll('.site-folha').forEach(menu => {
+      const b = el('button', '', 'Fale com a AVX'); b.type = 'button'; b.dataset.chatMenu = '';
+      b.addEventListener('click', () => { menu.closest('details').open = false; abrir({ currentTarget: menu.closest('details').querySelector('summary') }); }); menu.append(b);
+    });
+    // No Início: o convite perto da chamada e do formulário ("Só uma dúvida? Converse agora"), já escrito na página (DEC-265)
+    document.querySelectorAll('[data-chat-convite]').forEach(lugar => { lugar.querySelector('button').addEventListener('click', abrir); lugar.hidden = false; });
   }
   // A conversa só aparece quando está no ar (DEC-249). O "ligado" vale para a aba inteira, e quem já conversa nela segue
   // sem perguntar de novo; o "desligado" também vale para a aba. O resto não: a página seguinte pergunta outra vez.

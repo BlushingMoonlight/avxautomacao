@@ -1,7 +1,7 @@
 // Gera as imagens fixas do 3D dos aparelhos (DEC-239), do mesmo modelo que o site mostra em 3D (assets/3d/modelos.js),
 // no mesmo ângulo em que o 3D começa: assim, quando o 3D chega, nada muda de lugar.
 //   - assets/3d/imagens/<aparelho>.webp: a miniatura do simulador (144 px, para 72 px na tela);
-//   - assets/3d/imagens/grande/<aparelho>.webp: o aparelho de cada categoria do Início e os do material de vendas (560 px).
+//   - assets/3d/imagens/grande/<aparelho>.webp: o aparelho de cada parada do Início e os do material de vendas (560 px).
 // As imagens ficam no repositório. Mudou um modelo, rode de novo e mande as imagens no mesmo PR:
 //   node scripts/3d_imagens.mjs [--so=avx-pro-server]   (sem o --so, todas; precisa do Playwright: npm install --no-save playwright; usa o Chromium)
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
@@ -10,7 +10,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
 
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// O aparelho de cada categoria do Início (docs/fluxo/inicio.md, seção 3)
+// O aparelho de cada parada do Início (docs/fluxo/inicio.md)
 export const CATEGORIAS = ['avx-pro-server', 'avx-touchpad-4', 'avx-socket-2', 'avx-ht', 'avx-curtain', 'avx-ip', 'avx-mmwave'];
 // Os outros aparelhos que aparecem maiores nos PDFs do material de vendas (DEC-264)
 export const MATERIAL = ['avx-rgbw', 'avx-dimmer', 'avx-plus-1', 'avx-pro-4', 'avx-socket-touchpad-1', 'avx-usb-a-c', 'avx-ethernet', 'avx-rm', 'avx-2pm', 'avx-door', 'avx-flood', 'avx-gas', 'avx-motion', 'avx-siren', 'avx-smoke'];

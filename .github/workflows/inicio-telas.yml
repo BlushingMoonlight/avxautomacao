@@ -1,0 +1,79 @@
+name: Telas do Início
+
+# O teste de tela do Início (scripts/inicio_telas.mjs, DEC-265), no Chromium e no WebKit (o motor do Safari), um motor por job: as
+# paradas, o aplicativo, o 3D, menos movimento, sem JavaScript, o formulário e os cookies, em 390, 820, 1180 e 1440 px. Nada
+# sai para a internet. Roda só quando o PR mexe no Início (ADR 0016, item 2), e só depois de a conferência leve passar
+# (item 3). As capturas ficam no artefato "telas-inicio" do PR, por 7 dias.
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/inicio/**'
+      - 'assets/app/**'
+      - 'assets/casa/**'
+      - 'assets/3d/**'
+      - 'assets/design/**'
+      - 'assets/site.css'
+      - 'scripts/inicio_telas.mjs'
+      - 'scripts/inicio_contraste.mjs'
+      - '.github/workflows/inicio-telas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela o teste velho (ADR 0016, item 1).
+concurrency:
+  group: inicio-telas-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  leve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/verificar_site.mjs
+      - run: node scripts/verificar_design.mjs
+
+  telas:
+    needs: leve
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, webkit]
+    env:
+      PLAYWRIGHT: '1.63.0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # A chave tem o "3d" porque aqui entram o Chromium e o WebKit (a dos guias e a do material guardam só o Chromium).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-3d-${{ runner.os }}-${{ env.PLAYWRIGHT }}
+      - run: npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT }}
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/inicio_telas.mjs --motor=${{ matrix.motor }} --saida=telas-inicio
+      # O texto sobre as imagens da casa: 4,5:1 com as luzes no máximo e apagadas (só no Chromium, uma vez)
+      - if: matrix.motor == 'chromium'
+        run: node scripts/inicio_contraste.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas-inicio-${{ matrix.motor }}
+          path: telas-inicio/
+          retention-days: 7

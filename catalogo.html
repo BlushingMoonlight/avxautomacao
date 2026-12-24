@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-superficie="site">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-ffOCFQjXTx1yFQLoOvXkw2GFRtrxH2kj/hT9G8DuNnc=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F73hw1UtPWDnk+vp8I+/qE6Ub8OAywsWqZLzIVpWDGc=' 'sha256-NKXygCtm4sw3T33KhC2G9/i5JmXCNN6Meg3r74RHdRI=' https://www.googletagmanager.com https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://ml-n8nwithpostgres-002353-187-127-49-110.sslip.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google Analytics em modo básico: nada é carregado nem enviado antes do aceite dos cookies (LGPD).
@@ -583,10 +583,11 @@
   <div class="miolo">
     <div class="site-topo__linha">
       <a class="site-logo" href="index.html" aria-label="AVX, início">AVX<span class="site-logo__ponto">.</span></a>
-      <nav class="site-menu" aria-label="Site"><a href="index.html">Início</a><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#contato">Contato</a></nav>
+      <nav class="site-menu" aria-label="Site"><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#projetos">Residências</a><a href="index.html#arquitetos">Para arquitetos</a></nav>
+      <a class="site-topo__acao" href="index.html#contato">Marcar a reunião</a>
       <details class="site-menu-m">
         <summary class="botao site-abrir"><span class="site-menu-m__abrir">Menu</span><span class="site-menu-m__fechar">Fechar</span></summary>
-        <nav class="site-folha" aria-label="Site"><a href="index.html">Início</a><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#contato">Contato</a></nav>
+        <nav class="site-folha" aria-label="Site"><a href="catalogo.html" aria-current="page">Simulador</a><a href="index.html#projetos">Residências</a><a href="index.html#arquitetos">Para arquitetos</a><a href="index.html#contato">Marcar a reunião</a></nav>
       </details>
     </div>
   </div>
@@ -602,7 +603,7 @@
   <p class="eyebrow">Simulador de projeto</p>
   <h1 class="display">Monte seu projeto.</h1>
   <hr class="regua">
-  <p class="texto-2 site-promessa">Ambiente por ambiente, com os aparelhos de cada um. No fim, baixe o resumo em PDF ou peça a proposta. Sem preço: a proposta vem depois, feita para a sua casa.</p>
+  <p class="texto-2 site-promessa">Ambiente por ambiente, com os aparelhos de cada um. No fim, baixe o resumo em PDF ou marque a reunião. Sem preço: a proposta vem depois, feita para a sua casa.</p>
   <div class="site-acoes" data-chat-entrada hidden></div>
 </div>
 
@@ -854,7 +855,7 @@
   <div class="site-bloco">
     <h2 class="eyebrow" id="resumo-titulo">Resumo do projeto</h2>
     <p class="titulo" id="sim-resumo-total"></p>
-    <p class="texto-2">Revise os ambientes e os aparelhos antes de pedir a proposta.</p>
+    <p class="texto-2">Revise os ambientes e os aparelhos antes de marcar a reunião.</p>
   </div>
   <div class="aviso aviso--alerta" id="sim-grande" hidden><span class="selo selo--alerta">Não cabe inteiro</span><p class="aviso__texto">O projeto é grande para a mensagem do formulário. Ela leva os ambientes e as quantidades; mande também o PDF quando a AVX responder.</p></div>
   <div class="sim-resumo__ambientes" id="budget-list"></div>
@@ -871,7 +872,7 @@
   </div>
   <div class="sim-fim">
     <button class="botao" type="button" id="pdf-btn">Baixar o resumo em PDF</button>
-    <button class="botao botao--principal" type="button" id="proposal-btn">Pedir proposta</button>
+    <button class="botao botao--principal" type="button" id="proposal-btn">Marcar a reunião</button>
   </div>
   <p class="texto-3" id="sim-resumo-status" role="status"></p>
 </section>
@@ -884,7 +885,7 @@
   <div class="site-rodape__colunas">
     <div><p class="rotulo">Site</p><ul>
         <li><a href="catalogo.html" aria-current="page">Simulador</a></li>
-        <li><a href="index.html#projetos">Projetos</a></li>
+        <li><a href="index.html#projetos">Residências</a></li>
         <li><a href="index.html#duvidas">Perguntas frequentes</a></li>
         <li data-guias><a href="guias/">Guias</a></li>
       </ul></div>
@@ -911,8 +912,8 @@
 </footer>
 
 <!-- ===================== O AVISO DE COOKIES: nada do Google Analytics antes do aceite ===================== -->
-<div class="cookie" id="cookie-banner" role="dialog" aria-label="Aviso de cookies" aria-live="polite">
-  <p>Usamos o Google Analytics para medir as visitas, só se você aceitar. Antes disso, nada é carregado. <a href="privacidade.html#cookies">Saiba mais</a>.</p>
+<div class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies">
+  <p>Medir visitas com o Google Analytics? <a href="privacidade.html#cookies">Saiba mais</a></p>
   <div class="site-acoes"><button class="botao" type="button" id="ck-decline">Recusar</button><button class="botao" type="button" id="ck-accept">Aceitar</button></div>
 </div>
 
@@ -1110,7 +1111,7 @@ function avxOrigemAgora(){
 
   function pedirProposta(){
     // Sem aparelhos, não há o que propor: o pedido não sai e a pessoa vê o porquê (DEC-238)
-    if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de pedir a proposta.'; return; }
+    if(!totalAparelhos()){ $('sim-resumo-status').textContent='Projeto vazio: some ao menos um aparelho antes de marcar a reunião.'; return; }
     gtag('event','request_proposal_form',{ 'event_category':'ecommerce' });
     try{ sessionStorage.setItem('avxProjectSummary', resumoMensagem()); }catch(e){}
     window.location.href='index.html#contato';
@@ -1197,9 +1198,9 @@ function avxConsent(grant){
   if(grant) avxCarregarGA();
   else if(window.__avxGA) gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
   const b=document.getElementById('cookie-banner'); if(b) b.classList.remove('show');
-  document.body.classList.remove('cookie-aberto');
+  
 }
-function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); document.body.classList.add('cookie-aberto'); } }
+function avxOpenConsent(){ const b=document.getElementById('cookie-banner'); if(b){ b.classList.add('show'); } }
 /* O foco nunca fica atrás do que está preso embaixo da tela: o aviso de cookies e a barra do fim do simulador
    (WCAG 2.4.11). Só a rolagem muda; o aviso, o texto e o consentimento ficam iguais. */
 (function(){

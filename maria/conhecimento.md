@@ -263,8 +263,8 @@ resposta R-010.
 
 ### O app da AVX
 - id: R-025
-- resposta: O app da AVX aparece no site só como demonstração, na seção "A casa viva" do Início: uma casa simulada,
-  num apartamento de demonstração, que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
+- resposta: O app da AVX aparece no site só como demonstração, no Início: uma casa simulada
+  que a pessoa comanda pelo app e por mensagens à própria Maria, para ver como a casa responde. Não
   é um produto à parte nem tem assinatura: na casa do cliente, o app é configurado no projeto, e a AVX não cobra
   mensalidade (R-011). É o app da AVX, configurado para cada casa.
 - site: não
@@ -400,7 +400,7 @@ resposta R-010.
   125 mm por dentro; furo de 135 a 140 mm; até 1 kg; curso de 130 mm), que a câmera vem junto, parceria com fabricante
   de câmera, condição de venda diferente da dos outros produtos (DEC-247).
 - **A plataforma por trás do app:** nem o nome dela, nem de que o app é feito por dentro; o app aparece no site só
-  como a demonstração "A casa viva" do Início, nunca como produto à parte (DEC-239).
+  como a demonstração do Início, nunca como produto à parte (DEC-239).
 - **O nome de quem atende pela AVX:** para fora, quem atende e faz a reunião é "a equipe da AVX" (DEC-226).
 
 ## Os modelos de mensagem

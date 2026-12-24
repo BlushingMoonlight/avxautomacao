@@ -6,7 +6,7 @@
 // - o "menos movimento" zerando os tempos; os protótipos com noindex e fora do sitemap;
 // - as folhas da moldura das pranchetas (prototipo/*.css) também só com tokens;
 // - o material de vendas (material/, DEC-177), a folha e as páginas, também só com tokens;
-// - o estilo do site (assets/site.css, DEC-234) o da demonstração do app (assets/app/app.css, DEC-239), o da conversa (assets/chat/chat.css) e o do 3D (assets/3d/3d.css), também só com tokens;
+// - o estilo do site (assets/site.css, DEC-234) o do Início (assets/inicio/inicio.css, DEC-265), o da conversa (assets/chat/chat.css) e o do 3D (assets/3d/3d.css), também só com tokens;
 // - os guias (guias/, DEC-203): a folha assets/guias.css só com tokens, e as páginas com os tokens e os
 //   componentes e nenhum estilo dentro da página;
 // - a Política e os Termos (DEC-238): a folha assets/documento.css só com tokens, e as páginas com os tokens, os
@@ -62,17 +62,18 @@ for (const [nome, m] of Object.entries(modos)) for (const [t, f, min, uso] of PA
   if (!(r >= min)) erro(`${TOKENS}: ${nome}: ${t} sobre ${f} tem contraste ${r.toFixed(2)}:1; o mínimo para ${uso} é ${min}:1`);
 }
 
-// A faixa clara (DEC-259) é para dar ritmo ao Início: de uma a três seções, nunca duas seguidas, nunca a primeira, e sem
-// aparelho em 3D dentro (os aparelhos são brancos e precisam do fundo escuro).
+// A manhã (DEC-265): o Início tem um bloco claro só, o último do conteúdo, depois da casa, e sem aparelho em 3D dentro (os
+// aparelhos são brancos e precisam do fundo escuro). O título do cartaz e o da cena só existem na folha do Início.
 {
-  const secoes = [...fs.readFileSync('index.html', 'utf8').matchAll(/<section class="site-bloco[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
-  const clara = s => /^<section[^>]*data-faixa="clara"/.test(s), n = secoes.filter(clara).length;
-  if (n < 1 || n > 3) erro(`index.html: ${n} faixas claras; o ritmo do Início pede de 1 a 3 (DEC-259)`);
-  secoes.forEach((s, i) => {
-    const id = (s.match(/^<section[^>]*\bid="([^"]+)"/) || [])[1] || `seção ${i + 1}`;
-    if (clara(s) && (i === 0 || clara(secoes[i - 1]))) erro(`index.html: a faixa clara "${id}" abre a página ou vem logo depois de outra clara (DEC-259)`);
-    if (/^<section[^>]*data-faixa="clara"/.test(s) && /data-avx3d|assets\/3d\//.test(s)) erro(`index.html: a faixa clara "${id}" tem aparelho em 3D; aparelho branco fica no escuro (DEC-259)`);
-  });
+  const ix = fs.readFileSync('index.html', 'utf8'), n = (ix.match(/data-faixa="clara"/g) || []).length, i = ix.indexOf('data-faixa="clara"');
+  if (n !== 1) erro(`index.html: ${n} blocos claros; o Início tem um só, a manhã (DEC-265)`);
+  else {
+    const claro = ix.slice(i, ix.indexOf('</main>'));
+    if (/data-parada=/.test(claro)) erro('index.html: há uma parada da casa depois do bloco claro; a manhã é a última parte (DEC-265)');
+    if (/data-aparelho|assets\/3d\//.test(claro)) erro('index.html: o bloco claro tem aparelho em 3D; aparelho branco fica no escuro (DEC-259)');
+  }
+  if ((ix.match(/class="acao"/g) || []).length < 3 || [...ix.matchAll(/class="acao"[^>]*>([^<]+)</g)].some(m => m[1] !== 'Marcar a reunião')) erro('index.html: a ação principal é uma só, sempre "Marcar a reunião" (DEC-265)');
+  for (const f of ['assets/site.css', 'assets/guias.css', 'assets/documento.css', COMPONENTES]) if (/--letra-(cartaz|cena|nome)|--ls-(cartaz|cena)/.test(fs.readFileSync(f, 'utf8'))) erro(`${f}: usa a letra do cartaz ou da cena, que é só do Início (DEC-265)`);
 }
 
 // A letra: nenhum token de tamanho abaixo de 12 px (.75rem); no clamp, conta o mínimo.
@@ -82,8 +83,8 @@ for (const [k, v] of Object.entries(raiz).filter(([k]) => k.startsWith('--letra-
   if (px < 12) erro(`${TOKENS}: ${k} é ${px} px; o mínimo é 12 px`);
 }
 // O letter-spacing só na escala fechada da marca (CLAUDE.md).
-const ESCALA = ['-.025em', '.02em', '.1em', '.2em', '.26em'];
-for (const [k, v] of Object.entries(raiz).filter(([k]) => k.startsWith('--ls-'))) if (!ESCALA.includes(v)) erro(`${TOKENS}: ${k} (${v}) fora da escala ${ESCALA.join(', ')}`);
+const ESCALA = ['-.025em', '.02em', '.1em', '.2em', '.26em'], GRANDES = { '--ls-cena': '-.04em', '--ls-cartaz': '-.055em' };   // as duas grandes: só no Início (DEC-265)
+for (const [k, v] of Object.entries(raiz).filter(([k]) => k.startsWith('--ls-'))) if (!ESCALA.includes(v) && GRANDES[k] !== v) erro(`${TOKENS}: ${k} (${v}) fora da escala ${ESCALA.join(', ')}`);
 // O texto longo (DEC-238): o peso de leitura é 400.
 if (raiz['--peso-leitura'] !== '400') erro(`${TOKENS}: --peso-leitura é o peso do texto longo dos guias e dos documentos legais: 400 (DEC-238)`);
 if (parseFloat(raiz['--alvo']) < 44) erro(`${TOKENS}: --alvo abaixo de 44 px`);
@@ -106,8 +107,8 @@ for (const f of materiais) for (const m of fs.readFileSync(f, 'utf8').matchAll(/
 const GUIAS_CSS = 'assets/guias.css';
 // O estilo do site (o topo, o rodapé e as seções do Início, DEC-234): também só com tokens
 const SITE_CSS = 'assets/site.css';
-// A demonstração do app AVX no Início (DEC-239): também só com tokens
-const APP_CSS = 'assets/app/app.css';
+// O Início: a casa, o aplicativo da demonstração e a manhã (DEC-265): também só com tokens
+const APP_CSS = 'assets/inicio/inicio.css';
 // A conversa com a Maria no site (assets/chat/, DEC-239): também só com tokens
 const CHAT_CSS = 'assets/chat/chat.css';
 // O 3D dos aparelhos (DEC-239): a folha dele também só com tokens
