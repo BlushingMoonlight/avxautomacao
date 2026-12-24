@@ -60,6 +60,8 @@ async function aba(endereco, responder, largura = 1024, viva = false) {   // viv
   const foto = async nome => { if (saida) await page.screenshot({ path: path.join(saida, `${motor === 'chromium' ? '' : motor + '-'}${nome}-${largura}.png`) }); };
   return { ctx, page, erros, pedidos, ir, atalho, falar, estreito, foto };
 }
+// Abre a conversa pelo caminho da largura: o atalho no computador e, abaixo de 1024 px fora da casa, o menu (DEC-265)
+const abre = async (pagina, l) => { if (l >= 1024) return pagina.locator('.chat-atalho').click(); await pagina.locator('.site-folha button').waitFor({ state: 'attached' }); await pagina.click('.site-menu-m > summary'); await pagina.locator('.site-folha button').click(); };
 const nada = async (t, nome) => {
   if (await t.page.locator('.chat-atalho, .chat-painel, link[href*="chat.css"]').count()) falha(`${nome}: a conversa apareceu`);
   if (await t.page.locator('[data-chat-entrada]:visible, [data-chat-barra]:visible, [data-chat-convite]:visible').count()) falha(`${nome}: a entrada do simulador ou o convite apareceu`);
@@ -95,11 +97,11 @@ const FALAS = ['Que bom. Em que fase está a obra?', 'Obrigada. A equipe da AVX 
 for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato, outra página, texto de ataque, pedido para parar, limite e a volta`, async () => {
   let n = 0;
   const t = await aba(FALSO, c => c.modo === 'estado' ? null : n < FALAS.length ? { status: 200, corpo: { conversa: ID, fala: FALAS[n++], acoes: [] } } : { status: 429, corpo: { codigo: 'conversa', conversa: ID } }, l);
-  await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' }); await t.foto('no-ar-inicio');
+  await t.ir('index.html'); await t.atalho.waitFor({ state: l < 1024 ? 'attached' : 'visible' }); await t.foto('no-ar-inicio');
   if (!(await t.estreito())) falha(`${l}: a página rola para o lado`);
-  const caixa = await t.atalho.boundingBox(); if (caixa.height < 44 || caixa.x < 0 || caixa.x + caixa.width > l) falha(`${l}: o atalho saiu da tela ou é pequeno (${JSON.stringify(caixa)})`);
-  await nome(t.atalho, 'Fale com a AVX', `${l}: o atalho`);
-  await t.atalho.click(); await t.foto('aberta');
+  if (l >= 1024) { const caixa = await t.atalho.boundingBox(); if (caixa.height < 44 || caixa.x < 0 || caixa.x + caixa.width > l) falha(`${l}: o atalho saiu da tela ou é pequeno (${JSON.stringify(caixa)})`);
+  await nome(t.atalho, 'Fale com a AVX', `${l}: o atalho`); }
+  await abre(t.page, l); await t.foto('aberta');
   if ((await t.page.locator('.chat-titulo').boundingBox()).height > 34) falha(`${l}: o título da conversa quebra em duas linhas`);
   const [m1] = await t.falar('Quero automatizar um apartamento em obra');
   if (m1.modo !== 'maria' || m1.politica_versao !== POLITICA || 'conversa' in m1) falha(`${l}: a primeira mensagem: ${JSON.stringify(m1)}`);
@@ -134,7 +136,7 @@ for (const l of [390, 820, 1440]) await grupo(`no ar, ${l} px: conversa, contato
   // Volta depois, em outra aba: do zero
   const outra = await t.ctx.newPage(); await outra.route(BASE + '/assets/chat/chat.js', r => r.fulfill({ contentType: 'text/javascript', body: CHAT.replace(/const ENDERECO = '[^']*';/, `const ENDERECO = '${FALSO}';`) }));
   await outra.route(u => !u.href.startsWith(BASE), r => r.request().url() === FALSO ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"codigo":"ligado"}' }) : r.abort());
-  await outra.goto(BASE + '/index.html'); await outra.locator('.chat-atalho').click();
+  await outra.goto(BASE + '/index.html'); await abre(outra, l);
   if (await outra.locator('.chat-msg').count() !== 1) falha(`${l}: quem volta vê a conversa velha`);
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
@@ -163,7 +165,7 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
     if (l === 390 && !r.sumiu) falha(`${l}, ${p}: nunca saiu da frente`);
     if (p === 'index.html') await t.foto('formulario');
     await t.page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await t.page.waitForTimeout(100);
-    if (p === 'index.html' && !(await t.atalho.isVisible())) falha(`${l}, ${p}: o atalho não voltou`);
+    if (l >= 1024 && p === 'index.html' && !(await t.atalho.isVisible())) falha(`${l}, ${p}: o atalho não voltou`);
   }
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
@@ -224,11 +226,36 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
   await t.ctx.close();
 });
 
+// Fora da casa (DEC-265): abaixo de 1024 px não há atalho, e a conversa abre pelo menu; no computador ele nunca cobre texto
+for (const l of [384, 820, 1180, 1440]) await grupo(`o atalho fora da casa e a conversa no menu, ${l} px`, async () => {
+  const t = await aba(FALSO, null, l);
+  for (const p of ['index.html', 'privacidade.html', 'termos.html']) {
+    await t.ir(p); await t.atalho.waitFor({ state: 'attached' }); await t.page.waitForTimeout(300);
+    const r = await t.page.evaluate(async () => {
+      const a = document.querySelector('.chat-atalho'), de = document.querySelector('.quadro') ? '.cobre' : 'main', x = new Set(), quadro = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      const textos = [...document.querySelectorAll(`${de} :is(h1, h2, h3, p, li, summary, a, b, span, th, td), .site-rodape :is(a, p, li)`)].filter(e => !e.closest('.chat-atalho, .chat-painel, details:not([open]) > :not(summary)'));
+      for (let y = 0; y < document.documentElement.scrollHeight - innerHeight; y += 61) {
+        scrollTo({ top: y, behavior: 'instant' }); await quadro(); if (getComputedStyle(a).visibility === 'hidden') continue;
+        const b = a.getBoundingClientRect(); if (de === 'main' && innerWidth < 1024) x.add('apareceu');
+        for (const e of textos) { const k = e.getBoundingClientRect(); if (k.bottom < b.top || k.top > b.bottom || k.width < 2) continue; const f = document.createRange(); f.selectNodeContents(e); for (const c of f.getClientRects()) if (c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top) x.add(e.textContent.trim().slice(0, 40)); }
+      }
+      return [...x]; });
+    if (r.length) falha(`${l}, ${p}: o atalho cobre ou aparece onde não devia: ${r.slice(0, 4).join('; ')}`);
+    if (l < 1024) {
+      await t.page.click('.site-menu-m > summary'); const b = t.page.locator('.site-folha button'); await nome(b, 'Fale com a AVX', `${l}, ${p}: o menu`); await b.click();
+      if (!(await t.page.locator('.chat-painel').isVisible()) || await t.page.locator('.site-menu-m').evaluate(x => x.open)) falha(`${l}, ${p}: o menu não abriu a conversa`);
+      await t.page.keyboard.press('Escape'); if (!(await t.page.evaluate(() => document.activeElement.matches('.site-menu-m > summary')))) falha(`${l}, ${p}: o foco não voltou ao menu`);
+    }
+  }
+  if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
+  await t.ctx.close();
+});
+
 // ---------- 3. A Maria não responde no meio ----------
 for (const [nome, r, aviso] of [['503', { status: 503, corpo: { codigo: 'indisponivel' } }, /fora do ar/], ['sem rede', 'sem-rede', /fora do ar|Sem conexão/], ['ocupada', { status: 429, corpo: { codigo: 'ocupada', conversa: ID } }, /ainda está respondendo/]])
   await grupo(`a Maria não responde (${nome}): o texto volta ao campo`, async () => {
     const t = await aba(FALSO, c => c.modo === 'estado' ? null : r, 390);
-    await t.ir('index.html'); await t.atalho.click(); await t.falar('Meu contato é pessoa.teste@exemplo.invalido');
+    await t.ir('index.html'); await abre(t.page, 390); await t.falar('Meu contato é pessoa.teste@exemplo.invalido');
     if (await t.page.inputValue('#chat-entrada') !== 'Meu contato é pessoa.teste@exemplo.invalido') falha(`${nome}: o que a pessoa escreveu se perdeu`);
     if (!aviso.test(await t.page.locator('.chat-status').textContent())) falha(`${nome}: sem o aviso`);
     if (await t.page.locator('.chat-msg--pessoa').count()) falha(`${nome}: a mensagem que não saiu ficou na conversa`);
@@ -237,7 +264,7 @@ for (const [nome, r, aviso] of [['503', { status: 503, corpo: { codigo: 'indispo
   });
 await grupo('a verba acaba: a mensagem não parece enviada, e o formulário é o caminho', async () => {
   const t = await aba(FALSO, c => c.modo === 'estado' ? null : { status: 429, corpo: { codigo: 'verba' } }, 390);
-  await t.ir(''); await t.atalho.click(); await t.falar('Meu contato é pessoa.teste@exemplo.invalido');
+  await t.ir(''); await abre(t.page, 390); await t.falar('Meu contato é pessoa.teste@exemplo.invalido');
   if (await t.page.locator('.chat-msg--pessoa').count() || !(await t.page.locator('.chat-fim a').isVisible())) falha('verba: sem o caminho do formulário');
   await t.page.locator('.chat-fim a').click();
   if (await t.page.locator('.chat-painel').isVisible()) falha('verba: a conversa cobre o formulário depois do toque');

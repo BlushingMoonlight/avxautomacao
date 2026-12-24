@@ -60,7 +60,7 @@ flowchart TD
 | Onde | Quem é ali | O que faz |
 | --- | --- | --- |
 | A aba *Maria*, dentro do aplicativo | A assistente da casa de demonstração | Muda a luz, a cortina, o ar e as cenas da casa da página |
-| O botão "Fale com a AVX", no canto, e o convite "Só uma dúvida? Converse agora" | A assistente da AVX | Tira dúvidas e passa o contato à equipe |
+| O botão "Fale com a AVX", no canto da casa e, abaixo de 1024 px, também no menu, e o convite "Só uma dúvida? Converse agora" | A assistente da AVX | Tira dúvidas e passa o contato à equipe |
 
 - **O botão do canto fica à vista em toda parada**, embaixo do aplicativo; no celular, é um balão no canto da folha do
   aplicativo. Nunca cobre o aplicativo, o aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite

@@ -37,17 +37,20 @@ img { max-width: 100%; display: block; }
 .site-topo__acao:hover { background: var(--texto); color: var(--fundo); }
 .site-folha { display: grid; padding: 0 0 var(--espaco-5); }
 .site-folha a { display: flex; align-items: center; min-height: var(--alvo-confortavel); border-bottom: var(--espessura-linha) solid var(--linha-suave); font-size: var(--letra-destaque); }
-@media (min-width: 44rem) { .site-menu { display: flex; } }
+@media (min-width: 64rem) { .site-menu { display: flex; } }
 /* O menu do celular, o mesmo em todas as páginas: um details, que abre e fecha sem JavaScript, com a folha por baixo
    do topo; aberto, o botão diz "Fechar". Onde a página tem script, ele só melhora (tocar um destino fecha; o Esc
    fecha e volta ao "Menu"). */
-.site-topo:has(.site-menu-m[open]) { background: var(--fundo) !important; }
+/* Aberto, o menu cobre a tela inteira, com fundo inteiro, e a página por trás não rola */
+.site-topo:has(.site-menu-m[open]) { z-index: 25; background: var(--fundo) !important; transition: none; }
+@media (max-width: 63.99rem) { html:has(.site-menu-m[open]) { overflow: hidden; } }
 .site-menu-m > summary { list-style: none; cursor: pointer; padding: 0; border: 0; font-size: var(--letra-nota); font-weight: var(--peso-normal); letter-spacing: var(--ls-texto); text-transform: none; }
 .site-menu-m > summary::-webkit-details-marker { display: none; }
 .site-menu-m__fechar, .site-menu-m[open] .site-menu-m__abrir { display: none; }
 .site-menu-m[open] .site-menu-m__fechar { display: inline; }
-.site-menu-m > .site-folha { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--shell) var(--espaco-5); background: var(--fundo); border-bottom: var(--espessura-linha) solid var(--linha-suave); }
-@media (min-width: 44rem) { .site-menu-m { display: none; } }
+.site-menu-m > .site-folha { position: absolute; left: 0; right: 0; top: 100%; align-content: start; height: calc(100vh - var(--navh)); height: calc(100dvh - var(--navh) - var(--borda-segura-topo)); overflow: hidden auto; padding: var(--espaco-4) var(--shell) var(--espaco-7); background: var(--fundo); }
+.site-folha button { display: flex; align-items: center; width: 100%; min-height: var(--alvo-confortavel); padding: 0; border: 0; border-bottom: var(--espessura-linha) solid var(--linha-suave); background: none; color: var(--texto); font: inherit; font-size: var(--letra-destaque); letter-spacing: var(--ls-texto); text-align: left; cursor: pointer; }
+@media (min-width: 64rem) { .site-menu-m { display: none; } }
 @media (max-width: 43.99rem) { .site-topo__linha { gap: var(--espaco-4); } }
 @media (max-width: 21.99rem) { .site-topo__acao { display: none; } }
 

@@ -22,12 +22,12 @@ const C = (id, nome, camada, sim, nao, antes, depois) => ({ t: 'chave', id, nome
 const L = (nome, valor, rede) => ({ t: 'leitura', nome, valor, rede });
 const CASA = {
   exterior: { nome: 'Minha casa', hora: '17h52', itens: [F('dentro', 'Luzes da casa', 'exterior-dentro', 0, 100), F('jardim', 'Varanda e piscina', 'exterior-jardim', 0, 100)] },
-  entrada: { nome: 'Entrada', hora: '18h40', itens: [F('luz', 'Luz do caminho', 'entrada-luz', 0, 65), C('porta', 'Porta', '', 'Destrancada', 'Trancada', 0, 1), L('Presença', 'Alguém chegou')] },
-  living: { nome: 'Living', hora: '19h05', itens: [C('cortina', 'Cortina', 'living-fechada', 'Fechada', 'Aberta', 0, 1), F('sanca', 'Luz da sanca', 'living-sanca', 0, 80)] },
-  cozinha: { nome: 'Cozinha e jantar', hora: '20h10', itens: [F('pend', 'Pendentes da ilha', 'cozinha-pend', 100, 45), F('jantar', 'Mesa de jantar', 'cozinha-jantar', 0, 90), F('bancada', 'Bancada', 'cozinha-bancada', 100, 30)] },
+  entrada: { nome: 'Entrada', hora: '18h40', itens: [F('luz', 'Luz do caminho', 'entrada-luz', 0, 85), C('porta', 'Porta', '', 'Destrancada', 'Trancada', 0, 1), L('Presença', 'Alguém chegou')] },
+  living: { nome: 'Living', hora: '19h05', itens: [C('cortina', 'Cortina', 'living-fechada', 'Fechada', 'Aberta', 0, 1), F('sanca', 'Luz da sanca', 'living-sanca', 0, 100)] },
+  cozinha: { nome: 'Cozinha e jantar', hora: '20h10', itens: [F('pend', 'Pendentes da ilha', 'cozinha-pend', 100, 60), F('jantar', 'Mesa de jantar', 'cozinha-jantar', 0, 90), F('bancada', 'Bancada', 'cozinha-bancada', 100, 50)] },
   cinema: { nome: 'Living, cena Cinema', hora: '21h30', itens: [F('sanca', 'Luz da sanca', 'cinema-sanca', 100, 35), C('tela', 'Tela e som', 'cinema-tela', 'Ligados', 'Desligados', 0, 1), L('Cortina', 'Fechada')] },
-  suite: { nome: 'Suíte', hora: '22h50', itens: [{ t: 'passo', id: 'ar', nome: 'Ar', antes: 23, depois: 23 }, F('abajur', 'Abajures', 'suite-abajur', 100, 85), F('rodape', 'Luz do rodapé', 'suite-rodape', 0, 60), L('Medido agora', '23,5° e 52%')] },
-  banheiro: { nome: 'Banheiro', hora: '23h15', itens: [F('espelho', 'Luz do espelho', 'banheiro-espelho', 0, 90), F('noite', 'Luz da noite', 'banheiro-noite', 0, 60), C('tomada', 'Tomada da bancada', '', 'Ligada', 'Desligada', 1, 1)] },
+  suite: { nome: 'Suíte', hora: '22h50', itens: [{ t: 'passo', id: 'ar', nome: 'Ar', antes: 23, depois: 23 }, F('abajur', 'Abajures', 'suite-abajur', 100, 85), F('rodape', 'Luz do rodapé', 'suite-rodape', 0, 80), L('Medido agora', '23,5° e 52%')] },
+  banheiro: { nome: 'Banheiro', hora: '23h15', itens: [F('espelho', 'Luz do espelho', 'banheiro-espelho', 0, 100), F('noite', 'Luz da noite', 'banheiro-noite', 0, 80), C('tomada', 'Tomada da bancada', '', 'Ligada', 'Desligada', 1, 1)] },
   central: { nome: 'Central de Controle', hora: '00h20', itens: [C('internet', 'Internet', '', 'Conectada', 'Sem conexão', 1, 0), L('Luz e cortina', 'Funcionando'), L('Cenas e teclas', 'Funcionando'), L('Acesso de fora', '', true)] },
   'casa-viva': { nome: 'Casa inteira', hora: '18h50', itens: [F('sala', 'Living', 'casa-viva-sala', 0, 85), F('cozinha', 'Cozinha', 'casa-viva-cozinha', 0, 75), F('entrada', 'Entrada', 'casa-viva-entrada', 0, 90), F('suite', 'Suíte', 'casa-viva-suite', 0, 0), F('banheiro', 'Banheiro', 'casa-viva-banheiro', 0, 0), F('varanda', 'Varanda e piscina', 'casa-viva-varanda', 0, 80)] }
 };
@@ -199,7 +199,8 @@ const paradas = todos('.parada'), quadros = Object.fromEntries(todos('.quadro').
 let espera = 0, relogio = 0, carregada = document.readyState === 'complete';
 function escolher() {
   espera = 0; const meio = innerHeight / 2; let k = 0;
-  paradas.forEach((s, i) => { if (s.getBoundingClientRect().top <= meio) k = i; });
+  // A parada que vem depois de uma seção que cobre a tela troca a imagem ainda coberta: quando a casa volta, já é a dela
+  paradas.forEach((s, i) => { if (s.getBoundingClientRect().top <= (s.previousElementSibling?.classList.contains('cobre') ? innerHeight * 1.05 : meio)) k = i; });
   const id = paradas[k].dataset.parada, alto = topo.offsetHeight / 2;
   const sob = cobre.find(c => { const r = c.getBoundingClientRect(); return r.top <= alto && r.bottom > alto; });
   topo.dataset.fundo = sob ? (sob.classList.contains('claro') ? 'claro' : 'escuro') : vivo() ? 'casa' : 'escuro';
@@ -217,7 +218,7 @@ function escolher() {
       if (atual === 'central' && !mexeu.central) { estado.central.internet = 1; agiu.central = false; }
       atual = id; if (aba === 'casa') aba = 'ambiente'; if (!(aba === 'maria' && !fechadaNoCelular())) desenhar(); else { um('[data-hora]').textContent = CASA[id].hora;  }
     }
-    clearTimeout(relogio); relogio = setTimeout(() => { agir(id); if (carregada) girar(id); }, 800); marcar();
+    clearTimeout(relogio); relogio = setTimeout(() => { if (paradas[k].getBoundingClientRect().top > innerHeight / 2) { relogio = 0; return; } agir(id); if (carregada) girar(id); }, 800); marcar();
   }
 }
 const pedirEscolha = () => { if (!espera) espera = requestAnimationFrame(escolher); };

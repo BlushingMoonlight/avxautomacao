@@ -93,7 +93,10 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 .vivo .quadro .luz, .vivo .quadro .troca { opacity: var(--v, 0); }
 .vivo .cena { transform: scale(1.07); transition: transform var(--tempo-assentar) var(--easing-assentar); }
 .vivo .agora .cena, .vivo .abertura .cena { transform: none; }
-.vivo .quadro::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--veu-forte) 0, var(--veu-medio) 41%, var(--veu-nada) 66%), linear-gradient(180deg, var(--veu-forte), var(--veu-nada) 17%), linear-gradient(0deg, var(--veu-leve), var(--veu-nada) 30%); }
+.vivo .quadro::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--veu-forte) 0, var(--veu-medio) calc(25% + var(--veu-mais, 0%)), var(--veu-leve) calc(38% + var(--veu-mais, 0%)), var(--veu-nada) calc(51% + var(--veu-mais, 0%))), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
+/* Atrás do título da cozinha fica a bancada acesa: o véu vai um pouco além */
+.vivo .quadro[data-cena="cozinha"] { --veu-mais: 13%; }
+.vivo .quadro:is([data-cena="central"], [data-cena="banheiro"]) { --veu-mais: 5%; }
 .vivo .abertura .quadro::after { background: linear-gradient(90deg, var(--veu-leve), var(--veu-nada) 50%), linear-gradient(0deg, var(--veu-forte) 0, var(--veu-medio) 30%, var(--veu-nada) 56%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
 .vivo .marca { display: block; }
 .vivo .parada { min-height: 165svh; scroll-margin-top: calc(-32.5svh - var(--navh) - var(--espaco-4)); display: flex; align-items: center; pointer-events: none; }
@@ -104,6 +107,9 @@ html:not(.vivo) .abertura .quadro::after { content: ""; position: absolute; inse
 .vivo .abertura .fala { height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: calc(var(--navh) + var(--espaco-7)) calc(var(--espaco-7) + var(--espaco-7)); }
 .vivo .abertura .fala__bloco { max-width: min(46rem, 60vw); }
 .vivo .fim-da-noite { min-height: 150svh; scroll-margin-top: calc(-25svh - var(--navh) - var(--espaco-4)); }
+
+/* Depois das residências, a casa volta já com o texto perto: sem meia tela só de imagem */
+@media (min-width: 1101px), (min-width: 700px) and (orientation: landscape) { .vivo #cinema { min-height: 124svh; scroll-margin-top: calc(-12svh - var(--navh) - var(--espaco-4)); } }
 
 /* O aplicativo: acompanha a casa inteira; as seções opacas passam por cima dele. Embaixo dele, o lugar da conversa */
 .app { background: var(--app-fundo); color: var(--bone); font-size: var(--letra-nota); display: flex; flex-direction: column; }
@@ -174,14 +180,16 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .cobre { position: relative; z-index: 5; background: var(--fundo); color: var(--texto); }
 .claro { color-scheme: light; }
 .secao { padding-block: clamp(6rem, 13vw, 12rem); scroll-margin-top: calc(-1 * (var(--navh) + var(--espaco-4))); }
+/* As residências cobrem a tela inteira: a casa só volta com a próxima parada */
+@media (min-width: 700px) { .vivo #projetos { min-height: calc(100svh + 6rem); } }
 .residencias { display: grid; }
 .inicio-novo main .residencias { margin-top: clamp(2.5rem, 5vw, 5rem); }
 .residencias li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--espaco-5); padding: var(--espaco-2) 0; }
 .residencias b { font-size: var(--letra-nome); font-weight: var(--peso-leve); letter-spacing: var(--ls-cena); line-height: 1.16; }
 .residencias span { color: var(--texto-2); text-align: right; }
-.valor { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4) var(--espaco-7); align-items: end; margin-top: clamp(3.5rem, 7vw, 7rem); }
+.valor { display: grid; gap: var(--espaco-3); margin-top: clamp(3.5rem, 7vw, 7rem); }
 .valor p:first-child { text-wrap: balance; font-size: var(--letra-valor); letter-spacing: var(--ls-display); line-height: 1.15; }
-.valor p + p { color: var(--texto-2); font-size: var(--letra-nota); max-width: 46ch; justify-self: end; }
+.valor p + p { color: var(--texto-2); font-size: var(--letra-nota); max-width: 46ch; }
 
 .manha { display: grid; grid-template-columns: 5fr 7fr; gap: var(--espaco-6) var(--espaco-8); align-items: start; }
 .manha > .lado { position: sticky; top: calc(var(--navh) + var(--espaco-7)); }
@@ -249,7 +257,7 @@ html:not(.com-js) .so-com-js { display: none; }
 @media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
   .abertura h1 { font-size: var(--letra-cartaz-em-pe); }
   .vivo .quadro { height: 74lvh; }
-  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 22%, var(--veu-nada) 52%), linear-gradient(180deg, var(--veu-forte), var(--veu-nada) 17%); }
+  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 16%, var(--veu-nada) 36%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 18%, var(--veu-nada) 44%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
   .vivo .app { --alto: min(612px, 54svh); top: auto; bottom: 88px; }
   .vivo .parada .fala__bloco { max-width: calc(100vw - var(--app-largura-ipad) - 3 * var(--shell-cena)); }
@@ -268,7 +276,7 @@ html:not(.com-js) .so-com-js { display: none; }
 @media (max-width: 699px) {
   .abertura h1 { font-size: var(--letra-cartaz-em-pe); }
   .vivo .quadro { height: 70lvh; }
-  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 20%, var(--veu-nada) 46%), linear-gradient(180deg, var(--veu-medio), var(--veu-nada) 24%); }
+  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-nada) 30%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-forte) 18%, var(--veu-medio) 32%, var(--veu-nada) 50%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 50%); }
   .vivo .parada { min-height: 170svh; scroll-margin-top: calc(-35svh - var(--navh) - var(--espaco-4)); }
   .vivo .parada .fala__bloco, .vivo .abertura .fala__bloco { max-width: none; }

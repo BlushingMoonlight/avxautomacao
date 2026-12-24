@@ -79,8 +79,9 @@ flowchart TD
 - **No simulador:** a conversa vem junto do projeto. A Maria vê o que a pessoa já somou (os ambientes e os aparelhos)
   e pode sugerir o que falta; a pessoa continua somando pela lista. A Maria não soma nem tira aparelho sozinha: ela
   sugere, e a pessoa decide (item 3 do fim).
-- **Em qualquer página:** um atalho discreto, sempre ao alcance, abre a mesma conversa. Ele não cobre a chamada
-  principal nem o formulário (enquanto um campo passa por baixo dele, o atalho some), e não abre sozinho.
+- **Em qualquer página:** no computador, um atalho discreto no canto abre a mesma conversa. Ele sai da frente do texto,
+  da chamada e do formulário que passam por baixo dele, e não abre sozinho. Abaixo de 1024 px (o celular e o iPad em pé), fora
+  da casa do Início não há atalho: a conversa abre pelo "Fale com a AVX" do menu (2 toques) e pelos convites.
 - **Na lista do simulador (DEC-258):** o atalho sai da frente dos aparelhos, para nunca ficar em cima do que soma e tira;
   ali, a conversa abre pela barra que acompanha a lista.
 - **No Início (DEC-265):** o atalho fica à vista em toda parada da casa, embaixo do aplicativo (no celular, um balão no canto da

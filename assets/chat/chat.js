@@ -150,6 +150,7 @@
     atalho.remove(); painel.remove();
     document.querySelectorAll('[data-chat-entrada], [data-chat-barra]').forEach(e => { e.textContent = ''; e.hidden = true; });
     document.querySelectorAll('[data-chat-convite]').forEach(e => { e.hidden = true; });
+    document.querySelectorAll('[data-chat-menu]').forEach(e => e.remove());
   }
 
   async function pedir(corpo, espera) {
@@ -226,7 +227,12 @@
     const naLista = !!l && l.height > 0 && l.top < a.bottom && l.bottom > a.top;
     const cobre = a.height > 0 && (naLista || [...document.querySelectorAll('form:not(.chat-form) :is(input:not([type="hidden"]), select, textarea, button, label, p), .form-aviso, .form-estado')].some(x => {
       const r = x.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; }));
-    atalho.classList.toggle('chat-atalho--fora', cobre);
+    // Fora da casa do Início (DEC-265): abaixo de 1024 px o atalho não existe (a conversa fica no menu e nos convites); no
+    // computador, ele sai da frente dos blocos de texto que passam por baixo dele
+    const embaixo = s => [...document.querySelectorAll(s)].some(x => { const r = x.getBoundingClientRect(); return r.height > 1 && r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top; });
+    const casa = document.documentElement.classList.contains('vivo') && document.querySelector('.quadro');
+    const texto = innerWidth < 1024 ? !casa || embaixo('.cobre') : embaixo('.cobre :is(h2, .residencias, .valor, .passos, .oficio, .marcas, .faq-item, .faq-mais, .elo), .site-rodape__colunas, #normas, .doc, .sumario');
+    atalho.classList.toggle('chat-atalho--fora', cobre || texto);
   }
   let quadro = 0;
   const depois = () => { if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; acima(); }); };
@@ -245,6 +251,11 @@
     document.querySelectorAll('[data-chat-barra]').forEach(lugar => {
       const b = el('button', 'link link--alvo chat-na-barra', 'Fale com a AVX'); b.type = 'button'; b.addEventListener('click', abrir);
       lugar.textContent = ''; lugar.append(b); lugar.hidden = false;
+    });
+    // No menu do celular e do iPad em pé (DEC-265)
+    document.querySelectorAll('.site-folha').forEach(menu => {
+      const b = el('button', '', 'Fale com a AVX'); b.type = 'button'; b.dataset.chatMenu = '';
+      b.addEventListener('click', () => { menu.closest('details').open = false; abrir({ currentTarget: menu.closest('details').querySelector('summary') }); }); menu.append(b);
     });
     // No Início: o convite perto da chamada e do formulário ("Só uma dúvida? Converse agora"), já escrito na página (DEC-265)
     document.querySelectorAll('[data-chat-convite]').forEach(lugar => { lugar.querySelector('button').addEventListener('click', abrir); lugar.hidden = false; });

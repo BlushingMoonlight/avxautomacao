@@ -130,11 +130,19 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.ctx.close(); if (falhas === antes) console.log(`✓ ${motor} ${l}: tudo em uma linha, e cada parada inteira na tela`);
   }
 
+  // ---------- 1.2 O menu cobre a tela inteira, com fundo inteiro, e a página por trás não rola ----------
+  for (const l of [384, 820]) for (const u of ['', 'privacidade.html', 'catalogo.html', 'guias/automacao-sem-obra/']) {
+    const t = await abrir(l); await t.p.goto(`${BASE}/${u}`); await t.p.waitForTimeout(300); await t.p.click('.site-menu-m > summary');
+    const r = await t.p.evaluate(() => { const f = document.querySelector('.site-folha'), k = f.getBoundingClientRect(), y = scrollY; scrollBy(0, 400); return { alto: k.bottom - innerHeight, largo: k.width - innerWidth, fundo: getComputedStyle(f).backgroundColor, topo: getComputedStyle(document.querySelector('.site-topo')).backgroundColor, emCima: [.15, .5, .97].every(v => document.elementFromPoint(innerWidth / 2, innerHeight * v)?.closest('.site-topo')), rolou: getComputedStyle(document.documentElement).overflowY !== 'hidden' }; });
+    if (Math.abs(r.alto) > 1 || Math.abs(r.largo) > 1 || /rgba\(.*, ?0?(\.\d+)?\)$/.test(r.fundo + r.topo) || !r.emCima || r.rolou) falha(`${motor} ${l}, ${u || 'Início'}: o menu aberto não cobre a tela (${JSON.stringify(r)})`);
+    await t.ctx.close();
+  }
+
   // ---------- 2. O teclado e o dedo ----------
   {
     const antes = falhas, t = await abrir(1440); await t.ate('cozinha'); await t.p.waitForFunction(() => window.avxCasa.estado.cozinha.jantar === 90);
     const f = t.p.locator('.ctl--faixa input').first(); await f.focus(); await t.p.keyboard.press('ArrowRight');
-    if (await v(t, 'cozinha-pend') !== 0.5 || await f.getAttribute('aria-valuetext') !== '50%') falha(`${motor}: a seta não ajustou a luz (${await v(t, 'cozinha-pend')})`);
+    if (await v(t, 'cozinha-pend') !== 0.65 || await f.getAttribute('aria-valuetext') !== '65%') falha(`${motor}: a seta não ajustou a luz (${await v(t, 'cozinha-pend')})`);
     const b = await t.p.locator('.ctl--faixa').nth(1).boundingBox(), y0 = await t.p.evaluate(() => scrollY);
     await t.p.mouse.move(b.x + b.width * 0.9, b.y + 30); await t.p.mouse.down(); await t.p.mouse.move(b.x + b.width * 0.5, b.y + 30, { steps: 6 }); await t.p.mouse.move(b.x + b.width * 0.2, b.y + 30, { steps: 4 }); await t.p.mouse.up();
     if (await v(t, 'cozinha-jantar') !== 0.2) falha(`${motor}: arrastar não levou a mesa a 20% (${await v(t, 'cozinha-jantar')})`);
