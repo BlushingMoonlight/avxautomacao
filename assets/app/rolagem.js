@@ -119,7 +119,7 @@ function conferir() {
 }
 // Parou na metade: vai à parada mais perto (menos quando está lendo uma seção mais alta que a tela)
 function assentar() {
-  if (!ativo() || anima || dedo || naManha) return;
+  if (!ativo() || anima || dedo || naManha || tela !== medida()) return;   // girou, e o resize ainda não chegou: quem cuida é ele
   if (pontos.some(e => { const n = sobra(e), t = alto(e); return n && scrollY >= t - 2 && scrollY <= t + n + 2; })) return;
   const perto = pontos.reduce((a, e) => Math.abs(e.getBoundingClientRect().top) < Math.abs(a.getBoundingClientRect().top) ? e : a);
   if (Math.abs(perto.getBoundingClientRect().top) > 1.5) andar(perto);
