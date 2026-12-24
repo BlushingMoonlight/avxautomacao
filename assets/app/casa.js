@@ -9,7 +9,7 @@
    Nada daqui comanda uma casa de verdade, e nada vai ao Google Analytics. */
 import { perguntarAoMordomo, servidorResponde } from './mordomo.js';
 import { andar, indo, encaixar } from './rolagem.js';
-import { carregarQuadros, soltarQuadros, desenharQuadro, esconderQuadros } from './movimento.js';
+import { carregarQuadros, soltarQuadros, desenharQuadro, esconderQuadros, quadrosVindo, quadrosProntos } from './movimento.js';
 
 const raiz = document.documentElement, menos = matchMedia('(prefers-reduced-motion: reduce)');
 const celular = matchMedia('(max-width: 699px)'), deitado = matchMedia('(max-height: 479px) and (min-width: 560px)');
@@ -21,7 +21,7 @@ raiz.classList.toggle('vivo', cabeNaTela()); encaixar();
 
 /* ---------- A casa: o que cada parada tem, antes e depois de a casa agir ----------
    luz: 0 a 100, uma camada · cortina: 0 (fechada) a 100 (aberta) · chave: liga e desliga · ar: a temperatura · cena: vários de uma vez
-   "se": o item só entra quando a camada dele existe (a porta e a cortina do cinema esperam os quadros do movimento) */
+   "se": o item só entra quando a camada dele existe (a porta e a cortina do cinema, que vêm com os quadros do movimento) */
 const F = (id, nome, camada, antes, depois) => ({ t: 'luz', id, nome, camada, antes, depois, icone: 'luz' });
 const C = (id, nome, camada, icone, sim, nao, antes, depois, se) => ({ t: 'chave', id, nome, camada, icone, sim, nao, antes, depois, se });
 const Q = (nome, liga, desliga) => ({ t: 'cena', nome, liga, desliga, icone: 'cena' });
@@ -60,28 +60,39 @@ function pintar(p) {
 }
 // O que se move: a cortina do living e a do cinema, e a porta da entrada (movimento.js). Corre em 1,2 s de ponta a ponta, sempre do
 // ponto em que está: dá para inverter no meio. Cada ponta tem as suas camadas de luz, e a luz passa de uma para a outra junto.
-const CORRE = 1200, ACENDE = 900, cortinas = {}, MOVEIS = {};
+// Na rede lenta, a imagem parada espera os quadros; se eles faltarem ou passarem de ESPERA, as duas pontas se fundem até o fim.
+const CORRE = 1200, ACENDE = 900, ESPERA = 8000, cortinas = {}, MOVEIS = {};
 for (const [p, m] of Object.entries({
   living: { id: 'cortina', aberta: { base: 'aberta', sanca: 'sanca' }, fechada: { base: 'fechada', sanca: 'fechada-sanca' }, cima: 'fechada' },
   cinema: { id: 'cortina', aberta: { base: 'aberta-base', sanca: 'aberta-sanca', tela: 'aberta-tela' }, fechada: { base: 'base', sanca: 'sanca', tela: 'tela' }, cima: 'aberta' },
   entrada: { id: 'porta', aberta: { base: 'base', luz: 'luz' }, fechada: { base: 'fechada-base', luz: 'fechada-luz' }, cima: 'fechada' }
-})) if (imagens[`${p}-${m[m.cima].base}`]) { MOVEIS[p] = { ...m, luzes: Object.keys(m.aberta).filter(c => c !== 'base') }; um(`.quadro[data-cena="${p}"]`).dataset.movel = ''; }
+})) if (imagens[`${p}-${m[m.cima].base}`]) { MOVEIS[p] = { ...m, luzes: Object.keys(m.aberta).filter(c => c !== 'base'), pontas: Object.fromEntries(Object.keys(m.aberta).map(c => [c, [m.aberta[c], m.fechada[c]].map(x => imagens[`${p}-${x}`] || um(`.quadro[data-cena="${p}"] img`))])) }; um(`.quadro[data-cena="${p}"]`).dataset.movel = ''; }
 const metaDaLuz = (p, c) => { const i = CASA[p].itens.find(x => x.id === c); return i ? estado[p][c] / (i.t === 'luz' ? 100 : 1) : 1; };
-const metaDoMovel = p => estado[p][MOVEIS[p].id] * (MOVEIS[p].id === 'porta' ? 100 : 1);
+// Parada no meio, a cortina fica no quadro mais perto do valor pedido, e não na mistura de dois
+const metaDoMovel = p => {
+  const v = estado[p][MOVEIS[p].id] * (MOVEIS[p].id === 'porta' ? 100 : 1), n = parseInt(um(`.quadro[data-cena="${p}"] .cena`).dataset.movimento) + 1;
+  if (!vivo()) return v < 50 ? 0 : 100;   // o celular deitado: a imagem comum, numa das pontas
+  return v > 0 && v < 100 && n ? Math.min(n - 1, Math.max(1, Math.round(v / 100 * n))) / n * 100 : v;
+};
 function mostrarMovel(p) {
-  const m = MOVEIS[p], c = cortinas[p], a = c.agora / 100, nosQuadros = a > 0 && a < 1 && desenharQuadro(p, 1 - a, c.luz);
-  if (a === 0 || a === 1) esconderQuadros(p);
+  const m = MOVEIS[p], c = cortinas[p], a = c.agora / 100, nosQuadros = a > 0 && a < 1 && !c.funde && desenharQuadro(p, 1 - a, c.luz);
+  if (!nosQuadros) esconderQuadros(p);
   por(`${p}-${m[m.cima].base}`, m.cima === 'aberta' ? a : 1 - a);
   for (const l of m.luzes) { por(`${p}-${m.aberta[l]}`, nosQuadros ? 0 : c.luz[l] * a); por(`${p}-${m.fechada[l]}`, nosQuadros ? 0 : c.luz[l] * (1 - a)); }
 }
 function correr(p) {
   const m = MOVEIS[p], c = cortinas[p] ||= { agora: metaDoMovel(p), luz: Object.fromEntries(m.luzes.map(l => [l, metaDaLuz(p, l)])), q: 0 };
   const chegou = () => c.agora === metaDoMovel(p) && m.luzes.every(l => c.luz[l] === metaDaLuz(p, l));
-  if (menos.matches || !vivo()) { c.agora = metaDoMovel(p); m.luzes.forEach(l => { c.luz[l] = metaDaLuz(p, l); }); }
+  if (menos.matches || !vivo()) { c.agora = metaDoMovel(p); c.funde = false; m.luzes.forEach(l => { c.luz[l] = metaDaLuz(p, l); }); }
   mostrarMovel(p); if (c.q || chegou()) return;
-  let antes = performance.now();
+  let antes = performance.now(); const pediu = antes;
+  const move = passo => {
+    const alvo = metaDoMovel(p), naPonta = c.agora === 0 || c.agora === 100; if (c.agora === alvo) return;
+    if (naPonta) { if (quadrosVindo(p) && antes - pediu < ESPERA) return; c.funde = !quadrosProntos(p); }
+    c.agora = ate(c.agora, alvo, passo);
+  };
   const ate = (v, alvo, passo) => Math.abs(alvo - v) <= passo ? alvo : v + Math.sign(alvo - v) * passo;
-  const quadro = t => { const dt = Math.max(0, t - antes); antes = t; c.agora = ate(c.agora, metaDoMovel(p), dt * 100 / CORRE); m.luzes.forEach(l => { c.luz[l] = ate(c.luz[l], metaDaLuz(p, l), raiz.classList.contains('na-mao') ? 1 : dt / ACENDE); }); mostrarMovel(p); c.q = chegou() ? 0 : requestAnimationFrame(quadro); };
+  const quadro = t => { const dt = Math.max(0, t - antes); antes = t; move(dt * 100 / CORRE); m.luzes.forEach(l => { c.luz[l] = ate(c.luz[l], metaDaLuz(p, l), raiz.classList.contains('na-mao') ? 1 : dt / ACENDE); }); mostrarMovel(p); c.q = chegou() ? 0 : requestAnimationFrame(quadro); };
   c.q = requestAnimationFrame(quadro);
 }
 // O ar: o AVX-H&T lê a temperatura do quarto, que caminha até a escolhida
@@ -150,6 +161,12 @@ function cartao(p, i, pequeno) {
     });
     if ((i.t === 'luz' || i.t === 'cortina') && !pequeno) c.append(faixa(p, i, c));
   }
+  // O que abre e fecha tem os dois botões, à vista com o aplicativo aberto
+  if ((i.t === 'cortina' || i.id === 'porta') && !fechadaNoCelular()) {
+    const g = el('div', 'abre-fecha'), cheio = i.t === 'cortina' ? 100 : 1;
+    for (const [n, v] of [['Abrir', cheio], ['Fechar', 0]]) { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-label', `${n} a ${i.nome.toLowerCase()}`); b.addEventListener('click', () => { mudar(p, i.id, v); refrescar(p); }); g.append(b); }
+    c.append(g);
+  }
   c.atualizar(); return c;
 }
 function faixa(p, i, dono) {
@@ -203,19 +220,21 @@ let quem = 'mordomo';
 const conversa = [['ela', OLA.mordomo]];
 let pensando = false, escrito = '';
 function trocarAssistente(id) { if (id === quem || pensando) return; quem = id; if (conversa.length === 1) conversa[0][1] = OLA[id]; else conversa.push(['ela', OLA[id]]); desenhar(); um(`[data-quem="${id}"]`, corpo)?.focus({ preventScroll: true }); }
+// O living aparece em duas paradas (às 19h05 e às 21h30): a cortina que o assistente mexe é a da que está à vista
+const ondeCortina = () => atual === 'cinema' && 'cortina' in estado.cinema ? 'cinema' : 'living';
 const retratoDaCasa = () => ({
   hora: CASA[atual].hora.replace('h', ':'), cenas: Object.keys(CENAS), semEspera: menos.matches,
-  salas: SALAS.map(id => ({ id, luz: estado[TODA][id], ...(id === 'sala' ? { cortina: estado.living.cortina } : {}), ...(id === 'suite' ? { clima: estado.suite.ar } : {}) })),
+  salas: SALAS.map(id => ({ id, luz: estado[TODA][id], ...(id === 'sala' ? { cortina: estado[ondeCortina()].cortina } : {}), ...(id === 'suite' ? { clima: estado.suite.ar } : {}) })),
   nome: id => CASA[TODA].itens.find(i => i.id === id)?.nome || 'Living', temAr: id => id === 'suite', temCortina: id => id === 'sala', temPorta: 'porta' in estado.entrada,
-  retrato: () => { const l = SALAS.filter(id => estado[TODA][id] > 0).map(id => CASA[TODA].itens.find(i => i.id === id).nome.toLowerCase()); return (l.length ? `Luz acesa: ${l.join(', ')}. ` : 'Todas as luzes estão apagadas. ') + `Cortina do living ${emPalavras('living', CASA.living.itens[0]).toLowerCase()}, ar da suíte em ${estado.suite.ar}°.`; }
+  retrato: () => { const l = SALAS.filter(id => estado[TODA][id] > 0).map(id => CASA[TODA].itens.find(i => i.id === id).nome.toLowerCase()); return (l.length ? `Luz acesa: ${l.join(', ')}. ` : 'Todas as luzes estão apagadas. ') + `Cortina do living ${emPalavras(ondeCortina(), CASA.living.itens[0]).toLowerCase()}, ar da suíte em ${estado.suite.ar}°.`; }
 });
 // Só o que esta casa tem muda; o resto do que vier é ignorado. Devolve a parada em que a mudança se vê.
 function aplicar(a) {
   if (!a || typeof a !== 'object') return null;
   const n = Math.round(Number(a.valor)), entre = (x, z) => Number.isFinite(n) && n >= x && n <= z;
-  if (a.tipo === 'cena') { if (!Object.hasOwn(CENAS, a.valor)) return null; porCena(a.valor); if (a.valor === 'cinema') mudar('living', 'cortina', 0); return TODA; }
+  if (a.tipo === 'cena') { if (!Object.hasOwn(CENAS, a.valor)) return null; porCena(a.valor); if (a.valor === 'cinema') { mudar('living', 'cortina', 0); if (estado.cinema.cortina) mudar('cinema', 'cortina', 0); } return TODA; }
   if (a.tipo === 'luz' && entre(0, 100)) { const ids = a.comodo === 'todos' ? SALAS : SALAS.filter(s => s === a.comodo); ids.forEach(s => mudar(TODA, s, n)); return ids.length ? TODA : null; }
-  if (a.tipo === 'cortina' && ['sala', 'todos'].includes(a.comodo) && entre(0, 100)) { mudar('living', 'cortina', n); return 'living'; }
+  if (a.tipo === 'cortina' && ['sala', 'todos'].includes(a.comodo) && entre(0, 100)) { const p = ondeCortina(); mudar(p, 'cortina', n); return p; }
   if (a.tipo === 'clima' && ['suite', 'todos'].includes(a.comodo) && entre(18, 28)) { mudar('suite', 'ar', n); return 'suite'; }
   if (a.tipo === 'porta' && 'porta' in estado.entrada && ['abrir', 'fechar'].includes(a.valor)) { mudar('entrada', 'porta', a.valor === 'abrir' ? 1 : 0); return 'entrada'; }
   if (a.tipo === 'tv' && ['ligar', 'desligar'].includes(a.valor)) { mudar('cinema', 'tela', a.valor === 'ligar' ? 1 : 0); return 'cinema'; }
@@ -286,7 +305,7 @@ function escolher() {
   if (!vivo()) return;
   // Baixa a parada em que a pessoa está e as vizinhas; na abertura, só a primeira, até a página acabar de carregar
   paradas.forEach((s, i) => { const q = quadros[s.dataset.parada]; q.classList.toggle('perto', i === k || (carregada && Math.abs(i - k) === 1)); q.classList.toggle('agora', i === k); q.classList.toggle('longe', i === 0 && k > 1); });
-  if (carregada && !menos.matches) for (const p of Object.keys(MOVEIS)) (quadros[p].classList.contains('perto') ? carregarQuadros : soltarQuadros)(quadros[p], p, emPe.matches);
+  if (carregada) for (const p of Object.keys(MOVEIS)) if (quadros[p].classList.contains('perto')) carregarQuadros(quadros[p], p, emPe.matches, MOVEIS[p].pontas, () => { if (cortinas[p]) mostrarMovel(p); }); else soltarQuadros(p);
   // O nome do aparelho na imagem sai quando o texto da parada chega nele (o celular e o iPad em pé)
   const m = um('.marca', quadros[id]), h = m && um('.hora', paradas[k]).getBoundingClientRect(), n = m && um('span', m).getBoundingClientRect();
   if (m) m.classList.toggle('marca--fora', emPe.matches && h.top < n.bottom + 12);
@@ -332,7 +351,7 @@ function girar(id) {
   motor.then(async m => { await m.preparar(lugar.dataset.aparelho); if (dono === lugar) visor = m.visor(lugar, lugar.dataset.aparelho, { giroSozinho: true }); }).catch(e => console.warn('3D indisponível:', e.message));
 }
 
-function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classList.toggle('vivo', v); if (!v) { for (const p of ORDEM) agir(p); estado.central.internet = 1; atual = TODA; } desenhar(); encaixar(); escolher(); marcar(); }
+function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classList.toggle('vivo', v); if (!v) { Object.keys(MOVEIS).forEach(soltarQuadros); for (const p of ORDEM) agir(p); estado.central.internet = 1; atual = TODA; } Object.keys(MOVEIS).forEach(pintar); desenhar(); encaixar(); escolher(); marcar(); }
 deitado.addEventListener('change', modo);
 if (!carregada) addEventListener('load', () => { carregada = true; relogio = 0; pedirEscolha(); }, { once: true });
 desenhar(); escolher(); marcar();

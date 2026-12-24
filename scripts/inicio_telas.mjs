@@ -6,6 +6,7 @@
 //   - um aparelho em 3D por parada, um contexto WebGL só, e nada de 3D antes da primeira parada que tem aparelho;
 //   - a internet que cai na Central e volta ao sair; o teclado nas faixas e nas abas; os alvos de 44 px; nada cortado;
 //   - tudo o que o aplicativo mostra se usa, e a casa muda (DEC-266); a cortina corre e inverte no meio; Mordomo ou Ava;
+//   - a cortina do living, a do cinema e a porta (DEC-267): abrem, fecham, invertem, param no meio e esperam na rede lenta;
 //   - "reduzir movimento": a mesma casa, sem animação nem 3D; sem JavaScript: cada parada acesa, uma embaixo da outra;
 //   - o nome do aparelho nunca cortado nem atrás do aplicativo; a abertura inteira na primeira tela, também com o celular deitado;
 //   - em 344, 384 e 820 px: nenhum botão, aba ou etiqueta quebra linha nem é cortado, e cada parada cabe inteira na tela;
@@ -31,7 +32,7 @@ const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 
 
 for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   let nav; try { nav = await pw[motor].launch(); } catch { console.log(`(sem ${motor} nesta máquina; pulei)`); continue; }
-  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null } = {}) => {
+  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null, atraso = 0, some = false } = {}) => {
     const ctx = await nav.newContext({ viewport: { width: l, height: ALTURA[l] }, reducedMotion: menos ? 'reduce' : 'no-preference', javaScriptEnabled: js, hasTouch: l < 1200 });
     if (js) await ctx.addInitScript(([c, a]) => {
       try { if (c && !localStorage.getItem('avxConsent')) localStorage.setItem('avxConsent', c); if (a) sessionStorage.setItem('avxProjectSummary', a); } catch (e) {}
@@ -47,6 +48,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       const c = JSON.parse(q.postData() || '{}'); if (c.modo === 'estado') return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"codigo":"ligado","mordomo":true}' });
       envios.push({ c, cab: q.headers() }); return r.fulfill({ status: 200, contentType: 'application/json', headers: cab, body: '{"ok":true}' });
     });
+    if (atraso || some) await ctx.route(/casa\/movimento\//, async r => { if (some) return r.abort(); await new Promise(ok => setTimeout(ok, atraso)); return r.continue().catch(() => {}); });
     await p.goto(BASE + '/index.html'); await p.waitForLoadState('load');
     const ate = id => p.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, id);
     // No WebKit, a captura do Playwright põe um <style> na página, que a CSP recusa: esse aviso é do teste
@@ -193,13 +195,53 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.fim(`${motor}, tudo se usa`); if (falhas === antes) console.log(`✓ ${motor}: tudo o que aparece se usa, e a casa muda`);
   }
 
+  // ---------- 2.2 O que se move: a cortina do living, a do cinema e a porta da entrada (DEC-267) ----------
+  // Olha cada quadro da página: no meio do caminho, sempre os quadros à vista (nunca a mistura das duas pontas)
+  const vigiar = (t, p) => t.p.evaluate(p => {
+    const q = document.querySelector(`.quadro[data-cena="${p}"]`), cima = q.querySelector('.troca'); window.__v = []; clearInterval(window.__r);
+    const olhar = () => { const v = +cima.style.getPropertyValue('--v'), c = [...q.querySelectorAll('canvas.meio')]; window.__v.push([v, c.length > 0 && c.every(x => !x.hidden)]); }; new MutationObserver(olhar).observe(cima, { attributes: true, attributeFilter: ['style'] }); }, p);
+  const visto = t => t.p.evaluate(() => { const m = window.__v.filter(x => x[0] > 0 && x[0] < 1); return { meio: m.length, fundido: m.filter(x => !x[1]).length }; });
+  const MOVE = { entrada: 'porta', living: 'cortina', cinema: 'cortina' }, FECHADA = { entrada: 1, living: 1, cinema: 0 };   // o que a camada de cima mostra quando fecha
+  for (const l of [390, 1440]) {
+    const antes = falhas, t = await abrir(l), rot = `${motor} ${l}, o que se move`; await t.p.waitForFunction(() => window.avxCasa); await t.p.waitForTimeout(600);
+    if (t.pedidos.some(u => /movimento\/(living|cinema)/.test(u))) falha(`${rot}: baixou os quadros de uma parada distante`);
+    if (l === 390) await t.p.click('.app__alca');
+    for (const [p, id] of Object.entries(MOVE)) {
+      const cima = await t.p.evaluate(p => document.querySelector(`.quadro[data-cena="${p}"] .troca`).dataset.camada, p), botao = n => t.p.locator(`.cartao[data-id="${id}"] .abre-fecha button`, { hasText: n });
+      const chega = fim => t.p.waitForFunction(([c, f]) => { const x = +document.querySelector(`[data-camada="${c}"]`).style.getPropertyValue('--v'); return f == null ? x > .4 && x < .6 : x === f; }, [cima, fim], { timeout: 15000 }).then(() => true, () => false), aberto = 1 - FECHADA[p], fechado = FECHADA[p];
+      await t.ate(p); await t.p.waitForFunction(p => window.avxCasa.atual() === p, p); await t.p.waitForTimeout(1000); await botao('Fechar').click(); await chega(fechado); await vigiar(t, p);
+      for (const [n, fim] of [['Abrir', aberto], ['Fechar', fechado]]) { await t.p.evaluate(() => { window.__v.length = 0; }); await botao(n).click(); const ok = await chega(fim), r = await visto(t); if (!ok || !r.meio || r.fundido) falha(`${rot}, ${p}: "${n}" (${await v(t, cima)}, ${JSON.stringify(r)})`); }
+      // Inverte no meio, e trocar de parada no caminho termina o movimento sem erro
+      await t.p.evaluate(() => { window.__v.length = 0; }); await t.p.evaluate(([c, id]) => {   // na própria página, para a demora do teste não deixar o movimento acabar antes
+        const e = document.querySelector(`[data-camada="${c}"]`), b = [...document.querySelectorAll(`.cartao[data-id="${id}"] .abre-fecha button`)], o = new MutationObserver(() => { const x = +e.style.getPropertyValue('--v'); if (x > .02 && x < .98) { o.disconnect(); b[1].click(); } }); o.observe(e, { attributes: true }); b[0].click();
+      }, [cima, id]); await t.p.waitForFunction(() => window.__v.some(x => x[0] > 0 && x[0] < 1)); if (!await chega(fechado) || await t.p.evaluate(a => window.__v.some(x => x[0] === a), aberto)) falha(`${rot}, ${p}: não inverteu no meio`);
+      await botao('Abrir').click(); await t.p.waitForTimeout(250); await t.ate('suite'); await t.p.waitForTimeout(1500); await t.ate(p); await t.p.waitForFunction(p => window.avxCasa.atual() === p, p); if (!await chega(aberto)) falha(`${rot}, ${p}: trocar de parada no caminho deixou o movimento no meio`);
+      if (id === 'cortina') { const f = t.p.locator('.cartao[data-id="cortina"] input'); await f.focus(); for (let k = 0; k < 10; k++) await t.p.keyboard.press('ArrowLeft'); await chega(null); const c = await t.p.waitForFunction(p => { const y = document.querySelector(`.quadro[data-cena="${p}"] canvas.meio`); return y && !y.hidden; }, p, { timeout: 15000 }).then(() => true, () => false), x = await v(t, cima); if (x < .4 || x > .6 || !c || await f.getAttribute('aria-valuetext') !== '50% aberta') falha(`${rot}, ${p}: não parou no meio (${x}, ${c})`); if (saida) await foto(t, `${l}-${p}-no-meio`); }
+    }
+    // O assistente e as cenas
+    const pedir = async (texto, ver, nome) => { await t.p.evaluate(x => window.avxCasa.enviar(x), texto); await t.p.waitForFunction(ver, null, { timeout: 8000 }).catch(() => falha(`${rot}: "${texto}" não ${nome}`)); };
+    await t.ate('cinema'); await t.p.waitForFunction(() => window.avxCasa.atual() === 'cinema'); await t.p.click('[data-aba="assistente"]');
+    await pedir('abre a cortina', () => window.avxCasa.estado.cinema.cortina === 100, 'abriu a cortina do cinema'); await t.p.click('[data-quem="ava"]'); await pedir('fecha a cortina', () => window.avxCasa.estado.cinema.cortina === 0, 'fechou a cortina do cinema');
+    await t.p.click('[data-aba="ambiente"]'); await t.p.locator('.cartao[data-id="cortina"] .abre-fecha button', { hasText: 'Abrir' }).click(); await t.p.locator('.cartao[data-id="cena"] .ctl--chave').click(); if (await t.p.evaluate(() => window.avxCasa.estado.cinema.cortina) !== 0) falha(`${rot}: a cena Cinema não fechou a cortina`);
+    await pedir('fecha a porta', () => window.avxCasa.estado.entrada.porta === 0 && window.avxCasa.atual() === 'entrada', 'fechou a porta'); await pedir('abre a porta', () => window.avxCasa.estado.entrada.porta === 1, 'abriu a porta');
+    await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: abre, fecha, inverte, para no meio e atende`);
+  }
+  // A rede lenta: a imagem parada espera os quadros. Com menos movimento: troca direto. Sem os quadros: as pontas se fundem
+  for (const [nome, op] of [['rede lenta', { atraso: 700 }], ['sem os quadros', { some: true }], ['menos movimento', { menos: true }]]) {
+    const antes = falhas, t = await abrir(1440, op), rot = `${motor}, o que se move, ${nome}`; await t.p.waitForFunction(() => window.avxCasa); await t.ate('living'); await vigiar(t, 'living'); await t.p.waitForFunction(() => window.avxCasa.estado.living.cortina === 0);
+    if (op.atraso) { await t.p.waitForTimeout(900); if (await v(t, 'living-fechada') !== 0) falha(`${rot}: não esperou os quadros`); }
+    await t.p.waitForFunction(() => +document.querySelector('[data-camada="living-fechada"]').style.getPropertyValue('--v') === 1, null, { timeout: 15000 }).catch(() => falha(`${rot}: a cortina não fechou`));
+    const r = await visto(t); if (op.menos ? r.meio : op.some ? !r.fundido : r.fundido || !r.meio) falha(`${rot}: ${JSON.stringify(r)}`);
+    if (op.some) t.erros.length = 0; await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}`);
+  }
+
   // ---------- 3. Reduzir movimento e sem JavaScript ----------
   for (const l of [390, 1440]) {
     const antes = falhas, t = await abrir(l, { menos: true }); await t.p.waitForFunction(() => window.avxCasa);
     for (const id of ['living', 'suite']) { await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id); await t.p.waitForTimeout(1100);
       const r = await t.p.evaluate(() => { const q = document.querySelector('.quadro.agora'); return { some: getComputedStyle(q).transitionDuration, luz: getComputedStyle(q.querySelector('.luz')).transitionDuration, cena: getComputedStyle(q.querySelector('.cena')).transform, v: [...q.querySelectorAll('[data-camada]')].map(e => +getComputedStyle(e).opacity) }; });
       if (!/^0s/.test(r.some) || !/^0s/.test(r.luz) || r.cena !== 'none' || !r.v.some(x => x > 0)) falha(`${motor}, menos movimento, ${l}, ${id}: ${JSON.stringify(r)}`); }
-    if (await t.p.locator('canvas').count()) falha(`${motor}, menos movimento: abriu o 3D`);
+    if (await t.p.locator('.peca__giro canvas').count()) falha(`${motor}, menos movimento: abriu o 3D`);
     if (saida) await foto(t, `${l}-menos-movimento`); await t.fim(`${motor}, menos movimento, ${l}`); if (falhas === antes) console.log(`✓ ${motor}: menos movimento, ${l}`);
   }
   for (const [nome, op] of [['sem JavaScript', { js: false }]]) for (const l of [390, 1440]) {

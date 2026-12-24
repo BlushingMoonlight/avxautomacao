@@ -81,22 +81,39 @@ diz o nome da plataforma por trás dele.
 | Parada | O que a pessoa usa | O que muda na casa |
 | --- | --- | --- |
 | Fachada | Luzes da casa; varanda e piscina | A luz de cada parte |
-| Entrada | A cena Cheguei; a luz do caminho; a porta (com os quadros do movimento) | A luz; a porta abre |
-| Living | A cortina, de 0 a 100%; a luz da sanca | A cortina corre em 1,2 s e inverte no meio; a luz |
+| Entrada | A cena Cheguei; a luz do caminho; a porta, com "Abrir" e "Fechar" | A luz; a porta abre e fecha |
+| Living | A cortina, de 0 a 100% ou com "Abrir" e "Fechar"; a luz da sanca | A cortina corre em 1,2 s e inverte no meio; a luz |
 | Cozinha | Pendentes, mesa de jantar e bancada | A luz de cada um |
-| Cinema | A cena Cinema; a luz da sanca; a tela; a cortina (com os quadros do movimento) | A luz, a tela e a cortina |
+| Cinema | A cena Cinema; a luz da sanca; a tela; a cortina, de 0 a 100% ou com "Abrir" e "Fechar" | A luz, a tela e a cortina; a cena Cinema fecha a cortina |
 | Suíte | O ar; os abajures; a luz do rodapé | A temperatura do quarto caminha até a escolhida, e o tom da luz vai junto (mais frio ou mais quente); a luz |
 | Banheiro | O espelho; a luz da noite | A luz |
 | Central | A internet; a luz do nicho | A luz da rede no aparelho (verde com a internet, vermelha sem ela); a luz do nicho continua obedecendo |
 | Casa inteira | Quatro cenas e os seis ambientes | A luz de cada ambiente |
 
-A porta e a cortina do cinema só aparecem quando os quadros do movimento estiverem na página: antes disso, não mudariam a casa.
+### O que se move (DEC-267)
+
+A cortina do living, a do cinema e a porta da entrada abrem e fecham de verdade, quadro a quadro, em 1,2 s de ponta a ponta.
+
+```mermaid
+flowchart TD
+  P["Abrir, Fechar, a faixa, uma cena ou o assistente"] --> Q{"Os quadros já chegaram?"}
+  Q -- "sim" --> M["Corre do ponto em que está; dá para inverter no meio"]
+  Q -- "ainda não" --> E["A imagem parada espera por eles, até 8 s"]
+  E --> M
+  Q -- "não vêm" --> F["As duas imagens paradas se fundem"]
+  M --> Z["Numa ponta, volta a imagem parada; no meio, fica no quadro mais perto do valor pedido"]
+```
+
+- **Toques:** **1** (no celular, +1 em "Abrir o app"; a cortina do living já tem a faixa à mão). O toque no nome também abre e fecha.
+- **O que é baixado:** os quadros da parada da vez e das vizinhas, depois das imagens paradas; nada disso entra na primeira tela.
+- **Trocar de parada no caminho:** o movimento termina, e na volta a casa está como a pessoa deixou.
+- **Menos movimento:** troca direto, sem correr. **No celular deitado:** a imagem fica aberta ou fechada, nunca no meio.
 
 ## Dois atendentes, que não se confundem
 
 | Onde | Quem é ali | O que faz |
 | --- | --- | --- |
-| A aba *Assistente*, dentro do aplicativo | O **Mordomo** ou a **Ava**: a pessoa escolhe (1 toque), e o começo é o Mordomo | Cuida da casa de demonstração: a luz, a cortina, o ar e as cenas |
+| A aba *Assistente*, dentro do aplicativo | O **Mordomo** ou a **Ava**: a pessoa escolhe (1 toque), e o começo é o Mordomo | Cuida da casa de demonstração: a luz, a cortina, a porta, o ar e as cenas |
 | O botão "Fale com a AVX", no canto da casa e, abaixo de 1024 px, também no menu, e o convite "Só uma dúvida? Converse agora" | A **Maria**, assistente da AVX | Tira dúvidas e passa o contato à equipe |
 
 - **A Maria é da AVX e não mora na casa do cliente:** o nome dela não aparece no aplicativo nem na casa.
@@ -111,6 +128,9 @@ A porta e a cortina do cinema só aparecem quando os quadros do movimento estive
   é uma IA e a Política (DEC-251). Sem ele, na recusa, no erro, ou se a resposta vier com o nome da Maria, responde o intérprete
   da página, só sobre o que esta casa tem. Um contato escrito ali com o servidor no ar vai à equipe; sem ele, a resposta indica
   o formulário.
+- **A cortina que o assistente mexe** é a da parada à vista: no cinema, a do cinema; nas outras, a do living. A cena
+  *Cinema*, pedida a ele, fecha as duas.
+- **A porta** quem abre e fecha é sempre o intérprete da página: o servidor não a conhece.
 - **São duas conversas separadas**, cada uma com o seu identificador, só na aba do navegador.
 
 ## A chamada: uma só

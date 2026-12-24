@@ -112,6 +112,8 @@ async function perguntarAoServidor(m, mensagem, casa, quem) {
 export async function perguntarAoMordomo(texto, casa, quem = 'mordomo') {
   const mensagem = String(texto || '').slice(0, LIMITE);
   const m = maria();
+  // A porta fica fora da lista fechada do 98: o pedido só dela é do intérprete da página, que sabe abrir e fechar
+  if (casa.temPorta && soDaPorta(mensagem)) return interpretarLocal(mensagem, casa, quem);
   if (m && servidorResponde()) { const r = await perguntarAoServidor(m, mensagem, casa, quem); if (r) return r; }
   return interpretarLocal(mensagem, casa, quem);
 }
@@ -125,6 +127,8 @@ const SINONIMOS = [
 ];
 const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 const acharComodo = t => { for (const [re, id] of SINONIMOS) if (new RegExp(re).test(t)) return id; return null; };
+
+const soDaPorta = texto => { const t = normalizar(texto); return /\bporta\b/.test(t) && /\b(abr[aei]r?|fech(a|e|ar)|(des)?tran(ca|car|que))\b/.test(t) && !/\b(luz|luzes|cortinas?|ar|tela|tv|cena|cinema|acend\w+|apag\w+|quanto|preco)\b/.test(t); };
 
 function interpretarLocal(texto, casa, quem) {
   const t = normalizar(texto);
