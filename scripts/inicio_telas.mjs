@@ -176,7 +176,8 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   // ---------- 2.1 Tudo o que aparece se usa, e a casa muda (DEC-266) ----------
   {
     const antes = falhas, t = await abrir(1440); await t.p.waitForFunction(() => window.avxCasa);
-    const casa = () => t.p.evaluate(() => JSON.stringify([[...document.querySelectorAll('.quadro.agora [data-camada]')].map(e => (+e.style.getPropertyValue('--v')).toFixed(2)), document.querySelector('.quadro.agora').dataset.internet]));
+    // Lê com a cortina e a porta já paradas: no meio do caminho, a luz está nos quadros, e não nas camadas que o teste lê
+    const casa = async () => { await t.p.waitForFunction(() => !document.querySelector('.quadro.agora canvas.meio:not([hidden])'), null, { timeout: 15000 }).catch(() => falha(`${motor}: o movimento não terminou`)); return t.p.evaluate(() => JSON.stringify([[...document.querySelectorAll('.quadro.agora [data-camada]')].map(e => (+e.style.getPropertyValue('--v')).toFixed(2)), document.querySelector('.quadro.agora').dataset.internet])); };
     for (const id of PARADAS) {
       await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id); await t.p.waitForTimeout(2300);
       const sobra = await t.p.evaluate(() => [...document.querySelectorAll('.app__lista > *, .pequenos > *')].filter(e => !e.querySelector('button, input')).map(e => e.textContent)); if (sobra.length) falha(`${motor}, ${id}: aparece e não se usa: ${sobra.join(', ')}`);
