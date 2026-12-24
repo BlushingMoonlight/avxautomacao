@@ -1,12 +1,12 @@
 // O contraste do texto sobre as imagens da casa do Início (DEC-265), medido na tela, no Chromium:
-//   node scripts/inicio_contraste.mjs [--lista]   (precisa do Playwright)
-// Em 390, 820, 1180, 1440 e 1920 px, em cada parada, com todas as luzes no máximo e todas apagadas (no living, com a cortina
+//   node scripts/inicio_contraste.mjs [--lista] [--larguras=1024,1080]   (precisa do Playwright)
+// Em 390, 820, 1024, 1080, 1180, 1440 e 1920 px, em cada parada, com todas as luzes no máximo e todas apagadas (no living, com a cortina
 // aberta e fechada): esconde o texto, fotografa o que está atrás de cada linha dele e compara a cor do texto com o
 // ponto mais desfavorável (o 1% mais claro). O mínimo é 4,5:1 em todo texto, também no grande. Nada sai para a internet.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright'); } catch { console.log('Falta o Playwright (npm install --no-save playwright).'); process.exit(1); }
-const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), MINIMO = 4.5, lista = process.argv.includes('--lista');
+const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), MINIMO = 4.5, lista = process.argv.includes('--lista'), so = (process.argv.find(a => a.startsWith('--larguras=')) || '').split('=')[1]?.split(',').map(Number);
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const servidor = http.createServer((q, r) => {
   let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0])); if (f.startsWith(raiz) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
@@ -16,7 +16,7 @@ const servidor = http.createServer((q, r) => {
 await new Promise(ok => servidor.on('listening', ok));
 const BASE = `http://127.0.0.1:${servidor.address().port}`, nav = await pw.chromium.launch(), leitor = await (await nav.newContext()).newPage();
 let falhas = 0; const pior = {};
-for (const [l, h] of [[390, 844], [820, 1180], [1180, 820], [1440, 900], [1920, 1080]]) {
+for (const [l, h] of [[390, 844], [820, 1180], [1024, 768], [1080, 810], [1180, 820], [1440, 900], [1920, 1080]].filter(x => !so || so.includes(x[0]))) {
   const ctx = await nav.newContext({ viewport: { width: l, height: h } }); await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
   await ctx.route(u => !u.href.startsWith(BASE), r => r.abort()); await ctx.route('**/3d/motor.js', r => r.abort());
   const p = await ctx.newPage(); await p.goto(BASE + '/index.html'); await p.waitForFunction(() => window.avxCasa);
