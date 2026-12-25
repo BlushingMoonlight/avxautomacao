@@ -65,7 +65,9 @@ flowchart TD
   de cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto.
 - **A casa age uma vez** ao chegar na parada; depois, só a pessoa. Na Central, a internet cai e volta quando a pessoa
   segue adiante, a não ser que ela tenha mexido.
-- **O 3D:** um aparelho pequeno por parada, girando devagar; arrastar gira. Nenhum botão.
+- **No celular, a casa é o principal (DEC-268):** a imagem fica à vista na metade de cima, e a fala, curta, encosta no aplicativo:
+  a hora, o título e o texto. O aparelho aparece só na etiqueta da imagem.
+- **O 3D:** um aparelho pequeno por parada, girando devagar; arrastar gira. Nenhum botão. No celular, não entra nem é baixado.
 - **O que é baixado:** a parada da vez e as vizinhas. O 3D só entra quando chega a primeira parada que tem aparelho.
 - **Menos movimento (DEC-144):** a mesma casa, trocando direto, sem 3D. **Sem JavaScript ou no celular deitado:** cada parada é
   uma imagem comum, já acesa, com o texto embaixo; com JavaScript, o aplicativo é um bloco no fim da casa.
@@ -120,7 +122,8 @@ flowchart TD
 - **O botão do canto fica à vista em toda parada**, embaixo do aplicativo; no celular, é um balão no canto da folha do
   aplicativo. Nunca cobre o aplicativo, o aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite
   fica ao lado).
-- **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário. Toques: **1** para abrir a conversa.
+- **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário; no celular, só no formulário (na casa,
+  o balão já está na folha do aplicativo). Toques: **1** para abrir a conversa.
 - **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, que é assistente virtual; a equipe continua quando a
   pessoa pede. Na casa, o Mordomo ou a Ava se apresenta como assistente virtual. O site não promete atendente ao vivo.
 - **Fora do ar (DEC-249):** nem o botão nem o convite aparecem.

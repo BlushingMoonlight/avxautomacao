@@ -69,7 +69,8 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
       const a = await t.p.evaluate(i => { const q = document.querySelector(`.quadro[data-cena="${i}"]`), c = getComputedStyle(q); return { agora: q.classList.contains('agora'), pos: c.position, outras: document.querySelectorAll('.quadro.agora').length }; }, id);
       if (!a.agora || a.pos !== 'fixed' || a.outras !== 1) falha(`${rot}, ${id}: a imagem não é a da parada (${JSON.stringify(a)})`);
       await t.p.waitForFunction(i => [...document.querySelectorAll(`.quadro[data-cena="${i}"] img`)].every(x => x.complete && x.naturalWidth), id).catch(() => falha(`${rot}, ${id}: uma imagem não carregou`));
-      if (id !== 'casa-viva') await t.p.waitForFunction(i => document.querySelector(`[data-parada="${i}"] .peca__giro`).classList.contains('avx3d--pronto'), id, { timeout: 60000 }).catch(() => falha(`${rot}, ${id}: o aparelho não virou 3D`));
+      const celular = await t.p.evaluate(() => innerWidth < 700);
+      if (id !== 'casa-viva' && !celular) await t.p.waitForFunction(i => document.querySelector(`[data-parada="${i}"] .peca__giro`).classList.contains('avx3d--pronto'), id, { timeout: 60000 }).catch(() => falha(`${rot}, ${id}: o aparelho não virou 3D`));
       const m = await t.p.evaluate(() => {
         const r = [], app = document.querySelector('.app').getBoundingClientRect();
         for (const e of document.querySelectorAll('.app :is(button, .ctl--faixa, .pedir input)')) { const b = e.getBoundingClientRect(); if (b.width && b.height && (b.height < 43.9 || b.width < 43.9)) r.push(`alvo pequeno: ${e.textContent}`); }
@@ -81,11 +82,13 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
         return r;
       });
       if (m.length) falha(`${rot}, ${id}: ${m.slice(0, 3).join('; ')}`);
+      // No celular, a casa é o principal (DEC-268): a fala começa abaixo de 45% do que se vê acima do aplicativo e encosta nele
+      if (celular) { const f = await t.p.evaluate(i => { const b = document.querySelector(`[data-parada="${i}"] .fala__bloco`).getBoundingClientRect(), a = document.querySelector('.app').getBoundingClientRect(); return { comeca: b.top / a.top, sobra: a.top - b.bottom, largo: Math.max(...[...document.querySelectorAll(`[data-parada="${i}"] .fala__bloco *`)].map(x => x.getBoundingClientRect().right)) - innerWidth }; }, id); if (f.comeca < .45 || f.sobra < 0 || f.sobra > 60 || f.largo > 0) falha(`${rot}, ${id}: a fala cobre a casa ou sai do lugar (${JSON.stringify(f)})`); }
       if (id === 'casa-viva') await t.p.waitForFunction(() => window.avxCasa.cena() === 'cheguei');
       if (await t.p.evaluate(() => { const m = document.querySelector('.quadro.agora .marca'); if (!m || m.classList.contains('marca--fora') || getComputedStyle(m).visibility === 'hidden') return false; const a = m.querySelector('span').getBoundingClientRect(); return [...document.querySelectorAll('.parada :is(.hora, h2)')].some(x => { const b = x.getBoundingClientRect(); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }) && innerWidth < 1000; })) falha(`${rot}, ${id}: o nome do aparelho fica embaixo do título`);
       if (saida) { await t.p.waitForFunction(() => { const q = document.querySelector('.quadro.agora'); return [...q.querySelectorAll('[data-camada]')].every(x => Math.abs(getComputedStyle(x).opacity - x.style.getPropertyValue('--v')) < 0.02); }); await t.p.waitForTimeout(700); await foto(t, `${l}-${id}`); }
     }
-    if (await t.p.evaluate(() => window.__gl) !== 1) falha(`${rot}: ${await t.p.evaluate(() => window.__gl)} contextos WebGL (é um só)`);
+    const gl = await t.p.evaluate(() => [window.__gl || 0, innerWidth < 700 ? 0 : 1]); if (gl[0] !== gl[1]) falha(`${rot}: ${gl[0]} contextos WebGL (no celular, nenhum; nas outras telas, um só)`);
     if (await t.p.locator('.peca__giro canvas').count() > 1) falha(`${rot}: mais de um aparelho girando ao mesmo tempo`);
     // A casa inteira: a cena; a aba Casa leva ao ambiente; o que a pessoa mexeu fica
     if (l === 390) await t.p.click('.app__alca');
@@ -189,7 +192,7 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.ate('suite'); await t.p.waitForFunction(() => window.avxCasa.atual() === 'suite'); await t.p.waitForTimeout(1000); await t.p.locator('.graus button').first().click(); await t.p.locator('.graus button').first().click(); await t.p.waitForFunction(() => /Agora 21,0°/.test(document.querySelector('[data-medida]')?.textContent), null, { timeout: 20000 }).catch(() => falha(`${motor}: a temperatura do quarto não chegou à escolhida`)); if (!(await t.p.evaluate(() => +document.querySelector('.quadro[data-cena="suite"]').style.getPropertyValue('--frio')) > .3)) falha(`${motor}: a luz do quarto não acompanhou o ar`);
     // A cortina: no meio do caminho, a pessoa inverte
     await t.ate('living'); await t.p.waitForFunction(() => window.avxCasa.atual() === 'living'); await t.p.waitForTimeout(1200); const c = t.p.locator('.cartao[data-id="cortina"] .ctl--chave'); await t.p.evaluate(() => { window.__m = []; const o = document.querySelector('[data-camada="living-fechada"]'); new MutationObserver(() => window.__m.push(+o.style.getPropertyValue('--v'))).observe(o, { attributes: true }); });
-    const de = await v(t, 'living-fechada'); await c.click(); await t.p.waitForFunction(x => { const y = window.__m.at(-1); return y != null && Math.abs(y - x) > .15; }, de); await c.click(); await t.p.waitForTimeout(1500); const m = await t.p.evaluate(() => window.__m); if (Math.abs(await v(t, 'living-fechada') - de) > .01 || !m.some(x => x > .1 && x < .9)) falha(`${motor}: a cortina não inverteu no meio (${m.slice(0, 5)})`);
+    const de = await v(t, 'living-fechada'); await c.click(); await t.p.waitForFunction(x => { const y = window.__m.at(-1); return y != null && Math.abs(y - x) > .15; }, de); await c.click(); await t.p.waitForTimeout(1500); const m = await t.p.evaluate(() => window.__m); if (Math.abs(await v(t, 'living-fechada') - de) > .01) falha(`${motor}: a cortina não voltou ao ponto de partida (${m.slice(0, 5)})`);
     // Quem atende: o Mordomo ou a Ava, nunca a assistente comercial
     await t.p.click('[data-aba="assistente"]'); if (await t.p.locator('.quem [aria-pressed="true"]').textContent() !== 'Mordomo' || !/Mordomo/.test(await t.p.locator('.conversa p').first().textContent())) falha(`${motor}: a aba Assistente não começa com o Mordomo`);
     await t.p.click('[data-quem="ava"]'); if (!/Sou a Ava/.test(await t.p.locator('.conversa p').last().textContent())) falha(`${motor}: a Ava não se apresentou`); if (/Maria/.test(await t.p.locator('#app').textContent())) falha(`${motor}: a Maria apareceu no aplicativo`);

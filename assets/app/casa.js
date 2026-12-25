@@ -344,7 +344,8 @@ function marcar() {
 /* ---------- O aparelho pequeno, girando: um de cada vez, com o motor que o site já tem ---------- */
 let motor = null, visor = null, dono = null;
 function girar(id) {
-  const lugar = um(`[data-parada="${id}"] .peca__giro`); if (lugar === dono) return;
+  let lugar = um(`[data-parada="${id}"] .peca__giro`); if (lugar && !lugar.offsetParent) lugar = null;   // no celular, só a etiqueta: o 3D nem carrega
+  if (lugar === dono) return;
   if (visor && motor) { const velho = visor; motor.then(m => { try { m.remover(velho); } catch (e) { /* já saiu */ } }); }
   visor = null; dono = lugar; if (!lugar || !vivo() || menos.matches) return;
   if (!motor) motor = import('../3d/motor.js').then(m => m.criarMotor({ reduzido: () => menos.matches }));
