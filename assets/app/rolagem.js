@@ -113,7 +113,7 @@ addEventListener('keydown', e => {
 
 // ---------- O que chega sem gesto (a barra de rolagem, o leitor de tela, a volta da manhã) ----------
 let topoDaManha = 0, quieto = 0, subiu = false, naManha = false, encaixada = null, tela = '';
-const medida = () => innerWidth + '×' + innerHeight;
+const medida = () => raiz.clientWidth + '×' + innerHeight;   // com a letra ampliada, a innerWidth cresce sem a tela mudar
 addEventListener('touchmove', () => { subiu = !!dedo && dedo.eixo === 'livre' && dedo.dir < 0; }, { passive: true });
 addEventListener('click', () => { subiu = false; }, true);
 function conferir() {
@@ -139,7 +139,7 @@ function segurar() { const d = pontos.at(-1).getBoundingClientRect().top - topoD
 // Girar ou redimensionar: a pessoa continua na mesma parada, na hora. No quadro seguinte, de novo: o celular deitado troca o jeito da página
 function voltar() { const e = anima && typeof anima.alvo !== 'number' ? anima.alvo : encaixada; if (anima) { cancelAnimationFrame(anima.q); anima = null; } encaixar(); if (e && e !== pontos.at(-1)) { scrollTo({ top: alto(e), behavior: 'instant' }); encaixada = e; } }
 addEventListener('resize', () => {
-  if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(innerWidth);
+  if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(raiz.clientWidth);
   if (!larga && anima) { tela = medida(); encaixar(); return; }   // só a barra do navegador que entrou ou saiu
   if (!larga && (naManha || encaixada === pontos.at(-1))) { segurar(); encaixar(); tela = medida(); return; }
   if (!larga && raiz.matches('.vivo:not(.por-parada)')) { tela = medida(); encaixar(); return; }   // solta (letra ampliada): a barra não leva ninguém de volta
