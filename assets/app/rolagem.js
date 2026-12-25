@@ -142,6 +142,7 @@ addEventListener('resize', () => {
   if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(innerWidth);
   if (!larga && anima) { tela = medida(); encaixar(); return; }   // só a barra do navegador que entrou ou saiu
   if (!larga && (naManha || encaixada === pontos.at(-1))) { segurar(); encaixar(); tela = medida(); return; }
+  if (!larga && raiz.matches('.vivo:not(.por-parada)')) { tela = medida(); encaixar(); return; }   // solta (letra ampliada): a barra não leva ninguém de volta
   voltar(); tela = medida(); requestAnimationFrame(() => { voltar(); conferir(); });
 });
 new ResizeObserver(() => encaixar()).observe(document.querySelector('#entrada .fala__bloco'));   // a letra ampliada sem mudar a tela

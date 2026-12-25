@@ -105,6 +105,8 @@ for (const motor of arg ? [arg] : ['chromium', 'webkit']) {
       const cortado = await t.p.evaluate(() => [...document.querySelectorAll('.parada')].filter(e => { const p = e.getBoundingClientRect(), b = e.querySelector('.fala__bloco').getBoundingClientRect(), h = e.querySelector('h1')?.getBoundingClientRect(); return b.top < p.top + 48 || b.bottom > p.bottom + 2 || (h && h.bottom > b.top + 6); }).map(e => e.id));
       if (cortado.length) falha(`${motor}: letra a ${letra}: cortado em ${cortado}`);
     }
+    // Solta, a barra do navegador não leva a pessoa de volta ao alto
+    await t.p.evaluate(() => scrollTo({ top: 1000, behavior: 'instant' })); await t.p.waitForTimeout(700); await t.p.setViewportSize({ width: 384, height: 660 }); await t.p.waitForTimeout(500); const y = await t.p.evaluate(() => scrollY); if (Math.abs(y - 1000) > 80) falha(`${motor}: letra a 200%, a barra levou a pessoa a ${y}`);
     await t.ctx.close(); });
   await grupo('Reduzir movimento: encaixa sem animação', async () => { const t = await abrir(1440, 900, { menos: true }); await t.p.mouse.move(500, 450); const ms = await t.p.evaluate(() => { dispatchEvent(new WheelEvent('wheel', { deltaY: 100, cancelable: true })); return Math.abs(document.getElementById('entrada').getBoundingClientRect().top); }); if (ms > 1.5) falha(`${motor}: com menos movimento, não encaixou na hora (${ms})`); await t.ctx.close(); });
   await grupo('a janela baixa e a letra ampliada não prendem', async () => {
