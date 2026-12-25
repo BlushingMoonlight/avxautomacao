@@ -89,6 +89,14 @@ for (const motor of arg ? [arg] : ['chromium', 'webkit']) {
     const t = await abrir(384, 832, { toque: true }); const r = await t.p.evaluate(async () => { const vai = (alvo, passos, n = 1) => { const ev = (tipo, x, y) => { const e = new Event(tipo, { bubbles: true, cancelable: true }); Object.defineProperty(e, 'touches', { value: tipo === 'touchend' ? [] : Array.from({ length: n }, () => ({ clientX: x, clientY: y })) }); alvo.dispatchEvent(e); return e.defaultPrevented; }; ev('touchstart', 190, 400); const v = passos.map(([x, y]) => ev('touchmove', 190 + x, 400 + y)); ev('touchend'); return v; };
       const fala = document.querySelector('.abertura .fala__bloco'), r = { cima: vai(fala, [[0, -1], [0, -2]]), recarregar: vai(fala, [[0, 1], [0, 8]]), lado: vai(document.querySelector('.ctl--faixa'), [[-1, 0], [-9, 1]]), pinca: vai(fala, [[0, -1], [0, -9]], 2) }; scrollTo({ top: document.querySelector('.cobre.claro').offsetTop + 300, behavior: 'instant' }); await new Promise(ok => setTimeout(ok, 200)); r.manha = vai(document.querySelector('#como-funciona'), [[0, -1], [0, -9]]); return r; });
     if (!r.cima.every(Boolean) || [r.recarregar, r.lado, r.pinca, r.manha].flat().some(Boolean)) falha(`${motor}: ${JSON.stringify(r)}`); await t.ctx.close(); });
+  await grupo('a barra do navegador no celular: ninguém perde o lugar', async () => {
+    const t = await abrir(390, 745, { toque: true });
+    for (const alvo of ['#contato input[type="email"]', '.faq-item']) {
+      await t.p.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), alvo); await t.p.waitForTimeout(700);
+      const onde = () => t.p.evaluate(s => document.querySelector(s).getBoundingClientRect().top, alvo), de = await onde();
+      for (const a of [664, 745]) { await t.p.setViewportSize({ width: 390, height: a }); await t.p.waitForTimeout(500); if (Math.abs(await onde() - de) > 60) falha(`${motor}, ${alvo}, ${a} px: a página pulou ${Math.round(await onde() - de)} px`); }
+    }
+    await t.ctx.close(); });
   await grupo('a letra a 150% e a 200% no celular: tudo se lê', async () => {
     // Desde a DEC-268 a fala é curta: a 150% ela cabe, com ou sem o encaixe; a 200%, se não couber, a página solta. Cortada, nunca
     const t = await abrir(384, 732, { toque: true });
