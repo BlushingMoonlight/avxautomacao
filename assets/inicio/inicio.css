@@ -321,7 +321,7 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .parada .peca { display: none; }
   .inicio-novo main .parada .hora { margin-bottom: var(--espaco-2); font-size: var(--letra-nota); }
   .inicio-novo main .parada .fala h2 + .texto-cena { margin-top: var(--espaco-3); }
-  .vivo .abertura .fala { height: 100svh; padding-block: calc(var(--navh) + var(--espaco-6)) calc(var(--app-folha) + var(--espaco-3) + var(--borda-segura-baixo)); }
+  .vivo .abertura .fala { height: 100svh; gap: var(--espaco-3); padding-block: calc(var(--navh) + var(--espaco-6)) calc(var(--app-folha) + var(--espaco-3) + var(--borda-segura-baixo)); }
   .inicio-novo .texto-cena { font-size: var(--letra-corpo); }
   .fala h2, .grande { font-size: var(--letra-cena-celular); }
   .vivo .parada:not(.abertura) .fala__bloco::before { content: ""; position: absolute; inset: -4rem calc(-1 * var(--shell-cena)) -20rem; pointer-events: none; z-index: -1; background: linear-gradient(180deg, var(--veu-nada), var(--veu-medio) 5rem, var(--veu-forte) 9rem, var(--ink) 13rem); }
