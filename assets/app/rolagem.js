@@ -27,7 +27,9 @@ function cabe(e) {
   return b.top >= r.top + 48 && b.bottom <= r.bottom - pe + 2 && (!h || h.bottom <= b.top + 6);
 }
 export function encaixar() {
-  raiz.classList.toggle('por-parada', raiz.classList.contains('vivo') && pontos.every(e => !e.matches('.parada') || cabe(e)));
+  // Mede sempre com o encaixe ligado: solta, a parada cresce com o texto, e ele pareceria caber
+  raiz.classList.toggle('por-parada', raiz.classList.contains('vivo'));
+  if (!pontos.every(e => !e.matches('.parada') || cabe(e))) raiz.classList.remove('por-parada');
 }
 export const indo = () => anima && anima.alvo;
 
