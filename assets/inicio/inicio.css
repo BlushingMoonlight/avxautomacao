@@ -164,6 +164,8 @@ button.cartao__topo { cursor: pointer; }
 .graus button { width: var(--alvo-confortavel); height: var(--alvo); border: 0; border-radius: var(--raio-total); background: none; color: inherit; font: inherit; font-size: var(--letra-destaque); cursor: pointer; }
 .graus output { min-width: 2.1rem; text-align: center; font-size: var(--letra-fala); font-weight: var(--peso-medio); }
 .pequenos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+.abre-fecha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-1); }
+.abre-fecha button { min-height: var(--alvo); border: 0; border-radius: 12px; background: var(--app-botao); color: inherit; font: inherit; font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); cursor: pointer; }
 .cartao--pequeno { padding: var(--espaco-1); }
 .cartao--pequeno .cartao__topo { gap: var(--espaco-2); min-height: 52px; font-size: var(--letra-pequena); }
 .cartao--pequeno small { font-size: var(--letra-rotulo); }
@@ -178,7 +180,7 @@ button.cartao__topo { cursor: pointer; }
 .cenas button[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
 .comodos button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .comodos small { display: block; font-size: var(--letra-pequena); color: var(--texto-2); }
-.app :is(.app__corpo, .cenas, .comodos, .graus, .quem) :focus-visible, .app .ctl--chave:focus-visible { outline: var(--espessura-foco) solid var(--bone); outline-offset: -4px; }
+.app :is(.app__corpo, .cenas, .comodos, .graus, .abre-fecha, .quem) :focus-visible, .app .ctl--chave:focus-visible { outline: var(--espessura-foco) solid var(--bone); outline-offset: -4px; }
 .app .cenas button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
 .inicio-novo main .app__sub { margin: var(--espaco-4) 0 var(--espaco-2); font-weight: var(--peso-medio); }
 .app__abas { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linha); padding: 0 var(--espaco-2) var(--espaco-1); }
@@ -289,7 +291,7 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .quadro { height: 74lvh; }
   .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 16%, var(--veu-nada) 36%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-medio) 18%, var(--veu-nada) 44%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 52%); }
-  .vivo .app { --alto: min(612px, 54svh); top: auto; bottom: 88px; }
+  .vivo .app { --alto: min(620px, 54svh); top: auto; bottom: 88px; }
   .vivo .parada .fala__bloco { max-width: calc(100vw - var(--app-largura-ipad) - 3 * var(--shell-cena)); }
   .vivo .parada .fala { padding-bottom: 88px; }
   .vivo .app__estado { font-size: var(--letra-rotulo); }
@@ -303,20 +305,33 @@ html:not(.com-js) .so-com-js { display: none; }
   /* O texto não cabe numa tela (a letra ampliada): a parada cresce com ele, e a rolagem é a comum */
   .vivo:not(.por-parada) .parada .fala { height: auto; min-height: 100svh; padding-top: calc(var(--navh) + var(--espaco-5)); }
 }
-/* O celular: a casa no alto, a fala sobre o fundo escuro e o aplicativo como uma folha embaixo */
+/* O celular: a casa ocupa a tela, a fala é curta e fica logo acima do aplicativo, que é uma folha embaixo. A altura é a da tela
+   de verdade (dvh), com ou sem a barra do navegador: com a svh, a fala e a sombra subiam e cobriam a casa (DEC-268). O aparelho
+   de cada parada fica só na etiqueta da imagem; o 3D dele, nas telas maiores */
 @media (max-width: 699px) {
   .abertura h1 { font-size: var(--letra-cartaz-em-pe); }
   .vivo .quadro { height: 70lvh; }
-  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-nada) 30%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 7rem); }
+  .vivo .parada { min-height: 100dvh; }
+  .vivo.por-parada .parada .fala { height: 100dvh; }
+  .vivo .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-nada) 26%), linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 6rem); }
   .vivo .abertura .quadro::after { background: linear-gradient(0deg, var(--ink) 0, var(--veu-forte) 18%, var(--veu-medio) 32%, var(--veu-nada) 50%), linear-gradient(180deg, var(--veu-medio), var(--veu-leve) 30%, var(--veu-nada) 50%); }
   .vivo .parada .fala__bloco, .vivo .abertura .fala__bloco { max-width: none; }
-  .vivo .parada .fala { padding-bottom: calc(var(--app-folha) + var(--espaco-6) + var(--borda-segura-baixo)); }
-  .vivo .abertura .fala { height: 100svh; padding-block: calc(var(--navh) + var(--espaco-6)) calc(var(--app-folha) + var(--espaco-3) + var(--borda-segura-baixo)); }
+  .vivo .parada .fala { padding-bottom: calc(var(--app-folha) + var(--espaco-5) + var(--borda-segura-baixo)); }
+  .vivo.com-cookies .parada:not(.abertura) .fala { padding-bottom: calc(var(--app-folha) + var(--cookies-alto, 0px) + var(--espaco-4)); }
+  .vivo .parada .peca { display: none; }
+  .inicio-novo main .parada .hora { margin-bottom: var(--espaco-2); font-size: var(--letra-nota); }
+  .inicio-novo main .parada .fala h2 + .texto-cena { margin-top: var(--espaco-3); }
+  .vivo .abertura .fala { height: 100svh; gap: var(--espaco-3); padding-block: calc(var(--navh) + var(--espaco-6)) calc(var(--app-folha) + var(--espaco-3) + var(--borda-segura-baixo)); }
   .inicio-novo .texto-cena { font-size: var(--letra-corpo); }
   .fala h2, .grande { font-size: var(--letra-cena-celular); }
-  .vivo .parada:not(.abertura) .fala__bloco::before { content: ""; position: absolute; inset: -6rem calc(-1 * var(--shell-cena)) -20rem; pointer-events: none; z-index: -1; background: linear-gradient(180deg, var(--veu-nada), var(--veu-medio) 6rem, var(--ink) 12rem); }
+  .vivo .abertura .fala__bloco { position: relative; }
+  .vivo .parada .fala__bloco::before { content: ""; position: absolute; inset: -4rem calc(-1 * var(--shell-cena)) -20rem; pointer-events: none; z-index: -1; background: linear-gradient(180deg, var(--veu-nada), var(--veu-medio) 5rem, var(--veu-forte) 9rem, var(--ink) 13rem); }
   .vivo.com-cookies .abertura .fala { padding-bottom: calc(var(--app-folha) + var(--cookies-alto, 0px) + var(--espaco-3)); }
   .acoes { margin-top: var(--espaco-4); }
+  .inicio-novo.inicio-novo .parada .acoes > a { font-size: var(--letra-nota); white-space: nowrap; }
+  .vivo .parada .acoes { gap: var(--espaco-2) var(--espaco-4); }
+  .vivo .parada .acao { padding-inline: var(--espaco-4); }
+  .vivo .parada .fala__bloco > .convite, .vivo .parada .fala__bloco > .convite[hidden] { display: none; }   /* a conversa já está ao lado, na folha */
   .peca__giro { width: 84px; height: 84px; }
   .peca { margin-top: var(--espaco-5); }
   .vivo .app { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: calc(var(--app-folha) + var(--borda-segura-baixo)); border: 0; outline: 0; border-top: 1px solid var(--linha); border-radius: var(--app-raio-folha) var(--app-raio-folha) 0 0; padding-bottom: var(--borda-segura-baixo); transition: height var(--tempo-medio) var(--easing); }

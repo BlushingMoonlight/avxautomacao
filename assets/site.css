@@ -53,6 +53,9 @@ img { max-width: 100%; display: block; }
 @media (min-width: 64rem) { .site-menu-m { display: none; } }
 @media (max-width: 43.99rem) { .site-topo__linha { gap: var(--espaco-4); } }
 @media (max-width: 21.99rem) { .site-topo__acao { display: none; } }
+/* Com a letra ampliada, o rem cresce e a media query não vê: abaixo de 22rem de verdade, a chamada do topo some (fica no menu),
+   em vez de alargar a página */
+@media (max-width: 43.99rem) { .site-topo__acao { --cabe: calc((100vw - 21.99rem) * 999); max-width: max(0px, var(--cabe)); padding-inline: clamp(0px, var(--cabe), var(--espaco-4)); border-width: clamp(0px, var(--cabe), var(--espessura-linha)); overflow: hidden; } }
 
 /* O corpo do simulador: os blocos, um embaixo do outro */
 .site-corpo { display: grid; gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }

@@ -216,7 +216,7 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
     await t.page.waitForFunction(i => window.avxCasa.atual() === i, p).catch(async () => falha(`${l}: não chegou à parada ${p} (${await t.page.evaluate(() => `${window.avxCasa.atual()}, ${Math.round(scrollY)}`)})`)); await t.page.waitForTimeout(120); await conferir(p);
     if (l === 390) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); await conferir(p + ', folha aberta'); await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
   }
-  for (const [onde, i] of [['no alto', 0], ['no formulário', 2]]) {
+  for (const [onde, i] of [...(l < 700 ? [] : [['no alto', 0]]), ['no formulário', 2]]) {
     const b = t.page.locator('[data-chat-convite] button').nth(i); await b.evaluate(x => x.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.page.waitForTimeout(150);
     if ((await b.textContent()) !== 'Só uma dúvida? Converse agora' || (await b.boundingBox()).height < 44) falha(`${l}, ${onde}: o convite`);
     await b.click(); if (!(await t.page.locator('.chat-painel').isVisible())) falha(`${l}, ${onde}: o convite não abriu a conversa`);

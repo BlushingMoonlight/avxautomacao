@@ -2839,7 +2839,9 @@
      "assets/casa/exterior-dentro-1280.webp 2400x1500 alt=\"\"",
      "assets/casa/exterior-jardim-1280.webp 2400x1500 alt=\"\"",
      "assets/casa/entrada-base-1280.jpg 2400x1500 alt=\"Entrada da casa com um banco diante do painel de madeira e a porta aberta para o jardim\"",
+     "assets/casa/entrada-fechada-base-1280.webp 2400x1500 alt=\"\"",
      "assets/casa/entrada-luz-1280.webp 2400x1500 alt=\"\"",
+     "assets/casa/entrada-fechada-luz-1280.webp 2400x1500 alt=\"\"",
      "assets/3d/imagens/grande/avx-mmwave.webp 560x560 alt=\"\"",
      "assets/casa/living-aberta-1280.jpg 2400x1500 alt=\"Sala de estar ao entardecer, com janelas do piso ao teto e a sala de jantar ao fundo\"",
      "assets/casa/living-fechada-1280.webp 2400x1500 alt=\"\"",
@@ -2852,8 +2854,11 @@
      "assets/casa/cozinha-bancada-1280.webp 2400x1500 alt=\"\"",
      "assets/3d/imagens/grande/avx-touchpad-4.webp 560x560 alt=\"\"",
      "assets/casa/cinema-base-1280.jpg 2400x1500 alt=\"Sala à noite, com a luz baixa e a tela acesa\"",
+     "assets/casa/cinema-aberta-base-1280.webp 2400x1500 alt=\"\"",
      "assets/casa/cinema-sanca-1280.webp 2400x1500 alt=\"\"",
      "assets/casa/cinema-tela-1280.webp 2400x1500 alt=\"\"",
+     "assets/casa/cinema-aberta-sanca-1280.webp 2400x1500 alt=\"\"",
+     "assets/casa/cinema-aberta-tela-1280.webp 2400x1500 alt=\"\"",
      "assets/3d/imagens/grande/avx-ip.webp 560x560 alt=\"\"",
      "assets/casa/suite-base-1280.jpg 2400x1500 alt=\"Suíte à noite, com os abajures e a luz embaixo da cama acesos\"",
      "assets/casa/suite-abajur-1280.webp 2400x1500 alt=\"\"",
@@ -2875,7 +2880,7 @@
      "assets/casa/casa-viva-varanda-1280.webp 2400x1500 alt=\"\""
     ]
    },
-   "pesoKB": 1647.9
+   "pesoKB": 1791.4
   },
   "material/arquiteto/index.html": {
    "seo": {

@@ -23,10 +23,13 @@ const sobra = e => { const n = e.offsetHeight - innerHeight; return n > FOLGA ? 
 function cabe(e) {
   if (e.offsetHeight > innerHeight + 4) return false;
   const r = e.getBoundingClientRect(), b = e.querySelector('.fala__bloco').getBoundingClientRect(), h = e.querySelector('h1')?.getBoundingClientRect();
-  return b.top >= r.top + 48 && b.bottom <= r.bottom + 2 && (!h || h.bottom <= b.top + 6);
+  const pe = e.matches('.abertura') ? parseFloat(getComputedStyle(e.querySelector('.fala')).paddingBottom) : 0;   // o aplicativo cobre o pé
+  return b.top >= r.top + 48 && b.bottom <= r.bottom - pe + 2 && (!h || h.bottom <= b.top + 6);
 }
 export function encaixar() {
-  raiz.classList.toggle('por-parada', raiz.classList.contains('vivo') && pontos.every(e => !e.matches('.parada') || cabe(e)));
+  // Mede sempre com o encaixe ligado: solta, a parada cresce com o texto, e ele pareceria caber
+  raiz.classList.toggle('por-parada', raiz.classList.contains('vivo'));
+  if (!pontos.every(e => !e.matches('.parada') || cabe(e))) raiz.classList.remove('por-parada');
 }
 export const indo = () => anima && anima.alvo;
 
@@ -60,12 +63,16 @@ function rolaPorDentro(e, dir) {
 }
 
 // ---------- A roda e o trackpad ----------
-// A inércia só cai: "vale" é o ponto mais baixo dela desde o último pico, e um gesto novo é a força que volta a subir dali
+// A inércia só cai: "vale" é o ponto mais baixo dela desde o último pico, e um gesto novo é a força que volta a subir dali.
+// No aparelho ocupado, o navegador entrega a inércia com um buraco no meio, ou soma os eventos atrasados num só, colado no
+// anterior: nem o resto fraco dela nem essa soma são um gesto novo
 let ultimo = 0, preso = false;
+// A inércia ainda corre? O que se move na casa espera por ela (casa.js e movimento.js), para não atrasar a leitura do gesto
+export const emGesto = () => performance.now() - ultimo < 250;
 addEventListener('wheel', e => {
   if (!ativo() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
   const dir = e.deltaY > 0 ? 1 : -1, agora = e.timeStamp, f = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-  const pausa = agora - ultimo > 180, novo = pausa || (!anima && f > vale * 1.8 + 6);
+  const d = agora - ultimo, pausa = d > 400 || (d > 180 && (f > vale || f >= 50)), novo = pausa || (!anima && d >= 6 && f > vale * 1.8 + 6);
   ultimo = agora; if (novo || f > pico) pico = vale = f; else vale = Math.min(vale, f);
   if (anima) { e.preventDefault(); return; }
   if (novo) preso = false; else if (preso) { e.preventDefault(); return; }
@@ -105,12 +112,13 @@ addEventListener('keydown', e => {
 });
 
 // ---------- O que chega sem gesto (a barra de rolagem, o leitor de tela, a volta da manhã) ----------
-let quieto = 0, subiu = false, naManha = false, encaixada = null, tela = '';
+let topoDaManha = 0, quieto = 0, subiu = false, naManha = false, encaixada = null, tela = '';
 const medida = () => innerWidth + '×' + innerHeight;
 addEventListener('touchmove', () => { subiu = !!dedo && dedo.eixo === 'livre' && dedo.dir < 0; }, { passive: true });
 addEventListener('click', () => { subiu = false; }, true);
 function conferir() {
   if (tela && tela !== medida()) return;   // a tela girou: quem cuida é o resize
+  topoDaManha = pontos.at(-1).getBoundingClientRect().top;
   const manha = alto(pontos.at(-1)), antes = naManha; naManha = scrollY > manha + 2;
   // O impulso do dedo subindo a manhã para no alto dela; o próximo arrasto volta para a casa
   if (antes && !naManha && subiu && !anima && scrollY < manha - 2) { subiu = false; scrollTo({ top: manha, behavior: 'instant' }); }
@@ -126,11 +134,14 @@ function assentar() {
 }
 addEventListener('scroll', conferir, { passive: true });
 
+// Na manhã, a barra do navegador muda a altura das paradas acima: o Safari não segura o lugar de quem lê ou preenche
+function segurar() { const d = pontos.at(-1).getBoundingClientRect().top - topoDaManha; if (Math.abs(d) > 2) scrollBy({ top: d, behavior: 'instant' }); }
 // Girar ou redimensionar: a pessoa continua na mesma parada, na hora. No quadro seguinte, de novo: o celular deitado troca o jeito da página
 function voltar() { const e = anima && typeof anima.alvo !== 'number' ? anima.alvo : encaixada; if (anima) { cancelAnimationFrame(anima.q); anima = null; } encaixar(); if (e && e !== pontos.at(-1)) { scrollTo({ top: alto(e), behavior: 'instant' }); encaixada = e; } }
 addEventListener('resize', () => {
   if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(innerWidth);
   if (!larga && anima) { tela = medida(); encaixar(); return; }   // só a barra do navegador que entrou ou saiu
+  if (!larga && (naManha || encaixada === pontos.at(-1))) { segurar(); encaixar(); tela = medida(); return; }
   voltar(); tela = medida(); requestAnimationFrame(() => { voltar(); conferir(); });
 });
 new ResizeObserver(() => encaixar()).observe(document.querySelector('#entrada .fala__bloco'));   // a letra ampliada sem mudar a tela
