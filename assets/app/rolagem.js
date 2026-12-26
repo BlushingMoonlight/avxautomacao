@@ -6,6 +6,7 @@
      arrastos andam três paradas e, no Safari, pular para o fim da página devolvia a pessoa ao começo da manhã.
    - Não mexe em: pinça e Ctrl com a roda (zoom), arrasto para os lados (os controles do aplicativo), o que rola por dentro (o
      aplicativo, a conversa, o menu), e puxar para recarregar no alto da página.
+   - Girar a tela: parado numa parada, fica nela; lendo ou preenchendo (a manhã, um trecho), continua no mesmo trecho.
    - Se o texto de uma parada não cabe na tela (letra ampliada, janela baixa), nada encaixa: a rolagem é a comum. */
 const DURA = 800, CALMA = 200, FOLGA = 32, raiz = document.documentElement;
 const menos = matchMedia('(prefers-reduced-motion: reduce)');
@@ -114,11 +115,41 @@ addEventListener('keydown', e => {
 // ---------- O que chega sem gesto (a barra de rolagem, o leitor de tela, a volta da manhã) ----------
 let topoDaManha = 0, quieto = 0, subiu = false, naManha = false, encaixada = null, tela = '';
 const medida = () => raiz.clientWidth + '×' + innerHeight;   // com a letra ampliada, a innerWidth cresce sem a tela mudar
+
+// ---------- O lugar de quem lê ou preenche, para a tela que gira ----------
+// Fora do encaixe de uma parada (a manhã, as residências lidas em trechos, a rolagem comum), guarda o primeiro trecho à vista
+// e a altura dele na tela. Parado numa parada da casa, não guarda nada: ali quem cuida é o voltar()
+let lugar = null, posto = null;
+const TRECHOS = 'h1, h2, h3, h4, p, li, summary, label, input, textarea, button';
+const teto = () => document.getElementById('nav')?.offsetHeight || 0;
+function guardar() {
+  if (anima || (posto != null && Math.abs(scrollY - posto) <= 2)) return;   // foi a própria reposição: o lugar é o mesmo
+  posto = null; lugar = null;
+  if (pontos.slice(0, -1).some(e => Math.abs(alto(e) - scrollY) <= 2)) return;
+  const t = teto(), campo = document.activeElement?.matches('input, textarea, select') ? document.activeElement : null;
+  let el = null, cima = null;
+  // O que fica preso na tela (o título ao lado, o aplicativo) não marca lugar
+  for (const x of campo ? [campo] : document.querySelectorAll(`main :is(${TRECHOS}), footer :is(${TRECHOS})`)) {
+    if (x.closest('.lado, .app') || !x.checkVisibility?.({ visibilityProperty: true })) continue;
+    const r = x.getBoundingClientRect(); if (!r.height || r.bottom <= t || r.top >= innerHeight) continue;
+    if (r.top >= t - 4) { el = x; break; }
+    cima = x;   // começa antes do alto da tela e passa dele
+  }
+  el ||= cima; if (!el) return;
+  const r = el.getBoundingClientRect();
+  lugar = { el, topo: r.top, parte: r.top < t ? (t - r.top) / r.height : 0, manha: scrollY >= alto(pontos.at(-1)) - 2 };
+}
+function repor() {
+  const r = lugar.el.getBoundingClientRect(), t = teto();
+  let y = scrollY + r.top - (lugar.parte ? t - lugar.parte * r.height : Math.max(t, Math.min(lugar.topo, innerHeight * .45)));
+  if (lugar.manha) y = Math.max(y, alto(pontos.at(-1)));   // quem estava na manhã não volta para a casa
+  scrollTo({ top: y, behavior: 'instant' }); posto = scrollY;
+}
 addEventListener('touchmove', () => { subiu = !!dedo && dedo.eixo === 'livre' && dedo.dir < 0; }, { passive: true });
 addEventListener('click', () => { subiu = false; }, true);
 function conferir() {
   if (tela && tela !== medida()) return;   // a tela girou: quem cuida é o resize
-  topoDaManha = pontos.at(-1).getBoundingClientRect().top;
+  topoDaManha = pontos.at(-1).getBoundingClientRect().top; guardar();
   const manha = alto(pontos.at(-1)), antes = naManha; naManha = scrollY > manha + 2;
   // O impulso do dedo subindo a manhã para no alto dela; o próximo arrasto volta para a casa
   if (antes && !naManha && subiu && !anima && scrollY < manha - 2) { subiu = false; scrollTo({ top: manha, behavior: 'instant' }); }
@@ -133,11 +164,13 @@ function assentar() {
   if (Math.abs(perto.getBoundingClientRect().top) > 1.5) andar(perto);
 }
 addEventListener('scroll', conferir, { passive: true });
+// Tocar num campo ou abrir uma pergunta também marca o lugar, sem rolar
+for (const n of ['focusin', 'click']) addEventListener(n, () => requestAnimationFrame(() => { if (tela === medida()) { posto = null; guardar(); } }), true);
 
 // Na manhã, a barra do navegador muda a altura das paradas acima: o Safari não segura o lugar de quem lê ou preenche
 function segurar() { const d = pontos.at(-1).getBoundingClientRect().top - topoDaManha; if (Math.abs(d) > 2) scrollBy({ top: d, behavior: 'instant' }); }
 // Girar ou redimensionar: a pessoa continua na mesma parada, na hora. No quadro seguinte, de novo: o celular deitado troca o jeito da página
-function voltar() { const e = anima && typeof anima.alvo !== 'number' ? anima.alvo : encaixada; if (anima) { cancelAnimationFrame(anima.q); anima = null; } encaixar(); if (e && e !== pontos.at(-1)) { scrollTo({ top: alto(e), behavior: 'instant' }); encaixada = e; } }
+function voltar() { const indoA = anima && typeof anima.alvo !== 'number' ? anima.alvo : null, e = indoA || encaixada, ler = !anima && lugar?.el.isConnected; if (anima) { cancelAnimationFrame(anima.q); anima = null; } encaixar(); if (ler) return repor(); if (e && e !== pontos.at(-1)) { scrollTo({ top: alto(e), behavior: 'instant' }); encaixada = e; } }
 addEventListener('resize', () => {
   if (tela === medida()) return; const larga = !tela || tela.split('×')[0] !== String(raiz.clientWidth);
   if (!larga && anima) { tela = medida(); encaixar(); return; }   // só a barra do navegador que entrou ou saiu

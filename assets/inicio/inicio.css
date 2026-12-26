@@ -55,7 +55,7 @@
 
 .parada { position: relative; }
 .fala { position: relative; z-index: 2; padding-block: var(--espaco-7); }
-.hora { display: flex; align-items: baseline; gap: var(--espaco-4); font-size: var(--letra-fala); }
+.hora { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espaco-4); font-size: var(--letra-fala); }
 .inicio-novo main .hora { margin-bottom: var(--espaco-4); }
 .hora > * { white-space: nowrap; }
 .hora > :first-child { font-feature-settings: var(--numeros-iguais); font-weight: var(--peso-medio); }
@@ -183,8 +183,8 @@ button.cartao__topo { cursor: pointer; }
 .app :is(.app__corpo, .cenas, .comodos, .graus, .abre-fecha, .quem) :focus-visible, .app .ctl--chave:focus-visible { outline: var(--espessura-foco) solid var(--bone); outline-offset: -4px; }
 .app .cenas button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
 .inicio-novo main .app__sub { margin: var(--espaco-4) 0 var(--espaco-2); font-weight: var(--peso-medio); }
-.app__abas { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linha); padding: 0 var(--espaco-2) var(--espaco-1); }
-.app__abas button { min-height: 52px; background: none; border: 0; cursor: pointer; font: inherit; font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); color: var(--texto-2); }
+.app__abas { flex: none; display: flex; flex-wrap: wrap; border-top: 1px solid var(--linha); padding: 0 var(--espaco-2) var(--espaco-1); }
+.app__abas button { flex: 1 1 0; white-space: nowrap; min-height: 52px; padding: 0 var(--espaco-1); background: none; border: 0; cursor: pointer; font: inherit; font-size: var(--letra-pequena); letter-spacing: var(--ls-texto); color: var(--texto-2); }
 .app__abas button[aria-selected="true"] { color: var(--bone); font-weight: var(--peso-forte); box-shadow: inset 0 2px var(--bone); }
 .app__abas button:focus-visible { outline-offset: -4px; }
 .conversa { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; gap: var(--espaco-2); }
@@ -249,8 +249,8 @@ html:not(.vivo) .conversa { min-height: 14rem; }
 .form legend, .form label:not(.sr) { padding: 0; font-weight: var(--peso-medio); }
 .form legend { margin-bottom: var(--espaco-3); }
 .form small { font-weight: var(--peso-normal); color: var(--texto-3); font-size: var(--letra-pequena); }
-.toques { display: grid; grid-template-columns: repeat(3, 1fr); }
-.toques--4 { grid-template-columns: 1fr 1.35fr 1fr .7fr; }
+.toques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.toques--4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .7fr); }
 .inicio-novo .toques label { position: relative; cursor: pointer; font-weight: var(--peso-normal); }
 .toques input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .toques span { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: calc(var(--alvo) + var(--espaco-3)); padding: 0 var(--espaco-2); border: 1px solid var(--borda-controle); margin-left: -1px; }
@@ -272,6 +272,8 @@ html:not(.com-js) .so-com-js { display: none; }
 .privacy { font-size: var(--letra-pequena); color: var(--texto-3); max-width: 60ch; }
 
 /* A tira de cookies na mesma margem do texto da casa */
+/* No cartão estreito, com a letra ampliada, o nome comprido passa para a segunda linha em vez de sair cortado */
+@media (min-width: 700px) { .cartao__texto b { white-space: normal; } }
 @media (min-width: 700px) { .inicio-novo .cookie { left: max(var(--shell-cena), calc((100vw - var(--max-cena)) / 2 + var(--shell-cena))); } }
 
 /* O iPad em pé: a casa em cima, a fala embaixo e o celular ao lado dela */
@@ -361,8 +363,8 @@ html:not(.com-js) .so-com-js { display: none; }
   .valor, .manha, .oficio, .form { grid-template-columns: minmax(0, 1fr); }
   .valor p + p { justify-self: start; }
   .manha > .lado { position: static; }
-  .toques--4 { grid-template-columns: 1fr 1.35fr; }
-  .toques span { font-size: var(--letra-nota); white-space: nowrap; }
+  .toques--4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .toques span { font-size: var(--letra-nota); }
   .toques span { margin: 0 0 0 -1px; }
   .toques--4 label:nth-child(odd) span { margin-left: 0; }
   .toques--4 label:nth-child(n + 3) span { margin-top: -1px; }
