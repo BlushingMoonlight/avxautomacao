@@ -80,6 +80,16 @@ for (const motor of arg ? [arg] : ['chromium', 'webkit']) {
     const t = await abrir(820, 1180, { toque: true }); await t.p.evaluate(() => window.avxCasa.ir('suite')); await t.p.waitForTimeout(1500); await t.parar();
     for (const [l, a, ms] of [[1180, 820, 250], [820, 1180, 250], [1180, 820, 700], [820, 1180, 700], [1180, 820, 250], [820, 1180, 700], [1180, 746, 250]]) { await t.p.setViewportSize({ width: l, height: a }); await t.p.waitForTimeout(ms); const o = await t.onde(), c = await t.p.evaluate(() => window.avxCasa.atual()); if (o !== 'suite' || c !== 'suite') falha(`${motor}: ao girar para ${l} × ${a}, foi a ${o} (${c})`); }
     await t.p.setViewportSize({ width: 384, height: 832 }); await t.p.waitForTimeout(250); await t.p.setViewportSize({ width: 832, height: 384 }); await t.p.waitForTimeout(300); await t.p.setViewportSize({ width: 384, height: 832 }); await t.p.waitForTimeout(400); if (await t.onde() !== 'suite') falha(`${motor}: deitar e levantar o celular foi a ${await t.onde()}`); await t.ctx.close(); });
+  await grupo('girar lendo ou preenchendo: continua no mesmo trecho', async () => {
+    for (const [de, para] of [[[384, 740], [740, 384]], [[820, 1180], [1180, 820]], [[1180, 820], [820, 1180]]]) for (const alvo of ['#faq-r-005 summary', '#cf-email', '.passos li:nth-child(3) h3', '.site-rodape .rotulo']) {
+      const t = await abrir(...de, { toque: true });
+      await t.p.evaluate(s => { const e = document.querySelector(s); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }); }, alvo);
+      if (alvo === '#cf-email') await t.p.focus(alvo); await t.p.waitForTimeout(700);
+      const onde = () => t.p.evaluate(s => [Math.round(document.querySelector(s).getBoundingClientRect().top), innerHeight], alvo), [antes] = await onde();
+      for (const [l, a] of [para, de]) { await t.p.setViewportSize({ width: l, height: a }); await t.p.waitForTimeout(600); const [y, h] = await onde(); if (y < -10 || y > h - 20) falha(`${motor}, ${alvo}: ao girar para ${l} × ${a}, foi parar em ${y} px`); }
+      const [depois] = await onde(); if (Math.abs(depois - antes) > 40) falha(`${motor}, ${alvo}: girar e voltar mudou o lugar de ${antes} para ${depois} px`);
+      await t.ctx.close();
+    } });
   await grupo('o segundo gesto do trackpad, com a inércia do primeiro ainda correndo', async () => {
     const t = await abrir(1440, 900); const r = await t.p.evaluate(async () => { const manda = d => window.dispatchEvent(new WheelEvent('wheel', { deltaY: d, cancelable: true })), dorme = ms => new Promise(ok => setTimeout(ok, ms)), topo = i => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 2;
       for (const d of [4, 20, 60, 110, 90, 75, 62, 52]) { manda(d); await dorme(16); } let d = 48; while (!topo('entrada')) { manda(d = Math.max(3, d * .93)); await dorme(30); } for (let i = 0; i < 6; i++) { manda(d = Math.max(2, d * .93)); await dorme(30); } const parado = topo('entrada');
