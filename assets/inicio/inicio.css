@@ -429,3 +429,5 @@ html:not(.com-js) .so-com-js { display: none; }
   .com-js:not(.vivo) .app__pe, .com-js:not(.vivo) .app__ia { padding-top: 0; margin-top: var(--espaco-1); }
   .com-js:not(.vivo) .quem { padding: 0; margin-bottom: var(--espaco-2); }
 }
+/* Muito baixo para a fala inteira e os exemplos: ficam a conversa e o campo */
+@media (max-height: 379px) and (min-width: 560px) { .com-js:not(.vivo) .pedidos { display: none; } }
