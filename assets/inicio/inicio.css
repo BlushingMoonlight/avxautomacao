@@ -29,12 +29,12 @@
 /* A cena: a figura de cada parada */
 .quadro { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); isolation: isolate; }
 .quadro .cena { position: absolute; inset: 0; }
-.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) 50%; }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) var(--foco-y, 50%); }
 .quadro .luz { mix-blend-mode: screen; opacity: var(--v, 1); transition: opacity var(--tempo-luz) var(--easing); }
 .quadro .troca { opacity: var(--v, 1); }
 /* O que se move corre quadro a quadro, com a luz junto (assets/app/casa.js e movimento.js): aqui, sem transição própria */
 .quadro[data-movel] .luz { transition: none; }
-.quadro .meio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) 50%; }
+.quadro .meio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-x, 50%) var(--foco-y, 50%); }
 .quadro .meio[hidden] { display: none; }
 /* O tom do quarto com o ar: só escurece (multiply), e o texto continua legível */
 .quadro[data-cena="suite"] .cena::before, .quadro[data-cena="suite"] .cena::after { content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; pointer-events: none; }
@@ -133,7 +133,7 @@ html:not(.com-js) .app { display: none; }
 .app__rede { font-weight: var(--peso-normal); color: var(--texto-2); }
 .app__alca { display: none; }
 .app__corpo { flex: 1; min-height: 0; overflow: hidden auto; padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); scrollbar-width: none; }
-.app__corpo[data-vista="maria"] { display: flex; flex-direction: column; overflow: hidden; }
+.app__corpo[data-vista="assistente"] { display: flex; flex-direction: column; overflow: hidden; }
 .app__titulo { font-size: var(--letra-sub); font-weight: var(--peso-medio); letter-spacing: var(--ls-display); line-height: var(--altura-linha-titulo); }
 .app__estado { color: var(--texto-2); font-size: var(--letra-pequena); min-height: 1.4em; }
 .app__lista { display: grid; gap: var(--espaco-2); }
@@ -331,21 +331,51 @@ html:not(.com-js) .so-com-js { display: none; }
   .inicio-novo.inicio-novo .parada .acoes > a { font-size: var(--letra-nota); white-space: nowrap; }
   .vivo .parada .acoes { gap: var(--espaco-2) var(--espaco-4); }
   .vivo .parada .acao { padding-inline: var(--espaco-4); }
-  .vivo .parada .fala__bloco > .convite, .vivo .parada .fala__bloco > .convite[hidden] { display: none; }   /* a conversa já está ao lado, na folha */
   .peca__giro { width: 84px; height: 84px; }
   .peca { margin-top: var(--espaco-5); }
-  .vivo .app { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: calc(var(--app-folha) + var(--borda-segura-baixo)); border: 0; outline: 0; border-top: 1px solid var(--linha); border-radius: var(--app-raio-folha) var(--app-raio-folha) 0 0; padding-bottom: var(--borda-segura-baixo); transition: height var(--tempo-medio) var(--easing); }
-  .vivo .app[data-aberta="1"] { height: min(600px, 80svh); }
+  .vivo .app { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: calc(var(--app-folha) + var(--borda-segura-baixo)); border: 0; outline: 0; border-top: 1px solid var(--linha); border-radius: var(--app-raio-folha) var(--app-raio-folha) 0 0; padding-bottom: var(--borda-segura-baixo); transition: height var(--tempo-medio) var(--easing), transform var(--tempo-medio) var(--easing); }
+  /* A folha aberta fica na metade de baixo, e a casa se enquadra no que sobra em cima (DEC-270). A fala da parada sai: o nome do
+     ambiente já está na folha. Com o teclado, a folha sobe para cima dele (--teclado e --visivel, no assets/app/casa.js) */
+  .vivo { --folha-alta: min(clamp(336px, 50dvh, 440px), max(300px, 100dvh - var(--cookies-alto-agora, 0px) - 224px)); --folha-pe: var(--cookies-alto-agora, 0px); }
+  .vivo.com-cookies { --cookies-alto-agora: var(--cookies-alto, 0px); }
+  .vivo.digitando { --folha-alta: max(212px, var(--visivel, 100dvh) * .6); --folha-pe: var(--teclado, 0px); }
+  .vivo .app[data-aberta="1"] { height: var(--folha-alta); bottom: var(--folha-pe); }
+  .vivo .app.arrasta { transition: none; }
+  .vivo .quadro { transition: opacity var(--tempo-cena) var(--easing), visibility var(--tempo-cena), height var(--tempo-medio) var(--easing); }
+  .vivo .quadro.agora { transition: opacity var(--tempo-cena) var(--easing), height var(--tempo-medio) var(--easing); }
+  .vivo.folha-aberta .quadro { height: calc(100dvh - var(--folha-alta) - var(--folha-pe) + var(--app-raio-folha)); }
+  .vivo.folha-aberta .quadro::after { background: linear-gradient(180deg, var(--veu-medio) 3.25rem, var(--veu-nada) 6rem); }
+  .vivo .parada .fala { transition: opacity var(--tempo-medio) var(--easing), visibility var(--tempo-medio); }
+  .vivo.folha-aberta .parada .fala { opacity: 0; visibility: hidden; }
   .vivo .app__titulo { display: none; }
-  .vivo.com-cookies .app { bottom: var(--cookies-alto, 0px); }
+  .vivo.com-cookies .app:not([data-aberta="1"]) { bottom: var(--cookies-alto, 0px); }
   .vivo .app__barra { display: none; }
   .vivo .app__alca { flex: none; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--alvo-confortavel); background: none; border: 0; padding: 0 var(--espaco-5); color: inherit; font: inherit; letter-spacing: var(--ls-texto); cursor: pointer; text-align: left; }
   .app__alca b { font-size: var(--letra-fala); font-weight: var(--peso-medio); }
   .app__alca span { font-size: var(--letra-pequena); color: var(--texto-2); }
   .app__alca:focus-visible { outline-offset: -4px; }
-  .vivo .app__corpo { padding: var(--espaco-1) var(--espaco-4) var(--espaco-4); }
-  /* Com a folha fechada, o canto direito dela é da conversa (assets/chat/chat.css) */
-  .vivo .app:not([data-aberta="1"]) .app__corpo { overflow: hidden; padding-right: calc(var(--espaco-4) + 60px + var(--espaco-2)); }
+  .vivo .app__corpo { padding: var(--espaco-1) var(--espaco-4) var(--espaco-3); overscroll-behavior: contain; }
+  .vivo .app:not([data-aberta="1"]) .app__corpo { overflow: hidden; }
+  /* A folha aberta: a alça arrasta para baixo e fecha; o cartão numa linha só, com a faixa, os graus ou "Abrir" e "Fechar" ao lado
+     do nome, para o que abre, fecha e acende caber sem rolar */
+  .vivo .app[data-aberta="1"] .app__alca { position: relative; min-height: var(--alvo); touch-action: none; }
+  .vivo .app[data-aberta="1"] .app__alca::before { content: ""; position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: var(--raio-total); background: var(--borda-controle); }
+  .vivo .app[data-aberta="1"] .app__corpo[data-vista="ambiente"] .app__cabeca { display: none; }
+  .vivo .app[data-aberta="1"] .cartao:not(.cartao--pequeno):has(.ctl--faixa, .graus, .abre-fecha) { grid-template-columns: min(12rem, 60%) minmax(0, 1fr); align-items: center; gap: var(--espaco-1) var(--espaco-2); }
+  .vivo .app[data-aberta="1"] .cartao__topo { gap: var(--espaco-2); padding-right: 0; }
+  .vivo .app[data-aberta="1"] .cartao .abre-fecha ~ .ctl--faixa { grid-column: 1 / -1; }
+  .vivo .app[data-aberta="1"] .pares { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+  .vivo .app[data-aberta="1"] .cenas { grid-template-columns: repeat(4, 1fr); }
+  .vivo .app[data-aberta="1"] .cenas button { padding: 0; text-align: center; font-size: var(--letra-pequena); letter-spacing: var(--ls-display); }
+  .vivo .app[data-aberta="1"] .app__abas { padding-bottom: 0; }
+  .vivo .app[data-aberta="1"] .app__abas button { min-height: var(--alvo); }
+  .vivo .app[data-aberta="1"] .quem { padding: 0; margin-bottom: var(--espaco-2); }
+  .inicio-novo main .conversa p { max-width: 100%; }
+  .vivo .app__pe, .inicio-novo main .app__ia { padding-top: 0; margin-top: var(--espaco-1); }
+  .vivo .pedidos { grid-template-columns: auto auto; }
+  .vivo .pedidos button { padding: 0 var(--espaco-1); white-space: nowrap; text-align: center; letter-spacing: var(--ls-display); }
+  /* Escrevendo: só a conversa e o campo, para a resposta caber em cima do teclado */
+  .vivo.digitando .app :is(.quem, .pedidos, .app__abas) { display: none; }
   /* A folha fechada: o cartão numa linha só, com a faixa ao lado do nome */
   .vivo .app:not([data-aberta="1"]) .cartao { min-height: 60px; }
   .vivo .app:not([data-aberta="1"]) .cartao:has(.ctl--faixa, .graus) { grid-template-columns: auto minmax(5rem, 1fr); align-items: center; gap: var(--espaco-3); }
@@ -355,7 +385,6 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .app:not([data-aberta="1"]) .cenas { grid-template-columns: repeat(3, 1fr); }
   .vivo .app:not([data-aberta="1"]) .cenas button { min-height: 60px; padding: 0; text-align: center; font-size: var(--letra-pequena); letter-spacing: var(--ls-display); }
   .vivo .app:not([data-aberta="1"]) .app__abas { display: none; }
-  .vivo .app[data-aberta="1"] .app__abas { padding-right: calc(60px + var(--espaco-5)); }
   .residencias li { grid-template-columns: 1fr; gap: 0; padding: min(var(--espaco-3), 1.2svh) 0; }
   .residencias span { text-align: left; font-size: var(--letra-nota); }
   .valor, .manha, .oficio, .form { grid-template-columns: minmax(0, 1fr); }
@@ -376,5 +405,27 @@ html:not(.com-js) .so-com-js { display: none; }
 }
 @media (min-width: 700px) { .abertura h1 { white-space: nowrap; } }
 /* Com menos movimento, a casa troca direto: nada desliza, cresce nem se dissolve */
-@media (prefers-reduced-motion: reduce) { .vivo .quadro, .vivo .quadro.agora, .quadro .cena, .quadro img, .quadro .luz, .icone, .icone::before { transition: none; } .vivo .cena { transform: none; } }
-@media (max-width: 22.5rem) { .toques span { font-size: var(--letra-pequena); } .vivo .cartao__texto { font-size: var(--letra-pequena); } .vivo .app:not([data-aberta="1"]) .cartao:has(.ctl--faixa) { grid-template-columns: auto minmax(3.5rem, 1fr); gap: var(--espaco-2); } .vivo .app:not([data-aberta="1"]) .cartao[data-cor="ar"] .icone { display: none; } .inicio-novo .texto-cena, .passos p { font-size: var(--letra-nota); } .passos li { grid-template-columns: 2.25rem 1fr; } }
+@media (prefers-reduced-motion: reduce) { .vivo .quadro, .vivo .quadro.agora, .quadro .cena, .quadro img, .quadro .luz, .icone, .icone::before { transition: none; } .vivo .cena { transform: none; } .inicio-novo .app, .vivo .parada .fala { transition: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 699px) { .vivo .quadro, .vivo .quadro.agora { transition: none; } }
+@media (max-width: 22.5rem) { .toques span { font-size: var(--letra-pequena); } .vivo .cartao__texto { font-size: var(--letra-pequena); } .vivo .app:not([data-aberta="1"]) .cartao:has(.ctl--faixa) { grid-template-columns: auto minmax(3.5rem, 1fr); gap: var(--espaco-2); } .vivo .app:not([data-aberta="1"]) .cartao[data-cor="ar"] .icone { display: none; } .vivo .pedidos button { font-size: var(--letra-rotulo); } .inicio-novo .texto-cena, .passos p { font-size: var(--letra-nota); } .passos li { grid-template-columns: 2.25rem 1fr; } }
+/* No celular, em pé ou deitado, a conversa da AVX fica no menu e no formulário: nada dela sobre a casa (DEC-270) */
+@media (max-width: 699px), (max-height: 479px) and (min-width: 560px) { .inicio-novo .parada .fala__bloco > .convite, .inicio-novo .parada .fala__bloco > .convite[hidden] { display: none; } }
+/* O celular deitado: na casa inteira, a imagem e o aplicativo dividem a tela, lado a lado, para se ver o que muda (DEC-270) */
+@media (max-height: 479px) and (min-width: 560px) {
+  .com-js:not(.vivo) { --lado-a-lado: calc(100svh - var(--navh)); --app-ao-lado: clamp(344px, 48vw, 400px); }
+  .com-js:not(.vivo) #casa-viva { display: grid; }
+  .com-js:not(.vivo) #casa-viva .fala { order: -1; padding-block: var(--espaco-5); }
+  .com-js:not(.vivo) #casa-viva .quadro { width: calc(100% - var(--app-ao-lado)); height: var(--lado-a-lado); aspect-ratio: auto; }
+  .com-js:not(.vivo) .app { width: var(--app-ao-lado); height: var(--lado-a-lado); margin: calc(-1 * var(--lado-a-lado)) 0 0 auto; position: relative; border-radius: 0; border-block: 0; border-right: 0; scroll-margin-top: var(--navh); }
+  .com-js:not(.vivo) .app__barra { display: none; }
+  .com-js:not(.vivo) .app__corpo { overscroll-behavior: auto; }
+  .com-js:not(.vivo) .app__abas button { min-height: var(--alvo); }
+  .com-js:not(.vivo) .conversa { min-height: 0; }
+  .com-js:not(.vivo) .app__cabeca { display: none; }
+  .com-js:not(.vivo) .app .cenas { grid-template-columns: repeat(4, 1fr); }
+  .com-js:not(.vivo) .app .cenas button { padding: 0; text-align: center; font-size: var(--letra-pequena); letter-spacing: var(--ls-display); }
+  .com-js:not(.vivo) .pedidos { grid-template-columns: auto auto; }
+  .com-js:not(.vivo) .pedidos button { padding: 0 var(--espaco-1); white-space: nowrap; text-align: center; font-size: var(--letra-rotulo); letter-spacing: var(--ls-display); }
+  .com-js:not(.vivo) .app__pe, .com-js:not(.vivo) .app__ia { padding-top: 0; margin-top: var(--espaco-1); }
+  .com-js:not(.vivo) .quem { padding: 0; margin-bottom: var(--espaco-2); }
+}

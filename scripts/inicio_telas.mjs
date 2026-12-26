@@ -9,6 +9,8 @@
 //   - a cortina do living, a do cinema e a porta (DEC-267): abrem, fecham, invertem, param no meio e esperam na rede lenta;
 //   - "reduzir movimento": a mesma casa, sem animação nem 3D; sem JavaScript: cada parada acesa, uma embaixo da outra;
 //   - o nome do aparelho nunca cortado nem atrás do aplicativo; a abertura inteira na primeira tela, também com o celular deitado;
+//   - o assistente com 8 mensagens: a última resposta e o campo à vista, também com o teclado do celular (DEC-270);
+//   - no celular, a folha aberta em cerca de metade da tela, a casa em cima, sem o balão da conversa, e arrastar fecha (DEC-270);
 //   - em 344, 384 e 820 px: nenhum botão, aba ou etiqueta quebra linha nem é cortado, e cada parada cabe inteira na tela;
 //   - o formulário: os campos que a Maria aceita, a mensagem escrita com os toques, o resumo do simulador, o tipo pelo link;
 //   - os cookies: nada do Google antes do aceite, e o Google permitido pela regra de segurança depois dele;
@@ -32,13 +34,15 @@ const PARADAS = ['exterior', 'entrada', 'living', 'cozinha', 'cinema', 'suite', 
 
 for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   let nav; try { nav = await pw[motor].launch(); } catch { console.log(`(sem ${motor} nesta máquina; pulei)`); continue; }
-  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null, atraso = 0, some = false } = {}) => {
-    const ctx = await nav.newContext({ viewport: { width: l, height: ALTURA[l] }, reducedMotion: menos ? 'reduce' : 'no-preference', javaScriptEnabled: js, hasTouch: l < 1200 });
+  const abrir = async (l, { menos = false, js = true, cookies = 'denied', antes = null, atraso = 0, some = false, alto = ALTURA[l], teclado = false } = {}) => {
+    const ctx = await nav.newContext({ viewport: { width: l, height: alto }, reducedMotion: menos ? 'reduce' : 'no-preference', javaScriptEnabled: js, hasTouch: l < 1200 });
     if (js) await ctx.addInitScript(([c, a]) => {
       try { if (c && !localStorage.getItem('avxConsent')) localStorage.setItem('avxConsent', c); if (a) sessionStorage.setItem('avxProjectSummary', a); } catch (e) {}
       window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective}: ${e.blockedURI}`));
       window.__gl = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { const x = g.call(this, t, ...r); if (/webgl/.test(t) && x && !this.__c) { this.__c = 1; window.__gl++; } return x; };
     }, [cookies, antes]);
+    // O teclado do celular cobre a página sem mudar a altura dela: só a visualViewport encolhe
+    if (teclado) await ctx.addInitScript(() => { const v = new EventTarget(); let c = 0; Object.defineProperties(v, { height: { get: () => innerHeight - c }, width: { get: () => innerWidth }, offsetTop: { value: 0 }, scale: { value: 1 } }); Object.defineProperty(window, 'visualViewport', { value: v, configurable: true }); window.__teclado = n => { c = n; v.dispatchEvent(new Event('resize')); }; });
     const p = await ctx.newPage(), erros = [], pedidos = [], envios = []; p.setDefaultTimeout(30000);
     p.on('pageerror', e => erros.push(e.message)); p.on('request', q => pedidos.push(q.url()));
     p.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400) erros.push('falta ' + r.url()); });
@@ -197,6 +201,57 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     await t.p.click('[data-aba="assistente"]'); if (await t.p.locator('.quem [aria-pressed="true"]').textContent() !== 'Mordomo' || !/Mordomo/.test(await t.p.locator('.conversa p').first().textContent())) falha(`${motor}: a aba Assistente não começa com o Mordomo`);
     await t.p.click('[data-quem="ava"]'); if (!/Sou a Ava/.test(await t.p.locator('.conversa p').last().textContent())) falha(`${motor}: a Ava não se apresentou`); if (/Maria/.test(await t.p.locator('#app').textContent())) falha(`${motor}: a Maria apareceu no aplicativo`);
     await t.fim(`${motor}, tudo se usa`); if (falhas === antes) console.log(`✓ ${motor}: tudo o que aparece se usa, e a casa muda`);
+  }
+
+  // ---------- 2.1.1 O assistente com 8 mensagens: a última resposta e o campo sempre à vista (DEC-270) ----------
+  const conversaAVista = t => t.p.evaluate(() => {
+    const y = s => { const e = typeof s === 'string' ? document.querySelector(s) : s; return e.getBoundingClientRect(); }, l = y('.conversa'), u = y(document.querySelector('.conversa').lastElementChild), campo = y('#app-pedido'), app = y('.app'), fim = window.visualViewport ? visualViewport.height : innerHeight, r = [];
+    if (u.top < l.top - 1 || (u.height <= l.height && u.bottom > l.bottom + 1)) r.push(`a última resposta fora da vista (${Math.round(u.top)}–${Math.round(u.bottom)} em ${Math.round(l.top)}–${Math.round(l.bottom)})`);
+    if (l.height < 40 || l.bottom > campo.top + 1) r.push(`a conversa sem lugar (${Math.round(l.height)} px)`);
+    if (campo.bottom > Math.min(app.bottom, fim) + 1 || campo.top < app.top) r.push(`o campo fora da vista (${Math.round(campo.bottom)} de ${Math.round(Math.min(app.bottom, fim))})`);
+    if (document.elementFromPoint(campo.left + 20, campo.top + campo.height / 2)?.id !== 'app-pedido') r.push('o campo coberto'); return r;
+  });
+  for (const [l, alto] of [[344, 620], [384, 740], [430, 930], [740, 384], [820, 1180], [1180, 820], [1440, 900]]) {
+    const antes = falhas, t = await abrir(l, { alto, teclado: l < 700 }), rot = `${motor} ${l} × ${alto}, assistente`; await t.p.waitForFunction(() => window.avxCasa); if (l < 700) await t.p.click('.app__alca'); await t.p.locator('[data-aba="assistente"]').click(); if (l === 740) await t.p.evaluate(() => document.getElementById('app').scrollIntoView({ block: 'end', behavior: 'instant' }));
+    for (let k = 1; k <= 8; k++) { await t.p.fill('#app-pedido', k % 2 ? 'acende a varanda' : 'apaga a varanda'); await t.p.keyboard.press('Enter'); await t.p.waitForFunction(() => !document.querySelector('.ela--pensa') && document.querySelector('.conversa p:last-child').classList.contains('ela')); await t.p.waitForTimeout(k === 8 ? 1300 : 150); const r = await conversaAVista(t); if (r.length) { falha(`${rot}, mensagem ${k}: ${r.join('; ')}`); break; } }
+    await foto(t, `assistente-${l}`);
+    if (l < 700) { await t.p.focus('#app-pedido'); await t.p.evaluate(() => window.__teclado(Math.round(innerHeight * .43))); await t.p.waitForTimeout(500); const r = await conversaAVista(t); if (r.length) falha(`${rot}, com o teclado: ${r.join('; ')}`); await foto(t, `teclado-${l}`); await t.p.evaluate(() => { document.activeElement.blur(); window.__teclado(0); }); await t.p.waitForTimeout(500); if (await t.p.evaluate(() => Math.abs(document.querySelector('.app').getBoundingClientRect().bottom - innerHeight)) > 1) falha(`${rot}: a folha não voltou ao pé depois do teclado`); }
+    await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: 8 mensagens, a resposta e o campo à vista`);
+  }
+
+  // ---------- 2.1.2 A folha aberta no celular: a casa sempre à vista (DEC-270) ----------
+  for (const [l, alto] of [[344, 620], [360, 640], [384, 740], [412, 915], [430, 930]]) {
+    const antes = falhas, t = await abrir(l, { alto }), rot = `${motor} ${l} × ${alto}, folha aberta`; await t.p.waitForFunction(() => window.avxCasa); await t.p.click('.app__alca');
+    for (const id of PARADAS) {
+      await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id); await t.p.waitForTimeout(450);
+      const r = await t.p.evaluate(() => {
+        const x = [], y = e => e.getBoundingClientRect(), app = y(document.querySelector('.app')), q = y(document.querySelector('.quadro.agora')), c = y(document.querySelector('.app__corpo'));
+        if (app.height > Math.max(innerHeight * .5, 336) + 1) x.push(`a folha tem ${Math.round(app.height)} px`);
+        if (q.bottom < app.top || q.bottom > app.top + 40) x.push(`a casa não se enquadra em cima (${Math.round(q.bottom)} e ${Math.round(app.top)})`);
+        if ([...document.querySelectorAll('.fala__bloco')].some(e => getComputedStyle(e).visibility !== 'hidden')) x.push('a fala por cima da casa');
+        for (const b of document.querySelectorAll('.app :is(button, .ctl--faixa)')) { const k = y(b); if (k.width && (k.width < 43.9 || k.height < 43.9)) x.push(`alvo pequeno: ${b.textContent}`); }
+        // À mão, sem rolar: abrir e fechar, e a primeira luz
+        for (const b of [...document.querySelectorAll('.app__corpo .abre-fecha button, .app__corpo .graus button'), document.querySelector('.cartao[data-cor="luz"] .ctl--chave')]) if (b && y(b).bottom > c.bottom + 1) x.push(`precisa rolar: ${b.textContent}`);
+        return x; });
+      if (r.length) falha(`${rot}, ${id}: ${r.slice(0, 3).join('; ')}`);
+      if (await t.p.locator('.chat-atalho').isVisible() || await t.p.locator('.parada [data-chat-convite]:visible').count()) falha(`${rot}, ${id}: a conversa da AVX sobre a casa`);
+      if (['living', 'cinema'].includes(id)) await foto(t, `folha-${l}-${id}`);
+    }
+    // O dedo na folha, também no fim da lista, não anda a página; o que cabe não rola
+    const y0 = await t.p.evaluate(async () => { const c = document.querySelector('.app__corpo'), y = scrollY; c.scrollTop = c.scrollHeight; const ev = (n, v) => { const e = new Event(n, { bubbles: true, cancelable: true }); Object.defineProperty(e, 'touches', { value: n === 'touchend' ? [] : [{ clientX: 100, clientY: v }] }); c.dispatchEvent(e); return e.defaultPrevented; }; ev('touchstart', 500); let segurou = true; for (let v = 490; v > 380; v -= 15) segurou = ev('touchmove', v) && segurou; ev('touchend', 0); await new Promise(ok => setTimeout(ok, 1000)); return { andou: Math.abs(scrollY - y), segurou }; });
+    if (y0.andou > 1 || !y0.segurou) falha(`${rot}: arrastar na folha mexeu a página (${JSON.stringify(y0)})`);
+    // Arrastar a alça: pouco volta, bastante fecha; o toque abre de novo
+    const puxar = async d => { const b = await t.p.locator('.app__alca').boundingBox(), y = b.y + 20; await t.p.mouse.move(120, y); await t.p.mouse.down(); await t.p.mouse.move(120, y + d / 2, { steps: 3 }); await t.p.mouse.move(120, y + d, { steps: 3 }); await t.p.mouse.up(); await t.p.waitForTimeout(400); return t.p.locator('.app').getAttribute('data-aberta'); };
+    if (await puxar(30) !== '1') falha(`${rot}: um arrasto curto fechou`); if (await puxar(140) !== '0') falha(`${rot}: arrastar para baixo não fechou`);
+    await t.p.click('.app__alca'); if (await t.p.locator('.app').getAttribute('data-aberta') !== '1') falha(`${rot}: o toque não abriu de novo`);
+    await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: a casa à vista, e tudo à mão`);
+  }
+  // O celular deitado: a casa inteira e o aplicativo lado a lado
+  for (const [l, alto] of [[640, 360], [740, 384], [844, 390], [930, 430]]) {
+    const t = await abrir(l, { alto }); await t.p.waitForFunction(() => window.avxCasa); await t.p.evaluate(() => document.getElementById('app').scrollIntoView({ block: 'end', behavior: 'instant' }));
+    const r = await t.p.evaluate(() => { const q = document.querySelector('.quadro[data-cena="casa-viva"]').getBoundingClientRect(), a = document.querySelector('.app').getBoundingClientRect(); return { topo: Math.abs(q.top - a.top), pe: Math.abs(q.bottom - a.bottom), vao: Math.abs(q.right - a.left), largo: q.width / innerWidth, cobre: a.right - innerWidth }; });
+    if (r.topo > 1 || r.pe > 1 || r.vao > 1 || r.largo < .44 || r.cobre > 0) falha(`${motor} ${l} × ${alto}, deitado: a casa e o aplicativo não ficam lado a lado (${JSON.stringify(r)})`);
+    await t.p.click('[data-cena="boa-noite"]'); if (await v(t, 'casa-viva-sala') !== 0) falha(`${motor} ${l}, deitado: a cena não mudou a casa`); await foto(t, `deitado-${l}`); await t.fim(`${motor} ${l} × ${alto}, deitado`);
   }
 
   // ---------- 2.2 O que se move: a cortina do living, a do cinema e a porta da entrada (DEC-267) ----------

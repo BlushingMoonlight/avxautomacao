@@ -6,6 +6,7 @@
      arrastos andam três paradas e, no Safari, pular para o fim da página devolvia a pessoa ao começo da manhã.
    - Não mexe em: pinça e Ctrl com a roda (zoom), arrasto para os lados (os controles do aplicativo), o que rola por dentro (o
      aplicativo, a conversa, o menu), e puxar para recarregar no alto da página.
+   - Com a folha do aplicativo aberta no celular, o que começa nela fica nela: no fim da lista, a página não anda (DEC-270).
    - Se o texto de uma parada não cabe na tela (letra ampliada, janela baixa), nada encaixa: a rolagem é a comum. */
 const DURA = 800, CALMA = 200, FOLGA = 32, raiz = document.documentElement;
 const menos = matchMedia('(prefers-reduced-motion: reduce)');
@@ -77,6 +78,7 @@ addEventListener('wheel', e => {
   if (anima) { e.preventDefault(); return; }
   if (novo) preso = false; else if (preso) { e.preventDefault(); return; }
   if (rolaPorDentro(e.target, dir)) return;
+  if (e.target.closest?.('.folha-aberta .app')) { e.preventDefault(); return; }
   const alvo = proxima(dir);
   if (alvo != null) { e.preventDefault(); preso = true; andar(alvo); return; }
   // Subindo da manhã: para no alto dela; o próximo gesto volta para a casa
@@ -85,19 +87,19 @@ addEventListener('wheel', e => {
 
 // ---------- O dedo ----------
 let dedo = null;
-addEventListener('touchstart', e => { dedo = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, alvo: e.target, eixo: '', feito: !!anima || e.timeStamp - fim < CALMA } : null; }, { passive: true });
+addEventListener('touchstart', e => { dedo = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, alvo: e.target, eixo: '', folha: !!e.target.closest?.('.folha-aberta .app'), feito: !!anima || e.timeStamp - fim < CALMA } : null; }, { passive: true });
 addEventListener('touchmove', e => {
-  if (!dedo || e.touches.length > 1 || !ativo()) return;
+  if (!dedo || e.touches.length > 1 || !(ativo() || dedo.folha)) return;
   const dy = dedo.y - e.touches[0].clientY, dx = dedo.x - e.touches[0].clientX, dir = dy > 0 ? 1 : -1;
   if (!dedo.eixo) {
-    const emPe = Math.abs(dy) >= Math.abs(dx), nossa = dy !== 0 && (dedo.feito || (!rolaPorDentro(dedo.alvo, dir) && proxima(dir) != null));
+    const emPe = Math.abs(dy) >= Math.abs(dx), nossa = dy !== 0 && (dedo.folha ? !rolaPorDentro(dedo.alvo, dir) : dedo.feito || (!rolaPorDentro(dedo.alvo, dir) && proxima(dir) != null));
     // Segura desde o primeiro evento: se ele passar, o Safari começa a rolar sozinho e não devolve mais o gesto
     if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { if (emPe && nossa && e.cancelable) e.preventDefault(); return; }
     dedo.eixo = !emPe ? 'x' : nossa ? 'y' : 'livre'; dedo.dir = dir;
   }
   if (dedo.eixo !== 'y') return;
   if (e.cancelable) e.preventDefault();
-  if (!dedo.feito && Math.abs(dy) > 22) { dedo.feito = true; const alvo = proxima(dir); if (alvo != null) andar(alvo); }
+  if (!dedo.feito && !dedo.folha && Math.abs(dy) > 22) { dedo.feito = true; const alvo = proxima(dir); if (alvo != null) andar(alvo); }
 }, { passive: false });
 for (const n of ['touchend', 'touchcancel']) addEventListener(n, () => { dedo = null; }, { passive: true });
 
