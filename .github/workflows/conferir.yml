@@ -39,6 +39,8 @@ jobs:
           node scripts/maria_conhecimento.mjs --faq "$RUNNER_TEMP/faq.json"
           diff -q scripts/faq.json "$RUNNER_TEMP/faq.json" || { echo "scripts/faq.json diferente do maria/conhecimento.md: rode node scripts/maria_conhecimento.mjs --faq scripts/faq.json e node scripts/faq_montar.mjs"; exit 1; }
           node scripts/faq_montar.mjs --conferir
+      # As frases que o assistente da casa tem de entender (DEC-269)
+      - run: node scripts/mordomo_frases.mjs
       # A API da AVX (DEC-256): o api/v1/avx.json igual ao que sai do conhecimento e dentro do contrato; e a fronteira
       # entre os negócios (dentro da v1 só se acrescenta; nada de outro negócio nem roteiro no conhecimento).
       - run: node scripts/api_montar.mjs --conferir

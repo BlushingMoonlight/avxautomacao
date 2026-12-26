@@ -11,6 +11,9 @@
 //     nada mais é pedido ao 98 nesta aba;
 //   - duas conversas (DEC-266): a do site e a da casa têm cada uma o seu id e a sua chave da aba (avxChat e avxCasa); o pedido leva
 //     quem atende ("mordomo" ou "ava"); a recusa (422) e a fala com o nome da assistente comercial caem no intérprete local;
+//   - um estado só por cômodo (DEC-269): a parada, a Casa inteira, a fachada e o assistente mostram e mudam o mesmo, nos dois sentidos,
+//     e depois do pedido a pessoa vê o cômodo que mudou; a porta, a tela e a internet ficam na página, e o resto vai ao 98;
+//   - "Fechando…" enquanto a cortina espera os quadros, que baixam ao chegar na parada. As frases são o scripts/mordomo_frases.mjs.
 // A casa, as paradas e a rolagem são o scripts/inicio_telas.mjs.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -57,11 +60,11 @@ catch (e) { console.log('Sem o Chromium nesta máquina: ' + e.message); process.
 
 // Abre o Início com o chat.js como está (endereco vazio) ou com o endereço trocado pelo do servidor falso.
 // Sem o 3D (o arquivo dele não chega): estes casos conferem também que o app inteiro funciona só com a imagem da casa.
-async function abrir(endereco, responder) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+async function abrir(endereco, responder, { menos = true, l = 1280, a = 900, antes = null } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: l, height: a }, reducedMotion: menos ? 'reduce' : 'no-preference', hasTouch: l < 1200 });
   await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
   const page = await ctx.newPage();
-  const erros = [], pedidos = [];
+  const erros = [], pedidos = []; if (antes) await antes(page);
   page.on('pageerror', e => erros.push(e.message));
   // Nada sai para a internet no teste: o Google e o resto caem aqui
   await page.route(u => !u.href.startsWith(BASE) && !u.href.startsWith(N8N), r => r.abort());
@@ -79,6 +82,7 @@ async function abrir(endereco, responder) {
   await page.goto(BASE + '/index.html'); await page.waitForLoadState('load');
   await page.waitForFunction(() => window.avxCasa, null, { timeout: 20000 });
   if (endereco && ESTADO.codigo === 'ligado') await page.waitForSelector('#chat-entrada', { state: 'attached' });
+  if (l < 700) { await page.click('.app__alca'); await page.waitForTimeout(400); }
   await page.locator('[data-aba="assistente"]').click();
   const falar = async texto => {
     const antes = await page.locator('.conversa p').count();
@@ -91,7 +95,7 @@ async function abrir(endereco, responder) {
   return { ctx, page, erros, pedidos, falar, casa };
 }
 
-const LOCAL_CINEMA = 'Pronto. O living está em 15%, com a cortina fechada.';
+const LOCAL_CINEMA = 'Pronto. O living está em 35%, com a tela ligada e a cortina fechada.';
 const LOCAL_APAGA = 'Pronto, apaguei: living.';
 
 // ---------- 1. O endereço vazio: o intérprete local, como antes, e nada ao n8n ----------
@@ -119,7 +123,7 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
          { tipo: 'porta', comodo: 'hall', valor: 'abrir' }, { tipo: 'luz', comodo: 'garagem', valor: 50 }, { tipo: 'luz', comodo: 'suite', valor: 400 }]
       : [{ tipo: 'cena', valor: 'boa_noite' }]
   } }));
-  const f1 = await t.falar('deixa a cozinha mais clara e fecha a cortina da sala');
+  const f1 = await t.falar('deixa a cozinha em 40, fecha a cortina da sala e põe o ar em 25');
   if (f1 !== 'Deixei a cozinha em 40% e fechei a cortina da sala. <b>ok</b>') falha(`servidor: a fala não entrou como texto: "${f1}"`);
   if (await t.page.locator('.conversa b').count()) falha('servidor: a fala virou HTML');
   if ((await t.casa())['casa-viva'].cozinha !== 40) falha('servidor: a luz da cozinha não foi a 40%');
@@ -233,6 +237,71 @@ for (const [nome, resposta] of [['desligado', { status: 200, corpo: { codigo: 'd
   if (!/formulário do site/.test(f) || await t.page.locator('.app__ia').isVisible()) falha(`aviso de IA no limite: "${f}"`);
   await t.ctx.close();
   if (falhas === antes) ok('aviso de IA junto do campo só com a Maria no ar, numa linha; o contato é confirmado por ela ou vai ao formulário');
+}
+
+// ---------- 5. Um estado só por cômodo, e a pessoa vê o que mudou (DEC-269) ----------
+const SAIDA = (process.argv.find(a => a.startsWith('--saida=')) || '').slice(8); if (SAIDA) fs.mkdirSync(SAIDA, { recursive: true });
+const ir = async (t, p) => { await t.page.evaluate(x => window.avxCasa.ir(x), p); await t.page.waitForFunction(x => window.avxCasa.atual() === x, p); await t.page.waitForTimeout(t.calma ?? 1000); };
+const onde = t => t.page.evaluate(() => window.avxCasa.atual());
+const camada = (t, c) => t.page.evaluate(x => +document.querySelector(`[data-camada="${x}"]`).style.getPropertyValue('--v'), c);
+const aba = (t, a) => t.page.click(`.app__abas [data-aba="${a}"]`);
+for (const [l, a] of [[384, 740], [1440, 900]]) {
+  const antes = falhas, t = await abrir('', null, { l, a }), rot = `um estado só, ${l}`, igual = (x, y, m) => { if (JSON.stringify(x) !== JSON.stringify(y)) falha(`${rot}: ${m} (${JSON.stringify(x)})`); };
+  // O defeito: na suíte acesa, o assistente via tudo apagado e apagava outra luz
+  await ir(t, 'suite'); let s = await t.casa(); igual([s.suite.abajur, s.suite.rodape, s['casa-viva'].suite], [85, 80, 85], 'a Casa inteira não mostra a luz da suíte');
+  let f = await t.falar('como está a casa?'); if (!/suíte em 85%/.test(f) || /apagadas/.test(f)) falha(`${rot}: "como está a casa?" na suíte acesa: "${f}"`);
+  await t.falar('Apaga a luz da suíte'); s = await t.casa(); igual([s.suite.abajur, s.suite.rodape, s['casa-viva'].suite, await camada(t, 'suite-abajur'), await camada(t, 'casa-viva-suite')], [0, 0, 0, 0, 0], 'a suíte não apagou');
+  igual(await onde(t), 'suite', 'saiu da suíte ao apagar a luz dela'); if (SAIDA) await t.page.screenshot({ path: path.join(SAIDA, `estado-suite-${l}.png`) });
+  await ir(t, 'banheiro'); await ir(t, 'suite'); igual((await t.casa()).suite.abajur, 0, 'a casa reacendeu o que a pessoa apagou');
+  // Da Casa inteira para a parada, e da parada para a Casa inteira
+  await ir(t, 'casa-viva'); await aba(t, 'ambiente'); const suite = t.page.locator('.cartao[data-id="suite"] .ctl--chave'); igual(await suite.locator('small').textContent(), 'Apagada', 'o cartão da suíte na Casa inteira');
+  await suite.click(); s = await t.casa(); if (!s.suite.abajur || !s.suite.rodape) falha(`${rot}: acender a suíte na Casa inteira não acendeu a parada`);
+  await ir(t, 'cozinha'); await t.page.locator('.cartao[data-id="pend"] .ctl--faixa input').focus(); await t.page.keyboard.press('End'); igual((await t.casa())['casa-viva'].cozinha, 100, 'os pendentes no máximo não aparecem na Casa inteira');
+  // As duas paradas do living são o mesmo living; a varanda é a da fachada
+  await ir(t, 'living'); await t.page.locator('.cartao[data-id="sanca"] .ctl--faixa input').focus(); await t.page.keyboard.press('Home'); await ir(t, 'cinema'); s = await t.casa(); igual([s.cinema.sanca, s.living.sanca, s['casa-viva'].sala], [0, 0, 0], 'a sanca do living não é uma só');
+  await aba(t, 'assistente'); await t.falar('acende a varanda em 45'); s = await t.casa(); igual([s.exterior.jardim, s['casa-viva'].varanda, await onde(t)], [45, 45, 'exterior'], 'a varanda não é a da fachada');
+  // A pessoa vê o que mudou
+  for (const [de, frase, para] of [['exterior', 'apaga a cozinha', 'cozinha'], ['suite', 'apaga tudo', 'casa-viva'], ['exterior', 'apaga tudo', 'exterior'], ['suite', 'desliga a tela', 'cinema'], ['suite', 'abre a cortina', 'living'], ['cinema', 'abre a cortina', 'cinema'], ['suite', 'vamos ver um filme', 'cinema'], ['living', 'desliga a internet', 'central'], ['casa-viva', 'acende a suíte', 'casa-viva'], ['banheiro', 'abre a porta e acende a luz', 'entrada'], ['banheiro', 'a porta está aberta?', 'banheiro']]) {
+    await ir(t, de); await t.falar(frase); await t.page.waitForTimeout(300); igual(await onde(t), para, `"${frase}", pedido em ${de}`);
+  }
+  // As cenas chegam às paradas
+  await ir(t, 'casa-viva'); await aba(t, 'ambiente'); await t.page.click('.cenas [data-cena="boa-noite"]'); s = await t.casa(); igual([s.cena, s.suite.abajur, s.cozinha.pend, s.living.sanca, s.exterior.dentro], ['boa-noite', 25, 0, 0, 25], 'a cena Boa noite não chegou às paradas');
+  if (t.erros.length) falha(`${rot}: ${t.erros.join(' | ')}`); if (falhas === antes) ok(`${rot}: a parada, a Casa inteira, a fachada e o assistente mostram o mesmo`); await t.ctx.close();
+}
+// Com o 98 no ar: a parte da porta e a da tela ficam na página, e o resto vai a ele, com as palavras da pessoa
+{
+  const antes = falhas, t = await abrir(FALSO, p => ({ status: 200, corpo: { fala: 'Acendi a entrada.', acoes: /luz/.test(p.corpo.mensagem) ? [{ tipo: 'luz', comodo: 'entrada', valor: 60 }] : [{ tipo: 'musica', comodo: 'sala', valor: 30 }] } }));
+  await ir(t, 'suite'); const f = await t.falar('Abre a porta e acende a luz'), s = await t.casa(), p = t.pedidos[0]?.corpo;
+  if (f !== 'Abri a porta da entrada. Acendi a entrada.' || s.entrada.porta !== 1 || s.entrada.luz !== 60) falha(`98, as duas metades: "${f}" (${JSON.stringify(s.entrada)})`);
+  if (p?.mensagem !== 'acende a luz' || !contextoAceito(p.contexto) || p.contexto.comodos.find(c => c.id === 'suite').luz !== 85) falha(`98, o pedido: ${JSON.stringify(p)}`);
+  await t.falar('Desliga a tela'); if (t.pedidos.length !== 1 || (await t.casa()).cinema.tela !== 0) falha('98: o pedido só da tela foi ao servidor, ou a tela não desligou');
+  const m = await t.falar('toca uma música'); if (!/som não entra/.test(m)) falha(`98: disse que fez o que esta casa não tem: "${m}"`);
+  // O 98 contradiz a negação, ou acerta outro cômodo: a página responde no lugar, e só o que a pessoa disse muda (a revisão do PR 128)
+  const u = await abrir(FALSO, q => ({ status: 200, corpo: { fala: 'Abri a cortina.', acoes: /cortina/.test(q.corpo.mensagem) ? [{ tipo: 'cortina', comodo: 'sala', valor: 0 }] : /\bar\b/.test(q.corpo.mensagem) ? [{ tipo: 'clima', comodo: 'suite', valor: 'desligado' }] : [{ tipo: 'luz', comodo: 'sala', valor: 0 }] } }));
+  await ir(u, 'suite'); const antesDela = (await u.casa()).living; const g = await u.falar('Não abra a porta nem a cortina'), z = await u.casa();
+  if (u.pedidos[0]?.corpo.mensagem !== 'não abra a cortina' || !/não mexo/.test(g) || JSON.stringify(z.living) !== JSON.stringify(antesDela) || z.entrada.porta) falha(`98, a negação: "${g}" (${u.pedidos[0]?.corpo.mensagem}, ${JSON.stringify(z.living)})`);
+  const h = await u.falar('Apaga a luz'), y = await u.casa(); if (h !== 'Pronto, apaguei: suíte.' || y.suite.abajur !== 0 || y.living.sanca !== z.living.sanca) falha(`98, a luz sem dizer onde: "${h}"`);
+  const k = await u.falar('Desliga o ar'); if (!/só ajusto/.test(k)) falha(`98, disse que desligou o ar: "${k}"`); if (u.erros.length) falha('98, a negação: ' + u.erros.join(' | ')); await u.ctx.close();
+  if (t.erros.length) falha('98, metades: ' + t.erros.join(' | ')); if (falhas === antes) ok('o 98 e a página dividem o pedido, sem perder nenhuma metade'); await t.ctx.close();
+}
+
+// ---------- 6. "Fechando…" enquanto a cortina não termina; os quadros da parada vêm logo (DEC-269) ----------
+for (const [l, a] of [[384, 740], [1440, 900]]) {
+  const antes = falhas, rot = `a cortina no caminho, ${l}`; let soltar; const segura = new Promise(r => { soltar = r; }), vieram = [];
+  const t = await abrir('', null, { menos: false, l, a, antes: p => p.route(/casa\/movimento\//, async r => { vieram.push(r.request().url()); await segura; await r.continue().catch(() => {}); }) });
+  t.calma = 0; await aba(t, 'ambiente'); const palavra = () => t.page.locator('.cartao[data-id="cortina"] small').first().textContent(), diz = x => t.page.waitForFunction(y => document.querySelector('.cartao[data-id="cortina"] small')?.textContent === y, x, { timeout: 12000 }).then(() => true, () => false);
+  await ir(t, 'living'); if (!await diz('Fechando…')) falha(`${rot}: sem os quadros, o cartão diz "${await palavra()}"`);
+  if (!vieram.some(u => /living/.test(u))) falha(`${rot}: os quadros do living não começaram a baixar`);
+  if (await camada(t, 'living-fechada') !== 0) falha(`${rot}: a cortina andou sem os quadros`); if (SAIDA) await t.page.screenshot({ path: path.join(SAIDA, `cortina-fechando-${l}.png`) });
+  soltar(); if (!await diz('Fechada') || await camada(t, 'living-fechada') !== 1) falha(`${rot}: não terminou (${await palavra()}, ${await camada(t, 'living-fechada')})`);
+  await t.page.locator('.cartao[data-id="cortina"] .abre-fecha button', { hasText: 'Abrir' }).click(); if (!await diz('Abrindo…') || !await diz('Aberta')) falha(`${rot}: ao abrir, o cartão diz "${await palavra()}"`);
+  // O filme, pedido na suíte: a cortina espera a pessoa chegar e fecha à vista
+  await t.page.waitForTimeout(1000); await ir(t, 'suite'); await t.page.waitForTimeout(1200); await aba(t, 'assistente');
+  await t.page.evaluate(() => { window.__c = []; const e = document.querySelector('[data-camada="cinema-aberta-base"]'); new MutationObserver(() => { const r = document.querySelector('[data-parada="cinema"]').getBoundingClientRect(); window.__c.push([+e.style.getPropertyValue('--v'), Math.abs(r.top) < 3]); }).observe(e, { attributes: true, attributeFilter: ['style'] }); });
+  await t.falar('Vamos ver um filme'); await t.page.waitForFunction(() => window.avxCasa.atual() === 'cinema' && +document.querySelector('[data-camada="cinema-aberta-base"]').style.getPropertyValue('--v') === 0, null, { timeout: 15000 }).catch(() => falha(`${rot}: o filme não fechou a cortina`));
+  const c = await t.page.evaluate(() => window.__c.filter(x => x[0] < 1)); if (c.length < 4 || c.some(x => !x[1])) falha(`${rot}: a cortina não fechou à vista (${c.length} passos, ${c.filter(x => !x[1]).length} antes de chegar)`);
+  if (SAIDA) { await t.page.waitForTimeout(900); await t.page.screenshot({ path: path.join(SAIDA, `filme-${l}.png`) }); }
+  if (t.erros.length) falha(`${rot}: ${t.erros.join(' | ')}`); if (falhas === antes) ok(`${rot}: "Fechando…" até o fim, e o filme fecha a cortina à vista`); await t.ctx.close();
 }
 
 await browser.close(); servidor.close();
