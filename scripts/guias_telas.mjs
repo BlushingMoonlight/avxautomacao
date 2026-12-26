@@ -9,7 +9,11 @@
 //   - cada link do índice ("Neste guia") leva a um título que existe; os dados estruturados abrem como JSON;
 //   - nas perguntas da página inicial: tantas perguntas quanto o FAQPage, e a pergunta abre e fecha com um toque;
 //   - nenhum guia roda JavaScript (a regra de segurança da página não deixa) e nada é pedido fora do site;
-//   - a origem do pedido (DEC-238): do guia, do link do PDF e passando pelo simulador até o formulário.
+//   - a origem do pedido (DEC-238): do guia, do link do PDF e passando pelo simulador até o formulário;
+//   - o endereço errado (DEC-271): o 404.html em qualquer profundidade, com o estilo e o link do Início;
+//   - a letra a 150% (DEC-271), de 344 a 1440 px, pelo estilo e pelo ajuste do navegador: nada rola para o lado nem sai
+//     da tela, e a chamada do topo que some não recebe o foco;
+//   - no celular, a tabela larga de um guia vira blocos; no computador, o e-mail do rodapé fica numa linha.
 // Os rascunhos também são testados (eles existem como página, com noindex). As fotos ficam na pasta de saída.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -24,8 +28,9 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const servidor = http.createServer((q, r) => {
   let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0].split('#')[0]));
   if (f.startsWith(raiz) && fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-  if (!f.startsWith(raiz) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  let estado = 200;   // o endereço errado recebe o 404.html, como no GitHub Pages
+  if (!f.startsWith(raiz) || !fs.existsSync(f)) { estado = 404; f = path.join(raiz, '404.html'); }
+  r.writeHead(estado, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 }).listen(0, '127.0.0.1');
 await new Promise(ok => servidor.on('listening', ok));
 const BASE = `http://127.0.0.1:${servidor.address().port}`;
@@ -179,6 +184,52 @@ const comparar = (nome, dados, esperado) => {
   comparar('a origem passando pelo simulador', await enviar(page), { pagina: '/', utm_campaign: 'material-arquiteto', subject: 'projeto-residencial' });
   await ctx.close();
   ok('a origem do pedido: do guia, do link do PDF e passando pelo simulador');
+}
+
+// O endereço errado, e a letra a 150% (DEC-271)
+{
+  const abrir = async (w, url, h = 900) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    await ctx.addInitScript(() => { try { localStorage.setItem('avxConsent', 'denied'); } catch (e) {} });
+    await semConversa(ctx); await ctx.route(u => !u.toString().startsWith(BASE) && !/\/webhook\//.test(u.toString()), r => r.abort());
+    const page = await ctx.newPage(); await page.goto(BASE + url, { waitUntil: 'load' });
+    return { ctx, page };
+  };
+  for (const [w] of LARGURAS) {
+    const { ctx, page } = await abrir(w, '/um/endereco/que/nao/existe');
+    const r = await page.evaluate(() => ({ titulo: document.querySelector('h1')?.textContent, estilo: getComputedStyle(document.querySelector('.site-logo')).textDecorationLine, inicio: !!document.querySelector('main a[href="/"]'), lado: document.documentElement.scrollWidth - innerWidth }));
+    if (!r.titulo || r.estilo !== 'none' || !r.inicio || r.lado > 0) falha(`404 ${w}px: ${JSON.stringify(r)}`);
+    if (w === 390 || w === 1280) await page.screenshot({ path: path.join(saida, `404-${w}px.png`) });
+    await ctx.close();
+  }
+  const COM_LETRA = ['/index.html', '/catalogo.html', '/privacidade.html', '/termos.html', '/guias/', guias[0], '/404.html'];
+  for (const url of COM_LETRA) for (const w of [344, 384, 704, 820, 1024, 1180, 1440]) for (const pelo of ['estilo', 'navegador']) {
+    const { ctx, page } = await abrir(w, url);
+    if (pelo === 'estilo') await page.evaluate(() => { document.documentElement.style.fontSize = '24px'; });
+    else { const cdp = await ctx.newCDPSession(page); await cdp.send('Page.enable'); await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24, fixed: 20 } }); await page.reload({ waitUntil: 'load' }); }
+    await page.waitForTimeout(150);
+    const r = await page.evaluate(() => {
+      const largura = document.documentElement.clientWidth, cta = document.querySelector('.site-topo__acao'); cta.focus();
+      // Fora do que rola ou recorta por dentro (a tabela, a faixa de marcas, a folha do aplicativo, o campo-armadilha)
+      const fora = [...document.querySelectorAll('header *, main :is(h1, h2, h3, p, li, label, a, button), footer *')].filter(e => !e.closest('.app, .hp, .tabela, .p-tabela, .marquee, .pular, .site-folha, thead') && e.checkVisibility() && e.getBoundingClientRect().right > largura + 1).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 30)}`);
+      return { lado: document.documentElement.scrollWidth - largura, fora: fora.slice(0, 3), foco: document.activeElement === cta && cta.getBoundingClientRect().width < 44 };
+    });
+    if (r.lado > 0 || r.fora.length || r.foco) falha(`letra a 150% (${pelo}), ${url} ${w}px: ${JSON.stringify(r)}`);
+    await ctx.close();
+  }
+  for (const g of guias) {
+    let { ctx, page } = await abrir(390, g);
+    const rola = await page.evaluate(() => [...document.querySelectorAll('.p-tabela')].filter(t => t.scrollWidth > t.clientWidth + 1).length);
+    if (rola) falha(`${g} 390px: ${rola} tabela(s) com colunas escondidas à direita`);
+    await ctx.close();
+  }
+  for (const w of [1200, 1280, 1440]) {
+    const { ctx, page } = await abrir(w, guias[0]);
+    const altos = await page.evaluate(() => [...document.querySelectorAll('.site-rodape a[href^="mailto:"]')].map(a => a.getBoundingClientRect().height).filter(h => h > 50));
+    if (altos.length) falha(`rodapé ${w}px: o e-mail quebrou em duas linhas`);
+    await ctx.close();
+  }
+  ok('o 404, a letra a 150%, as tabelas no celular e o e-mail do rodapé');
 }
 
 for (const f of [...new Set(fora)]) falha(`pedido fora do site: ${f}`);

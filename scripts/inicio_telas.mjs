@@ -242,9 +242,22 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
     if (y0.andou > 1 || !y0.segurou) falha(`${rot}: arrastar na folha mexeu a página (${JSON.stringify(y0)})`);
     // Arrastar a alça: pouco volta, bastante fecha; o toque abre de novo
     const puxar = async d => { const b = await t.p.locator('.app__alca').boundingBox(), y = b.y + 20; await t.p.mouse.move(120, y); await t.p.mouse.down(); await t.p.mouse.move(120, y + d / 2, { steps: 3 }); await t.p.mouse.move(120, y + d, { steps: 3 }); await t.p.mouse.up(); await t.p.waitForTimeout(400); return t.p.locator('.app').getAttribute('data-aberta'); };
-    if (await puxar(30) !== '1') falha(`${rot}: um arrasto curto fechou`); if (await puxar(140) !== '0') falha(`${rot}: arrastar para baixo não fechou`);
+    if (await puxar(30) !== '1') falha(`${rot}: um arrasto curto fechou`); if (await puxar(140) !== '0') falha(`${rot}: arrastar para baixo não fechou`); if (!await t.p.evaluate(() => document.activeElement.matches('.app__alca'))) falha(`${rot}: fechar arrastando perdeu o foco`);
     await t.p.click('.app__alca'); if (await t.p.locator('.app').getAttribute('data-aberta') !== '1') falha(`${rot}: o toque não abriu de novo`);
     await t.fim(rot); if (falhas === antes) console.log(`✓ ${rot}: a casa à vista, e tudo à mão`);
+  }
+  // A letra a 150% na folha, fechada e aberta: nenhum nome cortado nem embaixo do controle ao lado
+  for (const [l, alto] of [[344, 740], [384, 740]]) {
+    const t = await abrir(l, { alto }), rot = `${motor} ${l}, folha com a letra a 150%`; await t.p.waitForFunction(() => window.avxCasa); await t.p.evaluate(() => { document.documentElement.style.fontSize = '24px'; });
+    for (const aberta of [false, true]) { if (aberta) await t.p.click('.app__alca'); for (const id of PARADAS) {
+      await t.ate(id); await t.p.waitForFunction(i => window.avxCasa.atual() === i, id); await t.p.waitForTimeout(1000);
+      const r = await t.p.evaluate(() => { const x = [], y = e => e.getBoundingClientRect(), corpo = document.querySelector('.app__corpo'); if (corpo.scrollWidth > corpo.clientWidth + 1) x.push('a folha rola para o lado');
+        for (const b of corpo.querySelectorAll('button, .ctl--faixa, .graus')) { const q = y(b), k = b.parentElement.closest('.cartao'), d = k ? y(k).right : y(corpo).right; if (q.right > d + 1) x.push(`"${b.textContent}" passa da borda`); if (b.tagName === 'BUTTON' && b.scrollWidth > b.clientWidth + 1) x.push(`"${b.textContent}" cortado`); }
+        for (const c of corpo.querySelectorAll('.cartao')) for (const e of c.querySelectorAll('.cartao__texto :is(b, small)')) { const f = document.createRange(); f.selectNodeContents(e); const q = f.getBoundingClientRect(); if (q.right > y(c).right - 2) x.push(`"${e.textContent}" sai do cartão`); for (const k of [...c.querySelectorAll('.ctl--faixa, .graus, .abre-fecha')].map(y)) if (q.right > k.left + 1 && q.left < k.right && q.bottom > k.top + 1 && q.top < k.bottom - 1) x.push(`"${e.textContent}" embaixo do controle`); }
+        return x; });
+      if (r.length) falha(`${rot}, ${aberta ? 'aberta' : 'fechada'}, ${id}: ${r.slice(0, 3).join('; ')}`); if (id === 'living') await foto(t, `letra150-${l}-${aberta ? 'aberta' : 'fechada'}`);
+    } }
+    await t.fim(rot);
   }
   // O celular deitado: a casa inteira e o aplicativo lado a lado
   for (const [l, alto] of [[640, 360], [740, 384], [844, 390], [930, 430]]) {

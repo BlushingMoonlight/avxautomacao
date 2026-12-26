@@ -301,7 +301,7 @@ function abrirFolha(a) { app.dataset.aberta = a ? '1' : '0'; naTela(); alca.setA
 let puxa = null, arrastou = false;
 alca.addEventListener('pointerdown', e => { arrastou = false; puxa = noCelular() && aberta() && !e.button ? { y: e.clientY, d: 0 } : null; if (puxa) alca.setPointerCapture(e.pointerId); });
 alca.addEventListener('pointermove', e => { if (!puxa) return; puxa.d = Math.max(0, e.clientY - puxa.y); if (puxa.d > 6) arrastou = true; if (arrastou) { app.classList.add('arrasta'); app.style.transform = `translateY(${puxa.d}px)`; } });
-const largar = e => { if (!puxa) return; const { d } = puxa; puxa = null; app.classList.remove('arrasta'); app.style.transform = ''; if (e.type === 'pointerup' && d > 60) abrirFolha(false); };
+const largar = e => { if (!puxa) return; const { d } = puxa; puxa = null; app.classList.remove('arrasta'); app.style.transform = ''; if (e.type === 'pointerup' && d > 60) { abrirFolha(false); alca.focus({ preventScroll: true }); } };
 alca.addEventListener('pointerup', largar); alca.addEventListener('pointercancel', largar);
 alca.addEventListener('click', e => { if (arrastou && e.detail) { arrastou = false; return; } abrirFolha(!aberta()); });
 app.addEventListener('transitionend', e => { if (e.target === app) { marcar(); pedirEscolha(); } }); addEventListener('avx-cookies', () => marcar());

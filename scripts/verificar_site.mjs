@@ -119,7 +119,7 @@ for (const f of ['index.html', 'catalogo.html']) {
 }
 // O topo e o rodapé do site novo, iguais em todas as páginas (DEC-234): o menu do celular é um details só (abre sem
 // JavaScript; o script, onde houver, só melhora), e os e-mails do rodapé são links mailto.
-for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) {
+for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) {
   if (!fs.existsSync(f)) continue;
   const s = fs.readFileSync(f, 'utf8');
   if (!/<details class="site-menu-m">\s*<summary class="botao site-abrir">/.test(s) || /id="menu-abrir"/.test(s)) erro(`${f}: o menu do celular é o details "site-menu-m" do site novo, o mesmo em todas as páginas`);
@@ -130,7 +130,16 @@ for (const f of ['index.html', 'catalogo.html', 'privacidade.html', 'termos.html
   const rodape = f => { const m = fs.readFileSync(f, 'utf8').match(/<footer class="miolo site-rodape">([\s\S]*?)<\/footer>/); if (!m) return null;
     return [...m[1].replace(/<!--[\s\S]*?-->/g, '').matchAll(/href="([^"]*)"|>([^<>]+)</g)].map(x => x[1] !== undefined ? x[1].replace(/^\/?(index\.html)?/, '').replace(/^#top$/, '') : x[2].trim()).filter(Boolean).join(' | '); };
   const base = rodape('index.html');
-  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
+  for (const f of ['catalogo.html', 'privacidade.html', 'termos.html', '404.html', ...htmls.filter(h => /^guias[\/\\]/.test(h) && !h.includes('_fonte'))]) if (fs.existsSync(f) && rodape(f) !== base) erro(`${f}: o rodapé não é o mesmo do Início (DEC-259)`);
+}
+// O endereço errado (404.html): o GitHub Pages o serve em qualquer profundidade, então todo caminho é absoluto; fora da busca.
+{
+  const s = fs.existsSync('404.html') ? fs.readFileSync('404.html', 'utf8') : '';
+  if (!s) erro('404.html: não existe');
+  else {
+    if (!/<meta name="robots" content="noindex">/.test(s)) erro('404.html: falta o noindex');
+    for (const m of s.matchAll(/\s(?:href|src)="([^"]+)"/g)) if (!/^(\/|#|mailto:)/.test(m[1])) erro(`404.html: o caminho "${m[1]}" precisa começar com "/"`);
+  }
 }
 // Estilos próprios em assets/ (fora a fonte) seguem a paleta e a escala
 for (const c of todos.filter(f => f.endsWith('.css') && !f.includes('fontes'))) {

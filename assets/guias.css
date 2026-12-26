@@ -29,7 +29,7 @@ a { color: inherit; }
 .indice { display: none; }
 .indice-tit, .cartao-lateral__tit, .p-rotulo { margin: 0 0 var(--espaco-3); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }
 .indice ol, .indice-m ol { list-style: none; margin: 0; padding: 0; display: grid; }
-.indice a, .indice-m a { display: flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); border-left: var(--espessura-linha) solid var(--linha); padding-left: var(--espaco-3); }
+.indice a, .indice-m a { display: flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; font-size: var(--letra-pequena); border-left: var(--espessura-linha) solid var(--linha); padding: var(--espaco-2) 0 var(--espaco-2) var(--espaco-3); }
 .indice a:hover, .indice-m a:hover { color: var(--texto); border-left-color: var(--acento); }
 .indice-m { margin: var(--espaco-5) 0; border-top: var(--espessura-linha) solid var(--linha); border-bottom: var(--espessura-linha) solid var(--linha); }
 .indice-m > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); min-height: var(--alvo); cursor: pointer; list-style: none; font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }
@@ -76,6 +76,16 @@ a { color: inherit; }
 .p-tabela th, .p-tabela td { text-align: left; vertical-align: top; padding: var(--espaco-3) var(--espaco-4); border-top: var(--espessura-linha) solid var(--linha); }
 .p-tabela th { color: var(--texto); font-weight: var(--peso-medio); background: var(--superficie); }
 .p-tabela td { color: var(--texto-2); font-weight: var(--peso-leitura); }
+/* No celular, a tabela de três colunas ou mais vira um bloco por linha, com o nome da coluna em cima do texto, como nos
+   documentos (DEC-259): nada fica escondido à direita */
+@media (max-width: 43.99rem) {
+  .p-tabela table:has(td[data-rotulo]), .p-tabela table:has(td[data-rotulo]) :is(caption, tbody, tr, td) { display: block; }
+  .p-tabela table:has(td[data-rotulo]) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .p-tabela tr:has(td[data-rotulo]) { padding: var(--espaco-3) 0; border-top: var(--espessura-linha) solid var(--linha); }
+  .p-tabela td[data-rotulo] { border-top: 0; padding-block: var(--espaco-1); }
+  .p-tabela td[data-rotulo]:first-child { color: var(--texto); font-weight: var(--peso-medio); }
+  .p-tabela td[data-rotulo]:not(:first-child)::before { content: attr(data-rotulo); display: block; color: var(--texto-3); }
+}
 .p-aviso { margin: var(--espaco-6) 0; padding: var(--espaco-4) var(--espaco-5); border: var(--espessura-linha) solid var(--borda-controle); }
 .p-conferir { margin: var(--espaco-6) 0; padding: var(--espaco-5); border: var(--espessura-linha) solid var(--linha); }
 .p-conferir figcaption { margin: 0 0 var(--espaco-3); font-size: var(--letra-pequena); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); color: var(--texto-2); }

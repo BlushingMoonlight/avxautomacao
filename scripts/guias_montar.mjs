@@ -122,7 +122,7 @@ function tabela(linhas) {
   const cab = cel(rs[0]);
   const corpo = rs.slice(2).map(cel);
   if (corpo.some(r => r.length !== cab.length)) throw new Error('tabela: toda linha precisa do mesmo número de colunas');
-  return `<thead><tr>${cab.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${corpo.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  return `<thead><tr>${cab.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${corpo.map(r => `<tr>${r.map((c, i) => `<td${cab.length > 2 ? ` data-rotulo="${esc(textoPuro(cab[i]))}"` : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 // Uma página de guia. todos: os guias (com rascunho); publicados: os que aparecem para quem não é rascunho.
 function paginaGuia(g, ctx) {
