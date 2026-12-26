@@ -55,7 +55,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   R["A parada chega: a imagem troca, e o aplicativo mostra o ambiente"] --> Q{"A pessoa já mexeu neste ambiente?"}
-  Q -- "não" --> X["A casa age uma vez (a luz, a cortina, o ar)"]
+  Q -- "não" --> X["A casa age (a luz, a cortina, o ar daquela hora)"]
   Q -- "sim" --> Y["Fica como ela deixou"]
   X --> T["O aplicativo muda a imagem na hora"]
   Y --> T
@@ -63,7 +63,7 @@ flowchart TD
 
 - **Toques:** **0** para ver a noite inteira; **1** para mudar uma luz, a cortina, a tela ou uma cena. No celular, o primeiro cartão
   de cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto.
-- **A casa age uma vez** ao chegar na parada; depois, só a pessoa. Na Central, a internet cai e volta quando a pessoa
+- **A casa age** ao chegar na parada, uma vez por chegada e só no que a pessoa ainda não mexeu; depois, só a pessoa. Na Central, a internet cai e volta quando a pessoa
   segue adiante, a não ser que ela tenha mexido.
 - **No celular, a casa é o principal (DEC-268):** a imagem fica à vista na metade de cima, e a fala, curta, encosta no aplicativo:
   a hora, o título e o texto. O aparelho aparece só na etiqueta da imagem.
@@ -92,22 +92,42 @@ diz o nome da plataforma por trás dele.
 | Central | A internet; a luz do nicho | A luz da rede no aparelho (verde com a internet, vermelha sem ela); a luz do nicho continua obedecendo |
 | Casa inteira | Quatro cenas e os seis ambientes | A luz de cada ambiente |
 
+### Um estado só por cômodo (DEC-269)
+
+```mermaid
+flowchart LR
+  C["O cartão da parada"] <--> E["O estado do cômodo<br/>(cada aparelho uma vez)"]
+  T["A Casa inteira e as cenas"] <--> E
+  F["As Luzes da casa, na fachada"] <--> E
+  A["O assistente: o que ele lê e o que ele muda"] <--> E
+  E --> I["A imagem de cada parada"]
+```
+
+- **O que muda num lugar aparece em todos**, nos dois sentidos. Na Casa inteira, o cômodo com várias luzes mostra a mais forte, e o
+  toque muda todas; religar devolve cada uma como estava.
+- **O living das 19h05 e o das 21h30 são o mesmo:** a sanca e a cortina são uma só. A varanda é a da fachada.
+- **As "Luzes da casa", na fachada**, são as de dentro, todas. Mexer nelas não segura a noite: cada parada ainda age quando a
+  pessoa chega.
+
 ### O que se move (DEC-267)
 
-A cortina do living, a do cinema e a porta da entrada abrem e fecham de verdade, quadro a quadro, em 1,2 s de ponta a ponta.
+A cortina do living (nas duas paradas dele) e a porta da entrada abrem e fecham de verdade, quadro a quadro, em 1,2 s de ponta a ponta.
 
 ```mermaid
 flowchart TD
-  P["Abrir, Fechar, a faixa, uma cena ou o assistente"] --> Q{"Os quadros já chegaram?"}
+  P["Abrir, Fechar, a faixa, uma cena ou o assistente"] --> V["Espera a pessoa chegar à parada"]
+  V --> Q{"Os quadros já chegaram?"}
   Q -- "sim" --> M["Corre do ponto em que está; dá para inverter no meio"]
-  Q -- "ainda não" --> E["A imagem parada espera por eles, até 8 s"]
+  Q -- "ainda não" --> E["A imagem parada espera por eles, até 8 s, e o cartão diz Fechando… ou Abrindo…"]
   E --> M
   Q -- "não vêm" --> F["As duas imagens paradas se fundem"]
   M --> Z["Numa ponta, volta a imagem parada; no meio, fica no quadro mais perto do valor pedido"]
 ```
 
 - **Toques:** **1** (no celular, +1 em "Abrir o app"; a cortina do living já tem a faixa à mão). O toque no nome também abre e fecha.
-- **O que é baixado:** os quadros da parada da vez e das vizinhas, depois das imagens paradas; nada disso entra na primeira tela.
+- **O cartão diz "Fechando…" ou "Abrindo…"** até a cortina ou a porta terminar; só então, "Fechada" ou "Aberta".
+- **O que é baixado:** os quadros da parada da vez, assim que a pessoa chega, e os das vizinhas, depois das imagens paradas; nada
+  disso entra na primeira tela.
 - **Trocar de parada no caminho:** o movimento termina, e na volta a casa está como a pessoa deixou.
 - **Menos movimento:** troca direto, sem correr. **No celular deitado:** a imagem fica aberta ou fechada, nunca no meio.
 
@@ -131,9 +151,20 @@ flowchart TD
   é uma IA e a Política (DEC-251). Sem ele, na recusa, no erro, ou se a resposta vier com o nome da Maria, responde o intérprete
   da página, só sobre o que esta casa tem. Um contato escrito ali com o servidor no ar vai à equipe; sem ele, a resposta indica
   o formulário.
-- **A cortina que o assistente mexe** é a da parada à vista: no cinema, a do cinema; nas outras, a do living. A cena
-  *Cinema*, pedida a ele, fecha as duas.
-- **A porta** quem abre e fecha é sempre o intérprete da página: o servidor não a conhece.
+- **Depois do pedido, a pessoa vê o que mudou:** fica onde está, se dali se vê; senão, a página a leva à parada do cômodo ou, com
+  mais de um, à Casa inteira. "Vamos ver um filme" leva à sala com a tela, e a cortina, se estiver aberta, fecha à vista.
+- **O que o servidor não conhece** (a porta, a tela, a internet e uma lâmpada só) quem resolve é o intérprete da página; o resto do
+  mesmo pedido vai ao servidor, e as duas respostas viram uma (DEC-269).
+
+```mermaid
+flowchart TD
+  P["O pedido, separado nas vírgulas e no e"] --> Q{"O que é cada parte?"}
+  Q -- "pergunta" --> E["Responde o estado; nunca mexe"]
+  Q -- "negação: não apague" --> N["Diz que não mexe"]
+  Q -- "ordem que ele entende" --> F["Muda só o que foi dito; sem dizer onde, o cômodo à vista"]
+  Q -- "não entendeu" --> X["Diz isso, com exemplos do que sabe fazer; não mexe"]
+```
+
 - **São duas conversas separadas**, cada uma com o seu identificador, só na aba do navegador.
 
 ## A chamada: uma só

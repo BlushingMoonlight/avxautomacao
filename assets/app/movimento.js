@@ -6,19 +6,21 @@
      caminho, a imagem parada se funde com o quadro ao lado, no tamanho dela, e nada pula ao sair nem ao chegar.
    - Um canvas por camada: a base cobre a imagem parada, e as luzes somam por cima (mix-blend-mode), com a força do controle.
    - Só baixa quando a parada está perto e as imagens paradas, dela e da que está à vista, já chegaram; 4 por vez e primeiro os da
-     parada à vista, para não segurar o resto da página na rede lenta. Só abre os da parada à vista, e solta quando ela se afasta.
+     parada à vista (que chega a 8), para não segurar o resto da página na rede lenta. Só abre os da parada à vista, e solta quando ela se afasta.
      Se um quadro faltar ou o navegador não abrir avif, funde. */
 import { emGesto } from './rolagem.js';
 const tocadores = {};
 const chegou = i => new Promise(ok => { if (i.complete && i.currentSrc) return ok(); i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); });
 // Duas filas para os três movimentos: a dos downloads, e a de abrir o avif, um quadro por vez e com folga entre eles, para nada travar na rolagem
-function fila(juntos) {
-  const espera = []; let n = 0;
-  const puxar = () => { while (n < juntos && espera.length) { const agora = espera.findIndex(x => x.t.quadro.classList.contains('agora')), [x] = espera.splice(Math.max(0, agora), 1); if (tocadores[x.t.parada] !== x.t) { x.erro(); continue; } n++; x.faz().then(x.ok, x.erro).finally(() => { n--; puxar(); }); } };
-  return (t, faz) => new Promise((ok, erro) => { espera.push({ t, faz, ok, erro }); puxar(); });
+// A parada à vista não espera os downloads das vizinhas: tem vagas a mais (DEC-269)
+function fila(juntos, aMais = 0) {
+  const espera = [], aVista = x => x.t.quadro.classList.contains('agora'); let n = 0;
+  const puxar = () => { while (espera.length) { const agora = espera.findIndex(aVista); if (n >= juntos + (agora < 0 ? 0 : aMais)) return; const [x] = espera.splice(Math.max(0, agora), 1); if (tocadores[x.t.parada] !== x.t) { x.erro(); continue; } n++; x.faz().then(x.ok, x.erro).finally(() => { n--; puxar(); }); } };
+  return Object.assign((t, faz) => new Promise((ok, erro) => { espera.push({ t, faz, ok, erro }); puxar(); }), { puxar });
 }
-const baixar = fila(4), abrir = fila(1);
-const trazer = (t, url) => baixar(t, () => new Promise((ok, erro) => { const i = new Image(); i.decoding = 'async'; i.fetchPriority = 'low'; i.onload = () => ok(i); i.onerror = erro; t.imagens.push(i); i.src = url; }));
+const baixar = fila(4, 4), abrir = fila(1);
+// largar: a parada que se afastou devolve a vaga; sem isso, os quadros da seguinte nunca viriam
+const trazer = (t, url) => baixar(t, () => new Promise((ok, erro) => { const i = new Image(); i.decoding = 'async'; i.fetchPriority = t.quadro.classList.contains('agora') ? 'auto' : 'low'; i.onload = () => ok(i); i.onerror = erro; i.largar = erro; t.imagens.push(i); i.src = url; }));
 
 // pontas: por camada, a imagem parada aberta e a fechada. avisar: chamado quando os quadros chegam, saem ou faltam.
 // abertos: só a parada à vista, já parada, abre os quadros; a vizinha só os baixa (a memória do celular é pouca)
@@ -38,13 +40,14 @@ export function carregarQuadros(quadro, parada, emPe, pontas, abertos, avisar) {
     })));
     t.baixados.catch(() => { t.falhou = true; });
   }
+  if (quadro.classList.contains('agora')) baixar.puxar();
   const t = tocadores[parada]; if (!abertos || t.abriu) return; t.abriu = true;
   t.baixados.then(() => Promise.all(Object.values(t.camadas).map(async x => {
     x.fila = await Promise.all(x.partes.map(b => abrir(t, async () => { do await new Promise(ok => setTimeout(ok, emGesto() ? 100 : 0)); while (emGesto()); await b.decode(); const i = await createImageBitmap(b); if (tocadores[parada] === t) t.guardados.push(i); else i.close(); return i; }))); x.partes = null;
   }))).then(() => { t.imagens = []; t.pronto = true; }, () => { t.falhou = true; }).then(() => { if (tocadores[parada] === t) avisar(); });
 }
 export function soltarQuadros(parada) {
-  const t = tocadores[parada]; if (!t) return; delete tocadores[parada]; t.imagens.forEach(i => { i.onload = i.onerror = null; i.src = ''; });
+  const t = tocadores[parada]; if (!t) return; delete tocadores[parada]; t.imagens.forEach(i => { i.onload = i.onerror = null; i.src = ''; i.largar(); });
   for (const { tela } of Object.values(t.camadas)) { tela.width = tela.height = 0; tela.remove(); } t.guardados.forEach(i => i.close());
   t.avisar();
 }
