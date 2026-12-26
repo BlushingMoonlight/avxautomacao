@@ -4,7 +4,8 @@
    - Tudo o que o aplicativo mostra se usa, e o efeito se vê na casa: nada de linha que só informa (DEC-266).
    - A luz é a soma das camadas da imagem (mix-blend-mode, no assets/inicio/inicio.css): o controle muda a opacidade de cada uma.
    - Com menos movimento, tudo troca direto, sem animação nem 3D. Sem a classe "vivo" (o celular deitado), cada parada é uma
-     imagem comum, já acesa, e o aplicativo é um bloco no fim da casa.
+     imagem comum, já acesa, e o aplicativo fica ao lado da casa inteira.
+   - No celular, a folha aberta fica na metade de baixo, e a casa se vê mudar em cima (DEC-270).
    - A aba Assistente é o Mordomo ou a Ava, da casa de demonstração (mordomo.js), e não a conversa do site (assets/chat/).
    Nada daqui comanda uma casa de verdade, e nada vai ao Google Analytics. */
 import { perguntarAoMordomo, servidorResponde } from './mordomo.js';
@@ -121,7 +122,7 @@ const app = um('#app'), corpo = um('.app__corpo'), alca = um('.app__alca'), abas
 const el = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; };
 const luz = v => +v === 0 ? 'Apagada' : v + '%';
 const aberta = () => app.dataset.aberta === '1';
-const fechadaNoCelular = () => vivo() && celular.matches && !aberta();
+const noCelular = () => vivo() && celular.matches, fechadaNoCelular = () => noCelular() && !aberta();
 
 // Os ícones são nossos: traço simples, numa grade de 24
 const TRACOS = {
@@ -165,7 +166,8 @@ function cartao(p, i, pequeno) {
   if ((i.t === 'cortina' || i.id === 'porta') && !fechadaNoCelular()) {
     const g = el('div', 'abre-fecha'), cheio = i.t === 'cortina' ? 100 : 1;
     for (const [n, v] of [['Abrir', cheio], ['Fechar', 0]]) { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-label', `${n} a ${i.nome.toLowerCase()}`); b.addEventListener('click', () => { mudar(p, i.id, v); refrescar(p); }); g.append(b); }
-    c.append(g);
+    // Na folha do celular, os dois ficam ao lado do nome, antes da faixa
+    if (noCelular()) topo.after(g); else c.append(g);
   }
   c.atualizar(); return c;
 }
@@ -247,7 +249,9 @@ async function enviar(texto) {
   pensando = false; conversa.push(['ela', String(r.fala)]);
   const onde = (r.acoes || []).slice(0, 10).map(aplicar).filter(Boolean);
   if (onde.length && vivo() && !onde.includes(atual)) ir(onde[0]);
-  desenhar(); um('#app-pedido', corpo)?.focus({ preventScroll: true });
+  desenhar();
+  // No celular, o foco vai à conversa: voltar ao campo abriria o teclado de novo, em cima da casa que acabou de mudar
+  if (noCelular() || deitado.matches) um('.conversa', corpo)?.focus({ preventScroll: true, focusVisible: false }); else um('#app-pedido', corpo)?.focus({ preventScroll: true });
 }
 function abaAssistente() {
   const l = el('div', 'conversa'); l.setAttribute('role', 'log'); l.setAttribute('aria-label', `Conversa com ${quem === 'ava' ? 'a Ava' : 'o Mordomo'}`); l.tabIndex = 0;
@@ -258,12 +262,21 @@ function abaAssistente() {
   i.type = 'text'; i.id = 'app-pedido'; i.maxLength = 500; i.autocomplete = 'off'; i.placeholder = 'Peça algo'; i.value = escrito; i.setAttribute('aria-label', `Peça algo ${quem === 'ava' ? 'à Ava' : 'ao Mordomo'}`); i.addEventListener('input', () => { escrito = i.value; });
   b.type = 'submit'; b.disabled = pensando; f.noValidate = true; f.append(i, b); f.addEventListener('submit', e => { e.preventDefault(); enviar(i.value); });
   const ia = el('p', 'app__ia', 'Assistente virtual (IA). '), pol = el('a', '', 'Política'); pol.href = 'privacidade.html#chat'; ia.append(pol); ia.hidden = !servidorResponde();
-  const pe = el('div', 'app__pe'); pe.append(s, f, ia); corpo.append(l, pe); l.scrollTop = l.scrollHeight;
+  const pe = el('div', 'app__pe'); pe.append(s, f, ia); corpo.append(l, pe);
+  // A última fala à vista, inteira ou pelo começo dela, também quando a altura muda (o teclado, a tela que gira)
+  new ResizeObserver(() => { const u = l.lastElementChild; l.scrollTop = u.offsetHeight > l.clientHeight ? u.offsetTop - l.offsetTop : l.scrollHeight; }).observe(l);
 }
 addEventListener('avx-maria', () => { const ia = um('.app__ia', corpo); if (ia) ia.hidden = !servidorResponde(); });
 
+// Na folha do celular, primeiro o que abre, fecha ou regula o ambiente, depois as luzes; o que só liga e desliga vai aos pares
+const ORDEM_NA_FOLHA = i => ['cortina', 'porta', 'ar', 'internet'].includes(i.id) ? 0 : i.t === 'luz' ? 1 : 2;
+function naFolha(itens, g) {
+  itens.filter(i => ORDEM_NA_FOLHA(i) < 2).sort((a, b) => ORDEM_NA_FOLHA(a) - ORDEM_NA_FOLHA(b)).forEach(i => g.append(cartao(atual, i)));
+  const so = itens.filter(i => ORDEM_NA_FOLHA(i) === 2); if (!so.length) return;
+  const par = el('div', so.length > 1 ? 'pares' : ''); so.forEach(i => par.append(cartao(atual, i, so.length > 1))); g.append(par);
+}
 function desenhar() {
-  const c = CASA[atual]; corpo.replaceChildren(); corpo.dataset.vista = aba; corpo.dataset.parada = atual;
+  const c = CASA[atual]; corpo.replaceChildren(); corpo.dataset.vista = fechadaNoCelular() ? 'ambiente' : aba; corpo.dataset.parada = atual;
   um('[data-hora]').textContent = c.hora; um('[data-rede]').textContent = estado.central.internet ? 'Em casa' : 'Sem internet'; um('[data-titulo]').textContent = fechadaNoCelular() || aba === 'ambiente' ? c.nome : aba === 'casa' ? 'Minha casa' : 'Assistente';
   abas.forEach(b => { const s = b.dataset.aba === aba; b.setAttribute('aria-selected', String(s)); b.tabIndex = s ? 0 : -1; });
   const cab = (t, s) => { const e = el('div', 'app__cabeca'); e.append(el('p', 'app__titulo', t), el('p', 'app__estado', s)); return e; };
@@ -271,7 +284,7 @@ function desenhar() {
   if (fechadaNoCelular()) { corpo.append(atual === TODA ? botoesDeCena(['cheguei', 'cinema', 'boa-noite']) : cartao(atual, c.itens[0])); return; }
   if (aba === 'ambiente') {
     const l = el('div', 'app__lista'), casaToda = atual === TODA; if (casaToda) l.append(botoesDeCena(Object.keys(CENAS)));
-    const g = casaToda ? el('div', 'pequenos') : l; c.itens.forEach(i => g.append(cartao(atual, i, casaToda))); if (casaToda) l.append(g); corpo.append(cab(c.nome, resumo(atual)), l);
+    const g = casaToda ? el('div', 'pequenos') : l; if (noCelular() && !casaToda) naFolha(c.itens, g); else c.itens.forEach(i => g.append(cartao(atual, i, casaToda))); if (casaToda) l.append(g); corpo.append(cab(c.nome, resumo(atual)), l);
   } else if (aba === 'casa') corpo.append(cab('Minha casa', 'Toque para ir até o ambiente'), comodos(ORDEM));
   else {
     const t = el('div', 'quem'); t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Quem atende');
@@ -282,11 +295,26 @@ abas.forEach((b, k) => {
   b.addEventListener('click', () => { aba = b.dataset.aba; desenhar(); });
   b.addEventListener('keydown', e => { const n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: abas.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); const x = abas[(n + abas.length) % abas.length]; x.click(); x.focus({ preventScroll: true }); });
 });
-function abrirFolha(a) { app.dataset.aberta = a ? '1' : '0'; raiz.classList.toggle('folha-aberta', a); alca.setAttribute('aria-expanded', String(a)); um('[data-abrir]').textContent = a ? 'Fechar' : 'Abrir o app'; desenhar(); corpo.scrollTop = 0; }
-alca.addEventListener('click', () => abrirFolha(!aberta()));
-app.addEventListener('transitionend', e => { if (e.target === app) marcar(); }); addEventListener('avx-cookies', () => marcar());
+const naTela = () => { raiz.classList.toggle('folha-aberta', noCelular() && aberta()); teclado(); };
+function abrirFolha(a) { app.dataset.aberta = a ? '1' : '0'; naTela(); alca.setAttribute('aria-expanded', String(a)); um('[data-abrir]').textContent = a ? 'Fechar o app' : 'Abrir o app'; desenhar(); corpo.scrollTop = 0; pedirEscolha(); requestAnimationFrame(marcar); }
+// Arrastar a alça para baixo fecha a folha; o toque simples abre e fecha
+let puxa = null, arrastou = false;
+alca.addEventListener('pointerdown', e => { arrastou = false; puxa = noCelular() && aberta() && !e.button ? { y: e.clientY, d: 0 } : null; if (puxa) alca.setPointerCapture(e.pointerId); });
+alca.addEventListener('pointermove', e => { if (!puxa) return; puxa.d = Math.max(0, e.clientY - puxa.y); if (puxa.d > 6) arrastou = true; if (arrastou) { app.classList.add('arrasta'); app.style.transform = `translateY(${puxa.d}px)`; } });
+const largar = e => { if (!puxa) return; const { d } = puxa; puxa = null; app.classList.remove('arrasta'); app.style.transform = ''; if (e.type === 'pointerup' && d > 60) { abrirFolha(false); alca.focus({ preventScroll: true }); } };
+alca.addEventListener('pointerup', largar); alca.addEventListener('pointercancel', largar);
+alca.addEventListener('click', e => { if (arrastou && e.detail) { arrastou = false; return; } abrirFolha(!aberta()); });
+app.addEventListener('transitionend', e => { if (e.target === app) { marcar(); pedirEscolha(); } }); addEventListener('avx-cookies', () => marcar());
 app.addEventListener('keydown', e => { if (e.key === 'Escape' && aberta() && celular.matches) { abrirFolha(false); alca.focus({ preventScroll: true }); } });
-celular.addEventListener('change', desenhar);
+celular.addEventListener('change', () => { naTela(); desenhar(); });
+// O teclado do celular cobre a parte de baixo da página sem avisar o CSS: a folha sobe para cima dele enquanto a pessoa escreve
+function teclado() {
+  const v = window.visualViewport, escreve = noCelular() && aberta() && document.activeElement?.id === 'app-pedido' && !(v && v.scale > 1.01);
+  const visivel = v ? v.height : innerHeight, coberto = v ? Math.max(0, innerHeight - v.offsetTop - v.height) : 0, sobe = escreve && (coberto > 100 || visivel < 500);
+  raiz.classList.toggle('digitando', sobe); if (sobe) { raiz.style.setProperty('--teclado', coberto + 'px'); raiz.style.setProperty('--visivel', visivel + 'px'); }
+}
+for (const n of ['focusin', 'focusout']) app.addEventListener(n, () => requestAnimationFrame(teclado));
+addEventListener('resize', teclado); for (const n of ['resize', 'scroll']) window.visualViewport?.addEventListener(n, teclado);
 
 /* ---------- A rolagem escolhe a parada ---------- */
 const paradas = todos('.parada'), quadros = Object.fromEntries(todos('.quadro').map(q => [q.dataset.cena, q])), topo = um('.site-topo'), cobre = todos('.cobre');
@@ -308,7 +336,7 @@ function escolher() {
   if (carregada) for (const p of Object.keys(MOVEIS)) if (quadros[p].classList.contains('perto')) carregarQuadros(quadros[p], p, emPe.matches, MOVEIS[p].pontas, quadros[p].classList.contains('agora') && !indo(), () => { if (cortinas[p]) mostrarMovel(p); }); else soltarQuadros(p);
   // O nome do aparelho na imagem sai quando o texto da parada chega nele (o celular e o iPad em pé)
   const m = um('.marca', quadros[id]), h = m && um('.hora', paradas[k]).getBoundingClientRect(), n = m && um('span', m).getBoundingClientRect();
-  if (m) m.classList.toggle('marca--fora', emPe.matches && h.top < n.bottom + 12);
+  if (m) m.classList.toggle('marca--fora', emPe.matches && !raiz.classList.contains('folha-aberta') && h.top < n.bottom + 12);
   if (id !== atual || !relogio) {
     if (id !== atual) {
       if (atual === 'central' && !mexeu.central) { estado.central.internet = 1; agiu.central = false; }
@@ -327,10 +355,12 @@ function marcar() {
     const q = c.closest('.quadro'), r = { width: q.clientWidth, height: q.clientHeight }; if (!r.width) return;
     const im = um('img', c), propria = emPe.matches && um('source[media]', c);   // a imagem em pé, feita para o celular
     const [largo, estreito, medio] = c.dataset.foco.split(',').map(Number), fx = propria || r.width / r.height > 1.25 ? largo : r.width < 700 ? estreito : medio; q.style.setProperty('--foco-x', fx + '%');
+    // No celular, o que sobra se corta embaixo, no chão: o alto da casa sai de trás do topo do site (DEC-270)
+    const fy = noCelular() ? (q.dataset.cena === TODA ? 30 : 10) : 50; q.style.setProperty('--foco-y', fy + '%');
     const m = um('.marca', c); if (!m) return;
     if (propria && !m.dataset.xPe) { m.style.visibility = 'hidden'; return; }   // a câmera em pé é outra: sem a posição nela, sem o nome
     const W = propria ? 3 : +im.getAttribute('width'), H = propria ? 4 : +im.getAttribute('height'), e = Math.max(r.width / W, r.height / H);
-    const x = (r.width - W * e) * fx / 100 + W * e * (propria ? m.dataset.xPe : m.dataset.x) / 100, y = (r.height - H * e) / 2 + H * e * (propria ? m.dataset.yPe : m.dataset.y) / 100;
+    const x = (r.width - W * e) * fx / 100 + W * e * (propria ? m.dataset.xPe : m.dataset.x) / 100, y = (r.height - H * e) * fy / 100 + H * e * (propria ? m.dataset.yPe : m.dataset.y) / 100;
     m.style.left = x + 'px'; m.style.top = y + 'px';
     // Nunca cortado nem atrás do aplicativo: o nome vai para a direita do ponto ou, se ali ele bate no celular ou na borda, para
     // a esquerda; se não cabe em nenhum lado, ou se o próprio ponto está atrás do celular, a marca inteira sai
@@ -352,7 +382,7 @@ function girar(id) {
   motor.then(async m => { await m.preparar(lugar.dataset.aparelho); if (dono === lugar) visor = m.visor(lugar, lugar.dataset.aparelho, { giroSozinho: true }); }).catch(e => console.warn('3D indisponível:', e.message));
 }
 
-function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classList.toggle('vivo', v); if (!v) { Object.keys(MOVEIS).forEach(soltarQuadros); for (const p of ORDEM) agir(p); estado.central.internet = 1; atual = TODA; } Object.keys(MOVEIS).forEach(pintar); desenhar(); encaixar(); escolher(); marcar(); }
+function modo() { const v = cabeNaTela(); if (v === vivo()) return; raiz.classList.toggle('vivo', v); naTela(); if (!v) { Object.keys(MOVEIS).forEach(soltarQuadros); for (const p of ORDEM) agir(p); estado.central.internet = 1; atual = TODA; } Object.keys(MOVEIS).forEach(pintar); desenhar(); encaixar(); escolher(); marcar(); }
 deitado.addEventListener('change', modo);
 if (!carregada) addEventListener('load', () => { carregada = true; relogio = 0; pedirEscolha(); }, { once: true });
 desenhar(); escolher(); marcar();

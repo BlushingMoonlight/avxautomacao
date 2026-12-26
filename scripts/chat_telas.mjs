@@ -152,7 +152,7 @@ for (const l of [390, 820, 1440]) await grupo(`o atalho não cobre o formulário
       const topo = f.getBoundingClientRect().top + scrollY; let cobriu = 0, sumiu = 0;
       for (let y = Math.max(0, topo - innerHeight); y < topo + f.offsetHeight; y += 40) {
         scrollTo({ top: y, behavior: 'instant' }); await quadro();
-        const b = a.getBoundingClientRect(); if (getComputedStyle(a).visibility === 'hidden') { sumiu++; continue; }
+        const b = a.getBoundingClientRect(); if (getComputedStyle(a).visibility === 'hidden' || !b.width) { sumiu++; continue; }
         if ([...f.querySelectorAll('input:not([type="hidden"]), select, textarea, button, .toques span')].some(x => { const c = x.getBoundingClientRect(); return c.width > 1 && c.height > 1 && c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top; })) cobriu++;
       }
       if (matchMedia('(max-width: 43.99rem)').matches && f.id === 'contact-form') { f.querySelector('button').scrollIntoView({ block: 'end', behavior: 'instant' }); await quadro(); }
@@ -196,27 +196,23 @@ for (const l of [390, 820, 1280]) await grupo(`o atalho não cobre a lista do si
 
 // No Início (DEC-265): à vista em toda parada, sem cobrir o aplicativo, o texto parado da casa nem o aviso de cookies; e o convite
 // perto da chamada e do formulário abre a mesma conversa e devolve o foco
-for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no Início, ${l} px`, async () => {
+for (const l of [820, 1180, 1440]) await grupo(`o atalho e o convite no Início, ${l} px`, async () => {
   const t = await aba(FALSO, null, l, true); await t.ir('index.html'); await t.atalho.waitFor({ state: 'visible' });
   const bate = () => t.page.evaluate(() => {
     const b = document.querySelector('.chat-atalho').getBoundingClientRect(), v = getComputedStyle(document.querySelector('.chat-atalho')).visibility, r = [];
     if (v === 'hidden' || !b.width) r.push('sumiu');
     if (b.right > innerWidth || b.bottom > innerHeight || b.width < 44 || b.height < 44) r.push('fora da tela ou pequeno');
-    // Só o que a pessoa toca ou lê no aplicativo; no celular, a folha guarda o canto para o balão
-    const alvos = [...document.querySelectorAll('.app :is(button, input, p, .ctl), .cookie.show, .cookie.show *')], dentro = innerWidth < 700 ? alvos : [...alvos, document.querySelector('.app')];
+    const dentro = [document.querySelector('.app'), ...document.querySelectorAll('.app :is(button, input, p, .ctl), .cookie.show, .cookie.show *')];
     for (const x of dentro) { const k = x.getBoundingClientRect(), d = x.closest('.app__corpo')?.getBoundingClientRect(), c = d ? { left: k.left, right: k.right, top: Math.max(k.top, d.top), bottom: Math.min(k.bottom, d.bottom), width: k.width, height: Math.min(k.bottom, d.bottom) - Math.max(k.top, d.top) } : k; if (c.width > 1 && c.height > 1 && c.left < b.right - 1 && c.right > b.left + 1 && c.top < b.bottom - 1 && c.bottom > b.top + 1) r.push('cobre ' + (x.className || x.tagName)); }
     return r;
   });
   const conferir = async onde => { const r = await bate(); if (r.length) falha(`${l}, ${onde}: ${r.join('; ')}`); };
-  // A folha do aplicativo e o balão ficam em cima da tira de cookies, sem vão e sem cobrir (a altura é medida quando a letra chega)
-  if (l === 390) { await t.page.evaluate(() => document.fonts.ready); await t.page.waitForTimeout(400); const d = await t.page.evaluate(() => { const y = s => document.querySelector(s).getBoundingClientRect(); return { folha: Math.abs(y('.app').bottom - y('.cookie').top), balao: y('.cookie').top - y('.chat-atalho').bottom }; }); if (d.folha > 1 || d.balao < 0 || d.balao > 60) falha(`${l}: a folha ou o balão fora do lugar com os cookies (${JSON.stringify(d)})`); }
   await conferir('com os cookies'); await t.foto('inicio-cookies'); await t.page.click('#ck-decline');
   for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
     await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`), r = s.getBoundingClientRect(), sobra = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (i === 'exterior' ? 0 : sobra / 2), behavior: 'instant' }); }, p);
     await t.page.waitForFunction(i => window.avxCasa.atual() === i, p).catch(async () => falha(`${l}: não chegou à parada ${p} (${await t.page.evaluate(() => `${window.avxCasa.atual()}, ${Math.round(scrollY)}`)})`)); await t.page.waitForTimeout(120); await conferir(p);
-    if (l === 390) { await t.page.click('.app__alca'); await t.page.waitForTimeout(400); await conferir(p + ', folha aberta'); await t.page.click('.app__alca'); await t.page.waitForTimeout(400); }
   }
-  for (const [onde, i] of [...(l < 700 ? [] : [['no alto', 0]]), ['no formulário', 2]]) {
+  for (const [onde, i] of [['no alto', 0], ['no formulário', 2]]) {
     const b = t.page.locator('[data-chat-convite] button').nth(i); await b.evaluate(x => x.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.page.waitForTimeout(150);
     if ((await b.textContent()) !== 'Só uma dúvida? Converse agora' || (await b.boundingBox()).height < 44) falha(`${l}, ${onde}: o convite`);
     await b.click(); if (!(await t.page.locator('.chat-painel').isVisible())) falha(`${l}, ${onde}: o convite não abriu a conversa`);
@@ -224,6 +220,20 @@ for (const l of [390, 820, 1180, 1440]) await grupo(`o atalho e o convite no In�
   }
   if (t.erros.length) falha(`${l}: erro na página: ${t.erros.join(' | ')}`);
   await t.ctx.close();
+});
+
+// No celular (DEC-270), nada da conversa sobre a casa nem na folha do aplicativo: ela fica no menu e no convite do formulário
+await grupo('no celular, a conversa só no menu e no formulário', async () => {
+  const t = await aba(FALSO, null, 390, true); await t.ir('index.html'); await t.page.locator('.site-folha button').waitFor({ state: 'attached' }); await t.page.evaluate(() => document.fonts.ready); await t.page.waitForTimeout(400);
+  const d = await t.page.evaluate(() => { const y = s => document.querySelector(s).getBoundingClientRect(); return Math.abs(y('.app').bottom - y('.cookie').top); }); if (d > 1) falha(`390: a folha não fica em cima da tira de cookies (${d} px)`);
+  await t.page.click('#ck-decline'); await t.page.click('.app__alca');
+  for (const p of await t.page.$$eval('[data-parada]', x => x.map(e => e.dataset.parada))) {
+    await t.page.evaluate(i => { const s = document.querySelector(`[data-parada="${i}"]`); scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }, p); await t.page.waitForFunction(i => window.avxCasa.atual() === i, p);
+    if (await t.atalho.isVisible() || await t.page.locator('.parada [data-chat-convite]:visible').count()) falha(`390, ${p}: a conversa apareceu sobre a casa`);
+  }
+  const b = t.page.locator('[data-chat-convite] button').nth(2); await b.evaluate(x => x.scrollIntoView({ block: 'center', behavior: 'instant' })); await t.page.waitForTimeout(150); await b.click();
+  if (!(await t.page.locator('.chat-painel').isVisible())) falha('390: o convite do formulário não abriu a conversa'); await t.page.keyboard.press('Escape'); if (!(await b.evaluate(x => x === document.activeElement))) falha('390: o foco não voltou ao convite');
+  if (t.erros.length) falha(`390: erro na página: ${t.erros.join(' | ')}`); await t.ctx.close();
 });
 
 // Fora da casa (DEC-265): abaixo de 1024 px não há atalho, e a conversa abre pelo menu; no computador ele nunca cobre texto

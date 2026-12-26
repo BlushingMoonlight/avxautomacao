@@ -67,7 +67,7 @@ flowchart TD
 ```
 
 - **Toques:** **0** para ver a noite inteira; **1** para mudar uma luz, a cortina, a tela ou uma cena. No celular, o primeiro cartão
-  de cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto.
+  de cada ambiente fica sempre à mão, e "Abrir o app" (+1) mostra o resto, sem esconder a casa (DEC-270).
 - **A casa age uma vez** ao chegar na parada; depois, só a pessoa. Na Central, a internet cai e volta quando a pessoa
   segue adiante, a não ser que ela tenha mexido.
 - **No celular, a casa é o principal (DEC-268):** a imagem fica à vista na metade de cima, e a fala, curta, encosta no aplicativo:
@@ -75,7 +75,8 @@ flowchart TD
 - **O 3D:** um aparelho pequeno por parada, girando devagar; arrastar gira. Nenhum botão. No celular, não entra nem é baixado.
 - **O que é baixado:** a parada da vez e as vizinhas. O 3D só entra quando chega a primeira parada que tem aparelho.
 - **Menos movimento (DEC-144):** a mesma casa, trocando direto, sem 3D. **Sem JavaScript ou no celular deitado:** cada parada é
-  uma imagem comum, já acesa, com o texto embaixo; com JavaScript, o aplicativo é um bloco no fim da casa.
+  uma imagem comum, já acesa, com o texto embaixo; com JavaScript, o aplicativo
+  fica no fim, ao lado da imagem da casa inteira, para se ver o que muda (DEC-270).
 - **Sem o 3D:** fica a imagem fixa do aparelho.
 
 ## O aplicativo: um cartão por aparelho (DEC-266)
@@ -96,6 +97,24 @@ diz o nome da plataforma por trás dele.
 | Banheiro | O espelho; a luz da noite | A luz |
 | Central | A internet; a luz do nicho | A luz da rede no aparelho (verde com a internet, vermelha sem ela); a luz do nicho continua obedecendo |
 | Casa inteira | Quatro cenas e os seis ambientes | A luz de cada ambiente |
+
+### No celular, a folha do aplicativo (DEC-270)
+
+```mermaid
+flowchart TD
+  F["Folha fechada: o nome do ambiente e o primeiro controle"] -- "1 toque: Abrir o app" --> A["Folha aberta, na metade de baixo"]
+  A --> C["A casa se enquadra na metade de cima: tudo o que se mexe se vê mudar"]
+  A -- "Fechar o app, arrastar a alça para baixo ou Esc" --> F
+  A -- "aba Assistente" --> T["A última resposta e o campo sempre à vista"]
+  T -- "o teclado abre" --> K["A folha sobe para cima dele, só com a conversa e o campo"]
+  K -- "enviar" --> C
+```
+
+- **A ordem na folha aberta:** primeiro o que abre, fecha ou regula o ambiente (a cortina, a porta, o ar; na Central, a internet),
+  depois as luzes e, por fim, as cenas e a tela. "Abrir" e "Fechar" e a primeira luz aparecem sem rolar.
+- **Com a folha aberta**, a fala da parada sai (o nome do ambiente está na folha); o que passa da folha rola dentro dela, e o dedo
+  na folha não anda a página.
+- **Deitado:** a casa inteira de um lado e o aplicativo do outro, na mesma tela.
 
 ### O que se move (DEC-267)
 
@@ -121,14 +140,15 @@ flowchart TD
 | Onde | Quem é ali | O que faz |
 | --- | --- | --- |
 | A aba *Assistente*, dentro do aplicativo | O **Mordomo** ou a **Ava**: a pessoa escolhe (1 toque), e o começo é o Mordomo | Cuida da casa de demonstração: a luz, a cortina, a porta, o ar e as cenas |
-| O botão "Fale com a AVX", no canto da casa e, abaixo de 1024 px, também no menu, e o convite "Só uma dúvida? Converse agora" | A **Maria**, assistente da AVX | Tira dúvidas e passa o contato à equipe |
+| O botão "Fale com a AVX", no canto da casa (menos no celular) e, abaixo de 1024 px, no menu, e o convite "Só uma dúvida? Converse agora" | A **Maria**, assistente da AVX | Tira dúvidas e passa o contato à equipe |
 
 - **A Maria é da AVX e não mora na casa do cliente:** o nome dela não aparece no aplicativo nem na casa.
-- **O botão do canto fica à vista em toda parada**, embaixo do aplicativo; no celular, é um balão no canto da folha do
-  aplicativo. Nunca cobre o aplicativo, o aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite
-  fica ao lado).
-- **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário; no celular, só no formulário (na casa,
-  o balão já está na folha do aplicativo). Toques: **1** para abrir a conversa.
+- **No iPad e no computador, o botão do canto fica à vista em toda parada**, embaixo do aplicativo. Nunca cobre o aplicativo, o
+  aviso de cookies nem um campo do formulário (ali, ele sai da frente, e o convite fica ao lado).
+- **No celular, a conversa da AVX fica só no menu e no formulário (DEC-270):** nenhum botão nem convite dela sobre a casa ou dentro
+  do aplicativo, onde só atendem o Mordomo e a Ava.
+- **O convite** aparece perto da chamada, no alto e no fim da casa, e ao lado do formulário; no celular, só no formulário.
+  Toques: **1** para abrir a conversa (pelo menu, 2).
 - **Quem responde, dito com todas as letras:** na conversa da AVX, a Maria, que é assistente virtual; a equipe continua quando a
   pessoa pede. Na casa, o Mordomo ou a Ava se apresenta como assistente virtual. O site não promete atendente ao vivo.
 - **Fora do ar (DEC-249):** nem o botão nem o convite aparecem.
