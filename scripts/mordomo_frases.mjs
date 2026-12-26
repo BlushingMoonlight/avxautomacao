@@ -3,10 +3,10 @@
 // Cada linha: a frase, o que muda na casa ({} = nada muda) e o que a resposta precisa dizer. A casa de partida é a de "nova()", com
 // a pessoa no living. Frase que ele entender errado entra aqui, com o certo. A tela é o scripts/mordomo_telas.mjs.
 import { readFileSync } from 'node:fs';
-const { entenderPedido, separar, contextoDaCasa } = await import('data:text/javascript;base64,' + readFileSync(new URL('../assets/app/mordomo.js', import.meta.url)).toString('base64'));
+const { entenderPedido, separar, combina, lerPedido, traduzirAcao, contextoDaCasa } = await import('data:text/javascript;base64,' + readFileSync(new URL('../assets/app/mordomo.js', import.meta.url)).toString('base64'));
 
 const NOMES = { sala: 'Living', cozinha: 'Cozinha', entrada: 'Entrada', suite: 'Suíte', banheiro: 'Banheiro', varanda: 'Varanda' };
-const nova = () => ({ sala: 50, cozinha: 75, entrada: 85, suite: 85, banheiro: 0, varanda: 0, abajur: 85, cortina: 50, porta: 0, tela: 1, ar: 23, internet: 1, cena: '' });
+const nova = () => ({ sala: 50, cozinha: 75, entrada: 85, suite: 85, banheiro: 0, varanda: 0, abajur: 85, rodape: 80, cortina: 50, porta: 0, tela: 1, ar: 23, internet: 1, cena: '' });
 const casa = (e, aqui = 'sala') => ({
   hora: '19:05', cenas: ['manha', 'cheguei', 'cinema', 'boa-noite'], semEspera: true, aqui, temPorta: true, porta: !!e.porta, tela: !!e.tela, internet: !!e.internet,
   salas: Object.keys(NOMES).map(id => ({ id, luz: e[id], ...(id === 'sala' ? { cortina: e.cortina } : {}), ...(id === 'suite' ? { clima: e.ar } : {}) })),
@@ -35,7 +35,7 @@ const FRASES = [
   // Luz
   ['apaga a luz', { sala: 0 }], ['acende a luz', { sala: 100 }], ['Apaga a luz', { suite: 0 }, null, 'suite'], ['acende a luz do banheiro', { banheiro: 100 }], ['desliga a sala', { sala: 0 }],
   ['liga a varanda', { varanda: 100 }], ['apaga tudo', { ...LUZ(0), tela: 0 }], ['apaga todas as luzes', LUZ(0)], ['acende a casa toda', LUZ(100)], ['apaga todas as luzes da cozinha', { cozinha: 0 }],
-  ['apaga tudo menos a cozinha', { ...LUZ(0), cozinha: 75 }], ['apaga as luzes, menos a da cozinha', { ...LUZ(0), cozinha: 75 }], ['cozinha em 30%', { cozinha: 30 }], ['deixa a cozinha em 40 por cento', { cozinha: 40 }], ['coloca a luz da suíte em quarenta', { suite: 40 }],
+  ['apaga tudo menos a cozinha', { ...LUZ(0), cozinha: 75, tela: 0 }], ['apaga as luzes, menos a da cozinha', { ...LUZ(0), cozinha: 75 }], ['cozinha em 30%', { cozinha: 30 }], ['deixa a cozinha em 40 por cento', { cozinha: 40 }], ['coloca a luz da suíte em quarenta', { suite: 40 }],
   ['luz da sala em trinta e cinco por cento', { sala: 35 }], ['sala em 40 e cozinha em 60', { sala: 40, cozinha: 60 }], ['a sala e a cozinha em 20', { sala: 20, cozinha: 20 }], ['acende a sala, a cozinha e o banheiro', { sala: 100, cozinha: 100, banheiro: 100 }],
   ['apaga a sala e acende a varanda', { sala: 0, varanda: 100 }], ['apaga a luz da sala e acende a da varanda', { sala: 0, varanda: 100 }], ['diminui a luz da cozinha', { cozinha: 45 }], ['aumenta a luz', { sala: 80 }], ['aumenta a luz da sala para 70', { sala: 70 }],
   ['diminui a luz da sala em 60', { sala: 60 }], ['Abaixa a luz', { sala: 20 }], ['luz no máximo', { sala: 100 }], ['luz da sala pela metade', { sala: 50 }], ['deixa a luz do banheiro acesa', { banheiro: 100 }], ['quero a cozinha apagada', { cozinha: 0 }],
@@ -59,7 +59,22 @@ const FRASES = [
   ['Vamos ver um filme?', { cena: 'cinema' }], ['estou saindo', { ...LUZ(0), tela: 0, porta: 0 }], ['boa noite, acende a luz da suíte', { suite: 100 }], ['cinema e abre a cortina', { cena: 'cinema', cortina: 100 }], ['não vou dormir', {}, /não mexo/],
   // Pergunta nunca mexe
   ['a luz da cozinha está acesa?', {}, /cozinha está em 75%/], ['quais luzes estão acesas?', {}, /RETRATO/], ['você apagou a luz?', {}, /living está em 50%/], ['apaga a luz?', {}, /living está em 50%/], ['como está a cozinha?', {}, /75%/], ['a sala está acesa', {}, /living está em 50%/],
-  ['a porta está fechada e a luz da sala acesa?', {}, /porta.*fechada.*living/], ['quanto custa a automação?', {}, /formulário do site/], ['você é um robô?', {}, /uma IA/], ['o que você sabe fazer?', {}, /Cuido das luzes/], ['a fechadura funciona sem bateria?', {}, NAO], ['me fala como está o ar', {}, /23 °C/], ['tem alguém em casa?', {}, /só sua/], ['que horas são?', {}, /19h05/],
+  ['a porta está fechada e a luz da sala acesa?', {}, /porta.*fechada.*living/], ['quanto custa a automação?', {}, /formulário do site/], ['você é um robô?', {}, /uma IA/], ['o que você sabe fazer?', {}, /Cuido das luzes/], ['a fechadura funciona sem bateria?', {}, NAO], ['me fala como está o ar', {}, /23 °C/], ['tem alguém em casa?', {}, /demonstração/], ['que horas são?', {}, /19h05/],
+  // A revisão do PR 128: a negação e o "menos" valem para o que vem depois, e nada some calado
+  ['Não abra a porta nem a cortina', {}, /^Certo, não mexo nisso\.$/], ['não apaga a sala nem a cozinha', {}, /^Certo, não mexo nisso\.$/], ['Desliga a TV e a luz', { tela: 0, sala: 0 }, null, 'cozinha'],
+  ['não desliga a tv nem apaga a luz', {}, /^Certo, não mexo nisso\.$/], ['não precisa apagar a luz e fechar a porta', {}, /não mexo/], ['não quero que apague a luz e abra a porta', {}, /não mexo/], ['deixa a tela e a cozinha apagadas', { tela: 0, cozinha: 0 }], ['deixa a porta aberta e a luz apagada', { porta: 1, entrada: 0 }], ['fecha a cortina, a sala', { cortina: 0 }, NAO],
+  ['pode apagar a luz da sala, por favor?', { sala: 0 }, /^Pronto, apaguei: living\.$/], ['apaga tudo fora a sala', { ...LUZ(0), sala: 50 }], ['paga a luz', {}, NAO], ['e aí', {}, /Olá/],
+  ['desliga tudo menos a tela', LUZ(0), /menos a tela/], ['apaga tudo menos os abajures', { ...LUZ(0), suite: 85, rodape: 0, tela: 0 }, /menos os abajures/], ['apaga tudo, menos a cozinha e a tela', { ...LUZ(0), cozinha: 75 }], ['apaga tudo mas não a tela', LUZ(0)], ['desliga tudo menos a luz', { tela: 0 }],
+  ['apaga as luzes menos os abajures', { rodape: 0 }, /suíte, menos os abajures/, 'suite'], ['apaga a sala mas não a cozinha', { sala: 0 }], ['fecha tudo menos a porta', { cortina: 0 }], ['apaga tudo menos a sala e abre a porta', { ...LUZ(0), sala: 50, porta: 1 }],
+  ['apaga a tela, a sala e a varanda', { tela: 0, sala: 0, varanda: 0 }, /Tela.*living e varanda/], ['Desliga a tv e a cozinha', { tela: 0, cozinha: 0 }], ['apaga a sala, a tela e a cozinha', { sala: 0, tela: 0, cozinha: 0 }], ['desliga a tv da sala e da suíte', { tela: 0 }, /Suíte não tem tela/], ['fecha a cortina da sala e da cozinha', { cortina: 0 }, /Cozinha não tem cortina/],
+  ['apaga a luz a tv', {}, NAO], ['apaga a sala acende a varanda', { sala: 0, varanda: 100 }], ['não abre a porta apaga a sala', { sala: 0 }],
+  ['Sai do cinema', { tela: 0, sala: 100 }], ['sair do modo cinema', { tela: 0, sala: 100 }], ['acabou o filme', { tela: 0, sala: 100 }], ['cancela o boa noite', {}, NAO],
+  ['vamos ver um filme mas não fecha a cortina', { cena: 'cinema' }, /sem mexer/], ['não desliga o ar', {}, /não mexo/],
+  // Digitação, cortesia e queixa
+  ['apaga a cosinha', { cozinha: 0 }], ['apga a luz', { sala: 0 }], ['fexa a cortina', { cortina: 0 }], ['abre a potra', { porta: 1 }], ['corta a luz', {}, NAO], ['acende a lus da varamda', { varanda: 100 }],
+  ['apaga a luz aí', { sala: 0 }, /^Pronto, apaguei: living\.$/], ['apaga a luz, por favor', { sala: 0 }, /^Pronto, apaguei: living\.$/], ['fecha a cortina, obrigado', { cortina: 0 }, /^Fechei a cortina do living\.$/], ['por favor', {}, NAO],
+  ['apaga a luz do mezanino', {}, /Não achei "mezanino"/], ['apaga o mezanino', {}, /Não achei "mezanino"/], ['acende a luz do quarto do bebê', {}, /Não achei "bebê"/],
+  ['tá escuro', { suite: 100 }, null, 'suite'], ['a cozinha está escura', { cozinha: 100 }], ['tá claro demais', { sala: 20 }], ['tá escuro?', {}, /living está em 50%/], ['tá frio aqui', { ar: 25 }],
   // O que ele não entende, diz, e não mexe
   ['faz um bolo', {}, NAO], ['liga o ventilador da sala', {}, /não entra/], ['pinta a sala de azul', {}, NAO], ['abre a sala', {}, NAO], ['luz', {}, NAO], ['desliga', {}, NAO], ['asdf qwer', {}, NAO], ['acende o fogo na cozinha', {}, NAO], ['abre a porta e faz um bolo', { porta: 1 }, /Abri a porta.*Não entendi esta parte: "faz um bolo"/],
   ['apaga a luz daqui a 10 minutos', {}, /sem agendar/], ['acende a sala às 19 horas', {}, /sem agendar/], ['meu e-mail é pessoa.teste@exemplo.invalido', {}, /formulário do site/], ['obrigado', {}, /Por nada/], ['oi', {}, /Olá/], ['deixa como está', {}, /como está/]
@@ -78,9 +93,18 @@ if (new Set(FRASES.map(f => f[0] + f[3])).size !== FRASES.length) falha('frase r
 // O que o servidor não conhece fica na página, e o resto vai a ele sem perder nada (a porta, a tela, a internet, uma lâmpada só)
 for (const [frase, resto, acoes] of [
   ['abre a porta e acende a luz', 'acende a luz', 1], ['abre a porta', '', 1], ['deixa a cozinha mais clara', 'deixa a cozinha mais clara', 0], ['desliga a tela e fecha a cortina', 'fecha a cortina', 1],
-  ['a porta está aberta e a luz da sala acesa?', 'a luz da sala acesa?', 0], ['abre a porta, quanto custa o projeto?', 'quanto custa o projeto?', 1], ['não abre a porta', '', 0], ['a fechadura funciona sem bateria?', 'a fechadura funciona sem bateria?', 0], ['vamos ver um filme', 'vamos ver um filme', 0],
+  ['Não abra a porta nem a cortina', 'não abra a cortina', 0], ['não fecha a porta, nem a cortina, nem apaga a sala', 'não fecha a cortina, não apaga a sala', 0], ['Desliga a TV e a luz', 'desliga a luz', 1], ['apaga a tela, a sala e a varanda', 'apaga a sala e a varanda', 1], ['Desliga a tv e a cozinha', 'desliga a cozinha', 1], ['desliga tudo menos a tela', '', 1],
+  ['apaga tudo menos os abajures', '', 7], ['Sai do cinema', '', 2], ['abre a porta e a cortina em 40', 'a cortina em 40', 1], ['deixa a tela e a cozinha apagadas', 'deixa a cozinha apagadas', 1], ['a porta está aberta e a luz da sala acesa?', 'a luz da sala acesa?', 0], ['abre a porta, quanto custa o projeto?', 'quanto custa o projeto?', 1], ['não abre a porta', '', 0], ['a fechadura funciona sem bateria?', 'a fechadura funciona sem bateria?', 0], ['vamos ver um filme', 'vamos ver um filme', 0],
   ['abre a porta, meu e-mail é pessoa.teste@exemplo.invalido', 'abre a porta, meu e-mail é pessoa.teste@exemplo.invalido', 0], ['apaga a sala e a cozinha e tranca a porta', 'apaga a sala e a cozinha', 1]
 ]) { const r = separar(frase, casa(nova())); if (r.resto !== resto || (r.minhas?.acoes.length || 0) !== acoes) falha(`separar "${frase}": ao servidor foi "${r.resto}", e a página ficou com ${r.minhas?.acoes.length || 0} ação(ões)`); }
+// O que volta do servidor: o que contradiz a pessoa não entra (a página responde no lugar)
+const L = (comodo, valor = 0) => ({ tipo: 'luz', comodo, valor }), C = { tipo: 'cortina', comodo: 'sala', valor: 100 }, FILME = { tipo: 'cena', valor: 'cinema' };
+for (const [frase, acoes, certo, aqui] of [
+  ['Não abra a porta nem a cortina', [C], false], ['não apague a luz', [L('sala')], false], ['não apague a sala, apaga a cozinha', [L('cozinha')], true], ['não apague a sala, apaga a cozinha', [L('sala')], false], ['apaga tudo menos a cozinha', [L('sala'), L('cozinha')], false],
+  ['apaga tudo menos a cozinha', [L('sala'), L('suite')], true], ['a luz da sala está acesa?', [L('sala')], false], ['apaga a luz', [L('sala')], false, 'suite'], ['apaga a luz', [L('suite')], true, 'suite'], ['apaga a luz da cozinha', [L('cozinha')], true, 'suite'], ['abre a porta e acende a luz', [L('entrada', 100)], true, 'suite'],
+  ['vamos ver um filme', [FILME], true], ['vamos ver um filme mas não fecha a cortina', [FILME], false], ['deixa a casa aconchegante', [L('sala', 40), L('cozinha', 30)], true], ['apaga tudo', [L('sala'), L('suite')], true]
+]) if (combina(acoes, lerPedido(frase), casa(nova(), aqui)) !== certo) falha(`combina "${frase}" com ${JSON.stringify(acoes)}: era ${certo}`);
+if (traduzirAcao({ tipo: 'clima', comodo: 'suite', valor: 'desligado' }, casa(nova()))) falha('o ar "desligado" do servidor virou ação, e esta casa não desliga o ar');
 // O que a página sabe a mais (a porta, a tela, a internet) nunca vai no retrato: o servidor recusaria
 if (JSON.stringify(contextoDaCasa(casa(nova()))) !== '{"hora":"19:05","comodos":[{"id":"sala","luz":50,"cortina":50},{"id":"cozinha","luz":75},{"id":"entrada","luz":85},{"id":"suite","luz":85,"clima":23},{"id":"banheiro","luz":0},{"id":"varanda","luz":0}],"cenas":["manha","cheguei","cinema","boa_noite"]}') falha('o retrato que vai ao servidor mudou de formato');
 

@@ -83,7 +83,7 @@ export function traduzirAcao(a, casa) {
   if (!casa.salas.some(s => s.id === comodo)) return null;
   if ((a.tipo === 'cortina' && !casa.temCortina(comodo)) || (a.tipo === 'clima' && !casa.temAr(comodo)) || a.tipo === 'musica') return null;   // esta casa não tem
   if (a.tipo === 'luz' || a.tipo === 'cortina') { const n = inteiro(a.valor, 0, 100); return n == null ? null : { tipo: a.tipo, comodo, valor: n }; }
-  if (a.tipo === 'clima') { if (a.valor === 'desligado') return { tipo: 'clima', comodo, valor: 'desligar' }; const n = inteiro(a.valor, 18, 28); return n == null ? null : { tipo: 'clima', comodo, valor: n }; }
+  if (a.tipo === 'clima') { const n = inteiro(a.valor, 18, 28); return n == null ? null : { tipo: 'clima', comodo, valor: n }; }
   return null;
 }
 
@@ -107,6 +107,8 @@ async function perguntarAoServidor(m, mensagem, casa, quem) {
   gravar(e);
   if (status !== 200 || typeof r.fala !== 'string' || !r.fala.trim() || /\bmaria\b/i.test(r.fala)) return null;
   const acoes = (Array.isArray(r.acoes) ? r.acoes.slice(0, 10) : []).map(a => traduzirAcao(a, casa)).filter(Boolean);
+  // Desligar o ar e tocar música esta casa não faz: a fala dele diria que fez
+  if (Array.isArray(r.acoes) && r.acoes.some(a => a && (a.tipo === 'musica' || (a.tipo === 'clima' && a.valor === 'desligado')))) return null;
   // Nenhuma das ações existe nesta casa: a fala diria que fez o que não aconteceu
   if (!acoes.length && Array.isArray(r.acoes) && r.acoes.length) return null;
   return { fala: r.fala.slice(0, 1000), acoes };
@@ -118,7 +120,11 @@ export async function perguntarAoMordomo(texto, casa, quem = 'mordomo') {
   if (m && servidorResponde()) {
     const { minhas, resto } = separar(mensagem, casa);
     if (minhas && !resto) return demorar(minhas, casa);
-    const r = await perguntarAoServidor(m, resto, casa, quem);
+    const lido = lerPedido(mensagem), r = await perguntarAoServidor(m, resto, casa, quem);
+    // "Desliga tudo" leva a tela, que o servidor não conhece
+    if (r && r.acoes.length && casa.tela && lido.some(s => s.tudo && s.verbo === 'desliga' && !s.aparelho && !s.nega && !s.pergunta && !s.menosAp?.length)) r.acoes.push({ tipo: 'tv', comodo: 'sala', valor: 'desligar' });
+    // O que contradiz o que a pessoa disse não entra: responde a página, com a fala que combina com o que ela fez
+    if (r && !combina(r.acoes, lido, casa)) return demorar(entenderPedido(mensagem, casa, quem), casa);
     if (r) return minhas ? { fala: `${minhas.fala} ${r.fala}`, acoes: [...minhas.acoes, ...r.acoes] } : r;
   }
   return demorar(entenderPedido(mensagem, casa, quem), casa);
@@ -141,6 +147,20 @@ const emNumeros = t => t
   .replace(new RegExp(`\\b(${Object.keys(SOLTOS).join('|')})(?![\\wà-ú])`, 'gi'), x => SOLTOS[x.toLowerCase()])
   .replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*(?:°\s*c?|º\s*c?)(?![a-z])/gi, '$1 graus ');
 
+// Um erro de digitação comum ("cosinha", "apga", "fexa"): só na palavra que ninguém aqui conhece, e a uma letra de distância
+const CERTAS = ['apaga', 'apagar', 'acende', 'acender', 'desliga', 'desligar', 'fecha', 'fechar', 'cortina', 'cozinha', 'banheiro', 'varanda', 'entrada', 'suite', 'porta', 'living', 'internet', 'cinema', 'televisao', 'abajur', 'temperatura'];
+const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function perto(x, y) {
+  if (Math.abs(x.length - y.length) > 1) return false;
+  let i = 0; while (i < x.length && x[i] === y[i]) i++;
+  if (x.length !== y.length) return x.length > y.length ? x.slice(i + 1) === y.slice(i) : x.slice(i) === y.slice(i + 1);
+  return (x[i] === y[i + 1] && x[i + 1] === y[i] && x.slice(i + 2) === y.slice(i + 2)) || (y.length > 5 && x.slice(i + 1) === y.slice(i + 1));   // trocar uma letra, só na palavra longa: "corta" não é "porta"
+}
+const corrigir = t => t.replace(/[a-zà-ú]{3,}/gi, x => {
+  const n = semAcento(x); if (n === 'lus' || n === 'lux') return 'luz'; if (/^fex/.test(n)) return n.replace('x', 'ch'); if (n.length < 4 || /^(?:paga|pagar|pega|pegar|corta|cortar|estrada|porto)$/.test(n) || conhece(n)) return x;
+  return CERTAS.find(y => perto(n, y)) || x;
+});
+
 // Os verbos: o que mandam fazer, e as formas que só contam (o passado) ou descrevem (o particípio)
 const VERBOS = [
   ['desliga', p('desl[ei]g(?:a|ar|ue|uem|o)', 'apag(?:a|ar|ue|uem|o)', 'desativ(?:a|ar|e)')],
@@ -156,7 +176,7 @@ const PARTICIPIO = [['desliga', p('desligad[ao]s?', 'apagad[ao]s?')], ['liga', p
 const CONTA = p('esta', 'estao', 'ta', 'tao', 'ficou', 'ficaram', 'continua', 'continuam', 'segue', 'seguem');
 const PERGUNTA = /^(?:e )?(?:me (?:fala|diz|diga|conta) )?(?:se |como|qual|quais|quanto|quanta|quantos|quantas|quem|onde|cade|o que|que horas|que luz|que luzes|que hora|sera|por que|porque|tem (?:alguma|algum|alguem|luz)|esta|estao|ta)\b/;
 const PEDIDO_EDUCADO = /^(?:por favor )?(?:(?:voce|vc) )?(?:pode(?:ria)?|consegue|da (?:pra|para)|tem como|sera que (?:voce |vc )?(?:pode|consegue)|quer|vamos|bora|que tal)\b/;
-const NEGA = p('nao', 'nunca', 'jamais', 'nem', 'sem', 'para de', 'pare de', 'evit(?:a|ar|e)');
+const NEGA = p('nao', 'nada de', 'nunca', 'jamais', 'nem', 'sem (?=\\w+[aei]r\\b)', 'para de', 'pare de', 'evit(?:a|ar|e)');
 const DEPOIS = /\b(?:daqui a|amanha (?:cedo|as|de)|mais tarde|(?:as|ate as|depois das) \d{1,2}(?: ?h| horas?|\.\d\d)?\b(?! ?%| graus)|em \d+ (?:minutos?|horas?|segundos?)|todo dia|todos os dias|sempre que|toda vez|quando|caso|se (?:eu|a|o|chover|fizer|estiver))\b/;
 
 // Os aparelhos. A ordem importa: a "luz da tela" é a tela, e "o som da TV" é o som
@@ -174,7 +194,9 @@ const LAMPADAS = [[/abajur|cabeceira/, 'suite', 'abajur', 'os abajures'], [/roda
 const COMODOS = [['cozinha', 'sala de jantar', 'cozinha', 'copa', 'jantar'], ['suite', 'suite', 'quarto', 'dormitorio'], ['banheiro', 'banheiro', 'lavabo'], ['varanda', 'varanda', 'piscina', 'jardim', 'area externa', 'la fora', 'fachada'], ['entrada', 'hall', 'entrada', 'caminho'], ['sala', 'sala', 'salas', 'living', 'estar', 'cinema']].map(([id, ...x]) => [id, new RegExp(p(...x).source, 'g')]);
 const TUDO = p('casa toda', 'casa inteira', 'toda a casa', 'tudo', 'todas', 'todos', 'luzes da casa', 'luz da casa');
 const FORA = p('garagem', 'escritorio', 'closet', 'lavanderia', 'sotao', 'porao', 'churrasqueira', 'sauna', 'corredor', 'despensa', 'escada', 'edicula', 'portao');
-const VAZIAS = new RegExp(p('por favor', 'por gentileza', 'pf', 'pfv', 'favor', 'mordomo', 'ava', 'ok', 'certo', 'entao', 'ai', 'la', 'aqui', 'agora', 'ja', 'so', 'pra', 'para', 'mim', 'gente', 'tambem', 'depois', 'um', 'uma', 'pouco', 'pouquinho', 'bem', 'eu', 'voce', 'vc', 'gostaria', 'de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'ao', 'na', 'no', 'nas', 'nos', 'em', 'com', 'ate', 'isso', 'esse', 'essa', 'este', 'esta', 'ali', 'minha', 'meu', 'nossa', 'casa', 'logo', 'rapido', 'novo', 'novamente', 'outra', 'vez', 'pode', 'poderia', 'consegue', 'dar', 'que', 'toda', 'todo', 'inteira', 'inteiro', 'ambiente', 'comodo', 'vai', 'vamos', 'bora', 'hey', 'ei', 'oi', 'ola', 'e', 'mas', 'por cento', '%', 'tal', 'tem', 'como', 'quer', 'vou', 'metade', 'pela', 'pelo', 'maximo', 'minimo', 'meia', 'total', 'totalmente', 'completamente', 'obrigad[ao]', 'valeu', 'principal', 'agradeco', 'brigad[ao]', 'mais', 'menos', 'nivel', 'qual', 'quais', 'quanto', 'quanta', 'quem', 'onde', 'sera', 'me fala', 'me diz').source, 'g');
+const VAZIAS = new RegExp(p('por favor', 'por gentileza', 'pf', 'pfv', 'favor', 'mordomo', 'ava', 'ok', 'certo', 'entao', 'ai', 'la', 'aqui', 'agora', 'ja', 'so', 'pra', 'para', 'mim', 'gente', 'tambem', 'depois', 'um', 'uma', 'pouco', 'pouquinho', 'bem', 'eu', 'voce', 'vc', 'gostaria', 'de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'ao', 'na', 'no', 'nas', 'nos', 'em', 'com', 'ate', 'isso', 'esse', 'essa', 'este', 'esta', 'ali', 'minha', 'meu', 'nossa', 'casa', 'logo', 'rapido', 'novo', 'novamente', 'outra', 'vez', 'pode', 'poderia', 'consegue', 'dar', 'que', 'toda', 'todo', 'inteira', 'inteiro', 'ambiente', 'comodo', 'vai', 'vamos', 'bora', 'hey', 'ei', 'oi', 'ola', 'e', 'mas', 'por cento', '%', 'tal', 'tem', 'como', 'quer', 'vou', 'metade', 'pela', 'pelo', 'maximo', 'minimo', 'meia', 'total', 'totalmente', 'completamente', 'muito', 'demais', 'obrigad[ao]', 'valeu', 'principal', 'agradeco', 'brigad[ao]', 'mais', 'menos', 'nivel', 'qual', 'quais', 'quanto', 'quanta', 'quem', 'onde', 'sera', 'me fala', 'me diz').source, 'g');
+
+const conhece = x => [...APARELHOS, ...VERBOS, ...PARTICIPIO, ...COMODOS, ['', PASSADO], ['', TUDO], ['', FORA], ['', VAZIAS]].some(([, re]) => x.replace(new RegExp(re.source, 'g'), '') === '');
 
 const EXEMPLOS = 'Experimente: "apaga a sala e a cozinha", "luz da suíte em 40", "fecha a cortina", "abre a porta", "ar em 22" ou "vamos ver um filme".';
 const PROJETO = 'Sobre o projeto da sua casa e os valores, quem cuida é a equipe da AVX. Pelo formulário do site, ela marca uma conversa sem compromisso.';
@@ -188,18 +210,18 @@ const CENAS_DITAS = [
 
 // Uma parte do pedido: o que ela diz, sem decidir nada ainda
 function lerParte(bruto, interroga, gentil) {
-  const t = normalizar(bruto), s = { bruto, t, interroga, comodos: [], aparelho: null, verbo: null };
+  const t = normalizar(bruto).replace(/\b(?:por favor|por gentileza|pfv?|favor|(?:muito )?(?:obrigad[ao]|brigad[ao])|valeu)\b/g, ' ').replace(/^(?!e ai)(.*)$/, x => x.replace(/\bai\b/g, ' ')).replace(/\s+/g, ' ').trim(), s = { bruto, t, interroga, comodos: [], aparelho: null, verbo: null };
   const educado = PEDIDO_EDUCADO.test(t) || (gentil && /\b\w+[aei]r\b/.test(t)); let resto = ` ${t} `; const tira = re => { resto = resto.replace(new RegExp(re.source, 'g'), ' '); };
   s.nega = NEGA.test(t);
   // O aparelho antes do verbo: "tranca" e "esquenta" são os dois
   for (const [nome, re] of APARELHOS) if (re.test(t)) { s.aparelho ??= nome; if (nome !== 'ar' || s.aparelho === 'ar') tira(re); }
   if (s.aparelho === 'lampada') s.lampada = LAMPADAS.find(x => x[0].test(t));
-  for (const [nome, re] of VERBOS) if (re.test(t)) { if (!s.verbo || s.verbo === 'poe') s.verbo = nome; tira(re); }
-  for (const [nome, re] of PARTICIPIO) if (re.test(t)) { s.estado = nome; tira(re); }
+  for (const [nome, re] of VERBOS) if (re.test(t)) { if (!s.verbo || s.verbo === 'poe') { s.verbo = nome; s.palavra = re.exec(t)[0]; } tira(re); }
+  for (const [nome, re] of PARTICIPIO) if (re.test(t)) { s.estado = nome; s.estadoDito = re.exec(t)[0]; tira(re); }
   // "Sala de jantar" é a cozinha, e não a sala: quem é achado antes sai do texto
   let busca = t; for (const [id, re] of COMODOS) if (busca.match(re)) { if (!(id === 'cozinha' && s.lampada?.[2] === 'jantar')) s.comodos.push(id); busca = busca.replace(re, ' '); tira(re); }
   if (TUDO.test(t)) { if (!s.comodos.length) s.comodos = ['todos']; s.tudo = /\btudo\b/.test(t); tira(TUDO); }
-  const menosEste = /\b(?:menos|exceto|fora|tirando) (?:a |o |as |os )?(.+)$/.exec(t); if (menosEste && TUDO.test(t.slice(0, menosEste.index))) { s.menos = s.comodos.filter(c => c !== 'todos'); s.comodos = ['todos']; }
+  const menosEste = /\b(?:menos|exceto|fora|tirando) (?:a |o |as |os )?(.+)$/.exec(t); if (menosEste && TUDO.test(t.slice(0, menosEste.index))) { s.menos = s.comodos.filter(c => c !== 'todos'); s.comodos = ['todos']; tira(/\b(?:menos|exceto|fora|tirando)\b/); }
   s.fora = (FORA.exec(t) || [])[0] || null;
   const n = /(?:^|[^\w.])(\d{1,4}(?:\.\d+)?)\s*(%|por cento|graus)?(?!\w)/.exec(t);
   if (n) { s.numero = Math.round(+n[1]); s.exato = /\b(?:em|para|pra|ate|a|com|de)\s*$/.test(t.slice(0, n.index + n[0].indexOf(n[1]))); resto = resto.replace(/\d+(?:\.\d+)?/g, ' '); }
@@ -208,37 +230,73 @@ function lerParte(bruto, interroga, gentil) {
   s.pouco = /\bpouc|pouquinho\b/.test(t);
   // A cena só vale quando a parte não fala de um aparelho ("a cortina do cinema" é a cortina)
   if (!s.aparelho || (s.aparelho === 'tela' && !['liga', 'desliga'].includes(s.verbo))) for (const [id, re] of CENAS_DITAS) if (!s.cena && re.test(t)) s.cena = id;
+  // "Sai do cinema", "acabou o filme": é o fim da cena, e não ela
+  if (s.cena && /\b(?:sai|saia|sair|saindo|saimos|acab\w+|termin\w+|fim|encerr\w+|cancel\w+|chega)\b|^(?:para|pare|parar) (?:o|com|de)\b/.test(t) && s.cena !== 'saindo') { s.verbo = 'desliga'; s.fim = true; s.nega = false; }
   s.pergunta = !educado && (PERGUNTA.test(t) || PASSADO.test(t) || (!!s.estado && CONTA.test(t) && s.verbo !== 'poe') || interroga);
+  // "Tá escuro", "tá claro demais", "tá frio": quem diz quer que mude
+  const queixa = !interroga && !s.nega && !s.verbo && !s.cena && (CONTA.test(t) || /\b(?:muito|demais)\b/.test(t));
+  const pede = !queixa ? null : /\bescur[oa]\b/.test(t) ? ['luz', 'liga', 'acende'] : /\bclar[oa]\b/.test(t) && /\b(?:muito|demais)\b/.test(t) ? ['luz', 'baixa', 'diminui'] : /\b(?:calor|quente|abafado)\b/.test(t) ? ['ar', 'baixa', 'esfria'] : /\b(?:frio|fria|gelad[ao])\b/.test(t) ? ['ar', 'sobe', 'esquenta'] : null;
+  if (pede && (!s.aparelho || s.aparelho === pede[0])) { [s.aparelho, s.verbo, s.palavra] = pede; s.pergunta = false; s.queixa = true; resto = resto.replace(/\b(?:escur[oa]|clar[oa]|quente|abafado|fri[ao]|gelad[ao]|calor)\b/g, ' '); }
+  if (interroga && !s.aparelho && /\b(?:escur|clar)[oa]\b/.test(t)) { s.aparelho = 'luz'; resto = resto.replace(/\b(?:escur|clar)[oa]\b/g, ' '); }
+  // Dois aparelhos sem vírgula nem "e" ("apaga a luz a tv"): não dá para ter certeza
+  s.duplo = APARELHOS.filter(([n, re]) => n !== 'ar' && n !== 'som' && new RegExp(`\\b(?:a|o|as|os) ${re.source}`).test(t)).length > 1 && !/\b(?:ver|assistir)\b/.test(t);
   s.depois = !s.pergunta && DEPOIS.test(t);
   tira(NEGA); tira(VAZIAS); tira(CONTA); s.sobra = resto.replace(/[^a-z@]+/g, ' ').trim();
   return s;
 }
 
+// "Apaga a sala acende a cozinha", sem vírgula: corta no segundo verbo, quando o primeiro já disse o que é
+const MANDA = VERBOS.slice(0, 4).map(([n, re]) => [n, re.source]);
+function cortar(parte) {
+  const f = semAcento(parte.normalize('NFC')), achados = f.length !== parte.length ? [] : MANDA.flatMap(([n, re]) => [...f.matchAll(new RegExp(re, 'g'))].map(m => [m.index, n])).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < achados.length; i++) {
+    const meio = f.slice(achados[i - 1][0], achados[i][0]), nega = /\b(?:nao|nunca|sem)\s*$/.exec(meio), em = achados[i][0] - (nega ? nega[0].length : 0);
+    if (APARELHOS.slice(0, 7).some(([, re]) => re.test(meio.replace(/^\w+/, ''))) || COMODOS.some(([, re]) => meio.match(re)) || TUDO.test(meio)) return [parte.slice(0, em), ...cortar(parte.slice(em))];
+  }
+  return [parte];
+}
+const MENOS = /^(?:menos|exceto|tirando|salvo|fora|com excecao d[ao]s?)\b/;
+
 // O pedido inteiro em grupos: a parte sem verbo segue a anterior
-function lerPedido(texto) {
+export function lerPedido(texto) {
   const grupos = [];
-  for (const [, frase, sinal] of emNumeros(String(texto)).matchAll(/([^.!?;\n]*(?:[.](?=\S)[^.!?;\n]*)*)([.!?;\n]*)/g)) {
+  for (const [, frase, sinal] of corrigir(emNumeros(String(texto).normalize('NFC'))).matchAll(/([^.!?;\n]*(?:[.](?=\S)[^.!?;\n]*)*)([.!?;\n]*)/g)) {
     if (!frase.trim()) continue;
-    const partes = frase.split(/\s*,\s*|\s+(?:e|mas|depois|ent[aã]o|nem)\s+/i).map(x => x.trim()).filter(Boolean), da = [];
+    const partes = frase.split(/\s*,\s*|\s+(?:e|mas|depois|ent[aã]o)\s+|\s+(?=nem\s)|\s+(?=(?:menos|exceto|tirando|salvo)\s+(?:a|o|as|os|d[ao]s?|n[ao]s?)\s)/i).flatMap(cortar).map(x => x.trim()).filter(Boolean), da = [];
     partes.forEach((bruto, i) => {
       const s = lerParte(bruto, /\?/.test(sinal) && i === partes.length - 1, PEDIDO_EDUCADO.test(normalizar(partes[0]))), a = da.at(-1);
-      // "Apaga as luzes, menos a da cozinha": é a casa toda, sem ela
-      if (a?.verbo && s.comodos.length && !s.verbo && /^(?:menos|exceto|tirando|fora)\b/.test(s.t)) { a.menos = [...(a.menos || []), ...s.comodos]; if (!a.comodos.length) a.comodos = ['todos']; a.bruto += `, ${bruto}`; return; }
+      // "Apaga tudo, menos a cozinha e a tela", "apaga a sala, mas não a cozinha": o que fica de fora
+      const coisa = s.comodos.length || s.aparelho, tira1 = MENOS.test(s.t) || (s.nega && a && !a.nega), segue = a?.excluindo && !s.nega;
+      if (a && (a.verbo || a.estado) && !a.cena && coisa && !s.verbo && !s.estado && s.numero == null && (tira1 || segue)) {
+        if (s.lampada) (a.menosLamp ||= []).push(s.lampada); else if (s.comodos.length && (!s.aparelho || s.aparelho === 'luz')) (a.menos ||= []).push(...s.comodos); else (a.menosAp ||= []).push(s.aparelho);
+        if (!a.comodos.length && a.menos) a.comodos = ['todos'];
+        a.excluindo = true; a.bruto += tira1 ? `, ${MENOS.test(s.t) ? '' : 'menos '}${bruto.replace(/^n[aã]o\s+/i, '')}` : ` e ${bruto}`; return;
+      }
+      if (a?.cena && coisa && MENOS.test(s.t)) s.nega = true;
+      // "Não precisa apagar a luz e fechar a porta", "não quero que apague a luz e feche a porta": o "não" vale para os dois
+      if (a?.nega && s.verbo && !s.nega && (/[aei]r$/.test(s.palavra) || /\bque\b/.test(a.t))) s.nega = s.semNega = true;
+      // "Deixa a porta aberta e a luz apagada"
+      if (a?.verbo === 'poe' && a.estado && s.estado && !s.verbo && !s.pergunta) { s.verbo = 'poe'; s.palavra = a.palavra; s.semVerbo = true; }
       const solta = !s.verbo && !s.estado && !s.cena && !PERGUNTA.test(s.t);
+      if (!s.t) return;   // só "por favor", "obrigado"
       if (!s.sobra && !s.aparelho && !s.comodos.length && !s.verbo && !s.estado && !s.cena && s.numero == null && !s.fora && !s.pergunta) { if (a) a.bruto += `, ${bruto}`; else if (!s.nega) da.push({ ...s, vazia: true }); return; }
       if (a && !a.vazia && !a.cena && !a.sobra && solta && !s.sobra && !s.fora) {
+        // "Apaga a tela, a sala e a varanda": a sala é a luz dela; "a cortina da sala e da suíte" é a cortina das duas
+        const outraCoisa = !s.aparelho && s.comodos.length && a.aparelho && a.aparelho !== 'luz' && !/^d[ao]s?\b/.test(s.t); if (outraCoisa) { if (['abre', 'fecha'].includes(a.verbo)) s.duplo = true; else s.aparelho = 'luz'; }
         const mesmo = !s.aparelho || s.aparelho === a.aparelho || (s.aparelho === 'luz' && !a.aparelho);
-        if (s.nega && !a.nega && s.comodos.length) { a.menos = [...(a.menos || []), ...s.comodos]; a.bruto += `, ${bruto}`; return; }
         // "a sala e a cozinha em 40": o número vale para as duas; "a sala em 40 e a cozinha em 60": cada uma com o seu
-        if (mesmo && !s.lampada && !a.lampada && (s.comodos.length || s.numero != null) && !(s.numero != null && a.numero != null)) { a.comodos.push(...s.comodos.filter(c => !a.comodos.includes(c))); a.numero ??= s.numero; a.exato ||= s.exato; a.interroga ||= s.interroga; a.pergunta ||= s.pergunta; a.bruto += ` e ${bruto}`; return; }
-        s.aparelho ||= a.lampada ? 'luz' : a.aparelho; if (s.numero == null || a.verbo === 'poe') s.verbo = a.verbo; s.estado ||= s.numero == null ? a.estado : null; s.nega ||= a.nega; s.pergunta ||= a.pergunta;
-      } else if (a && !s.aparelho && ['abre', 'fecha'].includes(s.verbo) && ['cortina', 'porta'].includes(a.aparelho)) s.aparelho = a.aparelho;   // "...e abre a do cinema"
+        if (mesmo && !s.duplo && !s.lampada && !a.lampada && (s.comodos.length || s.numero != null) && !(s.numero != null && a.numero != null)) { a.comodos.push(...s.comodos.filter(c => !a.comodos.includes(c))); a.numero ??= s.numero; a.exato ||= s.exato; a.interroga ||= s.interroga; a.pergunta ||= s.pergunta; a.bruto += ` e ${bruto}`; return; }
+        if (!s.aparelho) { s.aparelho = a.lampada ? 'luz' : a.aparelho; s.semAparelho = true; }
+        if ((s.numero == null || a.verbo === 'poe') && a.verbo) { s.verbo = a.verbo; s.palavra = a.palavra; s.semVerbo = true; }
+        if (s.numero == null && a.estado) { s.estado = a.estado; s.estadoDito = a.estadoDito; s.semEstado = true; }
+        if (a.nega && !s.nega) s.nega = s.semNega = true; s.pergunta ||= a.pergunta;
+      } else if (a && !s.aparelho && ['abre', 'fecha'].includes(s.verbo) && ['cortina', 'porta'].includes(a.aparelho) && !s.tudo) { s.aparelho = a.aparelho; s.semAparelho = true; }   // "...e abre a do cinema"
       // Sem dizer onde: o cômodo da parte anterior ("abre a porta e acende a luz" é a da entrada)
-      if (a && !s.comodos.length && s.aparelho === 'luz') s.herdado = a.comodos.find(c => c !== 'todos') || { porta: 'entrada', tela: 'sala', cortina: 'sala', ar: 'suite', lampada: a.lampada?.[1] }[a.aparelho] || a.herdado;
+      if (a && !s.comodos.length && (s.aparelho === 'luz' || !s.aparelho)) s.herdado = a.comodos.find(c => c !== 'todos') || { porta: 'entrada', tela: 'sala', cortina: 'sala', ar: 'suite', lampada: a.lampada?.[1] }[a.aparelho] || a.herdado;
       da.push(s);
     });
     // "Abre e fecha a porta", "a sala e a cozinha apagadas": o que falta na primeira está na seguinte
-    for (let i = da.length - 2; i >= 0; i--) { const a = da[i], b = da[i + 1]; if (a.vazia || a.sobra || a.cena) continue; if (a.verbo && !a.aparelho && !a.comodos.length && b.aparelho && !a.pergunta) { a.aparelho = b.aparelho; a.lampada = b.lampada; a.comodos = [...b.comodos]; } else if ((!a.verbo || (a.verbo === 'poe' && b.estado && !b.verbo)) && !a.estado && a.numero == null && !a.pergunta && a.comodos.length) { a.verbo = b.verbo ||= a.verbo; a.estado = b.estado; a.numero = b.numero; a.exato = b.exato; a.pergunta = b.pergunta; a.nega = b.nega; a.aparelho ||= b.aparelho; } }
+    for (let i = da.length - 2; i >= 0; i--) { const a = da[i], b = da[i + 1]; if (a.vazia || a.sobra || a.cena) continue; if (a.verbo && !a.aparelho && !a.comodos.length && b.aparelho && !a.pergunta) { a.aparelho = b.aparelho; a.lampada = b.lampada; a.comodos = [...b.comodos]; a.semAparelho = true; } else if ((!a.verbo || (a.verbo === 'poe' && b.estado && !b.verbo)) && !a.estado && a.numero == null && !a.pergunta && (a.comodos.length || a.aparelho)) { if (!a.verbo) { a.semVerbo = !!b.verbo; a.palavra = b.palavra; } if (!b.verbo && a.verbo) { b.semVerbo = true; b.palavra = a.palavra; } a.verbo = b.verbo ||= a.verbo; a.semEstado = !!b.estado; a.estado = b.estado; a.estadoDito = b.estadoDito; a.semNumero = b.numero != null; a.semNega = b.nega && !a.nega; a.numero = b.numero; a.exato = b.exato; a.pergunta = b.pergunta; a.nega = b.nega; a.aparelho ||= b.aparelho; } }
     grupos.push(...da);
   }
   return grupos;
@@ -261,14 +319,14 @@ function resolver(s, casa, quem) {
     luz: () => { const l = s.comodos.length ? s.comodos : [s.herdado || casa.aqui].filter(Boolean); return !l.length || l[0] === 'todos' || /\b(?:luzes|quais|que luz)\b/.test(t) && !s.comodos.length ? casa.retrato() : l.map(id => `A luz ${DE[id]} ${luzDita(id)}.`).join(' '); }
   };
 
+  if (s.duplo) return null;
   /* A conversa: quem é, o preço, o que sabe fazer */
   if (/\bquem (?:e|eh) (?:voce|vc)\b|\bseu nome\b|\bvoce (?:e|eh) (?:um |uma )?(?:robo|bot|ia|humano|humana|pessoa|gente|real|de verdade)|inteligencia artificial|\bfalo com (?:um |uma )?(?:robo|pessoa|ia)|pessoa de verdade|gente de verdade/.test(t) || (/\b(?:robo|bot|ia|humano|humana)\b/.test(t) && !s.verbo))
     return so(`Sou ${quem === 'ava' ? 'a Ava, a' : 'o Mordomo, o'} assistente virtual desta casa: uma IA. Cuido só desta demonstração. Para falar com a equipe da AVX, use o formulário do site.`);
   if (/\bprecos?\b|\bvalor(?:es)?\b|quanto (?:custa|sai|fica|e|que custa)\b|orcamento|\bcomprar\b|\bcontratar\b|\binstala|\bter isso\b/.test(t) || (/\bn(?:a minha casa|o meu apartamento)\b/.test(t) && !s.verbo && !s.pergunta) || /\bfunciona na minha casa\b/.test(t)) return so(PROJETO);
   if (/\bo que (?:mais )?(?:voce|vc|da)?\b.*\b(?:faz|fazer|sabe|consegue|pode)\b|\bcomo (?:voce|vc|isso|isto) funciona\b|\bajuda\b|\bcomandos?\b/.test(t)) return so(`Cuido das luzes, da cortina e da tela do living, da porta da entrada, do ar da suíte, da internet e das cenas. ${EXEMPLOS}`);
   if (/\bque horas?\b/.test(t)) return so(`Nesta casa, agora são ${casa.hora.replace(':', 'h')}.`);
-  if (/\bquem (?:esta|ta|chegou|tem)\b|\balguem (?:em casa|ai|aqui)\b|\btem alguem\b|\b(?:onde|cade) (?:esta|estao|ta)?\s*(?:o|a|os|as) (?!luz|porta|cortina|tela)/.test(t) && !s.aparelho) return so('Nesta demonstração, a casa é só sua: ninguém mais está aqui.');
-  if (/^(?:muito )?(?:obrigad[ao]|valeu|brigad[ao])\b/.test(t) && !s.verbo) return so('Por nada. O que mais você quer na casa?');
+  if (/\bquem (?:esta|ta|chegou|tem)\b|\balguem (?:em casa|ai|aqui)\b|\btem alguem\b|\b(?:onde|cade) (?:esta|estao|ta)?\s*(?:o|a|os|as) (?!luz|porta|cortina|tela)/.test(t) && !s.aparelho) return so('Esta casa é só uma demonstração: não mora ninguém nela.');
   if (/\b(?:deixa|fica|continua) (?:tudo )?(?:como|assim)\b/.test(t)) return so('Certo, fica como está.');
 
   /* Pergunta: responde o estado, e nunca mexe */
@@ -287,11 +345,12 @@ function resolver(s, casa, quem) {
   };
   if (s.pergunta) return estado();
   if (s.depois) return so('Nesta demonstração, eu faço na hora, sem agendar. É só pedir quando quiser.');
-  if (s.nega) { const e = s.cena && !s.aparelho ? null : estado(); return so(`Certo, não mexo nisso. ${e ? e.fala : casa.retrato()}`); }
+  if (s.nega) return s.sobra && !s.cena && !s.aparelho && !s.comodos.length && !s.verbo ? null : so('Certo, não mexo nisso.');
 
   /* As cenas */
   if (s.cena) {
     if (s.verbo === 'desliga' && s.cena === 'cinema') return so('Pronto, tela desligada e a luz do living acesa.', { tipo: 'tv', comodo: 'sala', valor: 'desligar' }, { tipo: 'luz', comodo: 'sala', valor: 100 });
+    if (s.fim) return null;
     const fala = CENAS_DITAS.find(x => x[0] === s.cena)[2](casa);
     if (s.verbo && !['liga', 'poe'].includes(s.verbo)) return null;
     if (s.cena !== 'saindo') return so(fala, { tipo: 'cena', valor: s.cena });
@@ -302,6 +361,13 @@ function resolver(s, casa, quem) {
   const n = s.numero, onde = s.comodos;
   if (s.fora && s.aparelho !== 'som') return so(`Isso não entra nesta demonstração: ${s.fora}. Os ambientes são o living, a cozinha, a entrada, a suíte, o banheiro e a varanda.`);
   if (/\b(?:ventilador|geladeira|fogao|forno|alarme|cameras?|aspirador|aquecedor|irrigacao|elevador|cafeteira|cafe|tomadas?|chuveiro|banheira|lareira|coifa|microondas|janelas?|computador|celular)\b/.test(t) && s.aparelho !== 'porta') return so(`Isso não entra nesta demonstração. ${EXEMPLOS}`);
+
+  // O cômodo que esta casa não tem ("a luz do mezanino"): dizer, e não mexer em outro
+  const achei = /\b(?:d[ao]s?|de|n[ao]s?) (?:(?:minha|meu|nossa) )?([a-z]{3,})/g, semLugar = s.sobra.split(' ');
+  const perdido = (!onde.length || /\bquarto\b/.test(t)) && s.aparelho ? [...t.matchAll(achei)].map(x => x[1]).find(x => semLugar.includes(x) && !/^(?:hora|noite|jeito|modo|momento|vez|frente|teto|parede|canto|lado|instante)$/.test(x)) : !s.aparelho && !onde.length && ['liga', 'desliga'].includes(v) && semLugar.length === 1 && s.sobra.length > 3 && !/^(?:el[ae]s?|essa|esses?|aquel[ae]|aquilo|coisa|nada)$/.test(s.sobra) ? s.sobra : null;
+  if (perdido) return so(`Não achei "${s.bruto.normalize('NFC').split(/[^\wÀ-ú]+/).find(x => semAcento(x) === perdido) || perdido}" nesta casa. Os ambientes são o living, a cozinha, a entrada, a suíte, o banheiro e a varanda.`);
+  // De vários cômodos, os que não têm o aparelho: a fala diz
+  const faltam = (oQue, tem) => onde.filter(c => c !== 'todos' && !tem(c)).map(c => ` ${casa.nome(c)} não tem ${oQue} nesta demonstração.`).join('');
 
   switch (s.aparelho) {
     case 'som': return so(SEM.som);
@@ -314,8 +380,8 @@ function resolver(s, casa, quem) {
     }
     case 'tela': {
       if (onde.length && !onde.some(c => c === 'sala' || c === 'todos')) return so(`${casa.nome(onde[0])} não tem tela nesta demonstração. ${diz.tela()}`);
-      if (v === 'liga' || (v === 'poe' && !s.sobra && n == null)) return so('Tela da sala ligada.', { tipo: 'tv', comodo: 'sala', valor: 'ligar' });
-      if (v === 'desliga') return so('Tela da sala desligada.', { tipo: 'tv', comodo: 'sala', valor: 'desligar' });
+      if (v === 'liga' || (v === 'poe' && !s.sobra && n == null)) return so('Tela da sala ligada.' + faltam('tela', c => c === 'sala'), { tipo: 'tv', comodo: 'sala', valor: 'ligar' });
+      if (v === 'desliga') return so('Tela da sala desligada.' + faltam('tela', c => c === 'sala'), { tipo: 'tv', comodo: 'sala', valor: 'desligar' });
       return null;
     }
     case 'internet':
@@ -330,7 +396,7 @@ function resolver(s, casa, quem) {
       if (v === 'fecha' || v === 'baixa') x = n == null ? (s.pouco ? Math.max(0, cortina - 30) : 0) : s.exato ? n : 100 - n;
       else if (v === 'abre' || v === 'sobe') x = n ?? (s.pouco ? Math.min(100, cortina + 30) : 100);
       if (x == null) return null;
-      return so(x === 0 ? 'Fechei a cortina do living.' : x === 100 ? 'Abri a cortina do living.' : `Cortina do living ${x}% aberta.`, { tipo: 'cortina', comodo: 'sala', valor: x });
+      return so((x === 0 ? 'Fechei a cortina do living.' : x === 100 ? 'Abri a cortina do living.' : `Cortina do living ${x}% aberta.`) + faltam('cortina', casa.temCortina), { tipo: 'cortina', comodo: 'sala', valor: x });
     }
     case 'ar': {
       if (onde.length && !onde.some(c => c === 'todos' || casa.temAr(c))) return so(`${casa.nome(onde[0])} não tem ar nesta demonstração. Experimente na suíte.`);
@@ -341,7 +407,7 @@ function resolver(s, casa, quem) {
       if (x == null) x = v === 'baixa' || /\bcalor\b/.test(t) ? preso(Math.min(22, ar - 1)) : v === 'sobe' || /\bfrio\b/.test(t) ? preso(Math.max(25, ar + 1)) : v === 'liga' ? ar : null;
       if (x == null) return null;
       if (x < 18 || x > 28) return so('Consigo deixar o ar entre 18 e 28 °C. Qual temperatura você prefere?');
-      return so(`Ar da suíte em ${x} °C.`, { tipo: 'clima', comodo: 'suite', valor: x });
+      return so(`Ar da suíte em ${x} °C.` + faltam('ar', casa.temAr), { tipo: 'clima', comodo: 'suite', valor: x });
     }
   }
 
@@ -349,7 +415,9 @@ function resolver(s, casa, quem) {
   if (!s.aparelho && s.sobra) return null;
   if (!s.aparelho && ['abre', 'fecha'].includes(v)) {
     if (!s.tudo) return null;
-    const abre = v === 'abre'; return so(casa.temPorta ? `${abre ? 'Abri' : 'Fechei'} a cortina do living e a porta da entrada.` : `${abre ? 'Abri' : 'Fechei'} a cortina do living.`, { tipo: 'cortina', comodo: 'sala', valor: abre ? 100 : 0 }, ...(casa.temPorta ? [{ tipo: 'porta', comodo: 'entrada', valor: abre ? 'abrir' : 'fechar' }] : []));
+    const abre = v === 'abre', fora = s.menosAp || []; if (fora.includes('porta')) return so(`${abre ? 'Abri' : 'Fechei'} a cortina do living.`, { tipo: 'cortina', comodo: 'sala', valor: abre ? 100 : 0 });
+    if (fora.includes('cortina')) return casa.temPorta ? so(`${abre ? 'Abri' : 'Fechei'} a porta da entrada.`, { tipo: 'porta', comodo: 'entrada', valor: abre ? 'abrir' : 'fechar' }) : null;
+    return so(casa.temPorta ? `${abre ? 'Abri' : 'Fechei'} a cortina do living e a porta da entrada.` : `${abre ? 'Abri' : 'Fechei'} a cortina do living.`, { tipo: 'cortina', comodo: 'sala', valor: abre ? 100 : 0 }, ...(casa.temPorta ? [{ tipo: 'porta', comodo: 'entrada', valor: abre ? 'abrir' : 'fechar' }] : []));
   }
   if (!s.aparelho && !onde.length && !(v === 'liga' || (v === 'desliga' && /\bapag/.test(t)))) return null;
   if (n > 100) return so('A luz vai de 0 a 100%. Em quanto você quer?');
@@ -364,16 +432,20 @@ function resolver(s, casa, quem) {
     const x = quanto(casa.lampada(comodo, lampada)); if (x == null) return null;
     return so(x === 0 ? `Pronto, apaguei ${dita}.` : `Pronto, ${dita} em ${x}%.`, { tipo: 'luz', comodo, lampada, valor: x });
   }
-  const todos = casa.salas.map(x => x.id); let alvos = onde.length ? onde : [s.herdado || casa.aqui || 'sala'];
-  if (alvos.includes('todos')) alvos = s.menos?.length || ['baixa', 'sobe'].includes(v) ? todos : ['todos'];
-  alvos = alvos.filter(c => !s.menos?.includes(c)); if (!alvos.length) return null;
+  const todos = casa.salas.map(x => x.id), fora = s.menos || [], foraAp = s.menosAp || [], foraLamp = s.menosLamp || [];
+  let alvos = onde.length ? onde : [s.herdado || casa.aqui || 'sala']; if (!onde.length && foraLamp.some(x => !alvos.includes(x[1]))) alvos = ['todos'];
+  const aCasa = alvos.includes('todos'), tela = s.tudo && !s.aparelho && v === 'desliga' && casa.tela && !foraAp.includes('tela') && !fora.includes('sala') ? [{ tipo: 'tv', comodo: 'sala', valor: 'desligar' }] : [];   // "apaga tudo" leva a tela junto
+  if (foraAp.includes('luz')) return tela.length ? so('Tela da sala desligada.', ...tela) : null;
+  const ditos = [...fora.map(id => ({ sala: 'o living', cozinha: 'a cozinha', entrada: 'a entrada', suite: 'a suíte', banheiro: 'o banheiro', varanda: 'a varanda' })[id]), ...foraLamp.map(x => x[3]), ...(foraAp.includes('tela') ? ['a tela'] : [])], salvo = ditos.length ? `, menos ${juntar(ditos)}` : '';
+  if (aCasa) alvos = fora.length || foraLamp.length || ['baixa', 'sobe'].includes(v) ? todos : ['todos'];
+  alvos = alvos.filter(c => !fora.includes(c)); if (!alvos.length) return null;
   const vs = alvos.map(c => quanto(luzDe(c))); if (vs.some(x => x == null)) return null;
-  const acoes = alvos.map((comodo, i) => ({ tipo: 'luz', comodo, valor: vs[i] }));
-  // "Apaga tudo" leva a tela junto
-  if (s.tudo && !s.aparelho && !s.menos?.length && v === 'desliga' && casa.tela) acoes.push({ tipo: 'tv', comodo: 'sala', valor: 'desligar' });
-  if (vs.every(x => x === 0)) return so(`Pronto, apaguei: ${juntar(alvos.map(nome))}.`, ...acoes);
-  if (vs.every(x => x === vs[0])) return so(`Luz em ${vs[0]}%: ${juntar(alvos.map(nome))}.`, ...acoes);
-  return so(`Luz: ${juntar(alvos.map((c, i) => `${nome(c)} em ${vs[i]}%`))}.`, ...acoes);
+  // O cômodo com uma lâmpada de fora muda as outras, uma a uma
+  const acoes = alvos.flatMap((comodo, i) => foraLamp.some(x => x[1] === comodo) ? LAMPADAS.filter(x => x[1] === comodo && !foraLamp.some(y => y[2] === x[2])).map(x => ({ tipo: 'luz', comodo, lampada: x[2], valor: vs[i] })) : [{ tipo: 'luz', comodo, valor: vs[i] }]);
+  acoes.push(...tela); const quais = (aCasa ? 'a casa toda' : juntar(alvos.map(nome))) + salvo;
+  if (vs.every(x => x === 0)) return so(`Pronto, apaguei: ${quais}.`, ...acoes);
+  if (vs.every(x => x === vs[0])) return so(`Luz em ${vs[0]}%: ${quais}.`, ...acoes);
+  return so(`Luz: ${juntar(alvos.map((c, i) => `${nome(c)} em ${vs[i]}%`))}${salvo}.`, ...acoes);
 }
 
 const NAO_ENTENDI = `Não entendi esse pedido, e não mexi em nada. ${EXEMPLOS}`;
@@ -383,7 +455,7 @@ export function entenderPedido(texto, casa, quem = 'mordomo') {
   // Um contato que o servidor não recebeu: a página não guarda nada, e o caminho é o formulário (a mesma frase do preço)
   if (temContato(String(texto))) return { fala: PROJETO, acoes: [] };
   let grupos = lerPedido(texto).filter(s => !s.vazia);
-  if (!grupos.length) return { fala: /\b(?:obrigad|valeu)/.test(normalizar(String(texto))) ? 'Por nada. O que mais você quer na casa?' : /^(?:oi|ola|ei|hey)\b/.test(normalizar(String(texto))) ? `Olá. ${EXEMPLOS}` : NAO_ENTENDI, acoes: [] };
+  if (!grupos.length) return { fala: /\b(?:obrigad|valeu)/.test(normalizar(String(texto))) ? 'Por nada. O que mais você quer na casa?' : /^(?:oi|ola|ei|hey|e ai|opa)\b/.test(normalizar(String(texto))) ? `Olá. ${EXEMPLOS}` : NAO_ENTENDI, acoes: [] };
   // "Boa noite, acende a sala": aqui é só o cumprimento; "apaga tudo, vou dormir" é a cena
   if (grupos.length > 1) grupos = grupos.filter((s, i) => !(i === 0 && /^(?:boa noite|bom dia)(?: mordomo| ava)?$/.test(s.t)));
   if (grupos.some(s => ['boa-noite', 'saindo'].includes(s.cena) && !s.pergunta && !s.nega)) grupos = grupos.filter(s => !(s.verbo === 'desliga' && s.comodos[0] === 'todos' && !s.nega && !s.pergunta));
@@ -393,19 +465,48 @@ export function entenderPedido(texto, casa, quem = 'mordomo') {
     const r = resolver(s, casa, quem); if (!r) { perdidas.push(s.bruto.slice(0, 60)); continue; }
     if (!falas.includes(r.fala)) falas.push(r.fala); (s.cena ? cenas : acoes).push(...r.acoes);
   }
+  // "Vamos ver um filme, mas não fecha a cortina": a cena vale, e o que a pessoa pediu para não mexer fica como estava
+  const guardar = cenas.length ? grupos.filter(s => s.nega && !s.pergunta).flatMap(s => { const t = doQue(s), tem = s.comodos.length && s.comodos[0] !== 'todos' ? s.comodos : casa.salas.map(x => x.id);
+    return t === 'luz' ? casa.salas.filter(x => tem.includes(x.id)).map(x => ({ tipo: 'luz', comodo: x.id, valor: x.luz })) : t === 'cortina' ? [{ tipo: 'cortina', comodo: 'sala', valor: casa.salas.find(x => x.cortina != null).cortina }] : t === 'tela' ? [{ tipo: 'tv', comodo: 'sala', valor: casa.tela ? 'ligar' : 'desligar' }] : []; }) : [];
+  if (guardar.length) return { fala: 'Pronto, a cena está ligada, sem mexer no que você pediu para deixar.', acoes: [...cenas, ...guardar, ...acoes] };
   if (!falas.length) return { fala: NAO_ENTENDI, acoes: [] };
   if (perdidas.length) falas.push(`Não entendi esta parte: "${perdidas.join('", "')}".`);
   return { fala: falas.join(' '), acoes: [...cenas, ...acoes] };   // a cena primeiro, para o que foi pedido à parte valer por cima
 }
 
-// O que o 98 não conhece (a porta, a tela, a internet, uma lâmpada só) a página resolve; o resto vai a ele, com as palavras da pessoa
+// De que tipo de ação uma parte fala
+const doQue = s => ({ luz: 'luz', lampada: 'luz', cortina: 'cortina', ar: 'clima', tela: 'tela', porta: 'porta' })[s.aparelho] || (s.aparelho ? null : ['abre', 'fecha'].includes(s.verbo) ? 'cortina' : s.comodos.length || s.verbo ? 'luz' : null);
+
+// As ações do 98 combinam com o que a pessoa disse? O que ela negou ou deixou de fora não muda, pergunta não mexe, e a luz pedida
+// sem dizer onde é a do cômodo em que ela está
+export function combina(acoes, partes, casa) {
+  if (!acoes.length) return true;
+  const ditas = partes.filter(s => !s.vazia), sim = ditas.filter(s => !s.nega && !s.pergunta), nao = ditas.filter(s => s.nega && !s.pergunta && (s.cena || doQue(s)));
+  if (ditas.length && !sim.length && ditas.every(s => s.pergunta || nao.includes(s))) return false;
+  const pedidos = sim.flatMap(s => s.comodos), alvo = s => s.comodos.length ? s.comodos : [s.herdado || casa.aqui || 'todos'];
+  if (nao.length && acoes.some(a => a.tipo === 'cena')) return false;
+  for (const a of acoes) {
+    if (nao.some(s => doQue(s) === a.tipo && (a.tipo !== 'luz' || (s.comodos.length && s.comodos[0] !== 'todos' ? s.comodos.includes(a.comodo) : !pedidos.includes(a.comodo))))) return false;
+    if (a.tipo === 'luz' && sim.some(s => s.menos?.includes(a.comodo) || s.menosAp?.includes('luz'))) return false;
+    if (a.tipo === 'cortina' && sim.some(s => s.menosAp?.includes('cortina'))) return false;
+  }
+  // Só quando a página sabe do que cada parte fala ("deixa aconchegante" fica por conta dele)
+  if (!sim.every(s => !s.cena && !(s.sobra && !s.aparelho) && doQue(s))) return true;
+  const luzes = sim.filter(s => doQue(s) === 'luz').flatMap(alvo);
+  return luzes.includes('todos') || acoes.every(a => a.tipo !== 'luz' || luzes.includes(a.comodo));
+}
+
+// O que o 98 não conhece (a porta, a tela, a internet, uma lâmpada só) a página resolve; o resto vai a ele, com as palavras da
+// pessoa e o que a parte herdou da anterior: o verbo, o "não", o aparelho, o número
 const DA_PAGINA = ['porta', 'tela', 'internet', 'lampada'];
+const NOME = { cortina: 'a cortina', luz: 'a luz', ar: 'o ar' };
+const porExtenso = s => (s.semNega || /^nem\s/i.test(s.bruto) ? 'não ' : '') + (s.semVerbo ? `${s.palavra} ` : '') + s.bruto.replace(/^nem\s+/i, '') + (s.semAparelho && NOME[s.aparelho] ? ` (${NOME[s.aparelho]})` : '') + (s.semEstado ? ` ${s.estadoDito}` : '') + (s.semNumero ? ` em ${s.numero}` : '') + (s.interroga ? '?' : '');
 export function separar(mensagem, casa) {
   if (temContato(mensagem)) return { minhas: null, resto: mensagem };
   const falas = [], acoes = [], resto = [];
   for (const s of lerPedido(mensagem)) {
-    const r = !s.vazia && !s.cena && DA_PAGINA.includes(s.aparelho) && resolver(s, casa, 'mordomo');
-    if (r && r.fala !== PROJETO) { falas.push(r.fala); acoes.push(...r.acoes); } else if (!s.vazia) resto.push(s.bruto + (s.interroga ? '?' : ''));
+    const minha = !s.vazia && (s.cena ? s.fim : DA_PAGINA.includes(s.aparelho) || s.menosLamp || s.menosAp?.includes('tela')), r = minha && resolver(s, casa, 'mordomo');
+    if (r && r.fala !== PROJETO) { if (!falas.includes(r.fala)) falas.push(r.fala); acoes.push(...r.acoes); } else if (!s.vazia) resto.push(porExtenso(s));
   }
   return falas.length ? { minhas: { fala: falas.join(' '), acoes }, resto: resto.join(', ') } : { minhas: null, resto: mensagem };
 }

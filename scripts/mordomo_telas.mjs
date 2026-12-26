@@ -276,6 +276,12 @@ for (const [l, a] of [[384, 740], [1440, 900]]) {
   if (p?.mensagem !== 'acende a luz' || !contextoAceito(p.contexto) || p.contexto.comodos.find(c => c.id === 'suite').luz !== 85) falha(`98, o pedido: ${JSON.stringify(p)}`);
   await t.falar('Desliga a tela'); if (t.pedidos.length !== 1 || (await t.casa()).cinema.tela !== 0) falha('98: o pedido só da tela foi ao servidor, ou a tela não desligou');
   const m = await t.falar('toca uma música'); if (!/som não entra/.test(m)) falha(`98: disse que fez o que esta casa não tem: "${m}"`);
+  // O 98 contradiz a negação, ou acerta outro cômodo: a página responde no lugar, e só o que a pessoa disse muda (a revisão do PR 128)
+  const u = await abrir(FALSO, q => ({ status: 200, corpo: { fala: 'Abri a cortina.', acoes: /cortina/.test(q.corpo.mensagem) ? [{ tipo: 'cortina', comodo: 'sala', valor: 0 }] : /\bar\b/.test(q.corpo.mensagem) ? [{ tipo: 'clima', comodo: 'suite', valor: 'desligado' }] : [{ tipo: 'luz', comodo: 'sala', valor: 0 }] } }));
+  await ir(u, 'suite'); const antesDela = (await u.casa()).living; const g = await u.falar('Não abra a porta nem a cortina'), z = await u.casa();
+  if (u.pedidos[0]?.corpo.mensagem !== 'não abra a cortina' || !/não mexo/.test(g) || JSON.stringify(z.living) !== JSON.stringify(antesDela) || z.entrada.porta) falha(`98, a negação: "${g}" (${u.pedidos[0]?.corpo.mensagem}, ${JSON.stringify(z.living)})`);
+  const h = await u.falar('Apaga a luz'), y = await u.casa(); if (h !== 'Pronto, apaguei: suíte.' || y.suite.abajur !== 0 || y.living.sanca !== z.living.sanca) falha(`98, a luz sem dizer onde: "${h}"`);
+  const k = await u.falar('Desliga o ar'); if (!/só ajusto/.test(k)) falha(`98, disse que desligou o ar: "${k}"`); if (u.erros.length) falha('98, a negação: ' + u.erros.join(' | ')); await u.ctx.close();
   if (t.erros.length) falha('98, metades: ' + t.erros.join(' | ')); if (falhas === antes) ok('o 98 e a página dividem o pedido, sem perder nenhuma metade'); await t.ctx.close();
 }
 

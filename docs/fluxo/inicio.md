@@ -154,7 +154,9 @@ flowchart TD
 - **Depois do pedido, a pessoa vê o que mudou:** fica onde está, se dali se vê; senão, a página a leva à parada do cômodo ou, com
   mais de um, à Casa inteira. "Vamos ver um filme" leva à sala com a tela, e a cortina, se estiver aberta, fecha à vista.
 - **O que o servidor não conhece** (a porta, a tela, a internet e uma lâmpada só) quem resolve é o intérprete da página; o resto do
-  mesmo pedido vai ao servidor, e as duas respostas viram uma (DEC-269).
+  mesmo pedido vai ao servidor, com o verbo e o "não" que valem para ele, e as duas respostas viram uma (DEC-269).
+- **O servidor não contradiz a pessoa:** o que ela negou ou deixou de fora, uma pergunta, ou a luz de outro cômodo quando ela não
+  disse qual (vale o que está à vista), a página não aplica, e responde no lugar dele.
 
 ```mermaid
 flowchart TD
