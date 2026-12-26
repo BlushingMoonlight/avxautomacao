@@ -3,14 +3,14 @@
 // Cada linha: a frase, o que muda na casa ({} = nada muda) e o que a resposta precisa dizer. A casa de partida é a de "nova()", com
 // a pessoa no living. Frase que ele entender errado entra aqui, com o certo. A tela é o scripts/mordomo_telas.mjs.
 import { readFileSync } from 'node:fs';
-const { entenderPedido, separar, combina, lerPedido, traduzirAcao, contextoDaCasa } = await import('data:text/javascript;base64,' + readFileSync(new URL('../assets/app/mordomo.js', import.meta.url)).toString('base64'));
+const { entenderPedido, separar, combina, traduzirAcao, contextoDaCasa } = await import('data:text/javascript;base64,' + readFileSync(new URL('../assets/app/mordomo.js', import.meta.url)).toString('base64'));
 
 const NOMES = { sala: 'Living', cozinha: 'Cozinha', entrada: 'Entrada', suite: 'Suíte', banheiro: 'Banheiro', varanda: 'Varanda' };
 const nova = () => ({ sala: 50, cozinha: 75, entrada: 85, suite: 85, banheiro: 0, varanda: 0, abajur: 85, rodape: 80, cortina: 50, porta: 0, tela: 1, ar: 23, internet: 1, cena: '' });
 const casa = (e, aqui = 'sala') => ({
   hora: '19:05', cenas: ['manha', 'cheguei', 'cinema', 'boa-noite'], semEspera: true, aqui, temPorta: true, porta: !!e.porta, tela: !!e.tela, internet: !!e.internet,
   salas: Object.keys(NOMES).map(id => ({ id, luz: e[id], ...(id === 'sala' ? { cortina: e.cortina } : {}), ...(id === 'suite' ? { clima: e.ar } : {}) })),
-  nome: id => NOMES[id], temAr: id => id === 'suite', temCortina: id => id === 'sala', lampada: (c, l) => l in e ? e[l] : 0, retrato: () => 'RETRATO'
+  nome: id => NOMES[id], temAr: id => id === 'suite', temCortina: id => id === 'sala', lampada: (c, l) => e[l] ?? e[c] ?? 0, retrato: () => 'RETRATO'
 });
 function aplicar(e, a) {
   if (a.tipo === 'cena') e.cena = a.valor;
@@ -23,7 +23,7 @@ function aplicar(e, a) {
   else if (a.tipo === 'internet') e.internet = a.valor === 'ligar' ? 1 : 0;
   else throw new Error('ação desconhecida: ' + JSON.stringify(a));
 }
-const LUZ = v => Object.fromEntries(Object.keys(NOMES).map(c => [c, v])), NAO = /Não entendi/;
+const LUZ = v => Object.fromEntries(Object.keys(NOMES).map(c => [c, v])), NAO = /Não entendi/, DUVIDA = /Não tenho certeza do que é para deixar/;
 
 const FRASES = [
   // Os defeitos do pente fino de 26/12/2026
@@ -75,6 +75,15 @@ const FRASES = [
   ['apaga a luz aí', { sala: 0 }, /^Pronto, apaguei: living\.$/], ['apaga a luz, por favor', { sala: 0 }, /^Pronto, apaguei: living\.$/], ['fecha a cortina, obrigado', { cortina: 0 }, /^Fechei a cortina do living\.$/], ['por favor', {}, NAO],
   ['apaga a luz do mezanino', {}, /Não achei "mezanino"/], ['apaga o mezanino', {}, /Não achei "mezanino"/], ['acende a luz do quarto do bebê', {}, /Não achei "bebê"/],
   ['tá escuro', { suite: 100 }, null, 'suite'], ['a cozinha está escura', { cozinha: 100 }], ['tá claro demais', { sala: 20 }], ['tá escuro?', {}, /living está em 50%/], ['tá frio aqui', { ar: 25 }],
+  // A segunda revisão: na dúvida, não mexe e pergunta
+  ['A luz apaga sozinha?', {}, /^Sim: pelas cenas e pelos horários/], ['Apaga a luz sozinha', {}, /^Sim: pelas cenas/], ['quero que a luz apague sozinha', {}, /^Sim: pelas cenas/], ['dá pra apagar a luz pelo celular?', {}, /^Sim, pelo aplicativo da casa/],
+  ['flecha a cortina', {}, NAO], ['apaga a luz da banheira', {}, /não entra|Não achei/], ['abre o portal', {}, NAO],
+  ['Não sai do cinema', {}, /não mexo/], ['sem cinema', {}, /não mexo/], ['sem cinema hoje, apaga a cozinha', {}, DUVIDA],
+  ...['menos a cozinha, apaga tudo', 'com exceção da cozinha, apaga tudo', 'apaga tudo só deixa a cozinha', 'apaga tudo sem apagar a cozinha', 'apaga tudo, exceto a cozinha', 'apaga tudo e mantém a cozinha', 'apaga tudo, só não apaga a cozinha', 'apaga tudo menos cozinha', 'mantém a cozinha acesa e apaga tudo'].map(f => [f, { ...LUZ(0), cozinha: 75, tela: 0 }, /menos a cozinha/]),
+  ['menos a tela, desliga tudo', LUZ(0), /menos a tela/], ['apaga tudo menos cozinha e suíte', { ...LUZ(0), cozinha: 75, suite: 85, tela: 0 }], ['apaga tudo menos a garagem', {}, DUVIDA], ['apaga tudo menos o mezanino', {}, DUVIDA], ['não a cozinha, apaga tudo', {}, DUVIDA], ['não estou enxergando, acende a luz', {}, DUVIDA], ['apaga tudo menos a cozinha e o fogão', {}, DUVIDA],
+  ['apaga tudo, a cozinha fica', {}, DUVIDA], ['poupe a cozinha e apaga tudo', {}, DUVIDA], ['apaga tudo, a cozinha não', { ...LUZ(0), cozinha: 75, tela: 0 }],
+  ['mantém a luz acesa', {}, /não mexo/], ['vou sair do quarto', {}, NAO], ['vou sair do banho', {}, NAO], ['estou saindo do banheiro', {}, NAO], ['vou sair de casa', { ...LUZ(0), tela: 0, porta: 0 }], ['cheguei na cozinha', {}, NAO],
+  ['menos 2 graus', { ar: 21 }], ['mais 2 graus', { ar: 25 }],
   // O que ele não entende, diz, e não mexe
   ['faz um bolo', {}, NAO], ['liga o ventilador da sala', {}, /não entra/], ['pinta a sala de azul', {}, NAO], ['abre a sala', {}, NAO], ['luz', {}, NAO], ['desliga', {}, NAO], ['asdf qwer', {}, NAO], ['acende o fogo na cozinha', {}, NAO], ['abre a porta e faz um bolo', { porta: 1 }, /Abri a porta.*Não entendi esta parte: "faz um bolo"/],
   ['apaga a luz daqui a 10 minutos', {}, /sem agendar/], ['acende a sala às 19 horas', {}, /sem agendar/], ['meu e-mail é pessoa.teste@exemplo.invalido', {}, /formulário do site/], ['obrigado', {}, /Por nada/], ['oi', {}, /Olá/], ['deixa como está', {}, /como está/]
@@ -98,15 +107,49 @@ for (const [frase, resto, acoes] of [
   ['abre a porta, meu e-mail é pessoa.teste@exemplo.invalido', 'abre a porta, meu e-mail é pessoa.teste@exemplo.invalido', 0], ['apaga a sala e a cozinha e tranca a porta', 'apaga a sala e a cozinha', 1]
 ]) { const r = separar(frase, casa(nova())); if (r.resto !== resto || (r.minhas?.acoes.length || 0) !== acoes) falha(`separar "${frase}": ao servidor foi "${r.resto}", e a página ficou com ${r.minhas?.acoes.length || 0} ação(ões)`); }
 // O que volta do servidor: o que contradiz a pessoa não entra (a página responde no lugar)
-const L = (comodo, valor = 0) => ({ tipo: 'luz', comodo, valor }), C = { tipo: 'cortina', comodo: 'sala', valor: 100 }, FILME = { tipo: 'cena', valor: 'cinema' };
+const L = (comodo, valor = 0) => ({ tipo: 'luz', comodo, valor }), TUDO = [...Object.keys(NOMES).map(c => L(c)), { tipo: 'tv', comodo: 'sala', valor: 'desligar' }], AR = valor => ({ tipo: 'clima', comodo: 'suite', valor }), C = { tipo: 'cortina', comodo: 'sala', valor: 100 }, FILME = { tipo: 'cena', valor: 'cinema' };
 for (const [frase, acoes, certo, aqui] of [
   ['Não abra a porta nem a cortina', [C], false], ['não apague a luz', [L('sala')], false], ['não apague a sala, apaga a cozinha', [L('cozinha')], true], ['não apague a sala, apaga a cozinha', [L('sala')], false], ['apaga tudo menos a cozinha', [L('sala'), L('cozinha')], false],
-  ['apaga tudo menos a cozinha', [L('sala'), L('suite')], true], ['a luz da sala está acesa?', [L('sala')], false], ['apaga a luz', [L('sala')], false, 'suite'], ['apaga a luz', [L('suite')], true, 'suite'], ['apaga a luz da cozinha', [L('cozinha')], true, 'suite'], ['abre a porta e acende a luz', [L('entrada', 100)], true, 'suite'],
-  ['vamos ver um filme', [FILME], true], ['vamos ver um filme mas não fecha a cortina', [FILME], false], ['deixa a casa aconchegante', [L('sala', 40), L('cozinha', 30)], true], ['apaga tudo', [L('sala'), L('suite')], true]
-]) if (combina(acoes, lerPedido(frase), casa(nova(), aqui)) !== certo) falha(`combina "${frase}" com ${JSON.stringify(acoes)}: era ${certo}`);
+  ['apaga tudo menos a cozinha', TUDO.filter(a => a.comodo !== 'cozinha'), true], ['a luz da sala está acesa?', [L('sala')], false], ['apaga a luz', [L('sala')], false, 'suite'], ['apaga a luz', [L('suite')], true, 'suite'], ['apaga a luz da cozinha', [L('cozinha')], true, 'suite'], ['abre a porta e acende a luz', [L('entrada', 100), { tipo: 'porta', comodo: 'entrada', valor: 'abrir' }], true, 'suite'], ['abre a porta e acende a luz', [L('entrada', 100)], false, 'suite'],
+  ['vamos ver um filme', [FILME], true], ['vamos ver um filme mas não fecha a cortina', [FILME], false], ['deixa a casa aconchegante', [L('sala', 40), L('cozinha', 30)], true], ['apaga tudo', TUDO, true], ['apaga tudo', [L('sala')], false],
+  // Entendeu o verbo ou o número: o mesmo sentido e o mesmo número
+  ['fecha a cortina', [{ ...C, valor: 100 }], false], ['fecha a cortina', [{ ...C, valor: 0 }], true], ['apaga a cozinha', [L('cozinha', 100)], false], ['tá frio', [AR(20)], false], ['tá frio', [AR(26)], true], ['ar em 22', [AR(26)], false], ['ar em 22', [AR(22)], true],
+  ['sai do cinema', [FILME], false], ['vamos ver um filme', [{ tipo: 'cena', valor: 'manha' }], false], ['acende a cozinha', [L('cozinha', 0)], false], ['acende o banheiro', [L('banheiro', 70)], true], ['fecha a cortina', [], false], ['menos 2 graus', [AR(25)], false], ['A luz apaga sozinha?', [L('sala')], false], ['luz da sala em 40', [L('sala', 60)], false]
+]) if (combina(acoes, frase, casa(nova(), aqui)) !== certo) falha(`combina "${frase}" com ${JSON.stringify(acoes)}: era ${certo}`);
 if (traduzirAcao({ tipo: 'clima', comodo: 'suite', valor: 'desligado' }, casa(nova()))) falha('o ar "desligado" do servidor virou ação, e esta casa não desliga o ar');
+// A propriedade: o que a pessoa negou ou deixou de fora NUNCA muda, em qualquer ordem, com e sem artigo. Aqui a casa tem cada lâmpada.
+const LAMP = { sala: ['sala'], cozinha: ['pend', 'jantar', 'bancada'], entrada: ['entrada'], suite: ['abajur', 'rodape'], banheiro: ['espelho', 'noite'], varanda: ['varanda'] };
+const inteira = () => ({ sala: 50, pend: 75, jantar: 40, bancada: 60, entrada: 85, abajur: 85, rodape: 80, espelho: 30, noite: 20, varanda: 45, nicho: 50, cortina: 50, tela: 1, porta: 1, ar: 23, internet: 1 });
+const vista = (e, aqui) => ({ ...casa({ ...e, ...Object.fromEntries(Object.entries(LAMP).map(([c, l]) => [c, Math.max(...l.map(x => e[x]))])) }, aqui), lampada: (c, l) => e[l] });
+function mexer(e, a) {
+  if (a.tipo === 'cena') { Object.values(LAMP).flat().forEach(l => { e[l] = 1; }); e.cortina = 1; e.tela = 2; }
+  else if (a.tipo === 'luz' && !a.lampada) (a.comodo === 'todos' ? Object.keys(LAMP) : [a.comodo]).forEach(c => LAMP[c].forEach(l => { e[l] = a.valor; }));
+  else aplicar(e, a);
+}
+const ALVOS = [['o', 'living', ['sala']], ['a', 'sala', ['sala']], ['a', 'cozinha', LAMP.cozinha], ['a', 'entrada', LAMP.entrada], ['a', 'suíte', LAMP.suite], ['o', 'banheiro', LAMP.banheiro], ['a', 'varanda', LAMP.varanda], ['a', 'tela', ['tela']], ['a', 'cortina', ['cortina']], ['a', 'porta', ['porta']], ['a', 'internet', ['internet']], ['o', 'ar', ['ar']],
+  ['os', 'abajures', ['abajur']], ['o', 'rodapé', ['rodape']], ['os', 'pendentes', ['pend']], ['a', 'bancada', ['bancada']], ['o', 'espelho', ['espelho']], ['o', 'nicho', ['nicho']], ['a', 'luz da cozinha', LAMP.cozinha], ['a', 'luz da sala', ['sala']], ['a', 'cozinha e a suíte', [...LAMP.cozinha, ...LAMP.suite]], ['a', 'tela e a varanda', ['tela', 'varanda']]];
+const DE = { a: 'da', o: 'do', os: 'dos' }, NEGAM = [(g, x) => `não ${g}${x}`, (g, x) => `sem ${g}${x}`, (g, x) => `menos ${g}${x}`, (g, x) => `exceto ${g}${x}`, (g, x, o) => `com exceção ${g ? DE[o] : 'de'} ${x}`];
+const BASES = ['apaga tudo', 'desliga tudo', 'acende tudo', 'abre tudo', 'fecha tudo', 'apaga todas as luzes', 'apaga a luz', 'luz em 30', 'desliga a tela', 'fecha a cortina', 'fecha a porta', 'ar em 20', 'desliga a internet', 'vamos ver um filme', 'estou saindo'];
+const INFINITIVOS = ['apagar', 'desligar', 'acender', 'abrir', 'fechar', 'mexer em'], IMPERATIVOS = ['apaga', 'desliga', 'acende', 'abre', 'fecha', 'baixa', 'aumenta'];
+let combinacoes = 0, agiu = 0; const quebras = [];
+function propriedade(frase, fica, aqui) {
+  combinacoes++; const antes = inteira(), e = inteira(), c = vista(inteira(), aqui), r = entenderPedido(frase, c); r.acoes.forEach(a => mexer(e, a)); if (r.acoes.length) agiu++;
+  const mudou = fica.filter(k => e[k] !== antes[k]); if (mudou.length) quebras.push(`"${frase}" mudou ${mudou.join(', ')} → "${r.fala}"`);
+  // O mesmo com a parte da página, e com um servidor que faz justamente o que não devia
+  const s = separar(frase, c), f = inteira(); (s.minhas?.acoes || []).forEach(a => mexer(f, a)); if (!r.duvida && fica.some(k => f[k] !== antes[k])) { const g = inteira(); if (combina(s.minhas.acoes, frase, c)) { s.minhas.acoes.forEach(a => mexer(g, a)); if (fica.some(k => g[k] !== antes[k])) quebras.push(`separar "${frase}"`); } }
+  const DELE = { sala: [L('sala')], pend: [L('cozinha')], abajur: [L('suite')], rodape: [L('suite')], bancada: [L('cozinha')], entrada: [L('entrada')], espelho: [L('banheiro')], varanda: [L('varanda')], cortina: [{ ...C, valor: 0 }], ar: [AR(19)] }[fica[0]];
+  if (DELE && combina(DELE, frase, c)) quebras.push(`combina "${frase}" com ${JSON.stringify(DELE)}`);
+  if (['sala', 'cortina', 'tela', 'pend', 'abajur'].includes(fica[0]) && combina([FILME], frase, c)) quebras.push(`combina "${frase}" com a cena`);
+}
+for (const [o, x, fica] of ALVOS) for (const g of [o + ' ', '']) {
+  for (const b of BASES) for (const nega of NEGAM) for (const v of [', ', ' ']) for (const f of [`${nega(g, x, o)}${v}${b}`, `${b}${v}${nega(g, x, o)}`]) propriedade(f, fica, 'cozinha');
+  for (const b of BASES) for (const v of INFINITIVOS) for (const f of [`${b} sem ${v} ${g}${x}`, `sem ${v} ${g}${x}, ${b}`]) propriedade(f, fica, 'suite');
+  for (const v of IMPERATIVOS) for (const b of ['', ...BASES]) for (const f of b ? [`não ${v} ${g}${x}, ${b}`, `não ${v} ${g}${x} e ${b}`, `${b}, mas não ${v} ${g}${x}`, `${b} e não ${v} ${g}${x}`] : [`não ${v} ${g}${x}`, `nunca ${v} ${g}${x}`]) propriedade(f, fica, 'sala');
+}
+if (quebras.length) falha(`a propriedade quebrou em ${quebras.length} de ${combinacoes}:\n    ${quebras.slice(0, 25).join('\n    ')}`);
+if (agiu < combinacoes / 5) falha(`a propriedade só vale se ele também age: agiu em ${agiu} de ${combinacoes}`);
 // O que a página sabe a mais (a porta, a tela, a internet) nunca vai no retrato: o servidor recusaria
 if (JSON.stringify(contextoDaCasa(casa(nova()))) !== '{"hora":"19:05","comodos":[{"id":"sala","luz":50,"cortina":50},{"id":"cozinha","luz":75},{"id":"entrada","luz":85},{"id":"suite","luz":85,"clima":23},{"id":"banheiro","luz":0},{"id":"varanda","luz":0}],"cenas":["manha","cheguei","cinema","boa_noite"]}') falha('o retrato que vai ao servidor mudou de formato');
 
-console.log(falhas ? `\n${falhas} falha(s) em ${FRASES.length} frases.` : `✓ ${FRASES.length} frases entendidas, e nada mexe por engano.`);
+console.log(falhas ? `\n${falhas} falha(s) em ${FRASES.length} frases.` : `✓ ${FRASES.length} frases entendidas, e nada mexe por engano; em ${combinacoes} combinações, o negado e o excluído nunca mudam (agiu no resto em ${agiu}).`);
 process.exit(falhas ? 1 : 0);

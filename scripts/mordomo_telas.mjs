@@ -123,7 +123,7 @@ const LOCAL_APAGA = 'Pronto, apaguei: living.';
          { tipo: 'porta', comodo: 'hall', valor: 'abrir' }, { tipo: 'luz', comodo: 'garagem', valor: 50 }, { tipo: 'luz', comodo: 'suite', valor: 400 }]
       : [{ tipo: 'cena', valor: 'boa_noite' }]
   } }));
-  const f1 = await t.falar('deixa a cozinha mais clara e fecha a cortina da sala');
+  const f1 = await t.falar('deixa a cozinha em 40, fecha a cortina da sala e põe o ar em 25');
   if (f1 !== 'Deixei a cozinha em 40% e fechei a cortina da sala. <b>ok</b>') falha(`servidor: a fala não entrou como texto: "${f1}"`);
   if (await t.page.locator('.conversa b').count()) falha('servidor: a fala virou HTML');
   if ((await t.casa())['casa-viva'].cozinha !== 40) falha('servidor: a luz da cozinha não foi a 40%');

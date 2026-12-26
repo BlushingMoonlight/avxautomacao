@@ -161,7 +161,8 @@ flowchart TD
 - **O que o servidor não conhece** (a porta, a tela, a internet e uma lâmpada só) quem resolve é o intérprete da página; o resto do
   mesmo pedido vai ao servidor, com o verbo e o "não" que valem para ele, e as duas respostas viram uma (DEC-269).
 - **O servidor não contradiz a pessoa:** o que ela negou ou deixou de fora, uma pergunta, ou a luz de outro cômodo quando ela não
-  disse qual (vale o que está à vista), a página não aplica, e responde no lugar dele.
+  disse qual (vale o que está à vista), a página não aplica, e responde no lugar dele. Se a página entendeu o pedido inteiro, a
+  resposta do servidor tem de fazer o mesmo: o mesmo lugar, o mesmo sentido e o mesmo número.
 
 ```mermaid
 flowchart TD
@@ -169,6 +170,7 @@ flowchart TD
   Q -- "pergunta" --> E["Responde o estado; nunca mexe"]
   Q -- "negação: não apague" --> N["Diz que não mexe"]
   Q -- "ordem que ele entende" --> F["Muda só o que foi dito; sem dizer onde, o cômodo à vista"]
+  Q -- "não ou menos, com algo que não encaixou" --> D["Não mexe em nada, e pede para dizer de outro jeito, com um exemplo"]
   Q -- "não entendeu" --> X["Diz isso, com exemplos do que sabe fazer; não mexe"]
 ```
 
