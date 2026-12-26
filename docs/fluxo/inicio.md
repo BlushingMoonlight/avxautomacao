@@ -47,7 +47,12 @@ flowchart TD
   conversa, o menu, o aplicativo).
 - **Se o texto de uma parada não cabe na tela** (a letra ampliada, a janela baixa), nada encaixa: a rolagem é a comum. As
   residências, quando passam da altura da tela, se leem em trechos: um gesto, um trecho, até o fim delas.
-- **Girar a tela:** a pessoa continua na mesma parada, na hora.
+- **Girar a tela:** a pessoa continua na mesma parada, na hora. Quem lê ou preenche (da manhã ao rodapé, ou um trecho das
+  residências) continua no mesmo trecho (DEC-271).
+- **A letra ampliada** (até 150%) não faz a página rolar para o lado: a chamada do topo que não cabe sai (fica no menu), as
+  colunas do rodapé descem e o que não cabe na linha quebra (DEC-271).
+- **Endereço que não existe:** abre a página da AVX, que diz isso numa frase e leva ao Início e aos destinos principais
+  (DEC-271).
 - **Menos movimento:** encaixa na hora, sem animação.
 
 ## Uma parada

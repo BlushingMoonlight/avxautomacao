@@ -5,6 +5,9 @@
    (scripts/verificar_design.mjs confere esta folha). */
 
 html { scroll-padding-top: calc(var(--navh) + var(--espaco-4)); background: var(--fundo); }
+/* A letra ampliada: o que não cabe na linha quebra, em vez de alargar a página (o e-mail do rodapé, só quando precisa) */
+body { overflow-wrap: break-word; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 img { max-width: 100%; display: block; }
 .miolo { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--shell); padding-right: var(--shell); }
@@ -52,13 +55,13 @@ img { max-width: 100%; display: block; }
 .site-folha button { display: flex; align-items: center; width: 100%; min-height: var(--alvo-confortavel); padding: 0; border: 0; border-bottom: var(--espessura-linha) solid var(--linha-suave); background: none; color: var(--texto); font: inherit; font-size: var(--letra-destaque); letter-spacing: var(--ls-texto); text-align: left; cursor: pointer; }
 @media (min-width: 64rem) { .site-menu-m { display: none; } }
 @media (max-width: 43.99rem) { .site-topo__linha { gap: var(--espaco-4); } }
-@media (max-width: 21.99rem) { .site-topo__acao { display: none; } }
-/* Com a letra ampliada, o rem cresce e a media query não vê: abaixo de 22rem de verdade, a chamada do topo some (fica no menu),
-   em vez de alargar a página */
-@media (max-width: 43.99rem) { .site-topo__acao { --cabe: calc((100vw - 21.99rem) * 999); max-width: max(0px, var(--cabe)); padding-inline: clamp(0px, var(--cabe), var(--espaco-4)); border-width: clamp(0px, var(--cabe), var(--espessura-linha)); overflow: hidden; } }
+/* Com a tela estreita (também pela letra ampliada), a chamada do topo sai, e fica no menu. A consulta é ao topo, e não à
+   tela: nela o rem é o da letra que a pessoa usa, e o que sai não recebe o foco do teclado */
+.site-topo { container-type: inline-size; }
+@container (max-width: 21.99rem) { .site-topo__acao { display: none; } }
 
 /* O corpo do simulador: os blocos, um embaixo do outro */
-.site-corpo { display: grid; gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
+.site-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-8); padding-top: var(--espaco-7); padding-bottom: var(--espaco-8); }
 .site-bloco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
 .site-bloco > p, .site-bloco > h1, .site-bloco > h2 { margin: 0; }
 .site-bloco > .regua { margin: 0; }
@@ -71,19 +74,21 @@ img { max-width: 100%; display: block; }
 .pular:focus { transform: none; }
 
 /* O rodapé, o mesmo em todas as páginas (DEC-265): quatro colunas em letra normal e, embaixo, as normas */
-.site-rodape { border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-8); padding-bottom: calc(var(--espaco-7) + var(--espaco-7) + var(--borda-segura-baixo)); display: grid; gap: var(--espaco-7); color: var(--texto-2); font-size: var(--letra-nota); }
+.site-rodape { border-top: var(--espessura-linha) solid var(--linha); padding-top: var(--espaco-8); padding-bottom: calc(var(--espaco-7) + var(--espaco-7) + var(--borda-segura-baixo)); display: grid; gap: var(--espaco-7); color: var(--texto-2); font-size: var(--letra-nota); grid-template-columns: minmax(0, 1fr); }
 .cobre > .site-rodape { border-top: 0; }
 .site-rodape p { margin: 0; color: var(--texto-2); font-size: var(--letra-nota); max-width: 34ch; }
 .site-rodape .rotulo { margin: 0 0 var(--espaco-2); color: var(--texto); font-size: var(--letra-nota); font-weight: var(--peso-medio); letter-spacing: var(--ls-texto); text-transform: none; }
 .site-rodape ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .site-rodape a { display: inline-flex; align-items: center; min-height: var(--alvo); color: var(--texto-2); text-decoration: none; white-space: nowrap; }
 .site-rodape a:hover { color: var(--texto); text-decoration: underline; }
-.site-rodape__colunas { display: grid; gap: var(--espaco-6); }
+.site-rodape a[href^="mailto:"] { white-space: normal; }
+.site-rodape__colunas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-6); }
 .site-rodape .certs-lista li { padding: var(--espaco-2) 0; }
 .site-rodape .certs-lista b { display: block; color: var(--texto); font-weight: var(--peso-medio); }
 .site-rodape #normas { padding-top: var(--espaco-5); border-top: var(--espessura-linha) solid var(--linha); }
 @media (min-width: 44rem) {
-  .site-rodape__colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Duas colunas, e uma só quando a letra ampliada não cabe em duas */
+  .site-rodape__colunas { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(16rem, 50% - var(--espaco-6) / 2)), 1fr)); }
   .site-rodape .site-normas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-6); }
 }
 @media (min-width: 64rem) {
@@ -92,8 +97,13 @@ img { max-width: 100%; display: block; }
   .site-rodape .site-normas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* As quatro colunas na largura do conteúdo: o e-mail nunca quebra. Abaixo disso, duas a duas */
-@media (min-width: 75rem) { .site-rodape__colunas { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+/* As quatro colunas na largura do conteúdo: o e-mail nunca quebra. Abaixo disso, duas a duas. A consulta é ao rodapé, e não à
+   tela: nela o rem é o da letra que a pessoa usa */
+.site-rodape { container-type: inline-size; }
+@container (min-width: 67.5rem) {
+  .site-rodape__colunas { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .site-rodape__colunas a[href^="mailto:"] { white-space: nowrap; }
+}
 
 /* O aviso de cookies: uma tira pequena, no papel claro, com as duas respostas do mesmo tamanho, do mesmo peso e da mesma
    cor, na mesma linha (DEC-265) */
@@ -124,7 +134,8 @@ img { max-width: 100%; display: block; }
 /* O simulador (catalogo.html, a seção C da prancheta): os ambientes, a linha AVX por categoria, a conta embaixo e o
    resumo. A linha está escrita no HTML; a quantidade em número, com os botões de tirar e somar do mesmo tamanho. */
 .sim { gap: var(--espaco-7); }
-.sim-montagem, .sim-resumo { display: grid; gap: var(--espaco-7); }
+.sim-montagem, .sim-resumo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+.sim-ambientes .botao { max-width: 100%; white-space: normal; }
 .sim [hidden] { display: none; }
 .sim-ambientes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
 .sim-ambientes .botao[aria-pressed="true"] { border-color: var(--texto); background: var(--superficie-2); }
@@ -143,8 +154,8 @@ img { max-width: 100%; display: block; }
 .sim-atalhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--espaco-4); font-size: var(--letra-pequena); }
 @media (min-width: 44rem) { .sim-atalhos { display: flex; flex-wrap: wrap; column-gap: var(--espaco-5); } }
 .sim-novo .campo__entrada { width: 100%; }
-.sim-linha { display: grid; gap: var(--espaco-7); }
-.sim-categoria { display: grid; gap: var(--espaco-4); }
+.sim-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); }
+.sim-categoria { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
 .sim-categoria__topo { display: grid; gap: var(--espaco-2); max-width: 48rem; }
 .sim-categoria__topo p { margin: 0; }
 .sim-categoria__titulo { margin: 0; font-size: var(--letra-titulo); font-weight: var(--peso-medio); line-height: var(--altura-linha-titulo); letter-spacing: var(--ls-display); }
@@ -164,6 +175,13 @@ img { max-width: 100%; display: block; }
   .sim-item__nome { grid-column: 2 / -1; align-self: end; }
   .sim-item__tecnico { grid-column: 2 / -1; align-self: start; }
   .sim-item__texto { grid-column: 1 / 3; }
+}
+/* A linha estreita (a letra ampliada no celular): o texto e a quantidade descem, cada um na largura toda */
+.sim-categoria { container-type: inline-size; }
+@container (max-width: 18.9rem) {
+  .sim-item > .lista__texto { display: contents; }
+  .sim-item .sim-item__texto, .sim-item > .sim-quantidade { grid-column: 1 / -1; }
+  .sim-item > .sim-quantidade { justify-self: end; }
 }
 .sim-quantidade .numero { min-width: 3ch; text-align: center; font-weight: var(--peso-medio); }
 .sim-fim {
