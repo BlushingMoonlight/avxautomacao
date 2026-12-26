@@ -202,8 +202,9 @@ for (const motor of arg('motor') ? [arg('motor')] : ['chromium', 'webkit']) {
   // ---------- 2.2 O que se move: a cortina do living, a do cinema e a porta da entrada (DEC-267) ----------
   // Olha cada quadro da página: no meio do caminho, sempre os quadros à vista (nunca a mistura das duas pontas)
   const vigiar = (t, p) => t.p.evaluate(p => {
-    const q = document.querySelector(`.quadro[data-cena="${p}"]`), cima = q.querySelector('.troca'); window.__v = []; clearInterval(window.__r);
-    const olhar = () => { const v = +cima.style.getPropertyValue('--v'), c = [...q.querySelectorAll('canvas.meio')]; window.__v.push([v, c.length > 0 && c.every(x => !x.hidden)]); }; new MutationObserver(olhar).observe(cima, { attributes: true, attributeFilter: ['style'] }); }, p);
+    const q = document.querySelector(`.quadro[data-cena="${p}"]`), cima = q.querySelector('.troca'); window.__v = []; window.__o?.disconnect();   // só a parada da vez: a cortina das duas paradas do living é uma só, e anda nas duas
+   
+    const olhar = () => { const v = +cima.style.getPropertyValue('--v'), c = [...q.querySelectorAll('canvas.meio')]; window.__v.push([v, c.length > 0 && c.every(x => !x.hidden)]); }; (window.__o = new MutationObserver(olhar)).observe(cima, { attributes: true, attributeFilter: ['style'] }); }, p);
   const visto = t => t.p.evaluate(() => { const m = window.__v.filter(x => x[0] > 0 && x[0] < 1); return { meio: m.length, fundido: m.filter(x => !x[1]).length }; });
   const MOVE = { entrada: 'porta', living: 'cortina', cinema: 'cortina' }, FECHADA = { entrada: 1, living: 1, cinema: 0 };   // o que a camada de cima mostra quando fecha
   for (const l of [390, 1440]) {
