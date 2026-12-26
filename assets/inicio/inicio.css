@@ -364,7 +364,7 @@ html:not(.com-js) .so-com-js { display: none; }
   .vivo .app[data-aberta="1"] .cartao:not(.cartao--pequeno):has(.ctl--faixa, .graus, .abre-fecha) { grid-template-columns: min(12rem, 60%) minmax(0, 1fr); align-items: center; gap: var(--espaco-1) var(--espaco-2); }
   .vivo .app[data-aberta="1"] .cartao__topo { gap: var(--espaco-2); padding-right: 0; }
   .vivo .app[data-aberta="1"] .cartao .abre-fecha ~ .ctl--faixa { grid-column: 1 / -1; }
-  .vivo .app[data-aberta="1"] .cartao:has(.graus) { grid-template-columns: minmax(0, 1fr) 7.75rem; }
+  .vivo .app[data-aberta="1"] .cartao:not(.cartao--pequeno):has(.graus) { grid-template-columns: minmax(0, 1fr) 7.75rem; }
   .vivo .app[data-aberta="1"] .graus button { width: var(--alvo); }
   .vivo .app[data-aberta="1"] .pares { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
   .vivo .app[data-aberta="1"] .cenas { grid-template-columns: repeat(4, 1fr); }
